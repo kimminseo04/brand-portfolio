@@ -21,3 +21,9 @@
 - 사진은 보드의 빈 자리에 놓고 가장자리를 부드럽게 페이드해 기존 글자와 겹치지 않게 했다.
 - 아직 사진이 없는 자리(시간대 r01·r02·r04, 객실 r06·r07, NOCTURNE 개별 배너, MUON STILL·AFTERGLOW)는 실사풍 일러스트가 그대로 쓰인다.
 - NOCTURNE 개별 제품 사진 6장(n02~n07): 배너는 사진 전면 배치 + 라벨 글자 코드 합성, 카드·상세·랜딩도 같은 사진 사용 (`nocturne_banners_photo.jpg`, `nocturne_pages_photo.jpg`).
+
+## MUON · RANOK (GPT 사진 반영)
+- `muon_ranok_photo.jpg` — MUON 메인·STILL·SLOW SUPPER·AFTERGLOW, RANOK 메인·카드 1~3.
+- STILL / SLOW SUPPER 하단 글자 대비를 위해 아래쪽 그라데이션 추가, SLOW SUPPER 영어 문장은 접시를 피해 왼쪽 아래로.
+- RANOK 카드 3은 세로 크롭에서 건물이 보이도록 초점을 왼쪽으로.
+- 아직 사진 없음(그림으로 표시): m00 재촬영, m04, r05 일부, r06, r07, n01 라인업.

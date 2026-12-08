@@ -126,7 +126,7 @@ def card_2():
 
 
 def card_3():
-    sc = with_photo(sea_scene(1080, 1350, 3, hz=.6, right=.5, seed=4, vig=.55, sun=(.8, .42)), 'ranok', 'r04_2200_night')
+    sc = with_photo(sea_scene(1080, 1350, 3, hz=.6, right=.5, seed=4, vig=.55, sun=(.8, .42)), 'ranok', 'r04_2200_night', '8% 50%')
     root = '''<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; background: %(bg)s; color: %(txt)s">
   <div style="position: absolute; left: 0; top: 0; width: 1080px; height: 1350px">%(svg)s</div>
   %(top)s

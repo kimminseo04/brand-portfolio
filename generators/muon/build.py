@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from objects import (Scene, uid, _r as r, plate_top, quatrefoil, vase_tall, bottle, bowl_side, tumbler,
                      candle, stones, lamp, icon, CHALK, COPPER, GREIGE, CHAR, SHADOW)
-from photo import grain_css, with_photo  # noqa: E402
+from photo import grain_css, with_photo, find_photo  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'canvases', 'muon')
@@ -111,7 +111,7 @@ def banner_main():
 
 def banner_still():
     sc = Scene(1080, 1080)
-    with_photo(sc, 'muon', 'm02_still_candle')
+    with_photo(sc, 'muon', 'm02_still_candle', scrim=('bottom', 'rgba(231,227,219,.92)', 300))
     flat(sc, '#EAE6DE', '#DDD8CD', (0, 0, 0, 1))
     i = uid()
     sc.raw('<radialGradient id="%sg" cx="50%%" cy="50%%" r="50%%"><stop offset="0" stop-color="#F6BE72" stop-opacity=".22"/><stop offset="1" stop-color="#F6BE72" stop-opacity="0"/></radialGradient>' % i,
@@ -136,7 +136,7 @@ def banner_still():
 
 def banner_supper():
     sc = Scene(1080, 1080)
-    with_photo(sc, 'muon', 'm03_supper_top', '55% 62%', box=(260, 290, 760, 560), bg='#E4E1D7', feather=('rect', 90))
+    with_photo(sc, 'muon', 'm03_supper_banner', scrim=('bottom', 'rgba(231,227,219,.55)', 260))
     flat(sc, '#E6E3D9', '#DDDACF')
     sc.top(quatrefoil('cream', 11, 110), 190, 240, 600, -8)
     sc.top(quatrefoil('cream', 12, 90, True), 150, 790, 460, 12)
@@ -154,8 +154,8 @@ def banner_supper():
     <div style="width: 100%%; height: 1px; background: %(hair)s; margin: 14px 0 12px"></div>
     <span style="font-size: 13px; letter-spacing: 0.12em; color: %(mute)s">TABLEWARE · 테이블웨어</span>
   </div>
-  <p style="position: absolute; left: 660px; top: 884px; width: 324px; margin: 0; %(serif)s; font-style: italic; font-weight: 400; font-size: 30px; line-height: 1.28">Every meal is a warm welcome. Nothing more.</p>
-</div>''' % dict(ink=INK, mute=MUTE, hair=HAIR, serif=SERIF, kserif=KSERIF, svg=sc.svg(FILL % (1080, 1080)), icons=icons)
+  <p style="position: absolute; %(cpos)s; width: 324px; margin: 0; %(serif)s; font-style: italic; font-weight: 400; font-size: 30px; line-height: 1.28">Every meal is a warm welcome. Nothing more.</p>
+</div>''' % dict(cpos=('left: 120px; top: 930px' if find_photo('muon', 'm03_supper_banner') else 'left: 660px; top: 884px'), ink=INK, mute=MUTE, hair=HAIR, serif=SERIF, kserif=KSERIF, svg=sc.svg(FILL % (1080, 1080)), icons=icons)
     write('Banner_SlowSupper.dc.html', page('MUON SLOW SUPPER 배너', 'ko', 1080, 1080, root))
 
 

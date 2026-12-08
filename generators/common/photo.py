@@ -125,13 +125,22 @@ def _mask(feather):
             % (a, b, a, b))
 
 
-def photo_img(brand, name, style, label=None, pos='50% 50%', box=None, bg=None, feather=None, flip=False):
+def photo_img(brand, name, style, label=None, pos='50% 50%', box=None, bg=None, feather=None, flip=False, scrim=None):
     """<img> in place of a scene. With box=(x, y, w, h) the photo sits in that part of the board (soft edges
     when feather is a % like 55), over a plain `bg`, so the board's text keeps clear ground."""
     url = find_photo(brand, name)
     if not url:
         return None
     tf = ';transform:scaleX(-1)' if flip else ''
+    if scrim:  # soft wash behind text sitting on the photo: (edge, colour, px)
+        edge, col, px = scrim
+        ang = {'bottom': '0deg', 'top': '180deg', 'left': '90deg'}[edge]
+        img = photo_img(brand, name, style, label, pos, box, bg, feather, flip)
+        if not img:
+            return None
+        return img + ('<div style="position:absolute;left:0;right:0;%s:0;height:%spx;pointer-events:none;'
+                      'background:linear-gradient(%s,%s 0%%,rgba(0,0,0,0) 100%%)"></div>' % (edge, px, ang, col)
+                      if edge in ('bottom', 'top') else '')
     if not box:
         mk = _mask(feather)
         return ('<img src="%s" alt="%s" style="%s;object-fit:cover;object-position:%s;display:block%s%s">'
