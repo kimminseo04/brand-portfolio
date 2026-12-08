@@ -259,7 +259,7 @@ def card_3():
            '<rect y="1040" width="1080" height="310" fill="url(#%ss)"/><rect y="1040" width="1080" height="1.5" fill="#fff" opacity=".12"/>'
            '<ellipse cx="540" cy="1050" rx="320" ry="36" fill="url(#%sr)"/>' % (i, i))
     sc.side(candle(COPPER, True, 'MUON'), 540, 1046, 2.3)
-    with_photo(sc, 'muon', 'm05_afterglow_lamp', '50% 45%', box=(0, 380, 1080, 740), bg='#161411', feather=('rect', 150))
+    with_photo(sc, 'muon', 'm02_still_candle', '50% 62%', box=(96, 560, 888, 540), bg='#161411')
     root = '''<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; color: #F1E8D8; font-family: 'Noto Sans KR', sans-serif">
   %(svg)s
   %(meta)s
