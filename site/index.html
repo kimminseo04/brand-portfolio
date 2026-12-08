@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MINSEO KIM · 브랜드 디자인</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1500px;padding:0 5vw;background:#f6f4ef;color:#201e1b;font:16px/1.7 Arial,sans-serif;word-break:keep-all}
+header,nav{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}header{justify-content:space-between;padding:24px 0;border-bottom:1px solid}
+a{color:inherit;text-underline-offset:5px}h1,h2{font:normal clamp(36px,7vw,108px)/1 Georgia;letter-spacing:-.045em;margin:0 0 24px}
+section{padding:6vw 0;border-bottom:1px solid}article{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+p{max-width:48ch}small{letter-spacing:.08em}figure{margin:0}div.art{overflow:hidden}iframe{border:0;transform-origin:top left;display:block}
+details{margin-top:24px}summary{cursor:pointer;padding:12px 0;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.long{grid-column:1/-1;max-width:940px;width:100%;margin:auto}figcaption{padding:8px 0}footer{padding:40px 0}
+@media(max-width:740px){article,.grid{grid-template-columns:minmax(0,1fr)}section{padding:48px 0}nav{font-size:13px}}
+</style>
+<header id="top"><strong>MINSEO KIM</strong><nav><a href="#nocturne">NOCTURNE</a><a href="#muon">MUON</a><a href="#ranok">RANOK</a></nav></header>
+<main aria-label="가상 브랜드 디자인 포트폴리오"></main>
+<footer>가상 브랜드 포트폴리오 · MINSEO KIM　<a href="#top">맨 위로</a></footer>
+<script src="boards.js"></script>
+<script>
+const stories = {
+ nocturne:['NOCTURNE & CO.','주류 · 브랜드 아이덴티티','Six drinks share a record sleeve. Each keeps its own voice.','여섯 술을 한 음반에 담듯 구성했습니다. 진의 굵은 활자와 막걸리의 흰 여백처럼 서로 다른 목소리를 살리고, 음반 해설지의 편집 방식으로 한 컬렉션을 만들었습니다.','가상 주류 브랜드입니다. 지나친 음주는 건강에 해롭습니다. 청소년 음주는 금지됩니다.'],
+ muon:['MUON','홈 리빙 · 제품 이야기','Warmth begins with a place set for one.','혼자 먹는 저녁에도 정성껏 자리를 차리는 순간에서 출발했습니다. 유약의 작은 점과 램프의 번지는 빛을 그려 넣고, 돌빛 바탕 위에 식기와 조명, 향을 함께 놓았습니다.'],
+ ranok:['RANOK','해안 숙소 · 디지털 경험','One building frames four hours of the day.','같은 건물을 네 시간대의 빛으로 그렸습니다. 바다의 색을 따라 머물 시간을 상상한 뒤 객실을 비교하고 숙박 조건을 고르는 흐름으로 설계했습니다. 아래는 화면 시안입니다.']
+};
+function artwork(brand,[file,title,width,height]){
+ const figure=document.createElement('figure');
+ const url='../preview/'+brand+'/'+file;
+ figure.innerHTML='<div class="art"><iframe loading="lazy" sandbox></iframe></div><figcaption><a target="_blank" rel="noopener"></a></figcaption>';
+ const box=figure.firstChild, frame=box.firstChild, link=figure.querySelector('a');
+ frame.title=title; frame.width=width; frame.height=height; frame.src=url;
+ link.href=url; link.textContent=title+' ↗';
+ box.style.aspectRatio=width+'/'+height;
+ new ResizeObserver(()=>frame.style.transform='scale('+box.clientWidth/width+')').observe(box);
+ if(height>width*2) figure.className='long';
+ return figure;
+}
+for(const [brand,[name,type,en,ko,note='']] of Object.entries(stories)){
+ const section=document.createElement('section');
+ section.id=brand;
+ section.innerHTML='<article><div><small>'+type+'</small><h2>'+name+'</h2><p lang="en">'+en+'</p><p>'+ko+'</p><small>'+note+'</small></div></article><details><summary>전체 작업 보기 · '+boards[brand].length+'점</summary><div class="grid"></div></details>';
+ const heading=section.querySelector('h2');
+ if(brand==='nocturne')heading.outerHTML='<h1>'+name+'</h1>';
+ for(const board of boards[brand]){
+   section.querySelector(board[0]==='Main.html'?'article':'.grid').append(artwork(brand,board));
+ }
+ document.querySelector('main').append(section);
+}
+</script></html>
