@@ -323,7 +323,7 @@ class Scene:
     def svg(self, style, label=None):
         ph = getattr(self, 'photo', None)
         if ph:
-            img = photo_img(ph[0], ph[1], style, label, ph[2])
+            img = photo_img(ph[0], ph[1], style + ';aspect-ratio:%d/%d' % (self.w, self.h), label, ph[2], **(ph[3] if len(ph) > 3 else {}))
             if img:
                 return img
         a = 'aria-hidden="true"' if not label else 'role="img" aria-label="%s"' % label

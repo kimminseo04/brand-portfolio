@@ -92,20 +92,55 @@ ROOT = _os.path.normpath(_os.path.join(_os.path.dirname(_os.path.abspath(__file_
 EXTS = ('jpg', 'jpeg', 'png', 'webp')
 
 
+# GPT's first delivery used n00/m00/r00 names for the main-board shots.
+ALIASES = {'n01_lineup': ['n00_main_hero'], 'm01_hero_still_life': ['m00_main_still_life'], 'r03_1700_bluehour': ['r00_main_bluehour']}
+
+
 def find_photo(brand, name):
     """Relative URL usable from canvases/<brand>/ and preview/<brand>/, or None."""
-    for ext in EXTS:
-        if _os.path.exists(_os.path.join(ROOT, 'assets', brand, '%s.%s' % (name, ext))):
-            return '../../assets/%s/%s.%s' % (brand, name, ext)
+    for nm in [name] + ALIASES.get(name, []):
+        for ext in EXTS:
+            if _os.path.exists(_os.path.join(ROOT, 'assets', brand, '%s.%s' % (nm, ext))):
+                return '../../assets/%s/%s.%s' % (brand, nm, ext)
     return None
 
 
-def photo_img(brand, name, style, label=None, pos='50% 50%'):
+FEATHER = 'radial-gradient(closest-side,#000 %s%%,rgba(0,0,0,0) 100%%)'
+
+
+def _mask(feather):
+    """feather: int → soft oval; ('top', px) → fade in from the top; ('rect', px) → fade all four edges."""
+    if not feather:
+        return ''
+    if isinstance(feather, (int, float)):
+        m = FEATHER % feather
+        return ';-webkit-mask-image:%s;mask-image:%s' % (m, m)
+    kind, px = feather
+    if kind == 'top':
+        m = 'linear-gradient(180deg,rgba(0,0,0,0) 0,#000 %spx)' % px
+        return ';-webkit-mask-image:%s;mask-image:%s' % (m, m)
+    a = 'linear-gradient(90deg,rgba(0,0,0,0) 0,#000 %spx,#000 calc(100%% - %spx),rgba(0,0,0,0) 100%%)' % (px, px)
+    b = 'linear-gradient(180deg,rgba(0,0,0,0) 0,#000 %spx,#000 calc(100%% - %spx),rgba(0,0,0,0) 100%%)' % (px, px)
+    return (';-webkit-mask-image:%s,%s;-webkit-mask-composite:source-in;mask-image:%s,%s;mask-composite:intersect'
+            % (a, b, a, b))
+
+
+def photo_img(brand, name, style, label=None, pos='50% 50%', box=None, bg=None, feather=None, flip=False):
+    """<img> in place of a scene. With box=(x, y, w, h) the photo sits in that part of the board (soft edges
+    when feather is a % like 55), over a plain `bg`, so the board's text keeps clear ground."""
     url = find_photo(brand, name)
     if not url:
         return None
-    return ('<img src="%s" alt="%s" style="%s;object-fit:cover;object-position:%s;display:block">'
-            % (url, label or '', style, pos))
+    tf = ';transform:scaleX(-1)' if flip else ''
+    if not box:
+        mk = _mask(feather)
+        return ('<img src="%s" alt="%s" style="%s;object-fit:cover;object-position:%s;display:block%s%s">'
+                % (url, label or '', style, pos, tf, mk))
+    x, y, w, h = box
+    mk = _mask(feather)
+    return ('<div style="%s;background:%s;overflow:hidden" role="img" aria-label="%s">'
+            '<img src="%s" alt="" style="position:absolute;left:%spx;top:%spx;width:%spx;height:%spx;object-fit:cover;object-position:%s;display:block%s%s"></div>'
+            % (style, bg or 'transparent', label or '', url, x, y, w, h, pos, tf, mk))
 
 
 def photo_box(brand, name, w, h, pos='50% 50%', fade=None):
@@ -115,13 +150,12 @@ def photo_box(brand, name, w, h, pos='50% 50%', fade=None):
         return None
     out = ('<div style="position:absolute;left:0;top:0;width:%spx;height:%spx;background:url(%s) %s/cover no-repeat"></div>'
            % (w, h, url, pos))
-    if fade:
-        out += ('<div style="position:absolute;left:0;top:0;width:%spx;height:%spx;'
-                'background:linear-gradient(180deg,%s 0%%,rgba(0,0,0,0) 18%%,rgba(0,0,0,0) 80%%,%s 100%%)"></div>' % (w, h, fade, fade))
+    if fade:  # feather every edge into the board's background
+        out = out.replace('no-repeat"', 'no-repeat;-webkit-mask-image:%s;mask-image:%s"' % (FEATHER % 50, FEATHER % 50))
     return out
 
 
-def with_photo(sc, brand, name, pos='50% 50%'):
-    """Tag a Scene so Scene.svg() renders the photo instead when it exists."""
-    sc.photo = (brand, name, pos)
+def with_photo(sc, brand, name, pos='50% 50%', **kw):
+    """Tag a Scene so Scene.svg() renders the photo instead when it exists (kw: box, bg, feather, flip)."""
+    sc.photo = (brand, name, pos, kw)
     return sc

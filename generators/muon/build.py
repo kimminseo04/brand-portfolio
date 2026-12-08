@@ -81,7 +81,7 @@ FILL = 'position:absolute;left:0;top:0;width:%dpx;height:%dpx'
 
 def banner_main():
     sc = Scene(1080, 1080)
-    with_photo(sc, 'muon', 'm01_hero_still_life')
+    with_photo(sc, 'muon', 'm01_hero_still_life', '50% 100%', box=(0, 600, 1080, 480), bg='#E4E0D7', feather=('top', 260))
     backdrop(sc, ground=836)
     sc.side(vase_tall(), 172, 944, 1.3)
     sc.side(bottle(), 340, 964, 1.55)
@@ -136,7 +136,7 @@ def banner_still():
 
 def banner_supper():
     sc = Scene(1080, 1080)
-    with_photo(sc, 'muon', 'm03_supper_top')
+    with_photo(sc, 'muon', 'm03_supper_top', '55% 62%', box=(260, 290, 760, 560), bg='#E4E1D7', feather=('rect', 90))
     flat(sc, '#E6E3D9', '#DDDACF')
     sc.top(quatrefoil('cream', 11, 110), 190, 240, 600, -8)
     sc.top(quatrefoil('cream', 12, 90, True), 150, 790, 460, 12)

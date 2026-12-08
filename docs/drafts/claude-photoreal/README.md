@@ -14,3 +14,9 @@
 
 `before_after.jpg` — 왼쪽 이전, 오른쪽 이번 버전.
 레이아웃·카피·색은 바꾸지 않았다. 레퍼런스 디자인 요소 재구성은 GPT 시안(`gpt/photoreal-drafts`)과 비교 후 소유자가 고른다.
+
+## GPT 실사 사진 연결 (PR #12의 5장)
+- `with_gpt_photos.jpg` — NOCTURNE Main · MUON Main · SLOW SUPPER 배너 · RANOK Main
+- `with_gpt_photos_pages.jpg` — RANOK 랜딩 · MUON 상세 · MUON 랜딩 윗부분
+- 사진은 보드의 빈 자리에 놓고 가장자리를 부드럽게 페이드해 기존 글자와 겹치지 않게 했다.
+- 아직 사진이 없는 자리(시간대 r01·r02·r04, 객실 r06·r07, NOCTURNE 개별 배너, MUON STILL·AFTERGLOW)는 실사풍 일러스트가 그대로 쓰인다.
