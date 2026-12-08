@@ -325,6 +325,13 @@ def photo_stage(b, width, height, focus=True):
     return ('<div style="position:absolute;left:0;top:0;width:%spx;height:%spx;overflow:hidden">%s%s</div>'
             % (f(width), f(height), ph, label_overlay(b['key'], sc, dx, dy)))
 
+
+def notice_line(color, bottom=18):
+    """Fictional-brand note + alcohol warning, required on every liquor artboard."""
+    return ('<p style="position:absolute;left:40px;right:40px;bottom:%dpx;margin:0;text-align:center;font-size:11px;'
+            'line-height:1.4;letter-spacing:0;color:%s;opacity:.75">%s</p>' % (bottom, color, NOTICE))
+
+
 def banner(b):
     L = LOOK[b['key']]
     light = b['key'] == 'snow'
@@ -350,13 +357,13 @@ def banner(b):
         '<h1 style="margin:0;%(ts)s">%(title)s</h1>'
         '<span style="font-size:13px;letter-spacing:.3em;color:%(sub)s">NOCTURNE &amp; CO. · %(side)s · TRACK %(track)s'
         '<span style="letter-spacing:.04em"> · %(side_ko)s %(no)s번</span></span></div>'
-        '<div style="position:absolute;left:60px;right:60px;bottom:56px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">'
+        '<div style="position:absolute;left:60px;right:60px;bottom:60px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">'
         '<p style="margin:0;%(cf)s;font-size:%(cs)spx;line-height:1.15;color:%(fg)s">%(copy)s</p>'
         '<p style="margin:0;font-size:18px;color:%(sub)s">%(ko)s</p>'
         '<div style="width:100%%;height:1px;background:%(sub)s;opacity:.35;margin-top:8px"></div>'
         '<div style="width:100%%;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.2em;color:%(sub)s">'
         '<span>%(notes)s</span><span style="letter-spacing:.04em">%(notes_ko)s</span><span>%(abv)s ABV</span></div></div>'
-        '</div>') % dict(
+        '%(notice)s</div>') % dict(notice=notice_line(sub), 
         bg=L['bg'], bg2=('#FFFFFF' if light else _mix(L['light'], L['bg'])), fg=fg, sub=sub, ks=KSANS,
         stage=banner_photo(b, L['bg'], light) or ('<div style="position:absolute;left:0;top:250px;width:1080px;height:660px">%s</div>' % stage(b, 1080, 660, 1.0, seed=SEEDS[b['key']])),
         type=b['type'], type_ko=b['type_ko'], ts=title_style, title=title_html, side='SIDE ' + b['track'][0],
@@ -408,10 +415,10 @@ def build_main():
         '<h1 style="margin:0;%(gt)s">NOCTURNE <span style="font-style:italic">&amp;</span> CO.</h1>'
         '<p style="margin:0;%(pl)s;font-style:italic;font-size:44px;color:%(iv)s;line-height:1.1">Pour the mood. Play the moment.</p>'
         '<p style="margin:0;font-size:18px;color:%(md)s">기분을 따르고, 순간을 연주해.</p></div>'
-        '<div style="position:absolute;left:60px;right:60px;bottom:48px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.2em;color:%(md)s">'
+        '<div style="position:absolute;left:60px;right:60px;bottom:52px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.2em;color:%(md)s">'
         '<span style="%(pl)s;font-style:italic;letter-spacing:0;font-size:17px">Every mood has its own song.</span>'
         '<span style="letter-spacing:.04em">모든 기분에는 저마다의 노래가 있어.</span><span>EST. 2026</span></div>'
-        '</div>') % dict(iv=IVORY, md=MUTE_D, ks=KSANS, pl=PLAY, lineup=lineup(1020, 440, .62),
+        '%(notice)s</div>') % dict(notice=notice_line(MUTE_D, 16), iv=IVORY, md=MUTE_D, ks=KSANS, pl=PLAY, lineup=lineup(1020, 440, .62),
                          gt=gold_text(PLAY + ';font-weight:400;font-size:104px;line-height:1;letter-spacing:.01em;white-space:nowrap'))
     write('Main.dc.html', page('NOCTURNE &amp; CO. 메인 배너', 1080, 1080, root))
 
@@ -422,7 +429,7 @@ def card_frame(n, inner, bg='radial-gradient(110% 80% at 50% 45%,#1A140F 0%,#070
             '%s'
             '<div style="position:absolute;left:80px;right:80px;top:60px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.3em;color:%s">'
             '<span>NOCTURNE &amp; CO.</span><span>POUR THE MOOD<span style="letter-spacing:.04em"> · 기분을 따라</span></span><span>%02d / 04</span></div>'
-            '</div>' % (bg, IVORY, KSANS, inner, MUTE_D, n))
+            '%s</div>' % (bg, IVORY, KSANS, inner, MUTE_D, n, notice_line(MUTE_D, 22)))
 
 
 def build_cards():
