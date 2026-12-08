@@ -3,19 +3,22 @@ import glob, json, os, re
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 BRANDS = ['nocturne', 'muon', 'ranok']
+ORIG = {'nocturne': '1_NOCTURNE', 'muon': '2_MUON', 'ranok': '3_RANOK'}  # folders of the original exports sent to GPT
 
 
 def main():
     lines = ['# 납품 매핑 (시안 → A 완성본 → B 사진)', '',
              '- A: `preview/<brand>/<시안>.html` — 원본 시안과 같은 크기, 글자 포함 완성본',
              '- B: `assets/<brand>/…` — 글자 없는 사진 원본(라벨 무지). 한 시안이 여러 장을 쓰면 모두 적음',
+             '- 원본 JPG: GPT에게 보낸 시안 내보내기(`GPT전달/<폴더>/<시안>.jpg`). 크기는 원본 JPG 픽셀 = 생성 보드 크기(`canvas.json`)로 일치 확인',
+             '- B는 장면 원본 사진이며, 시안 비율로 잘라 합친 B 합성본은 아님',
              '- 생성: `python3 tools/manifest.py` (preview를 다시 만든 뒤 실행)', '']
     total = 0
     for b in BRANDS:
         cj = os.path.join(ROOT, 'canvases', b, 'canvas.json')
         boards = json.load(open(cj, encoding='utf-8')).get('boards', {}) if os.path.exists(cj) else {}
         frames = {k.replace('.dc.html', ''): v for k, v in boards.items()}
-        lines += ['## %s' % b.upper(), '', '| 원본 시안 | 크기 | A 완성본 | B 사진 |', '|---|---|---|---|']
+        lines += ['## %s' % b.upper(), '', '| 원본 시안 | 원본 JPG | 크기 | A 완성본 | B 사진 |', '|---|---|---|---|---|']
         for p in sorted(glob.glob(os.path.join(ROOT, 'preview', b, '*.html'))):
             name = os.path.basename(p)[:-5]
             if name == 'index':
@@ -24,8 +27,8 @@ def main():
             photos = sorted(set(re.findall(r'assets/%s/[\w.-]+\.(?:jpg|jpeg|png|webp)' % b, html)))
             fr = frames.get(name, {})
             size = '%s×%s' % (fr.get('w', '?'), fr.get('h', '?'))
-            lines.append('| `canvases/%s/%s.dc.html`<br>%s | %s | `preview/%s/%s.html` | %s |'
-                         % (b, name, fr.get('title', ''), size, b, name, '<br>'.join('`%s`' % x for x in photos) or '—'))
+            lines.append('| `canvases/%s/%s.dc.html`<br>%s | `%s/%s.jpg` | %s | `preview/%s/%s.html` | %s |'
+                         % (b, name, fr.get('title', ''), ORIG[b], name, size, b, name, '<br>'.join('`%s`' % x for x in photos) or '—'))
             total += 1
         lines.append('')
     lines.insert(5, '총 %d개 시안.' % total)
