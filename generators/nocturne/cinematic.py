@@ -537,12 +537,13 @@ def build_detail():
                    for k, v in [('종류', '싱글몰트 스카치 위스키 (아일라 스타일)'), ('숙성', '10년'), ('도수', '46%'),
                                 ('용량', '700ml'), ('추천 음용법', '니트 또는 물 몇 방울')])
     # charcoal close-up band (ref 04): bottle lying diagonally on charcoal, cropped
+    cph = photo_box('nocturne', 'n08_stac_charcoal', 860, 520, '50% 50%', False)
     close = ('<div style="position:relative;height:520px;overflow:hidden;background:#080706">'
-             + glow(600, 120, 360, '#C7783A', .35)
+             + (cph or (glow(600, 120, 360, '#C7783A', .35)
              + '<div style="position:absolute;left:-40px;top:300px">%s</div>' % charcoal(960, 240, 17)
              + '<div style="position:absolute;left:120px;top:-140px;transform:rotate(-58deg);transform-origin:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.8))">%s</div>' % bottle(s, 760)
              + '<div style="position:absolute;left:560px;top:30px">%s</div>' % glass('rocks', '#B8692A', 170, '#E7B070', True)
-             + '<div style="position:absolute;left:0;top:200px">%s</div>' % smoke(860, 320, '#C7783A', 23, .5)
+             + '<div style="position:absolute;left:0;top:200px">%s</div>' % smoke(860, 320, '#C7783A', 23, .5)))
              + '</div><div style="padding:44px 72px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">'
                '<span style="%s;font-style:italic;font-size:36px;color:%s">Warm, slow, and deeply smoky.</span>'
                '<span style="font-size:15px;color:%s">따뜻하고, 느리고, 깊게 스모키하게.</span></div>' % (cor, fg, sub))

@@ -93,7 +93,7 @@ EXTS = ('jpg', 'jpeg', 'png', 'webp')
 
 
 # GPT's first delivery used n00/m00/r00 names for the main-board shots.
-ALIASES = {'n01_lineup': ['n00_main_hero'], 'm01_hero_still_life': ['m00_main_still_life'], 'r03_1700_bluehour': ['r00_main_bluehour']}
+ALIASES = {'n01_lineup': ['n00_main_hero'], 'm01_hero_still_life': ['m00_main_still_life'], 'r03_1700_bluehour': ['r00_main_bluehour'], 'm04_supper_detail': ['m04_plate_macro'], 'r09_waves': ['r09_night_waves']}
 
 
 def find_photo(brand, name):

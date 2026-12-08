@@ -422,6 +422,7 @@ def landing():
 
     about = sq(lambda s: (s.top(quatrefoil('cream', 71, 90), 220, 230, 360, -8),
                           s.top(plate_top('sage', 72, .64, 60, True), 400, 420, 300)), size=560)
+    with_photo(about, 'muon', 'm06_vase')
     t1 = Scene(600, 600)
     flat(t1, '#E9E5DC', '#DDD8CD', (0, 0, 0, 1))
     i = uid()
@@ -429,17 +430,20 @@ def landing():
            '<rect y="470" width="600" height="130" fill="url(#%ss)"/><rect y="470" width="600" height="2" fill="#fff" opacity=".5"/>' % i)
     t1.side(candle(COPPER, True, 'STILL'), 270, 490, 1.9)
     t1.side(stones(), 470, 494, .9)
+    with_photo(t1, 'muon', 'm02_still_candle')
     t2 = Scene(600, 600)
     flat(t2, '#E1DDD3', '#D6D1C5')
     t2.top(quatrefoil('cream', 73, 90, True), 190, 210, 330, -8)
     t2.top(plate_top('cream', 74, .62, 100, True), 400, 390, 380)
     t2.top(plate_top('sage', 75, .64, 50, True), 170, 470, 190)
+    with_photo(t2, 'muon', 'm03_supper_top')
     t3 = Scene(600, 600)
     flat(t3, '#221F1B', '#161411', (0, 0, 0, 1))
     j = uid()
     t3.raw('<linearGradient id="%ss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D2925"/><stop offset="1" stop-color="#1B1815"/></linearGradient>' % j,
            '<rect y="500" width="600" height="100" fill="url(#%ss)"/><rect y="500" width="600" height="1.5" fill="#fff" opacity=".12"/>' % j)
     t3.side(lamp(GREIGE, True), 300, 500, 1.05)
+    with_photo(t3, 'muon', 'm05_afterglow_lamp')
 
     def tile(sc, kind, name, sub, dark=False):
         c = '#F1E8D8' if dark else INK

@@ -99,7 +99,7 @@ def card_1():
 
 
 def card_2():
-    sc = horizon_scene(888, 240, 3, hz=.52, seed=3, sun=(.5, .3))
+    sc = with_photo(horizon_scene(888, 240, 3, hz=.52, seed=3, sun=(.5, .3)), 'ranok', 'r09_waves', '50% 40%')
     ways = [
         ('알람을 끄고, 파도에 눈뜨기', '커튼 사이로 들어오는 첫 빛이 알람입니다.'),
         ('커피는 천천히 내리기', '김이 피어오르는 걸 끝까지 바라봅니다.'),
@@ -192,7 +192,7 @@ def detail():
       </div>
     </div>
     ''' % dict(svg=sc.svg('display:block;width:100%;height:auto', label='%s 객실 장면' % nm), mar=MAR, ks=KS, mute=MUTE, nm=nm, de=de, spec=spec)
-    closing = horizon_scene(860, 700, 3, hz=.62, seed=12, vig=.55, sun=(.5, .5))
+    closing = with_photo(horizon_scene(860, 700, 3, hz=.62, seed=12, vig=.55, sun=(.5, .5)), 'ranok', 'r09_waves')
 
     root = '''<div style="width: 860px; min-height: 100vh; box-sizing: border-box; background: %(bg)s; color: %(txt)s; %(ks)s">
 
