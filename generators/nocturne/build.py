@@ -31,41 +31,41 @@ BRANDS = [
          font="font-family: 'Anton', sans-serif", upper=True, kind='gin', type='CRAFT RED GIN', type_ko='레드 크래프트 진',
          abv='40%', bg='#0A0A0A', fg='#F4F4F4', sub='#9A9EA4', accent='#FF1F3D', label='#FF1F3D', label_fg='#0A0A0A',
          copy='Not every gin plays it safe.', ko='모든 진이 무난할 필요는 없지.',
-         mark='Allegro con fuoco', mark_ko='빠르게, 불꽃처럼', notes=['CRANBERRY', 'HIBISCUS', 'PINK PEPPER'],
+         mark='Allegro con fuoco', mark_ko='빠르게, 불꽃처럼', notes=['CRANBERRY', 'HIBISCUS', 'PINK PEPPER'], notes_ko='크랜베리 · 히비스커스 · 핑크페퍼',
          size=168, lh=0.88),
     dict(key='fizz', track='A2', name='MIDNIGHT FIZZ', html='MID<span style="color:#E0123F">N</span>IGHT<br>FIZZ',
          font="font-family: 'Bebas Neue', sans-serif", upper=True, kind='can', type='WHISKY HIGHBALL · BLACK CHERRY',
          type_ko='위스키 하이볼 캔', abv='7%', bg='#0B0A10', fg='#F2EEE6', sub='#9C97A6', accent='#E3C27A',
          label='#E0123F', label_fg='#F2EEE6', can=('#17151C', '#2C2933', '#E0123F', '#E3C27A'),
          copy='Crack it open. The night just started.', ko='캔을 따. 밤은 이제 시작이야.',
-         mark='Vivace', mark_ko='생기 있게, 빠르게', notes=['12:00 AM', 'FIZZ FIRST. PLANS LATER.'],
+         mark='Vivace', mark_ko='생기 있게, 빠르게', notes=['12:00 AM', 'FIZZ FIRST. PLANS LATER.'], notes_ko='자정 12시 · 탄산 먼저, 계획은 나중에.',
          size=190, lh=0.86),
     dict(key='feliz', track='A3', name='FELIZ NOCHE', html='Feliz<br><span style="color:#E1062C">Noche</span>',
          font="font-family: 'Abril Fatface', serif", upper=False, kind='tequila', type='HIBISCUS TEQUILA · BLANCO',
          type_ko='히비스커스 데킬라', abv='35%', bg='#FF3E8A', fg='#14070C', sub='#5A1630', accent='#E1062C',
          label='#E1062C', label_fg='#FFE3EE',
          copy="Made for nights that don't end early.", ko='일찍 끝나지 않는 밤을 위해.',
-         mark='Presto festoso', mark_ko='아주 빠르게, 축제처럼', notes=['SIP SLOW. PARTY FAST.'],
+         mark='Presto festoso', mark_ko='아주 빠르게, 축제처럼', notes=['SIP SLOW. PARTY FAST.'], notes_ko='천천히 마시고, 신나게 놀자.',
          size=150, lh=0.92, disc='#14070C'),
     dict(key='snow', track='B1', name='SNOW RIOT', html='SNOW<br>RIOT',
          font="font-family: 'Noto Serif KR', serif; font-weight: 300; letter-spacing: 0.24em", upper=True,
          kind='makgeolli', type='SPARKLING MAKGEOLLI', type_ko='스파클링 막걸리', abv='6%', bg='#F7F5F0',
          fg='#1A1A1A', sub='#77736B', accent='#C8102E', label='#F7F5F0', label_fg='#C8102E',
          copy='Pure white. Then, a whisper.', ko='완전한 하양. 그리고, 속삭임.',
-         mark='Pianissimo', mark_ko='아주 여리게', notes=['RICE', 'QUIET FIZZ'], size=118, lh=1.15),
+         mark='Pianissimo', mark_ko='아주 여리게', notes=['RICE', 'QUIET FIZZ'], notes_ko='쌀 · 조용한 탄산', size=118, lh=1.15),
     dict(key='glow', track='B2', name='GLOW WINE', html='GLOW<br><span style="color:#E8743B">WINE</span>',
          font="font-family: 'Archivo Black', sans-serif", upper=True, kind='can', type='SPICED WINE CAN · SERVE WARM OR COLD',
          type_ko='뱅쇼 캔', abv='9%', bg='#2A0710', fg='#F6E7DA', sub='#B58C7E', accent='#E8743B',
          label='#E8743B', label_fg='#2A0710', can=('#5A0F1F', '#8A1C33', '#E8743B', '#F6E7DA'),
          copy='Hot wine for cold cities.', ko='차가운 도시를 위한 따뜻한 와인.',
-         mark='Con calore', mark_ko='따뜻하게', notes=['ORANGE', 'CINNAMON', 'CLOVE'], size=132, lh=0.95),
+         mark='Con calore', mark_ko='따뜻하게', notes=['ORANGE', 'CINNAMON', 'CLOVE'], notes_ko='오렌지 · 시나몬 · 정향', size=132, lh=0.95),
     dict(key='stac', track='B3', name='STACVORE', html='STACVORE',
          font="font-family: 'Cinzel', serif; letter-spacing: 0.08em", upper=True, kind='whisky',
          type='ISLAY STYLE SINGLE MALT · HEAVILY PEATED', type_ko='피티드 싱글몰트', abv='46%', bg='#0D0B0A',
          fg='#EDE3D2', sub='#9C8E7A', accent='#B08D57', label='#8C4A1C', label_fg='#EDE3D2',
          copy='Pick a night. Any night.', copy2='Warm, slow, and deeply smoky.',
          ko='아무 밤이나 골라봐. 따뜻하고, 느리고, 깊게 스모키하게.',
-         mark='Lento e profondo', mark_ko='느리게, 그리고 깊게', notes=['PEAT', 'SEA SALT', 'DARK CHOCOLATE'],
+         mark='Lento e profondo', mark_ko='느리게, 그리고 깊게', notes=['PEAT', 'SEA SALT', 'DARK CHOCOLATE'], notes_ko='피트 · 바다 소금 · 다크 초콜릿',
          size=104, lh=1.0),
 ]
 B = {b['key']: b for b in BRANDS}
@@ -269,12 +269,14 @@ def banner(b):
         KSERIF + ';font-weight:300' if b['key'] == 'snow' else "font-family:'Cormorant Garamond',serif;font-style:italic")
     copy_size = {'gin': 50, 'fizz': 58, 'feliz': 34, 'snow': 40, 'glow': 38, 'stac': 44}[b['key']]
     up = 'text-transform:uppercase;' if b['key'] in ('gin', 'fizz') else ''
-    notes = ''.join('<span>%s</span>' % n for n in b['notes'])
+    notes = ('<span style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">'
+             '<span style="display:flex;gap:22px">%s</span><span style="letter-spacing:.04em">%s</span></span>'
+             % (''.join('<span>%s</span>' % n for n in b['notes']), b['notes_ko']))
     root = (
         '<div style="width:1080px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;background:%(bg)s;color:%(fg)s;%(ks)s">'
         # record + product
-        '<div style="position:absolute;left:520px;top:190px;width:760px;height:760px">%(disc)s</div>'
-        '<div style="position:absolute;left:%(bx)spx;bottom:150px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))">%(bottle)s</div>'
+        '<div style="position:absolute;left:520px;top:140px;width:760px;height:760px">%(disc)s</div>'
+        '<div style="position:absolute;left:%(bx)spx;bottom:180px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))">%(bottle)s</div>'
         # header
         '<div style="position:absolute;left:72px;right:72px;top:60px;display:flex;justify-content:space-between;align-items:baseline;'
         'font-size:14px;letter-spacing:.28em;color:%(sub)s">'
@@ -282,24 +284,24 @@ def banner(b):
         '<div style="position:absolute;left:72px;right:72px;top:100px;height:1px;background:%(sub)s;opacity:.4"></div>'
         # text
         '<div style="position:absolute;left:72px;top:170px;width:440px;display:flex;flex-direction:column;gap:30px">'
-        '<span style="font-size:14px;letter-spacing:.3em;color:%(accent)s">%(type)s</span>'
+        '<span style="font-size:14px;letter-spacing:.3em;color:%(accent)s">%(type)s<span style="letter-spacing:.04em"> · %(type_ko)s</span></span>'
         '<h1 style="margin:0;%(font)s;font-weight:400;font-size:%(size)spx;line-height:%(lh)s">%(html)s</h1>'
         '<p style="margin:0;%(cf)s;%(up)sfont-size:%(cs)spx;line-height:1.12">%(copy)s</p>'
         '<p style="margin:0;font-size:20px;font-weight:300;color:%(sub)s;line-height:1.6">%(ko)s</p>'
         '</div>'
         # staff + marking
         '<div style="position:absolute;left:72px;right:72px;bottom:64px;display:flex;flex-direction:column;gap:16px">'
-        '<div style="display:flex;justify-content:space-between;align-items:baseline">'
+        '<div style="display:flex;justify-content:space-between;align-items:flex-end">'
         '<span style="%(play)s;font-style:italic;font-size:26px;color:%(fg)s">%(mark)s '
         '<span style="%(ks)s;font-style:normal;font-size:15px;color:%(sub)s;letter-spacing:.04em">— %(mark_ko)s</span></span>'
-        '<span style="display:flex;gap:22px;font-size:13px;letter-spacing:.2em;color:%(sub)s">%(notes)s</span></div>'
+        '<span style="font-size:13px;letter-spacing:.2em;color:%(sub)s">%(notes)s</span></div>'
         '%(staff)s</div>'
         '</div>') % dict(
         bg=b['bg'], fg=b['fg'], sub=b['sub'], accent=b['accent'], ks=KSANS, play=PLAY,
         disc=disc(760, b['label'], b['label_fg'], base=disc_base, spin=10),
         bottle=bottle(b, {'gin': 560, 'can': 470, 'makgeolli': 560, 'tequila': 450, 'whisky': 600}[b['kind']]),
         bx={'gin': 760, 'can': 760, 'makgeolli': 770, 'tequila': 740, 'whisky': 780}[b['kind']],
-        wm=wordmark(17, b['fg'], b['accent']), side=side_of(b), track=b['track'], side_ko=b['track'][0] + '면', trk_no=b['track'][1], abv=b['abv'], type=b['type'],
+        wm=wordmark(17, b['fg'], b['accent']), side=side_of(b), track=b['track'], side_ko=b['track'][0] + '면', trk_no=b['track'][1], abv=b['abv'], type=b['type'], type_ko=b['type_ko'],
         font=b['font'], size=b['size'], lh=b['lh'], html=b['html'], cf=copy_font, up=up, cs=copy_size, copy=copy,
         ko=b['ko'], mark=b['mark'], mark_ko=b['mark_ko'], notes=notes, staff=staff(b['fg'], .3))
     return root
@@ -414,8 +416,8 @@ def build_main():
         rows += ('<div style="display:flex;gap:18px;align-items:baseline;padding:9px 0;border-top:1px solid #222225">'
                  '<span style="%s;font-style:italic;color:%s;width:34px">%s</span>'
                  '<span style="flex:1;letter-spacing:.16em">%s</span>'
-                 '<span style="%s;font-style:italic;color:%s">%s</span></div>'
-                 % (PLAY, BRASS, b['track'], b['name'], PLAY, MUTE_D, b['mark']))
+                 '<span style="%s;font-style:italic;color:%s">%s <span style="%s;font-style:normal;font-size:11px">%s</span></span></div>'
+                 % (PLAY, BRASS, b['track'], b['name'], PLAY, MUTE_D, b['mark'], KSANS, b['mark_ko']))
     root = (
         '<div style="width:1080px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;background:%s;color:%s;%s">'
         '<div style="position:absolute;left:470px;top:250px">%s</div>'
@@ -453,10 +455,10 @@ def build_detail():
 
     notes = ''.join(
         '<div style="display:flex;gap:30px;padding:26px 0;border-bottom:1px solid #241d17">'
-        '<span style="%s;letter-spacing:.2em;font-size:15px;color:%s;width:120px;flex:none">%s</span>'
-        '<span style="font-size:19px;line-height:1.6">%s</span></div>' % (cin, acc, k, v)
-        for k, v in [('NOSE', '진한 피트 연기, 젖은 바위, 바다 소금기'), ('PALATE', '다크 초콜릿, 구운 오크, 은은한 단맛'),
-                     ('FINISH', '길게 남는 스모키한 여운, 따뜻하고 느리게')])
+        '<span style="%s;letter-spacing:.2em;font-size:15px;color:%s;width:150px;flex:none">%s <span style="font-family:\'Noto Sans KR\',sans-serif;letter-spacing:0;font-size:13px">%s</span></span>'
+        '<span style="font-size:19px;line-height:1.6">%s</span></div>' % (cin, acc, k, kk, v)
+        for k, kk, v in [('NOSE', '향', '진한 피트 연기, 젖은 바위, 바다 소금기'), ('PALATE', '맛', '다크 초콜릿, 구운 오크, 은은한 단맛'),
+                     ('FINISH', '여운', '길게 남는 스모키한 여운, 따뜻하고 느리게')])
     craft = ''.join(
         '<div style="display:flex;gap:30px;align-items:flex-start">'
         '<span style="%s;font-size:40px;color:%s;width:60px;flex:none;line-height:1">%s</span>'
@@ -482,6 +484,7 @@ def build_detail():
         '<div style="padding:0 72px 110px;display:flex;flex-direction:column;gap:24px;align-items:center;text-align:center">'
         '<h1 style="margin:0;%(cin)s;font-weight:400;font-size:92px;letter-spacing:.08em">STACVORE</h1>'
         '<span style="%(cor)s;font-style:italic;font-size:24px;color:%(sub)s">Single Malt Scotch Whisky · Aged 10 Years</span>'
+        '<span style="font-size:15px;color:%(sub)s">싱글몰트 스카치 위스키 · 10년 숙성</span>'
         '<div style="width:60px;height:1px;background:%(acc)s;margin:10px 0"></div>'
         '<p style="margin:0;%(cor)s;font-style:italic;font-size:46px;line-height:1.2">Pick a night. Any night.<br>'
         '<span style="color:%(acc)s">Warm, slow, and deeply smoky.</span></p>'
@@ -503,7 +506,7 @@ def build_detail():
         s3=sec('03', 'CRAFT', '만드는 법', '<div style="display:flex;flex-direction:column;gap:34px">%s</div>' % craft),
         s4=sec('04', 'SPEC', '제품 정보', '<div>%s</div>' % spec),
         wm2=wordmark(30, fg, acc), notice=NOTICE)
-    write('Detail_Stacvore.dc.html', page('STACVORE 상세페이지', 860, 4543, root, 'ko', bg))
+    write('Detail_Stacvore.dc.html', page('STACVORE 상세페이지', 860, 4588, root, 'ko', bg))
 
 
 # ---------------------------------------------------------------- landing
@@ -524,10 +527,10 @@ def build_landing():
                     '<span style="%s;font-style:italic;font-size:19px">%s</span>'
                     '<span style="font-size:14px;color:%s">%s</span></div>'
                     '<div style="text-align:right;flex:none;display:flex;flex-direction:column;gap:4px;font-size:13px;color:%s">'
-                    '<span>%s · %s</span><span style="%s;font-style:italic;font-size:16px;color:%s">%s</span></div></div>'
+                    '<span>%s · %s</span><span style="%s;font-style:italic;font-size:16px;color:%s">%s</span><span>%s</span></div></div>'
                     % (PLAY, BRASS, b['track'], disc(72, b['label'], b['label_fg'], base=b.get('disc', '#111113')),
                        b['font'], IVORY if b['key'] not in ('gin', 'feliz') else b['accent'] if b['key'] == 'gin' else '#FF3E8A', nm,
-                       PLAY, b['copy'], MUTE_D, b['ko'], MUTE_D, b['type_ko'], b['abv'], PLAY, BRASS, b['mark']))
+                       PLAY, b['copy'], MUTE_D, b['ko'], MUTE_D, b['type_ko'], b['abv'], PLAY, BRASS, b['mark'], b['mark_ko']))
         return out
 
     s = B['stac']
@@ -583,7 +586,7 @@ def build_landing():
         # footer
         '<div style="padding:80px 64px 60px;display:flex;flex-direction:column;gap:24px;border-top:1px solid #1E1E21">'
         '<div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:baseline">%(wm2)s'
-        '<span style="%(pl)s;font-style:italic;font-size:22px;color:%(br)s">Pour the mood. Play the moment.</span></div>'
+        '<span style="%(pl)s;font-style:italic;font-size:22px;color:%(br)s">Pour the mood. Play the moment. <span style="%(ks)s;font-style:normal;font-size:15px;color:%(md)s">— 기분을 따르고, 순간을 연주해.</span></span></div>'
         '<p style="margin:0;font-size:13px;color:%(md)s;line-height:1.7">%(notice)s</p></div>'
         '</div>') % dict(
         bk=BLACK, iv=IVORY, br=BRASS, md=MUTE_D, ks=KSANS, ksr=KSERIF, pl=PLAY,
