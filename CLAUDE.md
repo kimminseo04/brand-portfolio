@@ -15,9 +15,9 @@ Read `docs/PROJECT_BRIEF.md` first: confirmed copy, colours, fonts, what was rej
 - `canvases/<brand>/` — artboard sources (`*.dc.html`) and `canvas.json` (frame positions/sizes) from the Claude design canvases.
   They are Design Component pages: `<x-dc>` markup, `<helmet>` for fonts, `{{holes}}` filled by `renderVals()`, `<sc-for>`/`<sc-if>`.
   Only the RANOK `Landing.dc.html` has real state (time of day, room, nights, guests, booked).
-- `generators/muon/build.py`, `generators/ranok/rbuild.py` — Python that writes the MUON and RANOK artboards
+- `generators/muon/build.py`, `generators/ranok/rbuild.py`, `generators/nocturne/build.py` — Python that writes the artboards
   (scenes are drawn as inline SVG by `objects.py` / `rscenes.py`). Edit the generator, then run it, rather than hand-editing
-  those generated files. NOCTURNE files were written by hand: edit them directly.
+  those generated files. (On branch claude/nocturne-liner-notes NOCTURNE is generated too.)
 - `tools/preview.py` — builds `preview/` (plain HTML you can open in a browser; RANOK landing shown in its default state, buttons inert).
 - `references/` — the reference images the owner sent.
 
