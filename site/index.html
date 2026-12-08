@@ -65,7 +65,7 @@ const stories={
 function artwork(brand,[file,title,width,height]){
  const figure=document.createElement('figure');
  const url='../preview/'+brand+'/'+file;
- figure.innerHTML='<div class="art"><iframe loading="lazy" sandbox></iframe></div><figcaption><a target="_blank" rel="noopener"></a></figcaption>';
+ figure.innerHTML='<div class="art"><iframe loading="lazy" sandbox="allow-same-origin"></iframe></div><figcaption><a target="_blank" rel="noopener"></a></figcaption>';
  const box=figure.querySelector('.art'),frame=figure.querySelector('iframe'),link=figure.querySelector('a');
  frame.title=title+' 정적 미리보기';frame.width=width;frame.height=height;frame.src=url;
  link.href=url;link.textContent=title+' · 원본 크기로 보기 ↗';
