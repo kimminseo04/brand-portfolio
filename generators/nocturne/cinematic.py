@@ -489,7 +489,12 @@ def build_landing():
            '.lp-line .row3{display:block;position:relative;left:50%;width:600px;height:420px;margin-left:-300px}}'
            '@media (max-width:640px){.lp-line .row3{transform:scale(.6);transform-origin:top center;margin-bottom:-168px}'
            '.lp-h1{font-size:54px !important}}'
-           '.lp-nav a{white-space:nowrap}')
+           '.lp-nav a{white-space:nowrap}'
+           # featured STACVORE scene: fixed 560x640 drawing, scaled to the column on narrow screens
+           '.lp-feat{flex:0 1 560px;min-width:0;width:100%;position:relative;height:640px;overflow:hidden}'
+           '.lp-feat-in{position:absolute;left:50%;top:0;width:560px;height:640px;transform:translateX(-50%);transform-origin:top center}'
+           '@media (max-width:640px){.lp-pad{padding-left:20px !important;padding-right:20px !important}'
+           '.lp-feat{height:400px}.lp-feat-in{transform:translateX(-50%) scale(.62)}.lp-tile-in{transform:scale(.84)}}')
     tiles = ''
     for k, b in enumerate(SIDE_A + SIDE_B):
         L = LOOK[b['key']]
@@ -521,12 +526,12 @@ def build_landing():
         '<a href="#lineup" style="margin-top:8px;padding:18px 38px;border:1px solid %(br)s;color:%(br)s;font-size:14px;letter-spacing:.24em">라인업 보기</a></div>'
         '<div class="lp-line"><div class="row6">%(lineup)s</div>'
         '<div class="row3">%(rowa)s</div><div class="row3">%(rowb)s</div></div></div>'
-        '<div id="lineup" style="padding:110px 64px;display:flex;flex-direction:column;gap:50px">'
+        '<div id="lineup" class="lp-pad" style="padding:110px 64px;display:flex;flex-direction:column;gap:50px">'
         '<div style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">'
         '<span style="font-size:13px;letter-spacing:.36em;color:%(br)s">LINE-UP<span style="letter-spacing:.04em"> · 라인업</span></span>'
         '<h2 style="margin:0;%(ksr)s;font-weight:400;font-size:50px">여섯 개의 술, 여섯 개의 곡</h2></div>'
         '<div style="display:flex;flex-wrap:wrap;gap:20px">%(tiles)s</div></div>'
-        '<div id="manifesto" style="position:relative;padding:150px 64px;overflow:hidden;display:flex;flex-direction:column;gap:34px;align-items:center;text-align:center;'
+        '<div id="manifesto" class="lp-pad" style="position:relative;padding:150px 64px;overflow:hidden;display:flex;flex-direction:column;gap:34px;align-items:center;text-align:center;'
         'background:radial-gradient(60%% 80%% at 50%% 50%%,#1A120B 0%%,#070606 75%%)">'
         '<div style="position:absolute;left:50%%;top:40px;margin-left:-500px;opacity:.6">%(msmoke)s</div>'
         '<span style="position:relative;font-size:13px;letter-spacing:.36em;color:%(br)s">MANIFESTO<span style="letter-spacing:.04em"> · 선언문</span></span>'
@@ -534,8 +539,8 @@ def build_landing():
         '<span style="%(pl)s;font-style:italic;color:#E7C58E">연주</span>하는 것.</p>'
         '<p style="position:relative;margin:0;font-size:18px;line-height:1.9;color:%(md)s;max-width:680px">NOCTURNE(야상곡)은 밤의 곡이지만, 서정적인 음악 그 자체를 뜻하기도 합니다. '
         '우리는 기분마다 다른 곡을 한 잔에 담습니다.</p></div>'
-        '<div id="stacvore" class="lp-wrap" style="padding:120px 64px;background:#060504">'
-        '<div style="flex:0 1 560px;min-width:0;position:relative;height:640px;overflow:hidden">%(sstage)s</div>'
+        '<div id="stacvore" class="lp-wrap lp-pad" style="padding:120px 64px;background:#060504">'
+        '<div class="lp-feat"><div class="lp-feat-in">%(sstage)s</div></div>'
         '<div class="lp-side" style="display:flex;flex-direction:column;gap:24px">'
         '<span style="font-size:13px;letter-spacing:.34em;color:%(br)s">FEATURED · SIDE B · TRACK B3<span style="letter-spacing:.04em"> · 추천 · B면 3번 트랙</span></span>'
         '<h2 style="margin:0;%(sgt)s">STACVORE</h2>'
@@ -557,7 +562,7 @@ def build_landing():
 
 
 def stage_small_wide(b, seed):
-    return '<div style="position:absolute;left:50%%;margin-left:-200px;top:0;width:400px;height:340px">%s</div>' % stage(b, 400, 340, .55, seed=seed + 60)
+    return '<div class="lp-tile-in" style="position:absolute;left:50%%;margin-left:-200px;top:0;width:400px;height:340px;transform-origin:top center">%s</div>' % stage(b, 400, 340, .55, seed=seed + 60)
 
 
 DETAIL_H = 4387
