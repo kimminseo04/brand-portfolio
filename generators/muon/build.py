@@ -81,7 +81,7 @@ FILL = 'position:absolute;left:0;top:0;width:%dpx;height:%dpx'
 
 def banner_main():
     sc = Scene(1080, 1080)
-    with_photo(sc, 'muon', 'm01_hero_still_life', '50% 100%', box=(0, 600, 1080, 480), bg='#E4E0D7', feather=('top', 260))
+    with_photo(sc, 'muon', 'm01_hero_still_life', '50% 50%')
     backdrop(sc, ground=836)
     sc.side(vase_tall(), 172, 944, 1.3)
     sc.side(bottle(), 340, 964, 1.55)
@@ -406,7 +406,7 @@ def detail():
 
 def landing():
     hs = Scene(1312, 620)
-    with_photo(hs, 'muon', 'm01_hero_still_life')
+    with_photo(hs, 'muon', 'm01_hero_still_life', '0% 100%')
     backdrop(hs, ground=500)
     hs.side(vase_tall(), 230, 600, 1.35)
     hs.side(bottle(), 410, 612, 1.5)

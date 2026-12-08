@@ -379,11 +379,32 @@ def _mix(c1, c2, t=.22):
 
 
 # ---------------------------------------------------------------- main banner (line-up)
+LINEUP_LABELS = [  # (cx, cy, width, rotate, html) in n01_lineup.jpg pixels (1672x941); containers are blank, names are code text
+    (277, 610, 360, -90, '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:50px;letter-spacing:.06em;color:#E3C27A;white-space:nowrap">MIDNIGHT <span style="color:#E0123F">FIZZ</span></div>'),
+    (434, 390, 160, 0, '<div style="font-family:\'Archivo Black\',sans-serif;font-size:34px;line-height:1;color:#F6DCC8">GLOW<br><span style="color:#F08A4B">WINE</span></div>'),
+    (677, 470, 190, 0, '<div style="font-family:Anton,sans-serif;line-height:.95;color:#FFE9EC;opacity:.9"><div style="font-size:50px;color:#FF5A70">RED</div><div style="font-size:36px">NOEL GIN</div></div>'),
+    (922, 400, 180, 0, '<div style="font-family:\'Noto Serif KR\',serif;font-weight:300;color:#2A2622;display:flex;flex-direction:column;align-items:center;gap:10px"><div style="font-size:44px;line-height:1;color:#C8102E">雪</div><div style="font-size:17px;letter-spacing:.3em">SNOW RIOT</div></div>'),
+    (1085, 690, 300, 0, '<div style="font-family:\'Abril Fatface\',serif;font-size:50px;line-height:1;color:#FFE3EE;text-shadow:0 1px 8px rgba(120,0,40,.45)">Feliz Noche</div>'),
+    (1350, 440, 220, 0, '<div style="font-family:Cinzel,serif;color:#F6E6C8;text-shadow:0 1px 6px rgba(40,15,0,.7);display:flex;flex-direction:column;align-items:center;gap:8px"><div style="font-size:30px;letter-spacing:.08em">STACVORE</div><div style="width:60px;height:1px;background:#E7B070"></div></div>'),
+]
+
+
+def lineup_labels(W, H, pw=1672, ph=941):
+    sc = max(W / pw, H / ph)
+    ox, oy = (W - pw * sc) / 2, (H - ph * sc) / 2
+    return ''.join('<div style="position:absolute;left:%spx;top:%spx;width:%spx;height:0;display:flex;align-items:center;justify-content:center;'
+                   'text-align:center;transform:scale(%s) rotate(%sdeg);transform-origin:center">%s</div>'
+                   % (f(ox + cx * sc - w / 2), f(oy + cy * sc), f(w), f(sc), rot, html) for cx, cy, w, rot, html in LINEUP_LABELS)
+
+
 def lineup(width, fy, scale, seed=11, light_bg=False, brands=None):
     """Six bottles side by side on one surface, each in its own light."""
-    ph = photo_box('nocturne', 'n01_lineup', f(width), f(fy + 60), fade='#070606') if brands is None else None
+    ph = photo_box('nocturne', 'n01_lineup', f(width), f(fy + 60)) if brands is None else None
+    if ph:  # soft rectangular edges (an oval feather erased the outer bottles)
+        mk = 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)'
+        ph = ph.replace('no-repeat"', 'no-repeat;-webkit-mask-image:%s;mask-image:%s;-webkit-mask-composite:source-in;mask-composite:intersect"' % (mk, mk))
     if ph:
-        return ph
+        return ph + lineup_labels(width, fy + 60)
     out = [bokeh(width, fy, '#C9A46A', 18, seed, top=0, bottom=fy - 60, op=(.05, .18))]
     brands = brands or (SIDE_A + SIDE_B)
     slot = width / len(brands)
