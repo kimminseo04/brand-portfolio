@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from objects import (Scene, uid, _r as r, plate_top, quatrefoil, vase_tall, bottle, bowl_side, tumbler,
                      candle, stones, lamp, icon, CHALK, COPPER, GREIGE, CHAR, SHADOW)
-from photo import grain_css  # noqa: E402
+from photo import grain_css, with_photo  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'canvases', 'muon')
@@ -81,6 +81,7 @@ FILL = 'position:absolute;left:0;top:0;width:%dpx;height:%dpx'
 
 def banner_main():
     sc = Scene(1080, 1080)
+    with_photo(sc, 'muon', 'm01_hero_still_life')
     backdrop(sc, ground=836)
     sc.side(vase_tall(), 172, 944, 1.3)
     sc.side(bottle(), 340, 964, 1.55)
@@ -110,6 +111,7 @@ def banner_main():
 
 def banner_still():
     sc = Scene(1080, 1080)
+    with_photo(sc, 'muon', 'm02_still_candle')
     flat(sc, '#EAE6DE', '#DDD8CD', (0, 0, 0, 1))
     i = uid()
     sc.raw('<radialGradient id="%sg" cx="50%%" cy="50%%" r="50%%"><stop offset="0" stop-color="#F6BE72" stop-opacity=".22"/><stop offset="1" stop-color="#F6BE72" stop-opacity="0"/></radialGradient>' % i,
@@ -134,6 +136,7 @@ def banner_still():
 
 def banner_supper():
     sc = Scene(1080, 1080)
+    with_photo(sc, 'muon', 'm03_supper_top')
     flat(sc, '#E6E3D9', '#DDDACF')
     sc.top(quatrefoil('cream', 11, 110), 190, 240, 600, -8)
     sc.top(quatrefoil('cream', 12, 90, True), 150, 790, 460, 12)
@@ -158,6 +161,7 @@ def banner_supper():
 
 def banner_afterglow():
     sc = Scene(1080, 1080)
+    with_photo(sc, 'muon', 'm05_afterglow_lamp')
     flat(sc, '#221F1B', '#161411', (0, 0, 0, 1))
     i = uid()
     sc.raw('<linearGradient id="%ss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D2925"/><stop offset="1" stop-color="#1B1815"/></linearGradient>'
@@ -276,6 +280,7 @@ def label(num, text):
 def detail():
     # hero scene
     hs = Scene(740, 620)
+    with_photo(hs, 'muon', 'm03_supper_top')
     flat(hs, '#D9D4C9', '#CBC5B8')
     hs.top(quatrefoil('cream', 41, 100), 200, 215, 330, -6)
     hs.top(plate_top('cream', 42, .62, 110, True), 528, 330, 400)
@@ -283,6 +288,7 @@ def detail():
     hs.top(plate_top('clay', 44, .6, 50, True), 626, 570, 120)
     # side-view still life
     ss = Scene(740, 520)
+    with_photo(ss, 'muon', 'm04_supper_detail')
     backdrop(ss, ground=392, folds=True)
     ss.side(tumbler(GREIGE), 110, 468, 1.35)
     ss.side(bowl_side(GREIGE), 330, 480, 1.2)
@@ -400,6 +406,7 @@ def detail():
 
 def landing():
     hs = Scene(1312, 620)
+    with_photo(hs, 'muon', 'm01_hero_still_life')
     backdrop(hs, ground=500)
     hs.side(vase_tall(), 230, 600, 1.35)
     hs.side(bottle(), 410, 612, 1.5)

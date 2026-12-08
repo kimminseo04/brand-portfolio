@@ -81,3 +81,47 @@ def contact_shadow(cx, y, w, dark=True, op=.75):
     return ('<div style="position:absolute;left:%.1fpx;top:%.1fpx;width:%.1fpx;height:%.1fpx;border-radius:50%%;'
             'background:radial-gradient(closest-side,rgba(%s,%s),rgba(%s,0));pointer-events:none"></div>'
             % (cx - w / 2, y - w * .05, w, w * .1, col, op, col))
+
+
+# ---------------------------------------------------------------- real photo slots
+# GPT supplies photographs into assets/<brand>/<name>.<ext> (names in docs/briefs/photoreal-assets.md).
+# When a file exists the artboard uses it; otherwise the drawn scene stays as the fallback.
+import os as _os
+
+ROOT = _os.path.normpath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..'))
+EXTS = ('jpg', 'jpeg', 'png', 'webp')
+
+
+def find_photo(brand, name):
+    """Relative URL usable from canvases/<brand>/ and preview/<brand>/, or None."""
+    for ext in EXTS:
+        if _os.path.exists(_os.path.join(ROOT, 'assets', brand, '%s.%s' % (name, ext))):
+            return '../../assets/%s/%s.%s' % (brand, name, ext)
+    return None
+
+
+def photo_img(brand, name, style, label=None, pos='50% 50%'):
+    url = find_photo(brand, name)
+    if not url:
+        return None
+    return ('<img src="%s" alt="%s" style="%s;object-fit:cover;object-position:%s;display:block">'
+            % (url, label or '', style, pos))
+
+
+def photo_box(brand, name, w, h, pos='50% 50%', fade=None):
+    """Absolute w×h box filled with the photo (cover). `fade` = background colour to blend into at top/bottom."""
+    url = find_photo(brand, name)
+    if not url:
+        return None
+    out = ('<div style="position:absolute;left:0;top:0;width:%spx;height:%spx;background:url(%s) %s/cover no-repeat"></div>'
+           % (w, h, url, pos))
+    if fade:
+        out += ('<div style="position:absolute;left:0;top:0;width:%spx;height:%spx;'
+                'background:linear-gradient(180deg,%s 0%%,rgba(0,0,0,0) 18%%,rgba(0,0,0,0) 80%%,%s 100%%)"></div>' % (w, h, fade, fade))
+    return out
+
+
+def with_photo(sc, brand, name, pos='50% 50%'):
+    """Tag a Scene so Scene.svg() renders the photo instead when it exists."""
+    sc.photo = (brand, name, pos)
+    return sc

@@ -1,7 +1,9 @@
 import os
 import sys as _sys
 _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'common'))
-from photo import grain_css  # noqa: E402
+from photo import grain_css, with_photo  # noqa: E402
+TIME_PHOTO = ['r01_0600_sunrise', 'r02_1000_terrace', 'r03_1700_bluehour', 'r04_2200_night']
+ROOM_PHOTO = ['r05_horizon_room', 'r06_tide_suite', 'r07_salt_house']
 import shutil
 import sys
 
@@ -63,7 +65,7 @@ def dots(n, active, color=TXT, dim='#3A474D'):
 
 # =====================================================================
 def banner():
-    sc = sea_scene(888, 560, 2, hz=.56, right=.44, seed=1)
+    sc = with_photo(sea_scene(888, 560, 2, hz=.56, right=.44, seed=1), 'ranok', 'r03_1700_bluehour')
     root = '''<div style="position: relative; width: 1080px; height: 1080px; overflow: hidden; background: %(bg)s; color: %(txt)s">
   %(top)s
   <div style="position: absolute; left: 96px; top: 140px; width: 888px; height: 560px">%(svg)s</div>
@@ -81,7 +83,7 @@ def banner():
 
 
 def card_1():
-    sc = sea_scene(888, 640, 0, hz=.58, right=.42, seed=2)
+    sc = with_photo(sea_scene(888, 640, 0, hz=.58, right=.42, seed=2), 'ranok', 'r01_0600_sunrise')
     root = '''<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; background: %(bg)s; color: %(txt)s">
   %(top)s
   <div style="position: absolute; left: 96px; top: 140px; width: 888px; height: 640px">%(svg)s</div>
@@ -124,7 +126,7 @@ def card_2():
 
 
 def card_3():
-    sc = sea_scene(1080, 1350, 3, hz=.6, right=.5, seed=4, vig=.55, sun=(.8, .42))
+    sc = with_photo(sea_scene(1080, 1350, 3, hz=.6, right=.5, seed=4, vig=.55, sun=(.8, .42)), 'ranok', 'r04_2200_night')
     root = '''<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; background: %(bg)s; color: %(txt)s">
   <div style="position: absolute; left: 0; top: 0; width: 1080px; height: 1350px">%(svg)s</div>
   %(top)s
@@ -158,7 +160,7 @@ def info_items():
 
 
 def detail():
-    hero = sea_scene(740, 860, 2, hz=.6, right=.56, seed=5)
+    hero = with_photo(sea_scene(740, 860, 2, hz=.6, right=.56, seed=5), 'ranok', 'r03_1700_bluehour')
     day = [
         (0, '06:00', '일출', '커튼을 열면 수평선 위로 첫 빛이 올라옵니다.'),
         (1, '10:00', '테라스 브런치', '바닷바람을 맞으며 천천히 먹는 늦은 아침.'),
@@ -167,7 +169,7 @@ def detail():
     ]
     days = ''
     for t, tm, ti, de in day:
-        sc = sea_scene(740, 400, t, hz=.56, right=.44, seed=6 + t)
+        sc = with_photo(sea_scene(740, 400, t, hz=.56, right=.44, seed=6 + t), 'ranok', TIME_PHOTO[t])
         days += '''<div style="display: flex; flex-direction: column; gap: 22px">
       %(svg)s
       <div style="display: flex; gap: 28px; align-items: baseline"><span style="%(mar)s; font-size: 40px; color: %(txt)s; width: 128px; flex: none">%(tm)s</span>
@@ -181,7 +183,7 @@ def detail():
     ]
     rms = ''
     for v, t, nm, spec, de in rooms:
-        sc = room_scene(740, 380, t, v, seed=11 + v)
+        sc = with_photo(room_scene(740, 380, t, v, seed=11 + v), 'ranok', ROOM_PHOTO[v])
         rms += '''<div style="display: flex; flex-direction: column; gap: 18px">
       %(svg)s
       <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px">
@@ -331,8 +333,8 @@ def nav_btn(side, hole, label):
 
 def landing():
     labels = ['06:00 일출', '10:00 브런치', '17:00 블루아워', '22:00 파도 소리']
-    hero_layers = ''.join(layer(sea_scene(1312, 656, t, hz=.56, right=.42, seed=20 + t), 'o.t%d' % t, '라녹 %s 풍경' % labels[t]) for t in range(4))
-    room_layers = ''.join(layer(room_scene(1312, 600, t, v, seed=30 + v), 'o.r%d' % v) for v, t in ((0, 2), (1, 0), (2, 3)))
+    hero_layers = ''.join(layer(with_photo(sea_scene(1312, 656, t, hz=.56, right=.42, seed=20 + t), 'ranok', TIME_PHOTO[t]), 'o.t%d' % t, '라녹 %s 풍경' % labels[t]) for t in range(4))
+    room_layers = ''.join(layer(with_photo(room_scene(1312, 600, t, v, seed=30 + v), 'ranok', ROOM_PHOTO[v]), 'o.r%d' % v) for v, t in ((0, 2), (1, 0), (2, 3)))
     mp = local_map(1312, 720)
     stepper = '''<div style="display: flex; flex-direction: column; gap: 12px">
           <span style="font-size: 14px; letter-spacing: 0.2em; color: %(mute)s">%(lab)s</span>

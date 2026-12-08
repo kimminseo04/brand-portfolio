@@ -4,7 +4,7 @@ import os
 import random
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "common"))
-from photo import cylinder  # noqa: E402
+from photo import cylinder, photo_img  # noqa: E402
 
 _n = [0]
 
@@ -321,6 +321,11 @@ class Scene:
         self.parts.append('<g transform="%s">%s</g>' % (tr, obj['body']))
 
     def svg(self, style, label=None):
+        ph = getattr(self, 'photo', None)
+        if ph:
+            img = photo_img(ph[0], ph[1], style, label, ph[2])
+            if img:
+                return img
         a = 'aria-hidden="true"' if not label else 'role="img" aria-label="%s"' % label
         return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" style="%s" %s>'
                 '<defs>%s</defs>%s</svg>' % (self.w, self.h, style, a, ''.join(self.defs), ''.join(self.parts)))

@@ -14,7 +14,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import (B, SIDE_A, SIDE_B, BLACK, IVORY, BRASS, MUTE_D, PLAY, KSANS, KSERIF, NOTICE, FILES,
                    bottle, page, write, wordmark, uid, f)
-from photo import contact_shadow, cylinder  # noqa: E402
+from photo import contact_shadow, cylinder, photo_box  # noqa: E402
+N_PHOTO = {'gin': 'n02_gin', 'fizz': 'n03_fizz', 'feliz': 'n04_feliz', 'snow': 'n05_snow', 'glow': 'n06_glow', 'stac': 'n07_stac'}
 
 GOLD = 'linear-gradient(180deg,#F3DDB0 0%,#C9A46A 45%,#8E6A3A 100%)'
 
@@ -179,6 +180,9 @@ GLASS_H = {'rocks': 150, 'highball': 250, 'shot': 120, 'bowl': 92, 'mug': 160}
 
 def stage(b, width, height, scale=1.0, seed=1, floor_y=None):
     """Product + glass + atmosphere in a width×height box (absolute children)."""
+    ph = photo_box('nocturne', N_PHOTO[b['key']], f(width), f(height), fade=LOOK[b['key']]['bg'] if b['key'] != 'snow' else None)
+    if ph:
+        return ph
     L = LOOK[b['key']]
     light = L['light'] if b['key'] != 'snow' else '#FFFFFF'
     fy = floor_y if floor_y is not None else height * .86
@@ -288,6 +292,9 @@ def _mix(c1, c2, t=.22):
 # ---------------------------------------------------------------- main banner (line-up)
 def lineup(width, fy, scale, seed=11, light_bg=False, brands=None):
     """Six bottles side by side on one surface, each in its own light."""
+    ph = photo_box('nocturne', 'n01_lineup', f(width), f(fy + 60), fade='#070606') if brands is None else None
+    if ph:
+        return ph
     out = [bokeh(width, fy, '#C9A46A', 18, seed, top=0, bottom=fy - 60, op=(.05, .18))]
     brands = brands or (SIDE_A + SIDE_B)
     slot = width / len(brands)
