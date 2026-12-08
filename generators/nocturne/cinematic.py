@@ -531,11 +531,11 @@ def build_detail():
         '<span style="font-size:17px;color:%s;line-height:1.7">%s</span></div></div>' % (cin, acc, n, KSERIF, t, sub, d)
         for n, t, d in [('I', '피트로 말리다', '보리를 가마에서 피트 연기로 말려 깊은 스모크 향을 입힙니다.'),
                         ('II', '구리 증류기로 두 번', '구리 단식 증류기에서 두 번 증류해 묵직한 바디를 만듭니다.'),
-                        ('III', '오크통에서 10년', '바닷바람이 닿는 저장고에서 10년, 천천히 호박색으로 익어갑니다.')])
+                        ('III', '오크통에서 [00]년', '바닷바람이 닿는 저장고에서 [00]년, 천천히 호박색으로 익어갑니다.')])
     spec = ''.join('<div style="display:flex;padding:20px 0;border-bottom:1px solid #241d17;font-size:18px">'
                    '<span style="width:200px;color:%s">%s</span><span>%s</span></div>' % (sub, k, v)
-                   for k, v in [('종류', '싱글몰트 스카치 위스키 (아일라 스타일)'), ('숙성', '10년'), ('도수', '46%'),
-                                ('용량', '700ml'), ('추천 음용법', '니트 또는 물 몇 방울')])
+                   for k, v in [('종류', '싱글몰트 스카치 위스키 (아일라 스타일)'), ('숙성', '[00]년'), ('도수', '[00]%'),
+                                ('용량', '[000]ml'), ('추천 음용법', '니트 또는 물 몇 방울')])
     # charcoal close-up band (ref 04): bottle lying diagonally on charcoal, cropped
     cph = photo_box('nocturne', 'n08_stac_charcoal', 860, 520, '50% 50%', False)
     close = ('<div style="position:relative;height:520px;overflow:hidden;background:#080706">'
@@ -554,8 +554,8 @@ def build_detail():
         '<div style="position:absolute;left:0;right:0;top:60px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">'
         '<span style="font-size:13px;letter-spacing:.34em;color:%(sub)s">NOCTURNE &amp; CO. · SIDE B · TRACK B3<span style="letter-spacing:.04em"> · B면 3번</span></span>'
         '<h1 style="margin:0;%(gt)s">STACVORE</h1>'
-        '<span style="%(cor)s;font-style:italic;font-size:24px;color:%(sub)s">Single Malt Scotch Whisky · Aged 10 Years</span>'
-        '<span style="font-size:15px;color:%(sub)s">싱글몰트 스카치 위스키 · 10년 숙성 · 46%% ABV · 700ML</span></div></div>'
+        '<span style="%(cor)s;font-style:italic;font-size:24px;color:%(sub)s">Single Malt Scotch Whisky · Aged [00] Years</span>'
+        '<span style="font-size:15px;color:%(sub)s">싱글몰트 스카치 위스키 · [00]년 숙성 · [00]%% ABV · [000]ML</span></div></div>'
         '<div style="padding:30px 72px 110px;display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center">'
         '<p style="margin:0;%(cor)s;font-style:italic;font-size:50px;line-height:1.15">Pick a night. Any night.</p>'
         '<p style="margin:0;font-size:18px;color:%(sub)s">아무 밤이나 골라봐. 따뜻하고, 느리고, 깊게 스모키하게.</p></div>'
