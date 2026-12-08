@@ -279,11 +279,11 @@ def _mix(c1, c2, t=.22):
 
 
 # ---------------------------------------------------------------- main banner (line-up)
-def lineup(width, fy, scale, seed=11, light_bg=False):
+def lineup(width, fy, scale, seed=11, light_bg=False, brands=None):
     """Six bottles side by side on one surface, each in its own light."""
     out = [bokeh(width, fy, '#C9A46A', 18, seed, top=0, bottom=fy - 60, op=(.05, .18))]
-    brands = SIDE_A + SIDE_B
-    slot = width / 6
+    brands = brands or (SIDE_A + SIDE_B)
+    slot = width / len(brands)
     for k, b in enumerate(brands):
         L = LOOK[b['key']]
         bh = BOTTLE_H[b['kind']] * scale
@@ -478,7 +478,18 @@ def build_detail():
 
 # ---------------------------------------------------------------- landing
 def build_landing():
-    css = '.lp-wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:center}.lp-side{flex:1 1 480px;min-width:0}'
+    css = ('.lp-wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:center}.lp-side{flex:1 1 480px;min-width:0}'
+           # hero line-up: one row of six, scaled down with the viewport; two rows of three on phones
+           '.lp-line{position:relative;height:500px;margin-top:56px}'
+           '.lp-line .row6{position:absolute;left:50%;top:0;width:1200px;height:500px;transform:translateX(-50%) scale(1);transform-origin:top center}'
+           '.lp-line .row3{display:none}'
+           '@media (max-width:1260px){.lp-line{height:400px}.lp-line .row6{transform:translateX(-50%) scale(.8)}}'
+           '@media (max-width:1000px){.lp-line{height:310px}.lp-line .row6{transform:translateX(-50%) scale(.62)}}'
+           '@media (max-width:820px){.lp-line{height:auto}.lp-line .row6{display:none}'
+           '.lp-line .row3{display:block;position:relative;left:50%;width:600px;height:420px;margin-left:-300px}}'
+           '@media (max-width:640px){.lp-line .row3{transform:scale(.6);transform-origin:top center;margin-bottom:-168px}'
+           '.lp-h1{font-size:54px !important}}'
+           '.lp-nav a{white-space:nowrap}')
     tiles = ''
     for k, b in enumerate(SIDE_A + SIDE_B):
         L = LOOK[b['key']]
@@ -499,16 +510,17 @@ def build_landing():
     root = (
         '<div style="width:100%%;box-sizing:border-box;background:#070606;color:%(iv)s;%(ks)s;overflow:hidden">'
         '<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:28px 64px;border-bottom:1px solid #1A1714">'
-        '%(wm)s<div style="display:flex;gap:32px;font-size:14px;letter-spacing:.16em">'
+        '%(wm)s<div class="lp-nav" style="display:flex;flex-wrap:wrap;gap:12px 28px;font-size:14px;letter-spacing:.16em">'
         '<a href="#lineup">LINE-UP</a><a href="#manifesto">MANIFESTO</a><a href="#stacvore">STACVORE</a></div></div>'
-        '<div style="position:relative;height:900px;overflow:hidden;background:radial-gradient(80%% 70%% at 50%% 75%%,#1E1710 0%%,#070606 70%%)">'
-        '<div style="position:absolute;left:50%%;top:390px;width:1200px;margin-left:-600px;height:500px">%(lineup)s</div>'
-        '<div style="position:absolute;left:0;right:0;top:90px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:0 24px">'
+        '<div style="position:relative;overflow:hidden;padding:90px 0 40px;background:radial-gradient(80%% 70%% at 50%% 75%%,#1E1710 0%%,#070606 70%%)">'
+        '<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:0 24px">'
         '<span style="font-size:14px;letter-spacing:.38em;color:%(md)s">SIX MOODS · ONE HOUSE<span style="letter-spacing:.04em"> · 여섯 기분, 하나의 집</span></span>'
-        '<h1 style="margin:0;%(gt)s">Pour the mood. <span style="font-style:italic">Play the moment.</span></h1>'
+        '<h1 class="lp-h1" style="margin:0;%(gt)s">Pour the mood. <span style="font-style:italic">Play the moment.</span></h1>'
         '<p style="margin:0;font-size:20px;color:%(md)s">기분을 따르고, 순간을 연주해. · '
         '<span style="%(pl)s;font-style:italic;color:%(iv)s">Every mood has its own song.</span> — 모든 기분에는 저마다의 노래가 있어.</p>'
-        '<a href="#lineup" style="margin-top:8px;padding:18px 38px;border:1px solid %(br)s;color:%(br)s;font-size:14px;letter-spacing:.24em">라인업 보기</a></div></div>'
+        '<a href="#lineup" style="margin-top:8px;padding:18px 38px;border:1px solid %(br)s;color:%(br)s;font-size:14px;letter-spacing:.24em">라인업 보기</a></div>'
+        '<div class="lp-line"><div class="row6">%(lineup)s</div>'
+        '<div class="row3">%(rowa)s</div><div class="row3">%(rowb)s</div></div></div>'
         '<div id="lineup" style="padding:110px 64px;display:flex;flex-direction:column;gap:50px">'
         '<div style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">'
         '<span style="font-size:13px;letter-spacing:.36em;color:%(br)s">LINE-UP<span style="letter-spacing:.04em"> · 라인업</span></span>'
@@ -537,7 +549,7 @@ def build_landing():
         '<p style="margin:0;font-size:13px;color:%(md)s;line-height:1.7">%(notice)s</p></div>'
         '</div>') % dict(
         iv=IVORY, md=MUTE_D, br=BRASS, ks=KSANS, ksr=KSERIF, pl=PLAY, wm=wordmark(26), wm2=wordmark(34),
-        lineup=lineup(1200, 440, .78, 41), tiles=tiles, msmoke=smoke(1000, 380, '#C7783A', 44, .5, 9),
+        lineup=lineup(1200, 440, .78, 41), rowa=lineup(600, 380, .78, 42, brands=SIDE_A), rowb=lineup(600, 380, .78, 43, brands=SIDE_B), tiles=tiles, msmoke=smoke(1000, 380, '#C7783A', 44, .5, 9),
         gt=gold_text(PLAY + ';font-weight:400;font-size:92px;line-height:1.05'),
         sstage=stage(s, 560, 640, 1.0, seed=29), sgt=gold_text("font-family:'Cinzel',serif;font-weight:400;font-size:84px;letter-spacing:.1em;line-height:1"),
         ssub=s['sub'], notice=NOTICE)
@@ -549,7 +561,7 @@ def stage_small_wide(b, seed):
 
 
 DETAIL_H = 4387
-LANDING_H = 4173
+LANDING_H = 4224
 
 
 def main():
