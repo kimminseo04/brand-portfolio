@@ -5,6 +5,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from objects import (Scene, uid, _r as r, plate_top, quatrefoil, vase_tall, bottle, bowl_side, tumbler,
                      candle, stones, lamp, icon, CHALK, COPPER, GREIGE, CHAR, SHADOW)
+from photo import grain_css  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'canvases', 'muon')
@@ -29,7 +30,7 @@ def page(title, lang, w, h, root, css=''):
             '<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n%s\n<style>\n%s\n%s</style>\n</helmet>\n'
             '%s\n</x-dc>\n<script type="text/x-dc" data-dc-script data-props=\'{"$preview":{"width":%d,"height":%d}}\'>\n'
             'class Component extends DCLogic { renderVals() { return {}; } }\n</script>\n</body>\n</html>\n'
-            % (lang, title, FONTS, body_css, css, root, w, h))
+            % (lang, title, FONTS, body_css + grain_css(.08), css, root, w, h))
 
 
 def write(name, text):

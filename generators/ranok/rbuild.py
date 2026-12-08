@@ -1,4 +1,7 @@
 import os
+import sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'common'))
+from photo import grain_css  # noqa: E402
 import shutil
 import sys
 
@@ -28,7 +31,7 @@ def page(title, w, h, root, css='', script=EMPTY_SCRIPT):
     return ('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<title>%s</title>\n'
             '<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n%s\n<style>\nbody{margin:0;background:%s}\n%s</style>\n</helmet>\n'
             '%s\n</x-dc>\n<script type="text/x-dc" data-dc-script data-props=\'{"$preview":{"width":%d,"height":%d}}\'>\n%s\n</script>\n</body>\n</html>\n'
-            % (title, FONTS, BG, css, root, w, h, script))
+            % (title, FONTS, BG, grain_css(.1) + css, root, w, h, script))
 
 
 def write(name, text):

@@ -14,6 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import (B, SIDE_A, SIDE_B, BLACK, IVORY, BRASS, MUTE_D, PLAY, KSANS, KSERIF, NOTICE, FILES,
                    bottle, page, write, wordmark, uid, f)
+from photo import contact_shadow, cylinder  # noqa: E402
 
 GOLD = 'linear-gradient(180deg,#F3DDB0 0%,#C9A46A 45%,#8E6A3A 100%)'
 
@@ -160,7 +161,12 @@ def glass(kind, liquid, h, light='#fff', ice=False):
     defs = ('<defs><linearGradient id="{i}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%s" stop-opacity=".95"/>'
             '<stop offset="1" stop-color="%s"/></linearGradient></defs>' % (light if kind != 'bowl' else lq[0], lq[1]))
     hl = '<rect x="%s" y="10" width="5" height="%s" fill="#fff" opacity=".35"/>' % (f(vb[0] * .14), f(vb[1] * .8)) if kind not in ('bowl',) else ''
-    svg = (defs + '<g style="mix-blend-mode:normal">' + body + '</g>' + hl).replace('{i}', i)
+    GSIL = {'rocks': ('M8 8 H162 L154 150 Q153 158 144 158 H26 Q17 158 16 150 Z', (8, 162, 8, 158)),
+            'highball': ('M10 4 H90 L84 196 H16 Z', (10, 90, 4, 196)),
+            'shot': ('M8 6 H112 L98 154 H22 Z', (8, 112, 6, 154)),
+            'mug': ('M10 6 H110 V140 Q110 156 94 156 H26 Q10 156 10 140 Z', (10, 110, 6, 156))}
+    over = cylinder(GSIL[kind][0], *GSIL[kind][1], 'glass', light, .8) if kind in GSIL else ''
+    svg = (defs + '<g style="mix-blend-mode:normal">' + body + '</g>' + hl + over).replace('{i}', i)
     svg = svg.replace('stop-color="%s" stop-opacity=".95"' % light, 'stop-color="%s" stop-opacity=".95"' % lq[0])
     return ('<svg width="%s" height="%s" viewBox="0 0 %d %d" style="display:block;overflow:visible">%s</svg>'
             % (f(w), f(h), vb[0], vb[1], svg))
@@ -202,6 +208,7 @@ def stage(b, width, height, scale=1.0, seed=1, floor_y=None):
     bw = float(bsvg.split('width="')[1].split('"')[0])
     bx = cx - bw * .78
     shadow = 'rgba(0,0,0,.6)' if b['key'] != 'snow' else 'rgba(60,50,40,.18)'
+    out.append(contact_shadow(bx + bw / 2, fy, bw * 1.5, b['key'] != 'snow', .85 if b['key'] != 'snow' else .3))
     out.append('<div style="position:absolute;left:%spx;top:%spx;filter:drop-shadow(0 0 30px %s) drop-shadow(0 24px 30px %s)">%s</div>'
                % (f(bx), f(fy - bh), light + '55' if b['key'] != 'snow' else 'rgba(255,255,255,0)', shadow, bsvg))
     out.append('<div style="position:absolute;left:%spx;top:%spx;transform:scaleY(-1);transform-origin:top;opacity:.14;'

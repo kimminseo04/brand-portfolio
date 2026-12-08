@@ -35,3 +35,4 @@ GitHub 저장소가 공용 작업대예요. 두 AI는 서로 직접 대화하지
 | 2026-12-08 | Claude | PR #1 리뷰 댓글. NOCTURNE "Liner Notes" 시안 13개 아트보드 제작 (`claude/nocturne-liner-notes`), 렌더링 점검 통과 |
 | 2026-12-08 | Claude | 소유자 레퍼런스(위스키 시네마틱 무드) 저장, `docs/briefs/nocturne-cinematic.md` 브리프 작성, GPT에게 시안 요청 |
 | 2026-12-08 | Claude | 레퍼런스 반영 NOCTURNE "Cinematic" 시안 13개 (`claude/nocturne-cinematic`, `generators/nocturne/cinematic.py`) |
+| 2026-12-08 | Claude | 세 브랜드 실사풍 마감 (`generators/common/photo.py`), 비교 이미지 `docs/drafts/claude-photoreal/` |

@@ -10,6 +10,9 @@ track numbers, a tempo marking per brand (proposal — owner to confirm).
 """
 import math
 import os
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'common'))
+from photo import cylinder, grain_css, contact_shadow  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'canvases', 'nocturne')
@@ -148,6 +151,20 @@ def disc(size, label=None, label_fg=IVORY, text='', sub='', base='#111113', wedg
 
 
 # ---------------------------------------------------------------- bottles
+SIL = {
+    'gin': ('M88 62 H142 V120 C142 140 210 150 214 186 V474 Q214 498 190 498 H40 Q16 498 16 474 V186 C20 150 88 140 88 120 Z', (16, 214, 62, 498), 'glass',
+            ('M80 8 Q80 0 88 0 H142 Q150 0 150 8 V62 H80 Z', (80, 150, 0, 62), 'metal')),
+    'can': ('M14 34 Q14 28 22 28 H178 Q186 28 186 34 V372 Q186 392 166 392 H34 Q14 392 14 372 Z', (14, 186, 28, 392), 'metal',
+            ('M22 22 Q22 8 40 8 H160 Q178 8 178 22 V30 H22 Z', (22, 178, 8, 30), 'metal')),
+    'makgeolli': ('M74 44 H126 V70 C126 96 190 110 190 170 V446 Q190 476 160 476 H40 Q10 476 10 446 V170 C10 110 74 96 74 70 Z', (10, 190, 44, 476), 'ceramic',
+                  ('M70 6 Q70 0 76 0 H124 Q130 0 130 6 V44 H70 Z', (70, 130, 0, 44), 'ceramic')),
+    'tequila': ('M104 58 H146 V92 C146 104 236 116 236 190 V350 Q236 394 192 394 H58 Q14 394 14 350 V190 C14 116 104 104 104 92 Z', (14, 236, 58, 394), 'glass',
+                ('M100 0 H150 V58 H100 Z', (100, 150, 0, 58), 'ceramic')),
+    'whisky': ('M76 62 H124 V108 C124 128 192 132 192 170 V482 Q192 496 178 496 H22 Q8 496 8 482 V170 C8 132 76 128 76 108 Z', (8, 192, 62, 496), 'glass',
+               ('M70 4 Q70 0 74 0 H126 Q130 0 130 4 V58 H70 Z', (70, 130, 0, 58), 'metal')),
+}
+
+
 def bottle(b, h):
     """Product drawn as inline SVG, `h` px tall."""
     i = uid()
@@ -228,6 +245,10 @@ def bottle(b, h):
                 '<text x="100" y="404" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="7" letter-spacing="2" fill="#3B2617">NOCTURNE &amp; CO.</text>'
                 '<rect x="22" y="170" width="10" height="310" fill="#fff" opacity=".08"/>')
     body = body.replace('{i}', i)
+    sil, (x0, x1, y0, y1), mat, cap = SIL[kind]
+    rim = b.get('accent', '#ffffff') if b['key'] != 'snow' else '#ffffff'
+    body += cylinder(sil, x0, x1, y0, y1, mat, rim, .55 if b['key'] == 'snow' else 1.0)
+    body += cylinder(cap[0], *cap[1], cap[2], '#ffffff', .8)
     return ('<svg width="%s" height="%s" viewBox="0 0 %d %d" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible">%s</svg>'
             % (f(w), f(h), vb[0], vb[1], body))
 
@@ -246,10 +267,10 @@ def wordmark(size, color=IVORY, amp=BRASS):
 def page(title, w, h, root, lang='en', body_bg=BLACK, css=''):
     return ('<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<title>%s</title>\n'
             '<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n%s\n<style>\n'
-            'body{margin:0;background:%s}\na{color:inherit;text-decoration:none}\n%s</style>\n</helmet>\n%s\n</x-dc>\n'
+            'body{margin:0;background:%s}\na{color:inherit;text-decoration:none}\n%s\n%s</style>\n</helmet>\n%s\n</x-dc>\n'
             '<script type="text/x-dc" data-dc-script data-props=\'{"$preview":{"width":%d,"height":%d}}\'>\n'
             'class Component extends DCLogic { renderVals() { return {}; } }\n</script>\n</body>\n</html>\n'
-            % (lang, title, FONTS, body_bg, css, root, w, h))
+            % (lang, title, FONTS, body_bg, grain_css(.09, .35 if body_bg != '#F7F5F0' else 0), css, root, w, h))
 
 
 def write(name, text):
