@@ -27,6 +27,7 @@ def main():
         sys.stderr.reconfigure(encoding="utf-8")
     if any(os.getenv(key) for key in (
         "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN",
+        "OPENAI_BASE_URL", "ANTHROPIC_BASE_URL",
         "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY"
     )):
         raise SystemExit("유료 연결 가능성이 있어 중단했습니다. 구독 로그인 전용 터미널을 사용하세요.")
