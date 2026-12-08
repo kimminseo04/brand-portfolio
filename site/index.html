@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>MINSEO KIM · 브랜드 디자인</title>
+<style>
+:root{--paper:#f6f4ef;--ink:#201e1b;--line:#cbc6bc;--muted:#5b554c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 Arial,"Noto Sans KR",sans-serif;word-break:keep-all}
+a{color:inherit;text-underline-offset:5px}
+a:focus-visible,summary:focus-visible{outline:3px solid #8c4f2c;outline-offset:4px}
+.wrap{width:min(100% - 40px,1380px);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;min-height:80px;border-bottom:1px solid var(--ink)}
+header strong{font-size:14px;letter-spacing:.15em}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;letter-spacing:.08em}
+.masthead{padding:clamp(48px,8vw,112px) 0}
+.kicker{font-size:12px;letter-spacing:.2em;color:var(--muted)}
+.masthead h1{max-width:12ch;margin:16px 0 24px;font:normal clamp(44px,8vw,112px)/1.08 Georgia,serif;letter-spacing:-.055em}
+.masthead p{max-width:65ch;margin:0}
+.case{padding:clamp(48px,7vw,100px) 0;border-top:1px solid var(--line);scroll-margin-top:24px}
+.case article{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,5vw,72px)}
+.case h2{margin:12px 0 24px;font:normal clamp(42px,7vw,94px)/1.08 Georgia,serif;letter-spacing:-.055em;overflow-wrap:anywhere}
+.case p{max-width:55ch;margin:0 0 18px}
+.slogan{font:normal clamp(22px,2.6vw,34px)/1.35 Georgia,serif}
+.translation{color:var(--muted)}
+.context{border-left:2px solid var(--accent);padding-left:18px}
+.notice{display:block;max-width:55ch;color:var(--muted);line-height:1.6}
+.case[data-brand="nocturne"]{--accent:#b08d57}
+.case[data-brand="muon"]{--accent:#8c4f2c}
+.case[data-brand="ranok"]{--accent:#48636d}
+figure{margin:0;min-width:0}
+.art{width:100%;overflow:hidden;border:1px solid var(--line);background:#e8e4dc}
+iframe{display:block;border:0;transform-origin:top left}
+figcaption{padding:12px 0 0;font-size:14px}
+figcaption a{display:inline-flex;align-items:center;min-height:44px}
+details{margin-top:clamp(32px,5vw,64px);border-top:1px solid var(--line)}
+summary{cursor:pointer;min-height:56px;padding:14px 4px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px;padding:20px 0}
+.long{grid-column:1/-1;width:min(100%,940px);margin:auto}
+footer{border-top:1px solid var(--ink);padding:36px 0 52px;display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+@media(max-width:900px){.case article{grid-template-columns:1fr}.case article figure{width:min(100%,680px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wrap{width:min(100% - 32px,1380px)}.masthead{padding:48px 0 64px}.grid{grid-template-columns:minmax(0,1fr);gap:28px}.case{padding:48px 0}.case h2{font-size:clamp(42px,13vw,68px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header id="top"><strong>MINSEO KIM</strong><nav aria-label="브랜드 탐색"><a href="#nocturne">NOCTURNE</a><a href="#muon">MUON</a><a href="#ranok">RANOK</a></nav></header>
+<main aria-label="가상 브랜드 디자인 포트폴리오">
+<div class="masthead"><span class="kicker">BRAND PORTFOLIO · 2026</span><h1>세 가지 분위기,<br>세 개의 브랜드.</h1><p>NOCTURNE &amp; CO. 시네마틱 시안, MUON, RANOK의 배너·카드뉴스·상세페이지·랜딩페이지 28점을 모았습니다. 작품 이미지는 코드로 그린 시안이며, 소개 본문은 최종 승인 전 제안입니다.</p></div>
+</main>
+<footer><span>가상 브랜드 포트폴리오 · MINSEO KIM</span><a href="#top">맨 위로 ↑</a></footer>
+</div>
+<script src="boards.js"></script>
+<script>
+const stories={
+ nocturne:{name:'NOCTURNE & CO.',type:'주류 · 브랜드 아이덴티티',en:'Pour the mood. Play the moment.',ko:'기분을 따르고, 순간을 연주해.',context:'여섯 술을 한 음반에 담듯 구성했습니다. 진의 굵은 활자와 막걸리의 흰 여백처럼 서로 다른 목소리를 살리고, 음반 해설지의 편집 방식으로 한 컬렉션을 만들었습니다.',note:'가상 주류 브랜드입니다. 지나친 음주는 건강에 해롭습니다. 청소년 음주는 금지됩니다.'},
+ muon:{name:'MUON',type:'홈 리빙 · 제품 이야기',en:'Make room for warmth.',ko:'온기가 머물 자리를 만들어.',context:'혼자 먹는 저녁에도 정성껏 자리를 차리는 순간에서 출발했습니다. 유약의 작은 점과 램프의 번지는 빛을 그려 넣고, 돌빛 바탕 위에 식기와 조명, 향을 함께 놓았습니다.'},
+ ranok:{name:'RANOK',type:'해안 숙소 · 디지털 경험',en:'Sea air. Open horizon. Rolling waves. Nowhere to be.',ko:'바다향. 탁 트인 수평선. 일렁이는 파도. 서둘러 갈 곳은 없어.',context:'같은 건물을 네 시간대의 빛으로 그렸습니다. 바다의 색을 따라 머물 시간을 상상한 뒤 객실을 비교하고 숙박 조건을 고르는 흐름으로 설계했습니다.',note:'아래 작품은 정적 미리보기입니다. 시간대·객실·예약 버튼은 이 화면에서 작동하지 않습니다.'}
+};
+function artwork(brand,[file,title,width,height]){
+ const figure=document.createElement('figure');
+ const url='../preview/'+brand+'/'+file;
+ figure.innerHTML='<div class="art"><iframe loading="lazy" sandbox></iframe></div><figcaption><a target="_blank" rel="noopener"></a></figcaption>';
+ const box=figure.querySelector('.art'),frame=figure.querySelector('iframe'),link=figure.querySelector('a');
+ frame.title=title+' 정적 미리보기';frame.width=width;frame.height=height;frame.src=url;
+ link.href=url;link.textContent=title+' · 원본 크기로 보기 ↗';
+ box.style.aspectRatio=width+'/'+height;
+ new ResizeObserver(()=>{frame.style.transform='scale('+box.clientWidth/width+')'}).observe(box);
+ if(height>width*2)figure.className='long';
+ return figure;
+}
+for(const [brand,story] of Object.entries(stories)){
+ const section=document.createElement('section');
+ section.id=brand;section.className='case';section.dataset.brand=brand;
+ section.innerHTML='<article><div class="copy"><span class="kicker"></span><h2></h2><p class="slogan" lang="en"></p><p class="translation"></p><p class="context"></p><small class="notice"></small></div></article><details><summary></summary><div class="grid"></div></details>';
+ section.querySelector('.kicker').textContent=story.type;
+ section.querySelector('h2').textContent=story.name;
+ section.querySelector('.slogan').textContent=story.en;
+ section.querySelector('.translation').textContent=story.ko;
+ section.querySelector('.context').textContent=story.context;
+ section.querySelector('.notice').textContent=story.note||'';
+ section.querySelector('summary').textContent='전체 작업 보기 · '+boards[brand].length+'점';
+ section.querySelector('article').append(artwork(brand,boards[brand][0]));
+ const details=section.querySelector('details');
+ details.addEventListener('toggle',()=>{
+   if(!details.open||details.dataset.loaded)return;
+   const grid=details.querySelector('.grid');
+   for(const board of boards[brand].slice(1))grid.append(artwork(brand,board));
+   details.dataset.loaded='true';
+ });
+ document.querySelector('main').append(section);
+}
+</script>
+</body>
+</html>
