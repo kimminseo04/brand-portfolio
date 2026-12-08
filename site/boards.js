@@ -114,7 +114,7 @@ const boards = {
       "Landing.html",
       "랜딩페이지 · NOCTURNE & CO.",
       1440,
-      4173
+      4224
     ]
   ],
   "muon": [
