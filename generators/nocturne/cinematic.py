@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import (B, SIDE_A, SIDE_B, BLACK, IVORY, BRASS, MUTE_D, PLAY, KSANS, KSERIF, NOTICE, FILES,
                    bottle, page, write, wordmark, uid, f)
-from photo import contact_shadow, cylinder, photo_box  # noqa: E402
+from photo import contact_shadow, cylinder, photo_box, find_photo, ROOT  # noqa: E402
 N_PHOTO = {'gin': 'n02_gin', 'fizz': 'n03_fizz', 'feliz': 'n04_feliz', 'snow': 'n05_snow', 'glow': 'n06_glow', 'stac': 'n07_stac'}
 
 GOLD = 'linear-gradient(180deg,#F3DDB0 0%,#C9A46A 45%,#8E6A3A 100%)'
@@ -180,7 +180,7 @@ GLASS_H = {'rocks': 150, 'highball': 250, 'shot': 120, 'bowl': 92, 'mug': 160}
 
 def stage(b, width, height, scale=1.0, seed=1, floor_y=None):
     """Product + glass + atmosphere in a width×height box (absolute children)."""
-    ph = photo_box('nocturne', N_PHOTO[b['key']], f(width), f(height), fade=LOOK[b['key']]['bg'] if b['key'] != 'snow' else None)
+    ph = photo_stage(b, width, height)
     if ph:
         return ph
     L = LOOK[b['key']]
@@ -243,6 +243,88 @@ COPY_FONT = {'gin': "font-family:'Anton',sans-serif;text-transform:uppercase", '
              'glow': "font-family:'Archivo Black',sans-serif", 'stac': "font-family:'Cormorant Garamond',serif;font-style:italic"}
 
 
+
+# ---------------------------------------------------------------- photo labels
+# GPT's product photos have blank labels; the brand name is set here, in photo pixel space (1254 px wide),
+# as (centre x, centre y, width, html). Placed only when that photo is in assets/.
+LABELS = {
+    'gin': (878, 700, 200, '<div style="font-family:Anton,sans-serif;line-height:.95;color:#FFE9EC;opacity:.86;text-shadow:0 0 6px rgba(255,40,70,.5)">'
+                           '<div style="font-size:52px;color:#FF5A70">RED</div><div style="font-size:40px">NOEL GIN</div>'
+                           '<div style="font-family:\'Noto Sans KR\',sans-serif;font-size:9px;letter-spacing:.3em;margin-top:8px">NOCTURNE &amp; CO.</div></div>'),
+    'fizz': (966, 600, 190, '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:58px;letter-spacing:.06em;color:#E3C27A;opacity:.92;'
+                            'transform:rotate(-90deg);white-space:nowrap">MIDNIGHT <span style="color:#E0123F">FIZZ</span></div>'),
+    'feliz': (899, 735, 300, '<div style="font-family:\'Abril Fatface\',serif;font-size:46px;line-height:1;color:#FFE3EE;opacity:.9;'
+                             'text-shadow:0 1px 8px rgba(120,0,40,.45)">Feliz<br>Noche</div>'),
+    'snow': (915, 600, 120, '<div style="display:flex;flex-direction:column;align-items:center;gap:150px">'
+                            '<div style="writing-mode:vertical-rl;font-family:\'Noto Serif KR\',serif;font-weight:300;font-size:24px;letter-spacing:.34em;color:#3A3835;opacity:.78">SNOW RIOT</div>'
+                            '</div>'),
+    'snow2': (915, 769, 44, '<div style="font-family:\'Noto Serif KR\',serif;font-size:30px;line-height:1;color:#FBF8F2;opacity:.95">雪</div>'),
+    'glow': (982, 640, 300, '<div style="font-family:\'Archivo Black\',sans-serif;font-size:44px;line-height:1;color:#F6DCC8;opacity:.9">GLOW<br>'
+                            '<span style="color:#F08A4B">WINE</span></div>'),
+    'stac': (886, 665, 226, '<div style="font-family:Cinzel,serif;color:#1C140E;opacity:.88;display:flex;flex-direction:column;align-items:center;gap:12px">'
+                            '<div style="font-size:30px;letter-spacing:.08em">STACVORE</div><div style="width:70px;height:1px;background:#8C4A1C"></div>'
+                            '<div style="font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:19px;color:#3B2617">Single Malt Scotch Whisky</div>'
+                            '<div style="font-family:\'Noto Sans KR\',sans-serif;font-size:9px;letter-spacing:.3em;margin-top:26px;color:#3B2617">NOCTURNE &amp; CO.</div></div>'),
+}
+
+
+def photo_size(path_url):
+    try:
+        from PIL import Image
+        return Image.open(os.path.join(ROOT, path_url.replace('../../', ''))).size
+    except Exception:
+        return (1254, 1254)
+
+
+def label_overlay(key, scale, dx=0, dy=0):
+    out = []
+    for k in (key, key + '2'):
+        if k not in LABELS:
+            continue
+        cx, cy, w, html = LABELS[k]
+        out.append('<div style="position:absolute;left:%spx;top:%spx;width:%spx;height:0;display:flex;align-items:center;justify-content:center;'
+                   'text-align:center;transform:scale(%s);transform-origin:center">%s</div>'
+                   % (f(cx * scale + dx - w / 2), f(cy * scale + dy), f(w), f(scale * 1.0), html))
+    return ''.join(out)
+
+
+def banner_photo(b, bg, light):
+    """Full-bleed product photo with labels and soft fades for the title and copy."""
+    url = find_photo('nocturne', N_PHOTO[b['key']])
+    if not url:
+        return None
+    w, h = photo_size(url)
+    sc = 1080.0 / w
+    top = 'rgba(255,255,255,.85)' if light else bg
+    dy = 120
+    mk = 'linear-gradient(180deg,rgba(0,0,0,0) %spx,#000 %spx)' % (dy, dy + 220)
+    return ('<div style="position:absolute;inset:0;background:%s"></div>'
+            '<div style="position:absolute;inset:0;background:url(%s) 50%% %spx/1080px auto no-repeat;-webkit-mask-image:%s;mask-image:%s"></div>'
+            '<div style="position:absolute;inset:0">%s</div>'
+            '<div style="position:absolute;left:0;right:0;top:0;height:330px;background:linear-gradient(180deg,%s 0%%,rgba(0,0,0,0) 100%%)"></div>'
+            '<div style="position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(0deg,%s 0%%,%s 45%%,rgba(0,0,0,0) 100%%)"></div>'
+            % ('#F1EFEA' if light else bg, url, dy, mk, mk, label_overlay(b['key'], sc, 0, dy), top, top, top.replace('.85', '.6') if light else bg + 'B3'))
+
+
+FOCUS = {'gin': .66, 'fizz': .66, 'feliz': .7, 'snow': .73, 'glow': .66, 'stac': .72}  # product x in the photo
+
+
+def photo_stage(b, width, height, focus=True):
+    """Product photo filling a width×height box (cover), labelled, edges feathered.
+    Narrow boxes slide toward the product (FOCUS) so it stays in frame."""
+    url = find_photo('nocturne', N_PHOTO[b['key']])
+    if not url:
+        return None
+    pw, phh = photo_size(url)
+    sc = max(width / float(pw), height / float(phh))
+    fx = FOCUS[b['key']] if focus else .5
+    px = min(1, max(0, (fx * pw * sc - width / 2) / (pw * sc - width))) if pw * sc > width + 1 else .5
+    ph = photo_box('nocturne', N_PHOTO[b['key']], f(width), f(height), pos='%s%% 50%%' % f(px * 100),
+                   fade=LOOK[b['key']]['bg'] if b['key'] != 'snow' else None)
+    dx, dy = (width - pw * sc) * px, (height - phh * sc) / 2
+    return ('<div style="position:absolute;left:0;top:0;width:%spx;height:%spx;overflow:hidden">%s%s</div>'
+            % (f(width), f(height), ph, label_overlay(b['key'], sc, dx, dy)))
+
 def banner(b):
     L = LOOK[b['key']]
     light = b['key'] == 'snow'
@@ -262,7 +344,7 @@ def banner(b):
     root = (
         '<div style="width:1080px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;'
         'background:radial-gradient(120%% 90%% at 50%% 55%%,%(bg2)s 0%%,%(bg)s 70%%);color:%(fg)s;%(ks)s">'
-        '<div style="position:absolute;left:0;top:250px;width:1080px;height:660px">%(stage)s</div>'
+        '%(stage)s'
         '<div style="position:absolute;left:0;right:0;top:64px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">'
         '<span style="font-size:14px;letter-spacing:.34em;color:%(sub)s">%(type)s<span style="letter-spacing:.04em"> · %(type_ko)s</span></span>'
         '<h1 style="margin:0;%(ts)s">%(title)s</h1>'
@@ -276,7 +358,7 @@ def banner(b):
         '<span>%(notes)s</span><span style="letter-spacing:.04em">%(notes_ko)s</span><span>%(abv)s ABV</span></div></div>'
         '</div>') % dict(
         bg=L['bg'], bg2=('#FFFFFF' if light else _mix(L['light'], L['bg'])), fg=fg, sub=sub, ks=KSANS,
-        stage=stage(b, 1080, 660, 1.0, seed=SEEDS[b['key']]),
+        stage=banner_photo(b, L['bg'], light) or ('<div style="position:absolute;left:0;top:250px;width:1080px;height:660px">%s</div>' % stage(b, 1080, 660, 1.0, seed=SEEDS[b['key']])),
         type=b['type'], type_ko=b['type_ko'], ts=title_style, title=title_html, side='SIDE ' + b['track'][0],
         track=b['track'], side_ko=b['track'][0] + '면', no=b['track'][1], cf=COPY_FONT[b['key']], cs=cs, copy=copy,
         ko=b['ko'], notes=' · '.join(b['notes']), notes_ko=b['notes_ko'], abv=b['abv'])
@@ -404,6 +486,9 @@ def build_cards():
 
 
 def stage_small(b, w, h, seed):
+    ph = photo_stage(b, w, h)
+    if ph:
+        return ph
     L = LOOK[b['key']]
     col = L['light'] if b['key'] != 'snow' else '#FFFFFF'
     bh = BOTTLE_H[b['kind']] * .5

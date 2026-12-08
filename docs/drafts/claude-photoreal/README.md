@@ -20,3 +20,4 @@
 - `with_gpt_photos_pages.jpg` — RANOK 랜딩 · MUON 상세 · MUON 랜딩 윗부분
 - 사진은 보드의 빈 자리에 놓고 가장자리를 부드럽게 페이드해 기존 글자와 겹치지 않게 했다.
 - 아직 사진이 없는 자리(시간대 r01·r02·r04, 객실 r06·r07, NOCTURNE 개별 배너, MUON STILL·AFTERGLOW)는 실사풍 일러스트가 그대로 쓰인다.
+- NOCTURNE 개별 제품 사진 6장(n02~n07): 배너는 사진 전면 배치 + 라벨 글자 코드 합성, 카드·상세·랜딩도 같은 사진 사용 (`nocturne_banners_photo.jpg`, `nocturne_pages_photo.jpg`).
