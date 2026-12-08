@@ -33,7 +33,7 @@
 | `canvases/muon/Banner_Still.dc.html`<br>배너 · STILL 캔들 | 1080×1080 | `preview/muon/Banner_Still.html` | `assets/muon/m02_still_candle.jpg` |
 | `canvases/muon/Card_01.dc.html`<br>카드뉴스 1/3 | 1080×1350 | `preview/muon/Card_01.html` | `assets/muon/m03_supper_top.jpg` |
 | `canvases/muon/Card_02.dc.html`<br>카드뉴스 2/3 | 1080×1350 | `preview/muon/Card_02.html` | `assets/muon/m02_still_candle.jpg`<br>`assets/muon/m04_supper_detail.jpg`<br>`assets/muon/m05_afterglow_lamp.jpg` |
-| `canvases/muon/Card_03.dc.html`<br>카드뉴스 3/3 | 1080×1350 | `preview/muon/Card_03.html` | `assets/muon/m05_afterglow_lamp.jpg` |
+| `canvases/muon/Card_03.dc.html`<br>카드뉴스 3/3 | 1080×1350 | `preview/muon/Card_03.html` | `assets/muon/m02_still_candle.jpg` |
 | `canvases/muon/Detail_SlowSupper.dc.html`<br>상세페이지 · SLOW SUPPER | 860×4300 | `preview/muon/Detail_SlowSupper.html` | `assets/muon/m03_supper_top.jpg`<br>`assets/muon/m04_supper_detail.jpg` |
 | `canvases/muon/Landing.dc.html`<br>랜딩페이지 · MUON | 1440×3500 | `preview/muon/Landing.html` | `assets/muon/m01_hero_still_life.jpg`<br>`assets/muon/m02_still_candle.jpg`<br>`assets/muon/m03_supper_top.jpg`<br>`assets/muon/m05_afterglow_lamp.jpg`<br>`assets/muon/m06_vase.jpg` |
 | `canvases/muon/Main.dc.html`<br>배너 · MUON 브랜드 | 1080×1080 | `preview/muon/Main.html` | `assets/muon/m01_hero_still_life.jpg` |
