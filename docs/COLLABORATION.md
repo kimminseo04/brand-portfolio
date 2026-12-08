@@ -32,3 +32,4 @@ GitHub 저장소가 공용 작업대예요. 두 AI는 서로 직접 대화하지
 | 날짜 | 누가 | 한 일 |
 |---|---|---|
 | 2026-12-08 | Claude | zip 업로드본으로 저장소 초기화, AGENTS.md·협업 문서·렌더링 점검 도구 추가, 1차 렌더링 점검 |
+| 2026-12-08 | Claude | PR #1 리뷰 댓글. NOCTURNE "Liner Notes" 시안 13개 아트보드 제작 (`claude/nocturne-liner-notes`), 렌더링 점검 통과 |
