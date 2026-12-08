@@ -17,7 +17,7 @@ Read `docs/PROJECT_BRIEF.md` first: confirmed copy, colours, fonts, what was rej
   Only the RANOK `Landing.dc.html` has real state (time of day, room, nights, guests, booked).
 - `generators/muon/build.py`, `generators/ranok/rbuild.py`, `generators/nocturne/build.py` — Python that writes the artboards
   (scenes are drawn as inline SVG by `objects.py` / `rscenes.py`). Edit the generator, then run it, rather than hand-editing
-  those generated files. (On branch claude/nocturne-liner-notes NOCTURNE is generated too.)
+  those generated files. NOCTURNE: `generators/nocturne/cinematic.py` (this branch's look; `build.py` holds shared data/bottles and the Liner Notes draft).
 - `tools/preview.py` — builds `preview/` (plain HTML you can open in a browser; RANOK landing shown in its default state, buttons inert).
 - `references/` — the reference images the owner sent.
 
