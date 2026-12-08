@@ -197,6 +197,7 @@ def card_1():
     sc.top(plate_top('cream', 21, .62, 110, True), 810, 1010, 580)
     sc.top(quatrefoil('cream', 22, 90, True), 250, 1130, 430, 10)
     sc.top(plate_top('sage', 23, .64, 60, True), 560, 1275, 190)
+    with_photo(sc, 'muon', 'm03_supper_top', '50% 60%', flip=True, box=(470, 500, 610, 850), bg='#E9E5DC', feather=('rect', 90))
     root = '''<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; color: %(ink)s; font-family: 'Noto Sans KR', sans-serif">
   %(svg)s
   %(meta)s
@@ -221,10 +222,13 @@ def card_2():
         sc = Scene(190, 190)
         if kind == 'plate':
             sc.top(plate_top('cream', 31, .66, 60, True), 95, 95, 176)
+            with_photo(sc, 'muon', 'm04_supper_detail')
         elif kind == 'lamp':
             sc.side(lamp(GREIGE, True, glow=False), 95, 184, .46)
+            with_photo(sc, 'muon', 'm05_afterglow_lamp', '85% 50%')
         else:
             sc.side(candle(COPPER, True, None, glow=False), 95, 186, .85)
+            with_photo(sc, 'muon', 'm02_still_candle', '50% 60%')
         last = ' border-bottom: 1px solid %s;' % HAIR if k == 2 else ''
         html += '''<div style="display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 44px 0; border-top: 1px solid %(hair)s;%(last)s">
         <div style="display: flex; flex-direction: column; gap: 12px; flex: 1">
@@ -255,6 +259,7 @@ def card_3():
            '<rect y="1040" width="1080" height="310" fill="url(#%ss)"/><rect y="1040" width="1080" height="1.5" fill="#fff" opacity=".12"/>'
            '<ellipse cx="540" cy="1050" rx="320" ry="36" fill="url(#%sr)"/>' % (i, i))
     sc.side(candle(COPPER, True, 'MUON'), 540, 1046, 2.3)
+    with_photo(sc, 'muon', 'm05_afterglow_lamp', '50% 45%', box=(0, 380, 1080, 740), bg='#161411', feather=('rect', 150))
     root = '''<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; color: #F1E8D8; font-family: 'Noto Sans KR', sans-serif">
   %(svg)s
   %(meta)s

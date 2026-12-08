@@ -455,7 +455,9 @@ def card_frame(n, inner, bg='radial-gradient(110% 80% at 50% 45%,#1A140F 0%,#070
 
 def build_cards():
     s = B['stac']
-    hero = ('<div style="position:absolute;left:0;top:0;width:1080px;height:1350px">'
+    hero_ph = photo_box('nocturne', 'n09_stac_glass', 1080, 1350, '50% 70%')
+    hero = (hero_ph + '<div style="position:absolute;left:0;right:0;top:0;height:520px;background:linear-gradient(180deg,rgba(7,6,6,.85),rgba(7,6,6,0))"></div>'
+            '<div style="position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(0deg,rgba(7,6,6,.92),rgba(7,6,6,0))"></div>') if hero_ph else ('<div style="position:absolute;left:0;top:0;width:1080px;height:1350px">'
             + bokeh(1080, 900, '#E7B070', 22, 21, top=40, bottom=880, op=(.06, .28)) + '</div>'
             + glow(540, 760, 420, '#C7783A', .45)
             + '<div style="position:absolute;left:340px;top:560px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))">%s</div>' % glass('rocks', '#B8692A', 380, '#E7B070', True)
