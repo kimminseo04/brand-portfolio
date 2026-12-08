@@ -34,8 +34,8 @@
 | `canvases/muon/Card_01.dc.html`<br>카드뉴스 1/3 | 1080×1350 | `preview/muon/Card_01.html` | `assets/muon/m03_supper_top.jpg` |
 | `canvases/muon/Card_02.dc.html`<br>카드뉴스 2/3 | 1080×1350 | `preview/muon/Card_02.html` | `assets/muon/m02_still_candle.jpg`<br>`assets/muon/m04_supper_detail.jpg`<br>`assets/muon/m05_afterglow_lamp.jpg` |
 | `canvases/muon/Card_03.dc.html`<br>카드뉴스 3/3 | 1080×1350 | `preview/muon/Card_03.html` | `assets/muon/m02_still_candle.jpg` |
-| `canvases/muon/Detail_SlowSupper.dc.html`<br>상세페이지 · SLOW SUPPER | 860×4300 | `preview/muon/Detail_SlowSupper.html` | `assets/muon/m03_supper_top.jpg`<br>`assets/muon/m04_supper_detail.jpg` |
-| `canvases/muon/Landing.dc.html`<br>랜딩페이지 · MUON | 1440×3500 | `preview/muon/Landing.html` | `assets/muon/m01_hero_still_life.jpg`<br>`assets/muon/m02_still_candle.jpg`<br>`assets/muon/m03_supper_top.jpg`<br>`assets/muon/m05_afterglow_lamp.jpg`<br>`assets/muon/m06_vase.jpg` |
+| `canvases/muon/Detail_SlowSupper.dc.html`<br>상세페이지 · SLOW SUPPER | 860×3967 | `preview/muon/Detail_SlowSupper.html` | `assets/muon/m03_supper_top.jpg`<br>`assets/muon/m04_supper_detail.jpg` |
+| `canvases/muon/Landing.dc.html`<br>랜딩페이지 · MUON | 1440×3337 | `preview/muon/Landing.html` | `assets/muon/m01_hero_still_life.jpg`<br>`assets/muon/m02_still_candle.jpg`<br>`assets/muon/m03_supper_top.jpg`<br>`assets/muon/m05_afterglow_lamp.jpg`<br>`assets/muon/m06_vase.jpg` |
 | `canvases/muon/Main.dc.html`<br>배너 · MUON 브랜드 | 1080×1080 | `preview/muon/Main.html` | `assets/muon/m01_hero_still_life.jpg` |
 
 ## RANOK
@@ -45,6 +45,6 @@
 | `canvases/ranok/Card_01.dc.html`<br>카드뉴스 1/3 | 1080×1350 | `preview/ranok/Card_01.html` | `assets/ranok/r01_0600_sunrise.jpg` |
 | `canvases/ranok/Card_02.dc.html`<br>카드뉴스 2/3 | 1080×1350 | `preview/ranok/Card_02.html` | `assets/ranok/r09_waves.jpg` |
 | `canvases/ranok/Card_03.dc.html`<br>카드뉴스 3/3 | 1080×1350 | `preview/ranok/Card_03.html` | `assets/ranok/r04_2200_night.jpg` |
-| `canvases/ranok/Detail_Ranok.dc.html`<br>상세페이지 · RANOK | 860×7600 | `preview/ranok/Detail_Ranok.html` | `assets/ranok/r01_0600_sunrise.jpg`<br>`assets/ranok/r02_1000_terrace.jpg`<br>`assets/ranok/r03_1700_bluehour.jpg`<br>`assets/ranok/r04_2200_night.jpg`<br>`assets/ranok/r05_horizon_room.jpg`<br>`assets/ranok/r06_tide_suite.jpg`<br>`assets/ranok/r07_salt_house.jpg`<br>`assets/ranok/r09_waves.jpg` |
-| `canvases/ranok/Landing.dc.html`<br>랜딩페이지 · RANOK 예약 | 1440×5300 | `preview/ranok/Landing.html` | `assets/ranok/r01_0600_sunrise.jpg`<br>`assets/ranok/r02_1000_terrace.jpg`<br>`assets/ranok/r03_1700_bluehour.jpg`<br>`assets/ranok/r04_2200_night.jpg`<br>`assets/ranok/r05_horizon_room.jpg`<br>`assets/ranok/r06_tide_suite.jpg`<br>`assets/ranok/r07_salt_house.jpg` |
+| `canvases/ranok/Detail_Ranok.dc.html`<br>상세페이지 · RANOK | 860×7532 | `preview/ranok/Detail_Ranok.html` | `assets/ranok/r01_0600_sunrise.jpg`<br>`assets/ranok/r02_1000_terrace.jpg`<br>`assets/ranok/r03_1700_bluehour.jpg`<br>`assets/ranok/r04_2200_night.jpg`<br>`assets/ranok/r05_horizon_room.jpg`<br>`assets/ranok/r06_tide_suite.jpg`<br>`assets/ranok/r07_salt_house.jpg`<br>`assets/ranok/r09_waves.jpg` |
+| `canvases/ranok/Landing.dc.html`<br>랜딩페이지 · RANOK 예약 | 1440×5126 | `preview/ranok/Landing.html` | `assets/ranok/r01_0600_sunrise.jpg`<br>`assets/ranok/r02_1000_terrace.jpg`<br>`assets/ranok/r03_1700_bluehour.jpg`<br>`assets/ranok/r04_2200_night.jpg`<br>`assets/ranok/r05_horizon_room.jpg`<br>`assets/ranok/r06_tide_suite.jpg`<br>`assets/ranok/r07_salt_house.jpg` |
 | `canvases/ranok/Main.dc.html`<br>배너 · RANOK | 1080×1080 | `preview/ranok/Main.html` | `assets/ranok/r03_1700_bluehour.jpg` |
