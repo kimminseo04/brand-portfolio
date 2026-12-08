@@ -278,7 +278,7 @@ def banner(b):
         # header
         '<div style="position:absolute;left:72px;right:72px;top:60px;display:flex;justify-content:space-between;align-items:baseline;'
         'font-size:14px;letter-spacing:.28em;color:%(sub)s">'
-        '<span>%(wm)s</span><span>%(side)s · TRACK %(track)s</span><span>%(abv)s ABV</span></div>'
+        '<span>%(wm)s</span><span>%(side)s · TRACK %(track)s<span style="letter-spacing:.04em;opacity:.8"> · %(side_ko)s %(trk_no)s번</span></span><span>%(abv)s ABV</span></div>'
         '<div style="position:absolute;left:72px;right:72px;top:100px;height:1px;background:%(sub)s;opacity:.4"></div>'
         # text
         '<div style="position:absolute;left:72px;top:170px;width:440px;display:flex;flex-direction:column;gap:30px">'
@@ -299,7 +299,7 @@ def banner(b):
         disc=disc(760, b['label'], b['label_fg'], base=disc_base, spin=10),
         bottle=bottle(b, {'gin': 560, 'can': 470, 'makgeolli': 560, 'tequila': 450, 'whisky': 600}[b['kind']]),
         bx={'gin': 760, 'can': 760, 'makgeolli': 770, 'tequila': 740, 'whisky': 780}[b['kind']],
-        wm=wordmark(17, b['fg'], b['accent']), side=side_of(b), track=b['track'], abv=b['abv'], type=b['type'],
+        wm=wordmark(17, b['fg'], b['accent']), side=side_of(b), track=b['track'], side_ko=b['track'][0] + '면', trk_no=b['track'][1], abv=b['abv'], type=b['type'],
         font=b['font'], size=b['size'], lh=b['lh'], html=b['html'], cf=copy_font, up=up, cs=copy_size, copy=copy,
         ko=b['ko'], mark=b['mark'], mark_ko=b['mark_ko'], notes=notes, staff=staff(b['fg'], .3))
     return root
@@ -350,7 +350,7 @@ def card(n, inner, dark=True):
     sub = MUTE_D if dark else MUTE_L
     return ('<div style="width:1080px;height:1350px;box-sizing:border-box;position:relative;overflow:hidden;background:%s;color:%s;%s">'
             '<div style="position:absolute;left:80px;right:80px;top:64px;display:flex;justify-content:space-between;align-items:baseline;'
-            'font-size:14px;letter-spacing:.28em;color:%s"><span>%s</span><span>LINER NOTES</span><span>%02d / 04</span></div>'
+            'font-size:14px;letter-spacing:.28em;color:%s"><span>%s</span><span>LINER NOTES<span style="letter-spacing:.04em;opacity:.8"> · 레코드 속지</span></span><span>%02d / 04</span></div>'
             '<div style="position:absolute;left:80px;right:80px;top:104px;height:1px;background:%s;opacity:.35"></div>'
             '%s</div>' % (bg, fg, KSANS, sub, wordmark(17, fg), n, sub, inner))
 
@@ -362,7 +362,7 @@ def build_cards():
     c1 = card(1, (
         '<div style="position:absolute;left:150px;top:170px">%s</div>'
         '<div style="position:absolute;left:80px;right:80px;top:1000px;display:flex;flex-direction:column;gap:22px">'
-        '<span style="font-size:15px;letter-spacing:.3em;color:%s">SIDE A · SIDE B — 6 TRACKS</span>'
+        '<span style="font-size:15px;letter-spacing:.3em;color:%s">SIDE A · SIDE B — 6 TRACKS<span style="letter-spacing:.04em;opacity:.8"> · A면·B면, 여섯 트랙</span></span>'
         '<h1 style="margin:0;%s;font-weight:400;font-size:64px;line-height:1.2">6가지 기분, 6곡의 노래</h1>'
         '<p style="margin:0;%s;font-style:italic;font-size:40px;color:%s">Pour the mood. '
         '<span style="%s;font-style:normal;font-size:20px;color:%s">— 기분을 따라.</span></p>'
@@ -420,7 +420,7 @@ def build_main():
         '<div style="width:1080px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;background:%s;color:%s;%s">'
         '<div style="position:absolute;left:470px;top:250px">%s</div>'
         '<div style="position:absolute;left:72px;right:72px;top:60px;display:flex;justify-content:space-between;font-size:14px;'
-        'letter-spacing:.28em;color:%s"><span>SIX MOODS · ONE HOUSE</span><span>THE ALBUM</span><span>EST. 2026</span></div>'
+        'letter-spacing:.28em;color:%s"><span>SIX MOODS · ONE HOUSE<span style="letter-spacing:.04em;opacity:.8"> · 여섯 기분, 하나의 집</span></span><span>THE ALBUM<span style="letter-spacing:.04em;opacity:.8"> · 앨범</span></span><span>EST. 2026</span></div>'
         '<div style="position:absolute;left:72px;right:72px;top:100px;height:1px;background:#2A2A2D"></div>'
         '<div style="position:absolute;left:72px;top:150px">'
         '<h1 style="margin:0;%s;font-weight:400;font-size:112px;line-height:.98">NOCTURNE<br>'
@@ -473,7 +473,7 @@ def build_detail():
     root = (
         '<div style="width:860px;box-sizing:border-box;background:%(bg)s;color:%(fg)s;%(ks)s">'
         '<div style="padding:56px 72px 0;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.26em;color:%(sub)s">'
-        '<span>%(wm)s</span><span>SIDE B · TRACK B3</span><span>46%% ABV · 700ML</span></div>'
+        '<span>%(wm)s</span><span>SIDE B · TRACK B3<span style="letter-spacing:.04em;opacity:.8"> · B면 3번</span></span><span>46%% ABV · 700ML</span></div>'
         '<div style="position:relative;height:1060px;overflow:hidden">'
         '<div style="position:absolute;left:130px;top:150px;width:860px;height:860px">%(disc)s</div>'
         '<div style="position:absolute;left:310px;top:250px;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6))">%(bottle)s</div>'
@@ -539,7 +539,7 @@ def build_landing():
         # hero
         '<div class="lp-wrap" style="padding:110px 64px 120px;position:relative">'
         '<div class="lp-side" style="display:flex;flex-direction:column;gap:30px;position:relative;z-index:1">'
-        '<span style="font-size:14px;letter-spacing:.34em;color:%(br)s">SIX MOODS · ONE HOUSE · THE ALBUM</span>'
+        '<span style="font-size:14px;letter-spacing:.34em;color:%(br)s">SIX MOODS · ONE HOUSE · THE ALBUM<span style="letter-spacing:.04em;opacity:.8"> · 여섯 기분, 하나의 집, 한 장의 앨범</span></span>'
         '<h1 style="margin:0;%(pl)s;font-weight:400;font-size:100px;line-height:.98;letter-spacing:-.02em">Pour the mood.<br>'
         '<span style="font-style:italic;color:%(br)s">Play the moment.</span></h1>'
         '<p style="margin:0;font-size:21px;color:%(md)s;line-height:1.7">기분을 따르고, 순간을 연주해.<br>'
@@ -551,7 +551,7 @@ def build_landing():
         '<div style="padding:0 64px">%(staff)s</div>'
         # album
         '<div id="album" style="padding:110px 64px;display:flex;flex-direction:column;gap:56px">'
-        '<div style="display:flex;flex-direction:column;gap:14px"><span style="font-size:13px;letter-spacing:.34em;color:%(br)s">THE ALBUM — 6 TRACKS</span>'
+        '<div style="display:flex;flex-direction:column;gap:14px"><span style="font-size:13px;letter-spacing:.34em;color:%(br)s">THE ALBUM — 6 TRACKS<span style="letter-spacing:.04em;opacity:.8"> · 앨범, 여섯 트랙</span></span>'
         '<h2 style="margin:0;%(ksr)s;font-weight:400;font-size:52px">여섯 개의 술, 여섯 개의 곡</h2></div>'
         '<div style="display:flex;flex-wrap:wrap;gap:64px">'
         '<div style="flex:1 1 520px;min-width:0"><p style="margin:0 0 18px;%(pl)s;font-style:italic;font-size:26px;color:%(br)s">Side A — bold moods '
@@ -561,7 +561,7 @@ def build_landing():
         '</div></div>'
         # manifesto
         '<div id="manifesto" style="padding:140px 64px;background:%(iv)s;color:%(bk)s;display:flex;flex-direction:column;gap:40px;align-items:center;text-align:center">'
-        '<span style="font-size:13px;letter-spacing:.34em;color:#7A6440">MANIFESTO · LINER NOTES</span>'
+        '<span style="font-size:13px;letter-spacing:.34em;color:#7A6440">MANIFESTO · LINER NOTES<span style="letter-spacing:.04em;opacity:.8"> · 선언문 · 레코드 속지</span></span>'
         '<div style="width:min(720px,100%%)">%(staff2)s</div>'
         '<p style="margin:0;%(ksr)s;font-size:44px;line-height:1.55;max-width:900px">술은 밤에만 마시는 게 아니라,<br>기분이 있는 순간마다 '
         '<span style="%(pl)s;font-style:italic;color:#7A6440">연주</span>하는 것.</p>'
@@ -573,7 +573,7 @@ def build_landing():
         '<div style="position:absolute;left:50%%;top:20px;transform:translateX(-50%%);width:600px;opacity:.9">%(sdisc)s</div>'
         '<div style="position:relative;top:60px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))">%(sbottle)s</div></div>'
         '<div class="lp-side" style="display:flex;flex-direction:column;gap:26px">'
-        '<span style="font-size:13px;letter-spacing:.34em;color:%(br)s">FEATURED · SIDE B · TRACK B3</span>'
+        '<span style="font-size:13px;letter-spacing:.34em;color:%(br)s">FEATURED · SIDE B · TRACK B3<span style="letter-spacing:.04em;opacity:.8"> · 추천 · B면 3번 트랙</span></span>'
         '<h2 style="margin:0;font-family:\'Cinzel\',serif;font-weight:400;font-size:84px;letter-spacing:.08em;color:%(sfg)s">STACVORE</h2>'
         '<p style="margin:0;font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:44px;line-height:1.2;color:%(sfg)s">Pick a night. Any night.</p>'
         '<p style="margin:0;font-size:18px;color:%(ssub)s;line-height:1.8">아무 밤이나 골라봐. 게일어로 \'거대한 바위 기둥\'. 피트 연기, 바다 소금기, '
