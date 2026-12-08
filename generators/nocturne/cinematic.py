@@ -494,7 +494,7 @@ def build_landing():
            '.lp-feat{flex:0 1 560px;min-width:0;width:100%;position:relative;height:640px;overflow:hidden}'
            '.lp-feat-in{position:absolute;left:50%;top:0;width:560px;height:640px;transform:translateX(-50%);transform-origin:top center}'
            '@media (max-width:640px){.lp-pad{padding-left:20px !important;padding-right:20px !important}'
-           '.lp-feat{height:400px}.lp-feat-in{transform:translateX(-50%) scale(.62)}.lp-tile-in{transform:scale(.84)}}')
+           '.lp-feat{height:400px}.lp-feat-in{transform:translateX(-50%) scale(.62)}.lp-tile-in{transform:scale(.84)}.lp-feat-h{font-size:52px !important;letter-spacing:.06em !important}.lp-side p{font-size:16px !important}.lp-side p:first-of-type{font-size:34px !important}}')
     tiles = ''
     for k, b in enumerate(SIDE_A + SIDE_B):
         L = LOOK[b['key']]
@@ -543,7 +543,7 @@ def build_landing():
         '<div class="lp-feat"><div class="lp-feat-in">%(sstage)s</div></div>'
         '<div class="lp-side" style="display:flex;flex-direction:column;gap:24px">'
         '<span style="font-size:13px;letter-spacing:.34em;color:%(br)s">FEATURED · SIDE B · TRACK B3<span style="letter-spacing:.04em"> · 추천 · B면 3번 트랙</span></span>'
-        '<h2 style="margin:0;%(sgt)s">STACVORE</h2>'
+        '<h2 class="lp-feat-h" style="margin:0;%(sgt)s">STACVORE</h2>'
         '<p style="margin:0;font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:46px;line-height:1.15">Pick a night. Any night.</p>'
         '<p style="margin:0;font-size:18px;color:%(ssub)s;line-height:1.8">아무 밤이나 골라봐. 게일어로 \'거대한 바위 기둥\'. 피트 연기, 바다 소금기, '
         '다크 초콜릿. 따뜻하고, 느리고, 깊게 스모키하게.</p></div></div>'
