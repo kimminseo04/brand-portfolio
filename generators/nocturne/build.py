@@ -267,7 +267,7 @@ def wordmark(size, color=IVORY, amp=BRASS):
 def page(title, w, h, root, lang='en', body_bg=BLACK, css=''):
     return ('<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<title>%s</title>\n'
             '<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n%s\n<style>\n'
-            'body{margin:0;background:%s}\na{color:inherit;text-decoration:none}\n%s\n%s</style>\n</helmet>\n%s\n</x-dc>\n'
+            'body{margin:0;background:%s;word-break:keep-all}\na{color:inherit;text-decoration:none}\n%s\n%s</style>\n</helmet>\n%s\n</x-dc>\n'
             '<script type="text/x-dc" data-dc-script data-props=\'{"$preview":{"width":%d,"height":%d}}\'>\n'
             'class Component extends DCLogic { renderVals() { return {}; } }\n</script>\n</body>\n</html>\n'
             % (lang, title, FONTS, body_bg, grain_css(.09, .35 if body_bg != '#F7F5F0' else 0), css, root, w, h))
