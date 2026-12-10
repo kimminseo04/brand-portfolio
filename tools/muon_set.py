@@ -43,9 +43,12 @@ _lo = blur(_mac, 40)
 GLAZE = np.clip((1 + (_mac / (_lo + 1e-4) - 1) * .55) * np.array([.93, .9, .84]), 0, 1.2)
 
 
-def glaze(w, h, seed):
+def glaze(w, h, seed, scale=.6):
+    """Real glaze texture; scale < 1 makes the speckle finer, as it reads on a whole piece rather than a macro."""
     rng = np.random.default_rng(seed)
     t = GLAZE[::-1] if seed % 2 else GLAZE
+    if scale != 1:
+        t = arr(img(np.clip(t, 0, 1)).resize((int(t.shape[1] * scale), int(t.shape[0] * scale)), Image.LANCZOS))
     reps = (h // t.shape[0] + 2, w // t.shape[1] + 2, 1)
     big = np.tile(np.concatenate([t, t[:, ::-1]], 1), reps)
     y, x = rng.integers(0, t.shape[0]), rng.integers(0, t.shape[1])
@@ -133,7 +136,10 @@ def mug(w, h, seed):
     bg = shadow(bg, np.clip(body + ring, 0, 1), int(bw * .1), int(bh * .03), 12, .35)
     g = tint(glaze(w, h, seed), 'cream')
     shade_b = .62 + .38 * np.cos(np.clip(u, -1, 1) * 1.45 + .45)
-    col = g * shade_b[..., None]
+    rings = 1 + .012 * np.sin((yy - top) / 7.0)                      # faint throwing rings
+    col = g * (shade_b * rings)[..., None]
+    streak = np.exp(-((u + .42) / .07) ** 2) * (yy > top + eh) * (yy < base)
+    col = col + .10 * streak[..., None]
     inside = rim_ell <= .86
     col = np.where(inside[..., None], g * (.48 + .25 * ((yy - top) / eh + 1) / 2)[..., None], col)
     lip = (rim_ell > .78) & (rim_ell <= 1)
@@ -162,8 +168,8 @@ def finish(a, seed):
 
 
 def seamless(w, h):
-    """Plain warm backdrop and table from the real supper shot's wall, like the pack shots."""
-    a = wall(w, h)
+    """Real backdrop: wall and linen fold from the vase photo (m06), the same set as the other MUON shots."""
+    a = arr(src('m06_vase').crop((0, 760, 460, 1154)).resize((w, h), Image.LANCZOS))
     yy = np.mgrid[0:h, 0:w][0].astype(np.float32)
     k = np.clip((yy - h * .62) / (h * .2), 0, 1)[..., None]
     return a * (1 - .12 * k)
@@ -173,7 +179,8 @@ def bowl34(w, h, colour, seed):
     """Deep bowl, three-quarter view, on the seamless backdrop."""
     bg = seamless(w, h)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    cx, rim_y, R = w / 2, h * .42, w * .29
+    cx, R = w / 2, w * .29
+    rim_y = h * .86 - R * .78
     b = R * .36
     depth = R * .78
     top = ((xx - cx) / R) ** 2 + ((yy - rim_y) / b) ** 2 <= 1
@@ -200,10 +207,28 @@ def real_crop(name, box, size):
     return src(name).crop(box).resize(size, Image.LANCZOS)
 
 
+def dessert_sage():
+    """The real wavy dish from the still life, re-glazed sage so it is not the dinner plate's cream."""
+    a = arr(src('m00_main_still_life').crop((0, 860, 460, 1254)))
+    h, w, _ = a.shape
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    th = np.arctan2(yy - 254, xx - 230)
+    rr = np.hypot((xx - 230) / 170, (yy - 254) / 72) / (1 + .03 * np.sin(4 * th + 1))
+    m = np.clip((.97 - rr) / .05, 0, 1)
+    m = blur(np.repeat(m[..., None], 3, -1), 1.5)
+    lum = (a * [.3, .59, .11]).sum(-1, keepdims=True)
+    lo, hi = np.array([.36, .42, .37]), np.array([.72, .76, .69])
+    k = np.clip((lum - .35) / .6, 0, 1)
+    sage = lo + (hi - lo) * k
+    speck = np.clip((lum - blur(lum.repeat(3, -1), 3)[..., :1]) * 1.2, -.2, .1)   # keep the iron speckle
+    out = a * (1 - m) + ((sage + speck) * .85 + a * .15) * m
+    return img(out).resize((700, 600), Image.LANCZOS)
+
+
 def main():
     real_crop('m03_supper_top', (40, 460, 1122, 1388), (700, 600)).save(os.path.join(A, 'm08_set_dinner.jpg'), quality=90)
-    real_crop('m00_main_still_life', (0, 860, 460, 1254), (700, 600)).save(os.path.join(A, 'm08_set_dessert.jpg'), quality=90)
-    img(finish(bowl34(700, 600, 'sage', 5), 5)).save(os.path.join(A, 'm08_set_bowl.jpg'), quality=90)
+    dessert_sage().save(os.path.join(A, 'm08_set_dessert.jpg'), quality=90)
+    img(finish(bowl34(700, 600, 'terracotta', 5), 5)).save(os.path.join(A, 'm08_set_bowl.jpg'), quality=90)
     img(finish(mug(700, 600, 7), 7)).save(os.path.join(A, 'm08_set_mug.jpg'), quality=90)
     sw = arr(real_crop('m04_plate_macro', (560, 760, 1100, 1300), (460, 460)))
     for c in ('cream', 'sage', 'terracotta'):

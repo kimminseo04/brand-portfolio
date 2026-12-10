@@ -43,7 +43,7 @@ CMUTE = '#5C625F'
 CHAIR = '#CFC8BA'
 MAR = "font-family: 'Marcellus', 'Noto Serif KR', serif"
 KS = "font-family: 'Noto Serif KR', serif"
-FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Noto+Serif+KR:wght@300;400;500'
+FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Cormorant+Garamond:ital,wght@1,500&amp;family=Noto+Serif+KR:wght@300;400;500'
          '&amp;display=swap" rel="stylesheet">')
 EMPTY_SCRIPT = 'class Component extends DCLogic { renderVals() { return {}; } }'
 
@@ -263,7 +263,7 @@ def detail():
   <div style="position: relative">
     %(closing)s
     <div style="position: absolute; left: 60px; right: 60px; top: 110px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
-      <h2 style="margin: 0; %(mar)s; font-weight: 400; font-size: 50px; line-height: 1.24">Let your days<br>flow with the sea.</h2>
+      <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 60px; line-height: 1.12; letter-spacing: 0.01em">Let your days<br>flow with the sea.</h2>
     </div>
   </div>
 </div>''' % dict(bg=BG, txt=TXT, mute=MUTE, hair=HAIR, amb=AMB, cream=CREAM, cink=CINK, cmute=CMUTE, chair=CHAIR,

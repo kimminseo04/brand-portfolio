@@ -362,6 +362,9 @@ def r_card2():
     write('ranok', 'Card_02.dc.html', 'RANOK 카드뉴스 2 다섯 가지 방법', card(inner, RB, RT), RB)
 
 
+TAG_KO = {'JACUZZI': '자쿠지', 'POOL': '온수 풀', 'POOL+BBQ': '풀 · 바비큐'}
+
+
 def r_card3():
     en, ko = UMBRELLA['ranok']
     rooms = [(rm['name'], rm['cap'] + ' · ' + rm['price'], ph, tag) for rm, ph, tag in zip(RAF['rooms'], [pick('ranok', n, f) for n, f in (('r22_villa_horizon', 'r05_horizon_room'), ('r23_villa_tide', 'r06_tide_suite'), ('r24_villa_salt', 'r07_salt_house'))], ('JACUZZI', 'POOL', 'POOL+BBQ'))]
@@ -369,12 +372,13 @@ def r_card3():
     for i, (n, p, ph, tag) in enumerate(rooms):
         y = 470 + i * 220
         rows += (fit('ranok', ph, 64, y, 300, 196)
-                 + ('<div style="position:absolute;left:392px;top:%dpx;width:420px"><div style="%s;font-size:36px;color:%s">%s</div>'
-                    '<div style="margin-top:6px;%s;font-size:16px;color:%s">%s</div>'
-                    '<div style="margin-top:14px;%s;font-size:15px;color:%s">자세히 보기 →</div></div>' % (y + 26, MAR, RT, n, KSER, RS, p, KSER, AMB))
-                 + ('<div style="position:absolute;left:836px;top:%dpx;width:180px;height:196px;border:1px solid %s;color:%s;display:flex;flex-direction:column;align-items:center;justify-content:center">'
-                    '<div style="font-family:\'Archivo Black\',sans-serif;font-size:%dpx;line-height:1.1;text-align:center">%s</div>'
-                    '<div style="margin-top:8px;%s;font-size:12px;font-weight:700">프라이빗</div></div>' % (y, AMB, AMB, 22 if len(tag) < 8 else 18, tag, KS)))
+                 + ('<div style="position:absolute;left:392px;top:%dpx;right:64px"><div style="display:flex;align-items:center;gap:14px">'
+                    '<span style="%s;font-size:36px;color:%s">%s</span>'
+                    '<span style="background:%s;color:%s;border-radius:999px;padding:5px 12px;font-family:\'Archivo Black\',sans-serif;font-size:13px;letter-spacing:.06em;white-space:nowrap">%s'
+                    '<span style="%s;font-weight:700;font-size:12px;letter-spacing:0;margin-left:6px">%s</span></span></div>'
+                    '<div style="margin-top:8px;%s;font-size:16px;color:%s">%s</div>'
+                    '<div style="margin-top:14px;%s;font-size:15px;color:%s">자세히 보기 →</div></div>'
+                    % (y + 26, MAR, RT, n, AMB, RB, tag, KS, TAG_KO[tag], KSER, RS, p, KSER, AMB)))
     inner = (
         r_head(3)
         + ('<div style="position:absolute;left:0;right:0;top:130px;text-align:center"><div style="%s;font-size:72px;line-height:1.1;color:%s">Let your days<br>flow with the sea.</div>'
