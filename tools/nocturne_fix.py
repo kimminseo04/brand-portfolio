@@ -60,7 +60,7 @@ def feliz(name, box, src=None):
 def render_label():
     """Flat label art from the HTML file, through the preinstalled Playwright."""
     png = os.path.join(EDIT, '_label_snow.png')
-    js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1000,height:690}});"
+    js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1000,height:1000}});"
           "await p.goto('file://%s');await p.waitForTimeout(1500);await (await p.$('#l')).screenshot({path:'%s'});await b.close()})()"
           % (os.path.join(ROOT, 'tools', 'label_snow.html'), png))
     subprocess.run(['node', '-e', js], check=True)
