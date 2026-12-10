@@ -37,7 +37,7 @@
 | `canvases/muon/Card_02.dc.html`<br>카드뉴스 2/3 | `2_MUON/Card_02.jpg` | 1080×1350 | `preview/muon/Card_02.html` | `exports/B/muon/Card_02.jpg` | `assets/muon/m02_still_candle.jpg`<br>`assets/muon/m04_supper_detail.jpg`<br>`assets/muon/m05_afterglow_lamp.jpg` |
 | `canvases/muon/Card_03.dc.html`<br>카드뉴스 3/3 | `2_MUON/Card_03.jpg` | 1080×1350 | `preview/muon/Card_03.html` | `exports/B/muon/Card_03.jpg` | `assets/muon/m02_still_candle.jpg` |
 | `canvases/muon/Detail_SlowSupper.dc.html`<br>상세페이지 · SLOW SUPPER | `2_MUON/Detail_SlowSupper.jpg` | 860×3967 | `preview/muon/Detail_SlowSupper.html` | `exports/B/muon/Detail_SlowSupper.jpg` | `assets/muon/m03_supper_top.jpg`<br>`assets/muon/m04_supper_detail.jpg` |
-| `canvases/muon/Landing.dc.html`<br>랜딩페이지 · MUON | `2_MUON/Landing.jpg` | 1440×3337 | `preview/muon/Landing.html` | `exports/B/muon/Landing.jpg` | `assets/muon/m01_hero_still_life.jpg`<br>`assets/muon/m02_still_candle.jpg`<br>`assets/muon/m03_supper_top.jpg`<br>`assets/muon/m05_afterglow_lamp.jpg`<br>`assets/muon/m06_vase.jpg` |
+| `canvases/muon/Landing.dc.html`<br>랜딩페이지 · MUON | `2_MUON/Landing.jpg` | 1440×3358 | `preview/muon/Landing.html` | `exports/B/muon/Landing.jpg` | `assets/muon/m01_hero_still_life.jpg`<br>`assets/muon/m02_still_candle.jpg`<br>`assets/muon/m03_supper_top.jpg`<br>`assets/muon/m05_afterglow_lamp.jpg`<br>`assets/muon/m06_vase.jpg` |
 | `canvases/muon/Main.dc.html`<br>배너 · MUON 브랜드 | `2_MUON/Main.jpg` | 1080×1080 | `preview/muon/Main.html` | `exports/B/muon/Main.jpg` | `assets/muon/m01_hero_still_life.jpg` |
 
 ## RANOK
