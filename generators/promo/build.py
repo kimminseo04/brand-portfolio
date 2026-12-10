@@ -430,18 +430,37 @@ BANNERS = [
 ]
 
 
+REPLACES = {  # promo banner -> the banner board it replaces (same canvas slot)
+    'Promo_RedNoelGin.dc.html': 'Banner_RedNoelGin.dc.html', 'Promo_MidnightFizz.dc.html': 'Banner_MidnightFizz.dc.html',
+    'Promo_SnowRiot.dc.html': 'Banner_SnowRiot.dc.html', 'Promo_GlowWine.dc.html': 'Banner_GlowWine.dc.html',
+    'Promo_FelizNoche.dc.html': 'Banner_FelizNoche.dc.html', 'Promo_Stacvore.dc.html': 'Banner_Stacvore.dc.html',
+    'Promo_Still.dc.html': 'Banner_Still.dc.html', 'Promo_SlowSupper.dc.html': 'Banner_SlowSupper.dc.html',
+    'Promo_Afterglow.dc.html': 'Banner_Afterglow.dc.html', 'Promo_Ranok.dc.html': 'Main.dc.html',
+}
+
+
 def add_to_canvas(brand, entries):
-    """Put the promo boards on their own row above the existing boards (canvas.json is otherwise untouched)."""
+    """Each promo banner takes the canvas slot (position and order) of the banner it replaces; the old board is removed."""
     path = os.path.join(ROOT, 'canvases', brand, 'canvas.json')
     cj = json.load(open(path, encoding='utf-8'))
-    boards = cj['boards']
-    top = min(b['y'] for k, b in boards.items() if not k.startswith('Promo_'))
-    y = top - 1080 - 700
-    for i, (fn, title) in enumerate(entries):
-        boards[fn] = {'x': i * 1160, 'y': y, 'w': 1080, 'h': 1080, 'title': title}
-        if fn not in cj['order']:
-            cj['order'].insert(i, fn)
-    cj.setdefault('notes', {})['t_promo'] = {'x': 0, 'y': y - 300, 'text': 'Promo Banners — 홍보 배너 (제품별 1장)', 'kind': 'title1', 'maxW': 1160 * len(entries)}
+    boards, order = cj['boards'], cj['order']
+    for fn, title in entries:
+        old = REPLACES[fn]
+        slot = boards.pop(old, None) or boards.get(fn)
+        boards[fn] = {'x': slot['x'], 'y': slot['y'], 'w': 1080, 'h': 1080, 'title': title}
+        if old in order:
+            order[order.index(old)] = fn
+        elif fn not in order:
+            order.insert(0, fn)
+        for d in ('canvases', 'preview', os.path.join('exports', 'B')):
+            ext = '.dc.html' if d == 'canvases' else ('.html' if d == 'preview' else '.jpg')
+            p = os.path.join(ROOT, d, brand, old.replace('.dc.html', ext))
+            if os.path.exists(p):
+                os.remove(p)
+    cj.get('notes', {}).pop('t_promo', None)
+    # boards dict in canvas order
+    cj['boards'] = {k: boards[k] for k in order if k in boards}
+    cj['boards'].update({k: v for k, v in boards.items() if k not in cj['boards']})
     with open(path, 'w', encoding='utf-8') as fh:
         fh.write(json.dumps(cj, ensure_ascii=False, separators=(',', ':')).replace('},"', '},\n"'))
 

@@ -737,8 +737,7 @@ LANDING_H = 4224
 
 
 def main():
-    for k, fn in FILES.items():
-        write(fn + '.dc.html', page('%s 배너' % B[k]['name'], 1080, 1080, banner(B[k])))
+    # product banners are now the promo banners (generators/promo/build.py -> Promo_*.dc.html)
     build_main()
     build_cards()
     build_detail()

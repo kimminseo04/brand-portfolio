@@ -467,7 +467,7 @@ def landing():
 
 
 if __name__ == '__main__':
-    banner()
+    # the RANOK banner is now the promo banner (generators/promo/build.py -> Promo_Ranok.dc.html)
     card_1()
     card_2()
     card_3()

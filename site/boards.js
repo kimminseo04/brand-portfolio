@@ -1,8 +1,8 @@
 const boards = {
   "ranok": [
     [
-      "Main.html",
-      "배너 · RANOK",
+      "Promo_Ranok.html",
+      "홍보 배너 · RANOK",
       1080,
       1080
     ],
@@ -28,13 +28,13 @@ const boards = {
       "Detail_Ranok.html",
       "상세페이지 · RANOK",
       860,
-      7600
+      7532
     ],
     [
       "Landing.html",
       "랜딩페이지 · RANOK 예약",
       1440,
-      5300
+      5126
     ]
   ],
   "nocturne": [
@@ -45,38 +45,38 @@ const boards = {
       1080
     ],
     [
-      "Banner_RedNoelGin.html",
-      "배너 · RED NOEL GIN",
+      "Promo_RedNoelGin.html",
+      "홍보 배너 · RED NOEL GIN",
       1080,
       1080
     ],
     [
-      "Banner_MidnightFizz.html",
-      "배너 · MIDNIGHT FIZZ",
+      "Promo_MidnightFizz.html",
+      "홍보 배너 · MIDNIGHT FIZZ",
       1080,
       1080
     ],
     [
-      "Banner_SnowRiot.html",
-      "배너 · SNOW RIOT",
+      "Promo_SnowRiot.html",
+      "홍보 배너 · SNOW RIOT",
       1080,
       1080
     ],
     [
-      "Banner_GlowWine.html",
-      "배너 · GLOW WINE",
+      "Promo_GlowWine.html",
+      "홍보 배너 · GLOW WINE",
       1080,
       1080
     ],
     [
-      "Banner_FelizNoche.html",
-      "배너 · FELIZ NOCHE",
+      "Promo_FelizNoche.html",
+      "홍보 배너 · FELIZ NOCHE",
       1080,
       1080
     ],
     [
-      "Banner_Stacvore.html",
-      "배너 · STACVORE",
+      "Promo_Stacvore.html",
+      "홍보 배너 · STACVORE",
       1080,
       1080
     ],
@@ -114,7 +114,7 @@ const boards = {
       "Landing.html",
       "랜딩페이지 · NOCTURNE & CO.",
       1440,
-      4224
+      4252
     ]
   ],
   "muon": [
@@ -125,20 +125,20 @@ const boards = {
       1080
     ],
     [
-      "Banner_Still.html",
-      "배너 · STILL 캔들",
+      "Promo_Still.html",
+      "홍보 배너 · STILL",
       1080,
       1080
     ],
     [
-      "Banner_SlowSupper.html",
-      "배너 · SLOW SUPPER",
+      "Promo_SlowSupper.html",
+      "홍보 배너 · SLOW SUPPER",
       1080,
       1080
     ],
     [
-      "Banner_Afterglow.html",
-      "배너 · AFTERGLOW",
+      "Promo_Afterglow.html",
+      "홍보 배너 · AFTERGLOW",
       1080,
       1080
     ],
@@ -164,13 +164,13 @@ const boards = {
       "Detail_SlowSupper.html",
       "상세페이지 · SLOW SUPPER",
       860,
-      4300
+      3967
     ],
     [
       "Landing.html",
       "랜딩페이지 · MUON",
       1440,
-      3500
+      3358
     ]
   ]
 };
