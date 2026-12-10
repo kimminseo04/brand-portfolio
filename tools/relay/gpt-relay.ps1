@@ -20,8 +20,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-[Console]::OutputEncoding = [Text.Encoding]::UTF8
-$OutputEncoding = [Text.Encoding]::UTF8
+$Utf8 = New-Object System.Text.UTF8Encoding $false   # UTF-8 without BOM (a BOM before [GPT] would break tag detection)
+[Console]::OutputEncoding = $Utf8
+$OutputEncoding = $Utf8
 
 $StateDir = Join-Path $env:LOCALAPPDATA 'brand-relay'
 New-Item -ItemType Directory -Force -Path $StateDir | Out-Null
@@ -32,6 +33,8 @@ $PromptFile = Join-Path $PSScriptRoot 'codex-turn.md'
 $ReplyFile = Join-Path $Workdir '.relay\reply.md'
 
 function Log($m) { $l = '{0:yyyy-MM-dd HH:mm:ss}  {1}' -f (Get-Date), $m; Write-Host $l; Add-Content -Path $LogFile -Value $l -Encoding UTF8 }
+
+function Git { & git @args; if ($LASTEXITCODE) { throw "git $($args -join ' ') failed ($LASTEXITCODE)" } }
 
 function Need($cmd) { if (-not (Get-Command $cmd -ErrorAction SilentlyContinue)) { throw "'$cmd' not found. See docs/AUTOMATION.md" } }
 Need gh; Need git; Need codex
@@ -45,10 +48,10 @@ function Load-State {
   }
   return $h
 }
-function Save-State($h) { ($h | ConvertTo-Json -Depth 5) | Set-Content -Path $StateFile -Encoding UTF8 }
+function Save-State($h) { [IO.File]::WriteAllText($StateFile, ($h | ConvertTo-Json -Depth 5), $Utf8) }
 
 function Tag($body) {
-  $b = $body.TrimStart()
+  $b = $body.TrimStart([char]0xFEFF, ' ', "`t", "`r", "`n")
   if ($b.StartsWith('[GPT]')) { return 'gpt' }
   if ($b.StartsWith('[Claude]')) { return 'claude' }
   return 'owner'
@@ -57,9 +60,10 @@ function Tag($body) {
 function Run-Turn($pr, $items) {
   Push-Location $Workdir
   try {
-    git fetch -q origin
-    git checkout -q $Branch
-    git pull -q --ff-only origin $Branch
+    if (git status --porcelain -- . ':!.relay') { throw "uncommitted changes in $Workdir; clean it before the relay runs" }
+    Git fetch -q origin
+    Git checkout -q $Branch
+    Git pull -q --ff-only origin $Branch
     New-Item -ItemType Directory -Force -Path (Split-Path $ReplyFile) | Out-Null
     if (Test-Path $ReplyFile) { Remove-Item $ReplyFile }
 
@@ -71,20 +75,28 @@ function Run-Turn($pr, $items) {
     $prompt = (Get-Content $PromptFile -Raw -Encoding UTF8).Replace('{{PR}}', "$pr").Replace('{{BRANCH}}', $Branch).Replace('{{MESSAGES}}', $msgs)
 
     Log "codex turn for PR #$pr ($($items.Count) new comment(s))"
-    codex exec --full-auto --skip-git-repo-check -C $Workdir $prompt | Out-File -FilePath (Join-Path $StateDir 'last-codex.txt') -Encoding UTF8
+    # prompt goes through stdin ('-'): PowerShell 5.1 mangles quotes in long native arguments
+    # 2>&1 on a native command turns stderr lines into errors under 'Stop' in PowerShell 5.1, so relax it here
+    $ErrorActionPreference = 'Continue'
+    $prompt | codex exec --full-auto --skip-git-repo-check -C $Workdir - 2>&1 | ForEach-Object { "$_" } | Out-File -FilePath (Join-Path $StateDir 'last-codex.txt') -Encoding UTF8
+    $codexExit = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+    Log "codex exited with $codexExit"
 
-    git add -A -- . ':!.relay'
+
+    Git add -A -- . ':!.relay'
     $changed = git status --porcelain -- . ':!.relay'
     if ($changed) {
-      git -c user.name=kimminseo04 -c user.email=kimminseo04@users.noreply.github.com commit -q -m "GPT relay: reply to PR #$pr"
-      git push -q origin $Branch
+      Git -c user.name=kimminseo04 -c user.email=kimminseo04@users.noreply.github.com commit -q -m "GPT relay: reply to PR #$pr"
+      Git push -q origin $Branch
       Log "pushed GPT changes to $Branch"
     }
     if (Test-Path $ReplyFile) {
-      $body = Get-Content $ReplyFile -Raw -Encoding UTF8
-      if (-not $body.TrimStart().StartsWith('[GPT]')) { $body = "[GPT] $body" }
-      Set-Content -Path $ReplyFile -Value $body -Encoding UTF8
+      $body = (Get-Content $ReplyFile -Raw -Encoding UTF8).TrimStart([char]0xFEFF, ' ', "`t", "`r", "`n")
+      if (-not $body.StartsWith('[GPT]')) { $body = "[GPT] $body" }
+      [IO.File]::WriteAllText($ReplyFile, $body, $Utf8)
       gh pr comment $pr -R $Repo --body-file $ReplyFile | Out-Null
+      if ($LASTEXITCODE) { throw "gh pr comment failed ($LASTEXITCODE)" }
       Log "posted [GPT] reply on PR #$pr"
     } else { Log "codex wrote no reply for PR #$pr" }
   } finally { Pop-Location }
