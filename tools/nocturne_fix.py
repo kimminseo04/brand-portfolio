@@ -39,9 +39,9 @@ def hsv(a):
     return h, (mx - mn) / (mx + 1e-6), mx
 
 
-def feliz(name, box):
-    """box: the bottle (x0, y0, x1, y1) in this photo's pixels."""
-    a = arr(Image.open(os.path.join(RAW, name + '.jpg')))
+def feliz(name, box, src=None):
+    """box: the bottle (x0, y0, x1, y1) in this photo's pixels. src: start from an already edited file."""
+    a = arr(Image.open(src or os.path.join(RAW, name + '.jpg')))
     h, s, v = hsv(a)
     magenta = np.exp(-(((h - .92) % 1 - 0) / .07) ** 2) + np.exp(-(((h - .92) % 1 - 1) / .07) ** 2)
     magenta = np.clip(magenta * np.clip((s - .25) / .3, 0, 1), 0, 1)
@@ -60,55 +60,83 @@ def feliz(name, box):
 def render_label():
     """Flat label art from the HTML file, through the preinstalled Playwright."""
     png = os.path.join(EDIT, '_label_snow.png')
-    js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1000,height:420}});"
+    js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1000,height:690}});"
           "await p.goto('file://%s');await p.waitForTimeout(1500);await (await p.$('#l')).screenshot({path:'%s'});await b.close()})()"
           % (os.path.join(ROOT, 'tools', 'label_snow.html'), png))
     subprocess.run(['node', '-e', js], check=True)
     return arr(Image.open(png))
 
 
-def snow():
-    a = arr(Image.open(os.path.join(RAW, 'n05_snow.jpg')))
-    # 1) remove the old vertical lettering, seal and volume line: rebuild each row across the text band from the
-    #    clean glass on both sides (the bottle's shading is smooth horizontally there)
-    xl, xr, ya, yb = 1316, 1446, 790, 1570
-    L = a[ya:yb, xl - 8:xl].mean(1, keepdims=True)
-    R = a[ya:yb, xr:xr + 8].mean(1, keepdims=True)
-    t = np.linspace(0, 1, xr - xl)[None, :, None]
-    a[ya:yb, xl:xr] = L * (1 - t) + R * t
-    # the volume line under the old seal is wider than the text band
-    xl2, xr2, ya2, yb2 = 1262, 1502, 1490, 1575
-    L2 = a[ya2:yb2, xl2 - 8:xl2].mean(1, keepdims=True)
-    R2 = a[ya2:yb2, xr2:xr2 + 8].mean(1, keepdims=True)
-    t2 = np.linspace(0, 1, xr2 - xl2)[None, :, None]
-    a[ya2:yb2, xl2:xr2] = L2 * (1 - t2) + R2 * t2
-    # 2) wrap the label on the cylinder: body centre and radius measured on this photo
-    lab = render_label()
-    cx, r = 1381, 214
-    top, bot = 980, 1352
-    span = np.radians(72)                                   # label runs from -72° to +72° around the front
-    lab = arr(img(lab).resize((lab.shape[1], bot - top), Image.LANCZOS))
-    Lh, Lw = lab.shape[:2]
+def erase(a, xl, xr, ya, yb):
+    """Rebuild a text band from the clean glass above and below it."""
+    # down a cylinder the shading barely changes, across it it does: fill each column from the clean rows above and below
+    T = a[ya - 6:ya, xl:xr].mean(0, keepdims=True)
+    B = a[yb:yb + 6, xl:xr].mean(0, keepdims=True)
+    t = np.linspace(0, 1, yb - ya)[:, None, None]
+    a[ya:yb, xl:xr] = T * (1 - t) + B * t
+
+
+_LABEL = None
+
+
+def snow(name, cx, r, mid, bands):
+    """Remove the old lettering (bands: x0, x1, y0, y1) and wrap the label on the cylinder centred at cx, radius r,
+    vertically centred at mid. The label's height follows the arc it covers, so the art is never squeezed."""
+    global _LABEL
+    if _LABEL is None:
+        _LABEL = render_label()
+    a = arr(Image.open(os.path.join(RAW, name + '.jpg')))
+    for b in bands:
+        erase(a, *b)
+    span = np.radians(72)
+    arc = r * 2 * span
+    lh = int(round(arc * _LABEL.shape[0] / _LABEL.shape[1]))
+    top = int(mid - lh / 2)
+    bot = top + lh
+    lab = arr(img(_LABEL).resize((_LABEL.shape[1], lh), Image.LANCZOS))
+    Lw = lab.shape[1]
     xs = np.arange(int(cx - r * np.sin(span)), int(cx + r * np.sin(span)) + 1)
     th = np.arcsin(np.clip((xs - cx) / r, -1, 1))
     u = ((th + span) / (2 * span) * (Lw - 1)).astype(int)
-    patch = lab[:, u]                                       # (Lh, len(xs), 3)
+    patch = lab[:, u]
     glass = a[top:bot, xs[0]:xs[-1] + 1]
     lum = (glass * [.3, .59, .11]).sum(-1, keepdims=True)
     shade = np.clip(lum / np.percentile(lum, 97), .45, 1.06)
-    edge = np.clip((np.cos(th) - .1) / .25, 0, 1)[None, :, None]   # paper fades into the turn of the glass
-    paper = patch * shade
-    a[top:bot, xs[0]:xs[-1] + 1] = glass * (1 - edge) + paper * edge
-    # paper edge shadow on the glass just below the label
-    a[bot:bot + 5, xs[0]:xs[-1] + 1] *= np.linspace(.9, 1, 5)[:, None, None]
+    edge = np.clip((np.cos(th) - .1) / .25, 0, 1)[None, :, None]
+    a[top:bot, xs[0]:xs[-1] + 1] = glass * (1 - edge) + patch * shade * edge
+    n = max(2, int(r / 40))
+    a[bot:bot + n, xs[0]:xs[-1] + 1] *= np.linspace(.9, 1, n)[:, None, None]
     return img(a)
+
+
+# bottle geometry measured on each photo (pixels of the original file)
+SNOW = {
+    'n05_snow': (1381, 214, 1166, [(1316, 1446, 790, 1570), (1262, 1502, 1490, 1575)]),
+    'n_pack_snow': (809, 289, 1300, [(750, 890, 730, 1680), (680, 962, 1725, 1805)]),
+    'n00_main_hero': (1540, 118, 640, [(1500, 1582, 425, 835), (1472, 1604, 836, 880)]),
+    'n01_lineup': (1696, 82, 740, [(1668, 1724, 600, 862), (1652, 1740, 870, 900)]),
+    'n11_main_square': (839, 77, 560, [(808, 870, 410, 664), (798, 882, 666, 694)]),
+    'n12_card4_pour': (815, 72, 400, [(790, 842, 256, 496), (783, 858, 498, 524)]),
+}
+FELIZ = {
+    'n04_feliz': (1580, 260, 2000, 1620), 'n_pack_feliz': (60, 100, 1580, 1980), 'n00_main_hero': (771, 980, 1312, 1675),
+    'n01_lineup': (926, 465, 1265, 922), 'n11_main_square': (1286, 373, 1568, 731), 'n12_card4_pour': (1346, 231, 1624, 570),
+}
 
 
 def main():
     os.makedirs(EDIT, exist_ok=True)
-    feliz('n04_feliz', (1580, 260, 2000, 1620)).save(os.path.join(EDIT, 'n04_feliz.jpg'), quality=93)
-    snow().save(os.path.join(EDIT, 'n05_snow.jpg'), quality=93)
-    print('wrote', sorted(os.listdir(EDIT)))
+    for name in sorted(set(SNOW) | set(FELIZ)):
+        im = None
+        if name in SNOW:
+            im = snow(name, *SNOW[name])
+            tmp = os.path.join(EDIT, '_tmp.jpg')
+            im.save(tmp, quality=96)
+        if name in FELIZ:
+            src = os.path.join(EDIT, '_tmp.jpg') if im is not None else None
+            im = feliz(name, FELIZ[name], src)
+        im.save(os.path.join(EDIT, name + '.jpg'), quality=93)
+    print('wrote', sorted(f for f in os.listdir(EDIT) if not f.startswith('_')))
 
 
 if __name__ == '__main__':
