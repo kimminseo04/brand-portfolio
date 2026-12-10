@@ -2,6 +2,7 @@
 # Rebuild every artboard in order: brand generators, then the promo layer (banners, cards + mains, detail/landing sections).
 set -e
 cd "$(dirname "$0")/.."
+python3 tools/nocturne_fix.py   # retouches from owner review, written to assets/_edit/
 python3 tools/photo_grade.py   # camera-like grade on GPT photos, originals kept in assets/_raw/
 python3 generators/nocturne/cinematic.py
 python3 generators/muon/build.py

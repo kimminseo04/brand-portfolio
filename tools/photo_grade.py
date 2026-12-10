@@ -121,7 +121,8 @@ def main():
                 shutil.copy2(raw, dst)
                 log.pop(key, None)
             else:
-                grade(Image.open(raw), seed=i + 7, **p).save(dst, quality=88, optimize=True)
+                edit = os.path.join(ROOT, 'assets', '_edit', brand, name + '.jpg')   # owner-review retouch (tools/nocturne_fix.py)
+                grade(Image.open(edit if os.path.exists(edit) else raw), seed=i + 7, **p).save(dst, quality=88, optimize=True)
                 log[key] = md5(dst)
             n += 1
     json.dump(log, open(log_path, 'w'), indent=1, sort_keys=True)

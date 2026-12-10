@@ -28,7 +28,7 @@ const boards = {
       "Detail_Ranok.html",
       "상세페이지 · RANOK",
       860,
-      8263
+      8288
     ],
     [
       "Landing.html",
