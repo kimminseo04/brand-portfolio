@@ -1,36 +1,36 @@
 {
  "o": {
-  "t0": 0,
+  "t0": 1,
   "t1": 0,
-  "t2": 1,
+  "t2": 0,
   "t3": 0,
   "r0": 1,
   "r1": 0,
   "r2": 0
  },
- "timeLabel": "17:00 블루아워",
- "timeCopy": "하늘과 바다가 같은 색이 되는 시간.",
+ "timeLabel": "프라이빗 온수풀",
+ "timeCopy": "사계절 데워 둔 물, 수평선과 높이를 맞춘 풀.",
  "times": [
   {
-   "label": "06:00 일출",
-   "border": "#3A474D",
-   "bg": "transparent",
-   "fg": "#ECE8DF"
-  },
-  {
-   "label": "10:00 브런치",
-   "border": "#3A474D",
-   "bg": "transparent",
-   "fg": "#ECE8DF"
-  },
-  {
-   "label": "17:00 블루아워",
+   "label": "프라이빗 온수풀",
    "border": "#ECE8DF",
    "bg": "#ECE8DF",
    "fg": "#0A0F12"
   },
   {
-   "label": "22:00 파도 소리",
+   "label": "오션뷰 자쿠지",
+   "border": "#3A474D",
+   "bg": "transparent",
+   "fg": "#ECE8DF"
+  },
+  {
+   "label": "통창 욕조",
+   "border": "#3A474D",
+   "bg": "transparent",
+   "fg": "#ECE8DF"
+  },
+  {
+   "label": "침실",
    "border": "#3A474D",
    "bg": "transparent",
    "fg": "#ECE8DF"
@@ -39,31 +39,32 @@
  "rooms": [
   {
    "name": "Horizon Room",
-   "cap": "2인",
+   "cap": "기준 2인 · 최대 3인",
    "border": "#ECE8DF",
    "bg": "#ECE8DF",
    "fg": "#0A0F12"
   },
   {
    "name": "Tide Suite",
-   "cap": "2–3인",
+   "cap": "기준 2인 · 최대 4인",
    "border": "#3A474D",
    "bg": "transparent",
    "fg": "#ECE8DF"
   },
   {
    "name": "Salt House",
-   "cap": "4인",
+   "cap": "기준 4인 · 최대 8인",
    "border": "#3A474D",
    "bg": "transparent",
    "fg": "#ECE8DF"
   }
  ],
  "roomName": "Horizon Room",
- "roomDesc": "통창 너머 수평선 하나.",
- "roomCap": "2인",
+ "roomDesc": "오션뷰 자쿠지와 통창 욕조, 1베드 독채",
+ "roomCap": "기준 2인 · 최대 3인",
  "nights": 1,
  "guests": 2,
  "booked": false,
- "notBooked": true
+ "notBooked": true,
+ "priceText": "297,000원"
 }

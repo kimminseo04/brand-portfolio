@@ -28,13 +28,13 @@ const boards = {
       "Detail_Ranok.html",
       "상세페이지 · RANOK",
       860,
-      8086
+      8261
     ],
     [
       "Landing.html",
       "랜딩페이지 · RANOK 예약",
       1440,
-      6101
+      6128
     ]
   ],
   "nocturne": [
@@ -108,13 +108,13 @@ const boards = {
       "Detail_Stacvore.html",
       "상세페이지 · STACVORE",
       860,
-      4941
+      5131
     ],
     [
       "Landing.html",
       "랜딩페이지 · NOCTURNE & CO.",
       1440,
-      5739
+      5745
     ]
   ],
   "muon": [
@@ -164,13 +164,13 @@ const boards = {
       "Detail_SlowSupper.html",
       "상세페이지 · SLOW SUPPER",
       860,
-      4571
+      4633
     ],
     [
       "Landing.html",
       "랜딩페이지 · MUON",
       1440,
-      4333
+      4336
     ]
   ]
 };

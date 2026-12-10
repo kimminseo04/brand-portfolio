@@ -20,10 +20,19 @@ sys.path.insert(0, os.path.join(ROOT, 'generators', 'nocturne'))
 sys.path.insert(0, os.path.join(ROOT, 'generators', 'common'))
 from photo import find_photo, grain_css  # noqa: E402
 import cinematic  # noqa: E402  (label positions for photos whose label is not printed yet)
+from facts import LIQUOR, MUON as MUON_F, RANOK as RANOK_F  # noqa: E402
+
+
+def pick(brand, *names):
+    """First photo that exists (new GPT shots first, current ones as fallback)."""
+    for n in names:
+        if find_photo(brand, n):
+            return n
+    return names[-1]
 
 NOTICE_LIQUOR = ('※ 포트폴리오용 가상 브랜드입니다. 과도한 음주는 건강에 해로우며, '
                  '임신 중 음주는 태아의 건강을 해칠 수 있습니다.')
-NOTICE_OTHER = '※ 포트폴리오용 가상 브랜드입니다. [ ] 표시는 실제 정보가 들어갈 자리입니다.'
+NOTICE_OTHER = '※ 포트폴리오용 가상 브랜드입니다. 제품 정보는 비슷한 실제 판매 상품을 참고했습니다.'
 PERIOD = '[MM.DD] – [MM.DD]'
 
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Archivo+Black'
@@ -37,15 +46,15 @@ KSER = "font-family:'Noto Serif KR',serif"
 # promo label candidates (EN — KO); the first one is used in the draft, the owner picks
 PROMO_COPY_CANDIDATES = {
     'gin': [('NEW RELEASE', '신제품 출시'), ('LAUNCH WEEK', '런칭 위크'), ('FIRST BATCH', '첫 생산분')],
-    'fizz': [('LAUNCH EVENT', '출시 이벤트'), ('MIDNIGHT DEAL', '자정 특가'), ('OPEN NOW', '지금 오픈')],
+    'fizz': [('OPEN AT MIDNIGHT', '자정에 따는 캔'), ('OPEN NOW', '지금 오픈'), ('ICE COLD', '아주 차갑게')],
     'snow': [('LIMITED EDITION', '한정판'), ('FIRST POUR', '첫 잔 기획전'), ('WHITE WEEK', '화이트 위크')],
-    'glow': [('WARM-UP SALE', '웜업 세일'), ('COLD CITY DEAL', '차가운 도시 특가'), ('HOT CAN WEEK', '핫캔 위크')],
-    'feliz': [('PARTY WEEK', '파티 위크'), ('LATE NIGHT DEAL', '심야 특가'), ('FIESTA SALE', '피에스타 세일')],
+    'glow': [('HOT WINE NIGHTS', '따뜻한 와인의 밤'), ('WARM IT UP', '데워 마시는 와인'), ('COLD CITY', '차가운 도시')],
+    'feliz': [('PARTY WEEK', '파티 위크'), ('LATE NIGHT', '늦은 밤'), ('FIESTA', '피에스타')],
     'stac': [('LIMITED RELEASE', '한정 출시'), ("COLLECTOR'S PICK", '컬렉터 추천'), ('SMOKE SEASON', '스모크 시즌')],
-    'still': [('WARM WEEK', '웜 위크'), ('SEASON OFF', '시즌 오프'), ('SCENT WEEK', '향기 주간')],
-    'supper': [('SET DEAL', '세트 특가'), ('TABLE WEEK', '테이블 위크'), ('NEW SET', '새 구성')],
-    'glowlamp': [('NEW LIGHT', '새 조명 출시'), ('EVENING SALE', '이브닝 세일'), ('LIGHT WEEK', '라이트 위크')],
-    'ranok': [('EARLY BOOKING', '얼리 부킹'), ('OFF-SEASON STAY', '비수기 특가'), ('SUNRISE PACKAGE', '일출 패키지')],
+    'still': [('WARM WEEK', '웜 위크'), ('QUIET HOURS', '고요한 시간'), ('SCENT WEEK', '향기 주간')],
+    'supper': [('TABLE FOR ONE', '나를 위한 식탁'), ('TABLE WEEK', '테이블 위크'), ('NEW SET', '새 구성')],
+    'glowlamp': [('NEW LIGHT', '새 조명 출시'), ('EVENING LIGHT', '저녁의 빛'), ('LIGHT WEEK', '라이트 위크')],
+    'ranok': [('PRIVATE POOL VILLA', '프라이빗 풀빌라'), ('OCEAN VIEW STAY', '오션뷰 독채'), ('SLOW MORNING', '느린 아침')],
 }
 
 
@@ -111,13 +120,13 @@ def gin():
            'font-family:\'Archivo Black\',sans-serif;font-size:20px;letter-spacing:.08em">%s<span style="%s;font-size:16px;font-weight:700;letter-spacing:0">%s</span></div>' % (red, en, KS, ko))
         + ('<h1 style="position:absolute;left:58px;top:168px;margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:196px;line-height:.9;color:#F6F1F2;letter-spacing:-1px">'
            'RED<br>NOEL<br><span style="color:%s">GIN</span></h1>' % red)
-        + sticker(858, 64, 180, red, '#fff', [('LAUNCH', 'font-size:20px;letter-spacing:.1em'), ('[00]%', 'font-family:Anton,sans-serif;font-size:64px;margin:6px 0 2px'),
-                                              ('OFF', 'font-size:22px'), ('출시 기념 할인', '%s;font-size:13px;font-weight:700;margin-top:6px' % KS)], ring='rgba(255,255,255,.55)')
+        + sticker(858, 64, 180, red, '#fff', [('SERVE', 'font-size:18px;letter-spacing:.1em'), ('G&amp;T', 'font-family:Anton,sans-serif;font-size:64px;margin:6px 0 2px'),
+                                              ('+ CRANBERRY', 'font-size:15px'), ('진토닉으로', '%s;font-size:13px;font-weight:700;margin-top:6px' % KS)], ring='rgba(255,255,255,.55)')
         + '<div style="position:absolute;left:64px;bottom:118px;width:560px">'
           '<p style="margin:0;font-family:Anton,sans-serif;font-size:40px;line-height:1.1;text-transform:uppercase;color:#fff">Not every gin plays it safe.</p>'
           '<p style="margin:10px 0 0;font-size:19px;color:#C9C2C4">모든 진이 무난할 필요는 없지.</p></div>'
         + ('<div style="position:absolute;left:64px;right:64px;bottom:58px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.25);padding-top:14px;font-size:15px;letter-spacing:.12em;color:#E6E0E2">'
-           '<span>%s <span style="letter-spacing:0">· 기간 한정</span></span><span>CRANBERRY · HIBISCUS · PINK PEPPER</span><span>[00]%% ABV</span></div>' % PERIOD)
+           '<span>CRAFT RED GIN</span><span>CRANBERRY · HIBISCUS · PINK PEPPER</span><span>40% ABV · 700ML</span></div>')
         + notice(NOTICE_LIQUOR, '#9A9396'))
     return board(inner, '#070607', '#fff')
 
@@ -138,7 +147,7 @@ def fizz():
             + '</div>')
     tape = ('<div style="position:absolute;left:-60px;top:596px;width:1240px;transform:rotate(-7deg);background:%s;color:#0B0B0C;'
             'font-family:\'Archivo Black\',sans-serif;font-size:24px;letter-spacing:.08em;white-space:nowrap;padding:14px 0;overflow:hidden">%s</div>'
-            % (gold, (' ✦ %s · <span style="%s;font-weight:900;letter-spacing:0">%s</span> · [00]%% OFF' % (en, KS, ko)) * 5))
+            % (gold, (' ✦ %s · <span style="%s;font-weight:900;letter-spacing:0">%s</span> · BLACK CHERRY HIGHBALL' % (en, KS, ko)) * 5))
     inner = (
         '<div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#0B0B0C 0 22px,#121113 22px 44px)"></div>'
         + photo('nocturne', 'n03_fizz', 600, 96, 420, 540, 900, (-470, -150), key='fizz',
@@ -149,9 +158,9 @@ def fizz():
         + '<div style="position:absolute;left:62px;bottom:120px;width:600px">'
           '<p style="margin:0;font-family:\'Bebas Neue\',sans-serif;font-size:54px;line-height:1;color:#F4F1EA">THE NIGHT JUST STARTED.</p>'
           '<p style="margin:10px 0 0;font-size:19px;color:#BDB8AF">캔을 따. 밤은 이제 시작이야.</p></div>'
-        + sticker(796, 744, 210, red, '#fff', [('[YOUR', 'font-size:24px'), ('PRICE]', 'font-size:24px'), ('이벤트 가격', '%s;font-size:14px;font-weight:700;margin-top:8px' % KS)], rot=8)
+        + sticker(796, 744, 210, red, '#fff', [('9.5%', 'font-family:Anton,sans-serif;font-size:54px'), ('500ML CAN', 'font-size:20px'), ('얼음 가득, 아주 차갑게', '%s;font-size:12px;font-weight:700;margin-top:8px' % KS)], rot=8)
         + ('<div style="position:absolute;left:62px;right:62px;bottom:58px;display:flex;justify-content:space-between;border-top:1px solid rgba(244,241,234,.25);padding-top:14px;font-size:15px;letter-spacing:.12em;color:#D9D4CB">'
-           '<span>%s</span><span>BLACK CHERRY · 블랙체리</span><span>[00]%% ABV</span></div>' % PERIOD)
+           '<span>12:00 AM</span><span>SCOTCH WHISKY · BLACK CHERRY · 블랙체리</span><span>9.5% ABV · 500ML</span></div>')
         + notice(NOTICE_LIQUOR, '#8E8A84'))
     return board(inner, '#0B0B0C', '#F4F1EA')
 
@@ -171,8 +180,8 @@ def snow():
                 extra='border-radius:%dpx %dpx 0 0' % (arch_w // 2, arch_w // 2))
         + ('<div style="position:absolute;left:0;right:0;top:878px;text-align:center">'
            '<div style="%s;font-weight:300;font-size:40px;letter-spacing:.34em;color:#2B2925">SNOW RIOT</div>'
-           '<div style="margin-top:12px;font-size:22px;font-weight:700;color:%s">최대 [00]%% 할인 <span style="font-family:Inter,sans-serif;font-weight:600;letter-spacing:.12em;font-size:18px">· UP TO [00]%% OFF</span></div>'
-           '<div style="margin-top:8px;font-size:15px;color:#7D776E">%s · Pure white. Then, a whisper. — 완전한 하양. 그리고, 속삭임.</div></div>' % (KSER, red, PERIOD))
+           '<div style="margin-top:12px;font-size:20px;font-weight:700;color:%s">Pure white. Then, a whisper. <span style="font-weight:500;color:#7D776E">— 완전한 하양. 그리고, 속삭임.</span></div>'
+           '<div style="margin-top:8px;font-size:15px;letter-spacing:.1em;color:#7D776E">쌀 · 누룩 · 천연 탄산 · 6.5%% · 935ML</div></div>' % (KSER, red))
         + notice(NOTICE_LIQUOR, '#9B958B'))
     return board(inner, '#F4F1EA', '#2B2925')
 
@@ -201,11 +210,11 @@ def glow():
            '<div style="font-family:\'Archivo Black\',sans-serif;font-size:30px;line-height:1">%s</div>'
            '<div style="margin-top:6px;%s;font-weight:900;font-size:20px">%s</div>'
            '<div style="margin:22px auto 0;width:170px;border-top:2px dashed rgba(42,7,16,.35)"></div>'
-           '<div style="margin-top:18px;font-family:\'Archivo Black\',sans-serif;font-size:18px">UP TO</div>'
-           '<div style="font-family:Anton,sans-serif;font-size:84px;line-height:1">[00]%%</div>'
-           '<div style="margin-top:14px;font-family:\'Archivo Black\',sans-serif;font-size:20px">[YOUR PRICE]</div>'
-           '<div style="margin-top:4px;%s;font-size:13px;font-weight:700">할인가</div></div></div>'
-           % (cream, orange, wine, '#2A0710', en, KS, ko, KS))
+           '<div style="margin-top:18px;font-family:\'Archivo Black\',sans-serif;font-size:18px">SERVE AT</div>'
+           '<div style="font-family:Anton,sans-serif;font-size:76px;line-height:1">70°C</div>'
+           '<div style="margin-top:14px;font-family:\'Archivo Black\',sans-serif;font-size:20px">%s · %s</div>'
+           '<div style="margin-top:4px;%s;font-size:13px;font-weight:700">김이 오를 때까지 데워서</div></div></div>'
+           % (cream, orange, wine, '#2A0710', en, KS, ko, LIQUOR['glow']['vol'].upper(), LIQUOR['glow']['abv'], KS))
     inner = (
         '<div style="position:absolute;inset:0;background:linear-gradient(180deg,#14040A 0%,#3A0A14 60%,#5A0F1F 100%)"></div>'
         + '<div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(246,220,200,.5) 0 1px,rgba(0,0,0,0) 2px) 0 0/90px 70px;opacity:.5"></div>'
@@ -226,7 +235,7 @@ def glow():
         + ('<div style="position:absolute;left:66px;top:684px;font-family:\'Archivo Black\',sans-serif;font-size:20px;color:%s">SERVE WARM OR COLD'
            '<span style="%s;font-weight:500;font-size:16px;color:#D8BFB2"> · 따뜻하게도, 차갑게도</span></div>' % (orange, KS))
         + ('<div style="position:absolute;left:66px;right:66px;bottom:58px;display:flex;justify-content:space-between;border-top:1px solid rgba(246,220,200,.25);padding-top:14px;font-size:15px;letter-spacing:.12em;color:#E8D3C6">'
-           '<span>%s</span><span>%s · %s</span><span>[00]%% ABV</span></div>' % (PERIOD, en, ko))
+           '<span>SPICED RED WINE</span><span>%s · %s</span><span>%s ABV · %s</span></div>' % (en, ko, LIQUOR['glow']['abv'], LIQUOR['glow']['vol'].upper()))
         + notice(NOTICE_LIQUOR, '#B0928A'))
     return board(inner, '#14040A', '#fff')
 
@@ -249,10 +258,10 @@ def feliz():
               '<div style="margin-top:6px;%s;font-weight:900;font-size:20px;color:%s">%s · %s</div></div>'
               '<div style="width:180px;background:%s;color:#fff;border-left:3px dashed #FFF2F7;display:flex;flex-direction:column;align-items:center;justify-content:center;'
               '-webkit-mask:radial-gradient(circle 14px at 0 50%%,#0000 98%%,#000);mask:radial-gradient(circle 14px at 0 50%%,#0000 98%%,#000)">'
-              '<div style="font-family:Anton,sans-serif;font-size:66px;line-height:1">[00]%%</div>'
-              '<div style="font-family:\'Archivo Black\',sans-serif;font-size:20px">OFF</div>'
-              '<div style="margin-top:4px;%s;font-size:12px;font-weight:700">파티 위크 한정</div></div></div>'
-              % (ink, red, en.title(), KS, red, ko, PERIOD, red, KS))
+              '<div style="font-family:Anton,sans-serif;font-size:66px;line-height:1">%s</div>'
+              '<div style="font-family:\'Archivo Black\',sans-serif;font-size:20px">BLANCO</div>'
+              '<div style="margin-top:4px;%s;font-size:12px;font-weight:700">히비스커스 데킬라</div></div></div>'
+              % (ink, red, en.title(), KS, red, ko, 'LATE NIGHT · 늦게까지', red, LIQUOR['feliz']['abv'], KS))
     inner = (
         photo('nocturne', 'n04_feliz', 0, 0, 1080, 1080, 1000, (300, 80))
         + '<div style="position:absolute;inset:0;background:linear-gradient(90deg,#1A0710 0%,rgba(26,7,16,.88) 38%,rgba(26,7,16,.15) 66%,rgba(26,7,16,0) 80%)"></div>'
@@ -269,7 +278,7 @@ def feliz():
         + ticket
         + sticker(860, 760, 150, '#9BE15D', ink, [('SALT', 'font-size:22px'), ('&amp;', 'font-family:\'Abril Fatface\',serif;font-size:26px'), ('LIME', 'font-size:22px'), ('소금과 라임', '%s;font-size:12px;font-weight:700;margin-top:4px' % KS)], rot=12)
         + ('<div style="position:absolute;left:60px;right:60px;bottom:58px;display:flex;justify-content:space-between;border-top:1px solid rgba(255,242,247,.25);padding-top:14px;font-size:15px;letter-spacing:.12em;color:#FFE3EE">'
-           '<span>SIP SLOW. PARTY FAST. · 천천히 마시고, 신나게 놀자.</span><span>[YOUR PRICE] · [00]% ABV</span></div>')
+           '<span>SIP SLOW. PARTY FAST. · 천천히 마시고, 신나게 놀자.</span><span>%s ABV · %s</span></div>' % (LIQUOR['feliz']['abv'], LIQUOR['feliz']['vol'].upper()))
         + notice(NOTICE_LIQUOR, '#D9A9BC'))
     return board(inner, ink, '#fff')
 
@@ -283,7 +292,7 @@ def stac():
         photo('nocturne', 'n07_stac', 0, 0, 1080, 1080, 900, (330, 170))
         + '<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,11,10,.92) 0%,rgba(13,11,10,.55) 40%,rgba(13,11,10,0) 64%)"></div>'
         + '<div style="position:absolute;left:0;right:0;top:0;height:300px;background:linear-gradient(180deg,#0D0B0A 35%,rgba(13,11,10,0))"></div>'
-        + '<div style="position:absolute;left:56px;right:56px;top:40px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.3em;color:#B9A88E"><span>ISSUE [00] · SIDE B · TRACK B3</span><span>NOCTURNE &amp; CO.</span></div>'
+        + '<div style="position:absolute;left:56px;right:56px;top:40px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.3em;color:#B9A88E"><span>ISSUE 03 · SIDE B · TRACK B3</span><span>NOCTURNE &amp; CO.</span></div>'
         + ('<h1 style="position:absolute;left:40px;right:40px;top:58px;margin:0;text-align:center;font-family:Cinzel,serif;font-weight:600;font-size:176px;letter-spacing:.02em;line-height:1;'
            'background:linear-gradient(180deg,#F3DDB0 0%%,#C9A46A 50%%,%s 100%%);-webkit-background-clip:text;background-clip:text;color:transparent">STACVORE</h1>' % gold)
         + ('<div style="position:absolute;left:58px;top:300px;width:430px">'
@@ -294,9 +303,9 @@ def stac():
            '<div style="margin-top:34px;border-top:1px solid rgba(237,227,210,.3);padding-top:16px;font-size:15px;letter-spacing:.14em;color:#C7B9A4;line-height:1.9">'
            'ISLAY STYLE · HEAVILY PEATED<br>PEAT · SEA SALT · DARK CHOCOLATE<br><span style="letter-spacing:.04em">피트 · 바다 소금 · 다크 초콜릿</span></div></div>'
            % (copper, en.replace("'", '&#39;'), KS, ko, gold))
-        + sticker(856, 262, 184, copper, '#F3E6D0', [('LIMITED', 'font-family:Cinzel,serif;font-size:18px;letter-spacing:.14em'), ('[YOUR', 'font-size:26px;margin-top:8px'), ('PRICE]', 'font-size:26px'), ('한정 판매가', '%s;font-size:13px;font-weight:700;margin-top:8px' % KS)], rot=-8, ring='rgba(243,230,208,.5)')
+        + sticker(856, 262, 184, copper, '#F3E6D0', [('AGED', 'font-family:Cinzel,serif;font-size:18px;letter-spacing:.14em'), ('10', 'font-family:Cinzel,serif;font-size:64px;line-height:1;margin-top:4px'), ('YEARS', 'font-family:Cinzel,serif;font-size:18px;letter-spacing:.14em'), ('10년 숙성', '%s;font-size:13px;font-weight:700;margin-top:6px' % KS)], rot=-8, ring='rgba(243,230,208,.5)')
         + ('<div style="position:absolute;left:58px;bottom:62px;display:flex;align-items:flex-end;gap:18px"><div>%s</div>'
-           '<div style="font-size:13px;letter-spacing:.2em;color:#C7B9A4;line-height:1.8">%s<br>[00]%% ABV · [000]ML</div></div>' % (barcode, PERIOD))
+           '<div style="font-size:13px;letter-spacing:.2em;color:#C7B9A4;line-height:1.8">BOURBON CASK · 버번 캐스크<br>%s ABV · %s</div></div>' % (barcode, LIQUOR['stac']['abv'], LIQUOR['stac']['vol'].upper()))
         + notice(NOTICE_LIQUOR, '#9C8E7A'))
     return board(inner, '#0D0B0A', '#EDE3D2')
 
@@ -316,54 +325,41 @@ def still():
         + ('<div style="position:absolute;left:66px;top:96px;%s;font-weight:300;font-size:168px;line-height:.9;color:%s;letter-spacing:-2px">%s</div>'
            % (SERIF, INK, en.replace(' ', '<br><span style="font-style:italic;color:%s">' % COPPER) + '</span>'))
         + '<div style="position:absolute;left:74px;top:410px;%s;font-size:28px;font-weight:500;color:%s">%s · 캔들 기획전</div>' % (KSER, INK, ko)
-        + sticker(780, 150, 210, COPPER, '#F4EFE6', [('[00]%', 'font-family:Inter,sans-serif;font-weight:400;font-size:58px;letter-spacing:-2px'), ('OFF', SERIF + ';font-size:26px;letter-spacing:.2em;margin-top:4px'), ('웜 위크 한정', '%s;font-size:13px;margin-top:6px' % KS)],
+        + sticker(780, 150, 210, COPPER, '#F4EFE6', [('45', 'font-family:Inter,sans-serif;font-weight:400;font-size:62px;letter-spacing:-2px'), ('HOURS', SERIF + ';font-size:24px;letter-spacing:.2em;margin-top:2px'), ('200g 소이 왁스', '%s;font-size:13px;margin-top:6px' % KS)],
                   rot=0, font="'Cormorant Garamond',serif", ring='rgba(244,239,230,.45)')
         + ('<div style="position:absolute;left:74px;bottom:110px;width:600px">'
            '<div style="%s;font-weight:300;font-size:64px;line-height:1;color:%s">STILL</div>'
            '<div style="margin-top:8px;%s;font-style:italic;font-size:30px;color:%s">Stillness, scented. <span style="%s;font-style:normal;font-size:18px;color:#6E675E">— 향이 있는 고요함.</span></div></div>'
            % (SERIF, INK, SERIF, INK, KS))
-        + ('<div style="position:absolute;right:74px;bottom:112px;text-align:right"><div style="font-size:14px;letter-spacing:.2em;color:#6E675E">SALE PRICE · 할인가</div>'
-           '<div style="margin-top:4px;%s;font-size:46px;font-weight:500;color:%s">[YOUR PRICE]</div></div>' % (SERIF, INK))
-        + '<div style="position:absolute;left:74px;right:74px;bottom:58px;border-top:1px solid #B9B0A2;padding-top:12px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.16em;color:#6E675E"><span>%s</span><span>MAKE ROOM FOR WARMTH · 온기가 머물 자리를 만들어</span></div>' % PERIOD
+        + ('<div style="position:absolute;right:74px;bottom:112px;text-align:right;font-size:15px;line-height:1.9;letter-spacing:.08em;color:#6E675E">'
+           'SOY WAX · COTTON WICK<br>COPPER VESSEL · 구리빛 용기</div>')
+        + '<div style="position:absolute;left:74px;right:74px;bottom:58px;border-top:1px solid #B9B0A2;padding-top:12px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.16em;color:#6E675E"><span>CANDLE · 캔들</span><span>MAKE ROOM FOR WARMTH · 온기가 머물 자리를 만들어</span></div>'
         + notice(NOTICE_OTHER, '#8C857A', 18))
     return board(inner, STONE, INK)
 
 
 def supper():
+    """Photo-led like STILL / AFTERGLOW: the set on linen, big serif name, vertical Korean line, piece list."""
     en, ko = P('supper')
-    G = '#2A2825'
-    line = 'background:%s' % G
-    items = [('01', '디너 플레이트', 'Dinner plate'), ('02', '디저트 플레이트', 'Dessert plate'), ('03', '딥 볼', 'Dip bowl'), ('04', '머그', 'Mug')]
-    rows = ''.join('<div style="display:flex;gap:16px;align-items:baseline;border-top:1px solid #B9B0A2;padding:12px 0">'
-                   '<span style="font-family:Inter,sans-serif;font-weight:600;font-size:15px;color:%s">%s</span>'
-                   '<span style="font-size:20px;color:%s">%s</span><span style="margin-left:auto;font-family:Inter,sans-serif;font-size:14px;color:#6E675E">%s</span></div>'
-                   % (COPPER, n, G, ko_, en_) for n, ko_, en_ in items)
+    items = MUON_F['supper']['items']
+    pieces = ''.join('<div style="display:flex;justify-content:space-between;border-top:1px solid rgba(42,40,37,.25);padding:9px 0">'
+                     '<span style="font-size:16px;color:%s">%s</span><span style="font-family:Inter,sans-serif;font-size:14px;color:%s">%s</span></div>'
+                     % (INK, n, '#6E675E', d) for n, d, _ in items)
     inner = (
-        '<div style="position:absolute;left:540px;top:0;width:1px;height:1080px;%s;opacity:.35"></div>' % line
-        + '<div style="position:absolute;left:0;top:540px;width:1080px;height:1px;%s;opacity:.35"></div>' % line
-        + ('<div style="position:absolute;left:56px;top:56px;width:440px">'
-           '<div style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;letter-spacing:.24em;color:#6E675E">MUON · N°02 SLOW SUPPER</div>'
-           '<div style="margin-top:36px;font-family:Inter,sans-serif;font-weight:800;font-size:132px;line-height:.86;letter-spacing:-6px;color:%s">%s</div>'
-           '<div style="margin-top:20px;%s;font-weight:900;font-size:40px;color:%s">%s</div>'
-           '<div style="margin-top:14px;font-size:17px;line-height:1.6;color:#6E675E">테이블웨어 4종을 한 세트로.</div></div>'
-           % (G, en.replace(' ', '<br>'), KS, COPPER, ko))
-        + photo('muon', 'm03_supper_top', 541, 0, 539, 539, 640, (-50, -120))
-        + photo('muon', 'm04_plate_macro', 0, 541, 539, 539, 620, (-40, -160))
-        + ('<div style="position:absolute;left:0;top:541px;width:539px;height:539px;background:rgba(231,227,219,.86)"></div>'
-           '<div style="position:absolute;left:56px;top:584px;width:430px"><div style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;letter-spacing:.24em;color:#6E675E;margin-bottom:12px">SET · 세트 구성</div>%s'
-           '<div style="border-top:1px solid #B9B0A2"></div>'
-           '<div style="margin-top:22px;%s;font-style:italic;font-size:26px;line-height:1.25;color:%s">Every meal is a warm welcome. Nothing more.</div>'
-           '<div style="margin-top:8px;font-size:16px;color:#6E675E">모든 식사는 따뜻한 환대야. 그 이상은 필요 없어.</div></div>' % (rows, SERIF, G))
-        + ('<div style="position:absolute;left:596px;top:596px;width:430px">'
-           '<div style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;letter-spacing:.24em;color:#6E675E">SET PRICE · 세트가</div>'
-           '<div style="margin-top:10px;font-family:Inter,sans-serif;font-weight:800;font-size:64px;letter-spacing:-2px;color:%s">[YOUR PRICE]</div>'
-           '<div style="margin-top:22px;display:inline-flex;align-items:baseline;gap:10px;background:%s;color:#F4EFE6;padding:14px 22px">'
-           '<span style="font-family:Inter,sans-serif;font-weight:800;font-size:56px;line-height:1">[00]%%</span><span style="font-family:Inter,sans-serif;font-weight:600;font-size:20px">OFF</span>'
-           '<span style="font-size:16px">세트 할인</span></div>'
-           '<div style="margin-top:28px;font-size:15px;letter-spacing:.14em;color:#6E675E">%s</div>'
-           '<div style="margin-top:6px;font-size:15px;color:#6E675E">STONEWARE · 스톤웨어</div></div>' % (G, COPPER, PERIOD))
+        photo('muon', pick('muon', 'm03_supper_banner'), 0, 0, 1080, 1080, 1120, (120, -40))
+        + '<div style="position:absolute;left:0;top:0;bottom:0;width:560px;background:linear-gradient(90deg,rgba(231,227,219,.96) 64%,rgba(231,227,219,0))"></div>'
+        + '<div style="position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(180deg,rgba(231,227,219,.85),rgba(231,227,219,0))"></div>'
+        + '<div style="position:absolute;left:72px;right:72px;top:60px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.32em;color:#6E675E"><span>MUON — N°02 SLOW SUPPER</span><span>TABLEWARE<span style="letter-spacing:.04em"> · 테이블웨어</span></span></div>'
+        + ('<div style="position:absolute;left:66px;top:110px;%s;font-weight:300;font-size:150px;line-height:.86;color:%s;letter-spacing:-3px">Slow<br><i style="color:%s">Supper</i></div>'
+           % (SERIF, INK, COPPER))
+        + '<div style="position:absolute;left:74px;top:398px;display:inline-flex;gap:10px;align-items:center;border:1px solid %s;color:%s;padding:9px 16px;font-size:15px;letter-spacing:.2em">%s<span style="%s;letter-spacing:0;font-weight:500">· %s</span></div>' % (COPPER, COPPER, en, KS, ko)
+        + ('<div style="position:absolute;left:76px;top:480px;width:380px"><div style="%s;font-style:italic;font-size:34px;line-height:1.2;color:%s">Every meal is a warm welcome. Nothing more.</div>'
+           '<div style="margin-top:12px;font-size:18px;line-height:1.6;color:#4A4640">모든 식사는 따뜻한 환대야.<br>그 이상은 필요 없어.</div></div>' % (SERIF, INK))
+        + '<div style="position:absolute;left:52px;top:700px;width:404px;padding:20px 24px;background:rgba(231,227,219,.94);box-shadow:0 10px 30px rgba(42,40,37,.08)"><div style="font-size:13px;letter-spacing:.24em;color:#6E675E;margin-bottom:6px">4 PIECES · 네 가지 그릇</div>%s<div style="border-top:1px solid rgba(42,40,37,.25)"></div></div>' % pieces
+        + sticker(846, 760, 170, COPPER, '#F4EFE6', [('HAND', SERIF + ';font-size:20px;letter-spacing:.24em'), ('MADE', SERIF + ';font-size:20px;letter-spacing:.24em'), ('STONEWARE', 'font-family:Inter,sans-serif;font-size:13px;letter-spacing:.14em;margin-top:6px'), ('손으로 빚은 스톤웨어', '%s;font-size:11px;margin-top:4px' % KS)],
+                  rot=0, font="'Cormorant Garamond',serif", ring='rgba(244,239,230,.45)')
         + notice(NOTICE_OTHER, '#8C857A', 18))
-    return board(inner, STONE, G)
+    return board(inner, STONE, INK)
 
 
 def glowlamp():
@@ -376,13 +372,13 @@ def glowlamp():
         + '<div style="position:absolute;left:66px;right:66px;top:60px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.32em;color:#B5A994"><span>MUON — AFTERGLOW</span><span>LIGHT<span style="letter-spacing:.04em"> · 조명</span></span></div>'
         + ('<div style="position:absolute;left:66px;top:118px;display:inline-flex;gap:12px;align-items:center;border:1px solid %s;color:%s;padding:10px 16px;font-size:16px;letter-spacing:.24em">%s'
            '<span style="letter-spacing:0;font-weight:500">· %s</span></div>' % (cream, cream, en, ko))
-        + ('<div style="position:absolute;left:66px;top:190px;width:420px;color:%s"><div style="font-size:15px;letter-spacing:.2em;color:#B5A994">LAUNCH PRICE · 출시가</div>'
-           '<div style="margin-top:6px;%s;font-size:58px;font-weight:500">[YOUR PRICE]</div>'
-           '<div style="margin-top:14px;font-size:20px;color:%s">출시 기념 <b style="font-size:30px">[00]%%</b> 할인</div>'
+        + ('<div style="position:absolute;left:66px;top:190px;width:420px;color:%s"><div style="font-size:15px;letter-spacing:.2em;color:#B5A994">WARM WHITE · 2700K</div>'
+           '<div style="margin-top:6px;%s;font-size:52px;font-weight:400;line-height:1.05">Light, lowered.</div>'
+           '<div style="margin-top:10px;font-size:18px;color:%s">빛은 낮게, 저녁은 길게.</div>'
            '<div style="margin-top:30px;%s;font-style:italic;font-size:32px;line-height:1.2">Just enough light<br>to change everything.</div>'
            '<div style="margin-top:10px;font-size:17px;color:#C9BDA8">모든 걸 바꾸기에 딱 충분한 빛.</div></div>' % (cream, SERIF, '#E7B98A', SERIF))
         + ('<div style="position:absolute;left:40px;right:40px;bottom:130px;text-align:center;%s;font-weight:300;font-size:184px;line-height:.85;letter-spacing:-4px;color:%s">AFTER<span style="font-style:italic;color:#E7B98A">glow</span></div>' % (SERIF, cream))
-        + '<div style="position:absolute;left:66px;right:66px;bottom:58px;display:flex;justify-content:space-between;border-top:1px solid rgba(241,230,211,.25);padding-top:12px;font-size:14px;letter-spacing:.16em;color:#B5A994"><span>%s</span><span>LINEN SHADE · CERAMIC BASE · 리넨 갓 · 도자 받침</span></div>' % PERIOD
+        + '<div style="position:absolute;left:66px;right:66px;bottom:58px;display:flex;justify-content:space-between;border-top:1px solid rgba(241,230,211,.25);padding-top:12px;font-size:14px;letter-spacing:.16em;color:#B5A994"><span>LIGHT · 조명</span><span>LINEN SHADE · CERAMIC BASE · 리넨 갓 · 도자 받침</span></div>'
         + notice(NOTICE_OTHER, '#8F8574', 18))
     return board(inner, '#14110E', cream)
 
@@ -394,24 +390,24 @@ def ranok():
     amber, txt = '#E7B070', '#ECE8DF'
     mar = "font-family:'Marcellus',serif"
     inner = (
-        photo('ranok', 'r00_main_bluehour', 0, 0, 1080, 1080, 1080, (0, 0))
+        photo('ranok', pick('ranok', 'r10_private_pool', 'r00_main_bluehour'), 0, 0, 1080, 1080, 1080, (0, 0))
         + '<div style="position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(10,15,18,.85) 25%,rgba(10,15,18,0))"></div>'
         + '<div style="position:absolute;left:0;right:0;bottom:0;height:360px;background:linear-gradient(0deg,#0A0F12 20%,rgba(10,15,18,0))"></div>'
         + '<div style="position:absolute;left:64px;right:64px;top:56px;display:flex;justify-content:space-between;align-items:center"><span style="%s;font-size:26px;letter-spacing:.3em;color:%s">RANOK <span style="%s;font-size:14px;letter-spacing:.1em">라녹</span></span>'
           '<span style="font-size:13px;letter-spacing:.3em;color:#9AA5AA">OCEAN VIEW STAY<span style="letter-spacing:.04em"> · 바다 앞 숙소</span></span></div>' % (mar, txt, KSER)
-        + ('<div style="position:absolute;left:0;right:0;top:150px;text-align:center"><div style="%s;font-size:132px;line-height:.95;color:%s;letter-spacing:.02em">%s</div>'
-           '<div style="margin-top:16px;%s;font-size:30px;color:%s">%s</div></div>' % (mar, txt, en.replace(' ', '<br>'), KSER, amber, ko))
-        + ('<div style="position:absolute;left:0;right:0;top:500px;display:flex;justify-content:center">'
+        + ('<div style="position:absolute;left:0;right:0;top:150px;text-align:center"><div style="%s;font-size:112px;line-height:.95;color:%s;letter-spacing:.02em">%s</div>'
+           '<div style="margin-top:16px;%s;font-size:30px;color:%s">%s</div></div>' % (mar, txt, 'PRIVATE POOL<br>VILLA', KSER, amber, ko))
+        + ('<div style="position:absolute;left:0;right:0;top:470px;display:flex;justify-content:center">'
            '<div style="display:inline-flex;align-items:center;gap:18px;background:%s;color:#0A0F12;padding:14px 28px;border-radius:999px">'
-           '<span style="%s;font-size:26px">Horizon Room</span><span style="width:1px;height:26px;background:#0A0F12;opacity:.4"></span>'
-           '<span style="font-size:26px;font-weight:900">[00]%% OFF</span><span style="font-size:16px;font-weight:700">조기 예약 할인</span></div></div>' % (amber, mar))
+           '<span style="%s;font-size:24px">Private Pool</span><span style="width:1px;height:24px;background:#0A0F12;opacity:.4"></span>'
+           '<span style="font-size:18px;font-weight:700">사계절 온수풀 · 오션뷰 자쿠지 · 통창 욕조</span></div></div>' % (amber, mar))
         + ('<div style="position:absolute;left:64px;right:64px;bottom:110px;display:flex;justify-content:space-between;align-items:flex-end">'
            '<div><p style="margin:0;%s;font-size:34px;line-height:1.25;color:%s">Sea air. Open horizon.<br>Rolling waves. Nowhere to be.</p>'
            '<p style="margin:10px 0 0;%s;font-size:17px;color:#9AA5AA">바다향. 탁 트인 수평선. 일렁이는 파도. 서둘러 갈 곳은 없어.</p></div>'
-           '<div style="text-align:right"><div style="font-size:14px;letter-spacing:.18em;color:#9AA5AA">%s 예약 시</div>'
+           '<div style="text-align:right"><div style="font-size:14px;letter-spacing:.18em;color:#9AA5AA">%s</div>'
            '<div style="margin-top:12px;display:inline-block;border:1px solid %s;color:%s;padding:14px 26px;%s;font-size:18px">예약하기 →</div></div></div>'
-           % (mar, txt, KSER, PERIOD, txt, txt, KSER))
-        + '<div style="position:absolute;left:64px;right:64px;bottom:58px;border-top:1px solid rgba(236,232,223,.2);padding-top:12px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.16em;color:#9AA5AA"><span>1박 · 2인 기준 [YOUR PRICE]</span><span>06:00 일출 · 22:00 파도 소리</span></div>'
+           % (mar, txt, KSER, 'JEJU · SEOGWIPO · 독채 3동', txt, txt, KSER))
+        + '<div style="position:absolute;left:64px;right:64px;bottom:58px;border-top:1px solid rgba(236,232,223,.2);padding-top:12px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.16em;color:#9AA5AA"><span>체크인 16:00 · 체크아웃 11:00</span><span>HORIZON · TIDE · SALT</span></div>'
         + notice(NOTICE_OTHER, '#7F8A8F', 18))
     return board(inner, '#0A0F12', txt)
 

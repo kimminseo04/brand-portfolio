@@ -309,10 +309,10 @@ def detail():
         return sc.svg('display:block;width:100%;height:auto')
 
     items = [
-        ('디너 플레이트', '지름 [00]cm', lambda s: s.top(plate_top('cream', 51, .7, 90), 175, 150, 250), ('#DAD5CA', '#CFC9BC')),
-        ('디저트 플레이트', '지름 [00]cm', lambda s: s.top(quatrefoil('cream', 52, 70), 175, 150, 210, 8), ('#E1DDD3', '#D6D1C5')),
-        ('딥 볼', '지름 [00]cm', lambda s: s.top(plate_top('sage', 53, .66, 60, True), 175, 150, 220), ('#E1DDD3', '#D6D1C5')),
-        ('머그', '용량 [000]ml', lambda s: s.side(tumbler(GREIGE), 175, 232, 1.75), ('#DAD5CA', '#CFC9BC')),
+        ('디너 플레이트', '지름 27cm · 20,900원', lambda s: s.top(plate_top('cream', 51, .7, 90), 175, 150, 250), ('#DAD5CA', '#CFC9BC')),
+        ('디저트 플레이트', '지름 20cm · 15,900원', lambda s: s.top(quatrefoil('cream', 52, 70), 175, 150, 210, 8), ('#E1DDD3', '#D6D1C5')),
+        ('딥 볼', '지름 15cm · 12,900원', lambda s: s.top(plate_top('sage', 53, .66, 60, True), 175, 150, 220), ('#E1DDD3', '#D6D1C5')),
+        ('머그', '용량 350ml · 12,900원', lambda s: s.side(tumbler(GREIGE), 175, 232, 1.75), ('#DAD5CA', '#CFC9BC')),
     ]
     grid = ''
     for name, spec, fn, bg in items:
@@ -386,7 +386,7 @@ def detail():
       <div style="display: flex; flex-direction: column">
         %(f1)s%(f2)s%(f3)s
       </div>
-      <p style="margin: 0; font-size: 13px; font-weight: 300; color: %(mute)s; line-height: 1.7">※ 포트폴리오용 가상 브랜드입니다. [ ] 표시는 실제 제품 정보가 들어갈 자리입니다.</p>
+      <p style="margin: 0; font-size: 13px; font-weight: 300; color: %(mute)s; line-height: 1.7">※ 포트폴리오용 가상 브랜드입니다. 제품 정보는 비슷한 실제 판매 상품을 참고했습니다.</p>
     </div>
   </div>
 
@@ -400,7 +400,7 @@ def detail():
                 l1=label('/01', 'CONCEPT'), l2=label('/02', 'THE SET'),
                 l4=label('/03', 'COLOR'), l5=label('/04', 'SPEC &amp; CARE'),
                 grid=grid, cols=cols,
-                r1=row('소재', '스톤웨어 (무광 유약)'), r2=row('식기세척기', '[가능 / 불가]'), r3=row('전자레인지', '[가능 / 불가]', True),
+                r1=row('소재', '스톤웨어 (무광 유약)'), r2=row('식기세척기', '사용 가능'), r3=row('전자레인지 · 오븐', '전자레인지 가능 · 오븐 불가', True),
                 f1=faq('배송은 얼마나 걸리나요?'), f2=faq('선물 포장이 가능한가요?'), f3=faq('사용 전에 길들여야 하나요?', True))
     write('Detail_SlowSupper.dc.html', page('MUON SLOW SUPPER 상세페이지', 'ko', 860, 4300, root,
                                             'a{color:%s;text-decoration:none}a:hover{color:%s}\n' % (INK, COPPER_T)))

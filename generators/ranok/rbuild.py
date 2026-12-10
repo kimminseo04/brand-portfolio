@@ -1,7 +1,25 @@
 import os
 import sys as _sys
 _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'common'))
-from photo import grain_css, with_photo  # noqa: E402
+from photo import grain_css, with_photo, find_photo  # noqa: E402
+from facts import RANOK as RF  # noqa: E402  (Jeju ocean-view private pool villas, owner 2026-12-10)
+
+
+def pick(*names):
+    """First RANOK photo that exists: new villa interiors from GPT first, current photos as fallback."""
+    for n in names:
+        if find_photo('ranok', n):
+            return n
+    return names[-1]
+
+
+# villa spaces (replace the four time-of-day photos): new shot name, fallback, label, copy
+SPACES = [
+    ('r10_private_pool', 'r00_main_bluehour', 'PRIVATE POOL', '프라이빗 온수풀', '사계절 데워 둔 물, 수평선과 높이를 맞춘 풀.'),
+    ('r11_jacuzzi', 'r05_horizon_room', 'JACUZZI', '오션뷰 자쿠지', '따뜻한 물에 몸을 담그고 바다만 바라보는 시간.'),
+    ('r12_bathtub', 'r06_tide_suite', 'BATH', '통창 욕조', '욕조 너머로 파도가 보이는 바스룸.'),
+    ('r13_bedroom', 'r07_salt_house', 'BEDROOM', '침실', '눈을 뜨면 가장 먼저 바다가 보이는 침대.'),
+]
 TIME_PHOTO = ['r01_0600_sunrise', 'r02_1000_terrace', 'r03_1700_bluehour', 'r04_2200_night']
 ROOM_PHOTO = ['r05_horizon_room', 'r06_tide_suite', 'r07_salt_house']
 import shutil
@@ -142,12 +160,13 @@ def card_3():
 
 # =====================================================================
 INFO = [
-    ('building', '객실', '3타입 · Horizon · Tide · Salt'),
-    ('person', '객실 정원', '2–4명'),
-    ('clock', '체크인 · 체크아웃', '[00:00] · [00:00]'),
-    ('dining', '조식', '[제공 여부]'),
+    ('building', '객실', '독채 3동 · Horizon · Tide · Salt'),
+    ('person', '객실 정원', '기준 2–4명 · 최대 8명'),
+    ('clock', '체크인 · 체크아웃', '%s · %s' % (RF['checkin'], RF['checkout'])),
+    ('dining', '조식', RF['breakfast']),
     ('wave', '전망', '전 객실 오션뷰'),
-    ('paw', '반려동물', '[가능 / 불가]'),
+    ('paw', '반려동물', '불가'),
+    ('wave', '풀 · 자쿠지', RF['pool']),
 ]
 
 
@@ -168,18 +187,18 @@ def detail():
         (3, '22:00', '파도 소리', '불을 끄고 누우면 들리는 건 파도뿐입니다.'),
     ]
     days = ''
+    day = [(i, lab, ko, de) for i, (_, _, lab, ko, de) in enumerate(SPACES)]
     for t, tm, ti, de in day:
-        sc = with_photo(sea_scene(740, 400, t, hz=.56, right=.44, seed=6 + t), 'ranok', TIME_PHOTO[t])
+        sc = with_photo(sea_scene(740, 400, t, hz=.56, right=.44, seed=6 + t), 'ranok', pick(SPACES[t][0], SPACES[t][1]))
         days += '''<div style="display: flex; flex-direction: column; gap: 22px">
       %(svg)s
-      <div style="display: flex; gap: 28px; align-items: baseline"><span style="%(mar)s; font-size: 40px; color: %(txt)s; width: 128px; flex: none">%(tm)s</span>
+      <div style="display: flex; gap: 28px; align-items: baseline"><span style="%(mar)s; font-size: 20px; letter-spacing: 0.12em; color: %(txt)s; width: 168px; flex: none">%(tm)s</span>
         <div style="display: flex; flex-direction: column; gap: 6px"><span style="%(ks)s; font-weight: 400; font-size: 22px">%(ti)s</span><span style="%(ks)s; font-weight: 300; font-size: 16px; line-height: 1.7; color: %(mute)s">%(de)s</span></div></div>
     </div>
     ''' % dict(svg=sc.svg('display:block;width:100%;height:auto', label='%s %s 바다 풍경' % (tm, ti)), mar=MAR, ks=KS, txt=TXT, mute=MUTE, tm=tm, ti=ti, de=de)
     rooms = [
-        (0, 2, 'Horizon Room', '2인 · [00]㎡ · [YOUR PRICE]', '통창 너머 수평선 하나.'),
-        (1, 0, 'Tide Suite', '2–3인 · [00]㎡ · [YOUR PRICE]', '파도 소리와 함께 쓰는 테라스.'),
-        (2, 3, 'Salt House', '4인 · [00]㎡ · [YOUR PRICE]', '바다를 통째로 쓰는 독채.'),
+        (i, t, rm['name'], '%s · %s · %s' % (rm['cap'], rm['size'], rm['price']), rm['feat'] + '.')
+        for i, (t, rm) in enumerate(zip((2, 0, 3), RF['rooms']))
     ]
     rms = ''
     for v, t, nm, spec, de in rooms:
@@ -214,8 +233,8 @@ def detail():
 
   <div style="padding: 130px 60px 0; display: flex; flex-direction: column; gap: 56px">
     <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
-      <span style="%(mar)s; font-size: 13px; letter-spacing: 0.3em; color: %(amb)s">02 — A DAY AT RANOK</span>
-      <h2 style="margin: 0; font-weight: 300; font-size: 30px">같은 창, 네 번의 바다</h2>
+      <span style="%(mar)s; font-size: 13px; letter-spacing: 0.3em; color: %(amb)s">02 — INSIDE THE VILLA</span>
+      <h2 style="margin: 0; font-weight: 300; font-size: 30px">바다를 들인 네 개의 공간</h2>
     </div>
     %(days)s
   </div>
@@ -237,7 +256,7 @@ def detail():
     <div style="border-top: 1px solid %(chair)s; padding-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px">
       %(info)s
     </div>
-    <p style="margin: 0; font-size: 13px; font-weight: 300; line-height: 1.7; color: %(cmute)s">※ 포트폴리오용 가상 브랜드입니다. [ ] 표시는 실제 정보가 들어갈 자리입니다.</p>
+    <p style="margin: 0; font-size: 13px; font-weight: 300; line-height: 1.7; color: %(cmute)s">※ 포트폴리오용 가상 브랜드입니다. 정보는 비슷한 실제 숙소를 참고했습니다.</p>
   </div>
 
   <div style="position: relative">
@@ -265,15 +284,15 @@ LANDING_SCRIPT = r'''class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const times = [
-      { label: '06:00 일출', copy: '커튼을 열면 수평선 위로 첫 빛이 올라옵니다.' },
-      { label: '10:00 브런치', copy: '바닷바람을 맞으며 천천히 먹는 늦은 아침.' },
-      { label: '17:00 블루아워', copy: '하늘과 바다가 같은 색이 되는 시간.' },
-      { label: '22:00 파도 소리', copy: '불을 끄고 누우면 들리는 건 파도뿐입니다.' }
+      { label: '프라이빗 온수풀', copy: '사계절 데워 둔 물, 수평선과 높이를 맞춘 풀.' },
+      { label: '오션뷰 자쿠지', copy: '따뜻한 물에 몸을 담그고 바다만 바라보는 시간.' },
+      { label: '통창 욕조', copy: '욕조 너머로 파도가 보이는 바스룸.' },
+      { label: '침실', copy: '눈을 뜨면 가장 먼저 바다가 보이는 침대.' }
     ];
     const rooms = [
-      { name: 'Horizon Room', cap: '2인', desc: '통창 너머 수평선 하나.' },
-      { name: 'Tide Suite', cap: '2–3인', desc: '파도 소리와 함께 쓰는 테라스.' },
-      { name: 'Salt House', cap: '4인', desc: '바다를 통째로 쓰는 독채.' }
+      { name: 'Horizon Room', cap: '기준 2인 · 최대 3인', desc: '오션뷰 자쿠지와 통창 욕조, 1베드 독채', rate: 297000 },
+      { name: 'Tide Suite', cap: '기준 2인 · 최대 4인', desc: '사계절 온수 프라이빗 풀과 자쿠지, 2베드 독채', rate: 480000 },
+      { name: 'Salt House', cap: '기준 4인 · 최대 8인', desc: '온수 풀 · 야외 자쿠지 · 바비큐 데크, 3베드 218㎡ 단독 2층', rate: 775000 }
     ];
     const on = '#ECE8DF', off = 'transparent', line = '#3A474D', dark = '#0A0F12';
     return {
@@ -304,6 +323,7 @@ LANDING_SCRIPT = r'''class Component extends DCLogic {
       roomNext: () => this.setState({ room: (s.room + 1) % 3, booked: false }),
       roomName: rooms[s.room].name,
       roomDesc: rooms[s.room].desc,
+      priceText: (rooms[s.room].rate * s.nights).toLocaleString('ko-KR') + '원',
       roomCap: rooms[s.room].cap,
       nights: s.nights,
       guests: s.guests,
@@ -332,8 +352,8 @@ def nav_btn(side, hole, label):
 
 
 def landing():
-    labels = ['06:00 일출', '10:00 브런치', '17:00 블루아워', '22:00 파도 소리']
-    hero_layers = ''.join(layer(with_photo(sea_scene(1312, 656, t, hz=.56, right=.42, seed=20 + t), 'ranok', TIME_PHOTO[t]), 'o.t%d' % t, '라녹 %s 풍경' % labels[t]) for t in range(4))
+    labels = [sp[3] for sp in SPACES]
+    hero_layers = ''.join(layer(with_photo(sea_scene(1312, 656, t, hz=.56, right=.42, seed=20 + t), 'ranok', pick(SPACES[t][0], SPACES[t][1])), 'o.t%d' % t, '라녹 %s' % labels[t]) for t in range(4))
     room_layers = ''.join(layer(with_photo(room_scene(1312, 600, t, v, seed=30 + v), 'ranok', ROOM_PHOTO[v]), 'o.r%d' % v) for v, t in ((0, 2), (1, 0), (2, 3)))
     mp = local_map(1312, 720)
     stepper = '''<div style="display: flex; flex-direction: column; gap: 12px">
@@ -442,7 +462,7 @@ def landing():
     <div style="flex: 1 1 380px; box-sizing: border-box; padding: 44px; background: %(cream)s; color: %(cink)s; display: flex; flex-direction: column; gap: 24px; align-self: flex-start">
       <span style="%(mar)s; font-size: 13px; letter-spacing: 0.3em; color: %(cmute)s">YOUR STAY</span>
       <span style="%(mar)s; font-size: 42px; line-height: 1.1">{{roomName}}</span>
-      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 17px; font-weight: 300"><span>{{nights}}박 · {{guests}}명</span><span>요금 [YOUR PRICE]</span></div>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 17px; font-weight: 300"><span>{{nights}}박 · {{guests}}명</span><span>요금 {{priceText}} <span style="font-size: 13px; opacity: .7">(비수기 주중 기준)</span></span></div>
       <sc-if value="{{ notBooked }}" hint-placeholder-val="{{ true }}">
         <button onClick="{{ book }}" style="min-height: 56px; padding: 18px; %(ks)s; font-size: 16px; letter-spacing: 0.14em; background: %(cink)s; color: %(cream)s; border: none">예약 요청하기</button>
       </sc-if>
@@ -454,7 +474,7 @@ def landing():
 
   <div style="padding: 56px 64px; background: #070B0D; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: center; font-size: 13px; color: %(mute)s">
     %(logo)s
-    <div style="display: flex; flex-wrap: wrap; gap: 12px 32px"><span>주소 [ADDRESS]</span><span>문의 [000-0000-0000]</span><span>포트폴리오용 가상 브랜드입니다.</span></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px 32px"><span>주소 제주특별자치도 서귀포시 남원읍 (가상 주소)</span><span>문의 064-555-0108</span><span>포트폴리오용 가상 브랜드입니다.</span></div>
   </div>
 </div>''' % dict(bg=BG, txt=TXT, mute=MUTE, amb=AMB, cream=CREAM, cink=CINK, cmute=CMUTE, chair=CHAIR, mar=MAR, ks=KS,
                 logo=logo(22), hero=hero_layers, rooms=room_layers,
