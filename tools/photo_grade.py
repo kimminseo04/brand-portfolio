@@ -35,7 +35,7 @@ PLAN = {
     },
     'nocturne': {n: PRODUCT for n in (
         'n00_main_hero', 'n01_lineup', 'n02_gin', 'n03_fizz', 'n04_feliz', 'n05_snow', 'n06_glow', 'n07_stac',
-        'n09_stac_glass', 'n11_main_square', 'n12_card4_pour', 'n13_stac_tube',
+        'n08_stac_charcoal', 'n09_stac_glass', 'n11_main_square', 'n12_card4_pour', 'n13_stac_tube',
         'n_pack_gin', 'n_pack_fizz', 'n_pack_feliz', 'n_pack_snow', 'n_pack_glow', 'n_pack_stac')},
 }
 
