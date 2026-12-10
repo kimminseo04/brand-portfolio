@@ -91,7 +91,7 @@ def detail_pages():
                 [(n, '%s · %s' % (d, p)) for n, d, p in sup['items']] + [('관리', sup['care'])], sup['set_price'].replace('4P 세트 ', ''), '4P 세트')),
         ('ranok', 'Detail_Ranok.dc.html', 1, 3, band('ranok', 'HORIZON · TIDE · SALT', '체크인 %s · 체크아웃 %s' % (R['checkin'], R['checkout'])),
          buybox('ranok', 'Horizon Room', P('ranok')[0], P('ranok')[1],
-                [('정원', hz['cap']), ('구성', hz['size']), ('특징', hz['feat']), ('체크인 · 체크아웃', '%s · %s' % (R['checkin'], R['checkout'])), ('부대시설', R['pool'])],
+                [('정원', hz['cap']), ('구성', hz['size']), ('특징', hz['feat']), ('체크인 · 체크아웃', '%s · %s' % (R['checkin'], R['checkout'])), ('부대시설', '온수 풀 · 자쿠지 무료'), ('자쿠지 신청', '입실 2일 전')],
                 hz['price'].replace('1박 ', '').replace('부터', ''), '1박 · 비수기 주중 기준')),
     ]
     for brand, fn, at_band, at_buy, b_html, buy_html in jobs:

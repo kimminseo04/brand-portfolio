@@ -21,7 +21,7 @@ KSERIF = "font-family: 'Noto Serif KR', serif"
 SANS = "font-family: 'Noto Sans KR', sans-serif"
 
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400'
-         '&amp;family=Noto+Serif+KR:wght@300;400;500&amp;family=Noto+Sans+KR:wght@300;400;500&amp;display=swap" rel="stylesheet">')
+         '&amp;family=Noto+Serif+KR:wght@300;400;500;600&amp;family=Noto+Sans+KR:wght@300;400;500&amp;display=swap" rel="stylesheet">')
 
 
 def page(title, lang, w, h, root, css=''):
@@ -314,6 +314,15 @@ def detail():
         ('딥 볼', '지름 15cm · 12,900원', lambda s: s.top(plate_top('sage', 53, .66, 60, True), 175, 150, 220), ('#E1DDD3', '#D6D1C5')),
         ('머그', '용량 350ml · 12,900원', lambda s: s.side(tumbler(GREIGE), 175, 232, 1.75), ('#DAD5CA', '#CFC9BC')),
     ]
+    # real photo of each piece where it exists (tools/muon_set.py), else the drawn one
+    SET_PHOTO = {'디너 플레이트': 'm08_set_dinner', '디저트 플레이트': 'm08_set_dessert', '딥 볼': 'm08_set_bowl', '머그': 'm08_set_mug'}
+
+    def set_tile(name, fn, bg):
+        url = find_photo('muon', SET_PHOTO[name])
+        if url:
+            return '<div role="img" aria-label="%s" style="aspect-ratio: 7 / 6; background: #DAD5CA url(%s) center/cover"></div>' % (name, url)
+        return tile(fn, bg)
+
     grid = ''
     for name, spec, fn, bg in items:
         grid += '''<div style="display: flex; flex-direction: column; gap: 14px">
@@ -321,14 +330,16 @@ def detail():
           <div style="display: flex; flex-direction: column; gap: 6px"><span style="%(kserif)s; font-weight: 400; font-size: 22px">%(n)s</span><span style="font-size: 13px; color: %(mute)s">%(s)s</span></div>
           <div style="display: flex; justify-content: flex-end; border-top: 1px solid %(hair)s; padding-top: 10px; font-size: 12px; letter-spacing: 0.14em; color: %(mute)s">more →</div>
         </div>
-        ''' % dict(svg=tile(fn, bg), kserif=KSERIF, n=name, s=spec, mute=MUTE, hair=HAIR)
+        ''' % dict(svg=set_tile(name, fn, bg), kserif=KSERIF, n=name, s=spec, mute=MUTE, hair=HAIR)
 
     cols = ''
     for nm, g, ko in (('Cream', 'cream', '크림'), ('Sage', 'sage', '세이지'), ('Terracotta', 'clay', '테라코타')):
         cs = Scene(230, 230)
         cs.top(plate_top(g, 60 + len(nm), .66, 70, True), 115, 115, 206)
+        gurl = find_photo('muon', 'm09_glaze_%s' % nm.lower())
+        swatch = ('<div role="img" aria-label="%s 유약" style="aspect-ratio: 1; background: url(%s) center/cover"></div>' % (nm, gurl)) if gurl else cs.svg('display:block;width:100%;height:auto')
         cols += '''<div style="display: flex; flex-direction: column; gap: 12px">%s<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid %s; padding-top: 10px"><span style="font-size: 18px; font-weight: 500">%s</span><span style="font-size: 13px; color: %s">%s</span></div></div>
-        ''' % (cs.svg('display:block;width:100%;height:auto'), HAIR, nm, MUTE, ko)
+        ''' % (swatch, HAIR, nm, MUTE, ko)
 
     def row(a, b, last=False):
         bb = ' border-bottom: 1px solid %s;' % HAIR if last else ''
@@ -498,7 +509,7 @@ def landing():
 
   <div id="story" style="padding: 170px 64px 150px; display: flex; flex-direction: column; gap: 30px; align-items: center; text-align: center">
     <span style="font-size: 12px; letter-spacing: 0.3em; color: %(cu)s">/03  STORY</span>
-    <p style="margin: 0; %(serif)s; font-weight: 300; font-size: 56px; line-height: 1.3; max-width: 900px">無 비어 있음, <span style="font-style: italic; color: %(cu)s">溫</span> 따뜻함.</p>
+    <p style="margin: 0; %(kserif)s; font-weight: 300; font-size: 50px; line-height: 1.4; max-width: 900px"><span style="font-weight: 600; color: %(cu)s">無</span> 비어 있음, <span style="font-weight: 600; color: %(cu)s">溫</span> 따뜻함.</p>
     <p style="margin: 0; font-size: 17px; font-weight: 300; color: %(mute)s; line-height: 1.9; max-width: 560px">비워서 남는 것이 따뜻함이 된다는 믿음으로, 무온은 집 안의 작은 자리를 만듭니다.</p>
   </div>
 

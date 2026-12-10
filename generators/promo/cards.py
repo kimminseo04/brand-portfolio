@@ -200,7 +200,7 @@ def n_card4():
         + '<div style="position:absolute;left:0;right:0;top:800px;height:100px;background:linear-gradient(0deg,#0B0B0C,rgba(11,11,12,0))"></div>'
         + ('<div style="position:absolute;left:120px;right:120px;top:900px;background:%s;box-shadow:0 20px 50px rgba(0,0,0,.5)">'
            '<div style="background:#0B0B0C;color:%s;padding:12px 18px;font-family:\'Archivo Black\',sans-serif;font-size:15px;letter-spacing:.2em;display:flex;justify-content:space-between">'
-           '<span>TRACK LIST · 도수 · 용량</span><span>SIDE A + B</span></div>%s</div>' % (NI, NG, tickets))
+           '<span>TRACK LIST · 도수 · 용량</span></div>%s</div>' % (NI, NG, tickets))
         + '<div style="position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:18px;letter-spacing:.1em;color:%s">Pour the mood. Play the moment. <span style="letter-spacing:0">— 기분을 따르고, 순간을 연주해.</span></div>' % NI
         + notice(NOTICE_LIQUOR, NM, 22))
     write('nocturne', 'Card_04.dc.html', '카드뉴스 4', card(inner, NB, NI), NB)
@@ -250,8 +250,8 @@ def m_card1():
         + ('<div style="position:absolute;left:58px;top:150px;%s;font-weight:300;font-size:176px;line-height:.86;color:%s;letter-spacing:-3px">%s</div>'
            % (SER, INK, en.replace(' ', '<br><span style="font-style:italic;color:%s">' % COPPER) + '</span>'))
         + '<div style="position:absolute;left:66px;top:470px;%s;font-weight:600;font-size:30px;color:%s">%s</div>' % (KSER, INK, ko)
-        + ('<div style="position:absolute;left:66px;top:560px;width:330px"><div style="%s;font-size:40px;line-height:1.1;color:%s">Every meal<br>is a <i style="color:%s">warm</i><br><i style="color:%s">welcome.</i></div>'
-           '<div style="margin-top:22px;%s;font-size:24px;line-height:1.5;color:%s">나를 위한 한 끼를<br>5분 만에 근사하게<br>차리는 법</div></div>' % (SER, INK, COPPER, COPPER, KSER, INK))
+        + ('<div style="position:absolute;left:66px;top:560px;width:330px"><div style="%s;font-weight:500;font-size:50px;line-height:1.02;color:%s">Every meal<br>is a <i style="color:%s">warm</i><br><i style="color:%s">welcome.</i></div>'
+           '<div style="margin-top:26px;%s;font-weight:400;font-size:18px;line-height:1.65;color:%s">나를 위한 한 끼를<br>5분 만에 근사하게 차리는 법</div></div>' % (SER, INK, COPPER, COPPER, KSER, MUTE))
         + m_badge(820, 140, 200)
         + ('<div style="position:absolute;left:66px;top:1010px;width:300px;background:%s;color:#F4EFE6;padding:18px 20px">'
            '<div style="font-size:13px;letter-spacing:.2em">5 MINUTES · 5분</div><div style="margin-top:6px;%s;font-size:22px">그릇 하나, 불빛 하나, 향 하나</div>'

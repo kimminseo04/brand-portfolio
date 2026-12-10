@@ -50,7 +50,7 @@ EMPTY_SCRIPT = 'class Component extends DCLogic { renderVals() { return {}; } }'
 
 def page(title, w, h, root, css='', script=EMPTY_SCRIPT):
     return ('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<title>%s</title>\n'
-            '<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n%s\n<style>\nbody{margin:0;background:%s;word-break:keep-all}\n%s</style>\n</helmet>\n'
+            '<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n%s\n<style>\nbody{margin:0;background:%s;word-break:keep-all}\nh1,h2,h3{text-wrap:balance}\np,span{text-wrap:pretty}\n%s</style>\n</helmet>\n'
             '%s\n</x-dc>\n<script type="text/x-dc" data-dc-script data-props=\'{"$preview":{"width":%d,"height":%d}}\'>\n%s\n</script>\n</body>\n</html>\n'
             % (title, FONTS, BG, grain_css(.1) + css, root, w, h, script))
 
@@ -229,7 +229,7 @@ def detail():
   <div style="padding: 130px 60px 0; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center">
     <span style="%(mar)s; font-size: 13px; letter-spacing: 0.3em; color: %(amb)s">01 — RANOK</span>
     <h2 style="margin: 0; font-weight: 300; font-size: 32px; line-height: 1.55">'아침'이라는 뜻.<br>바다 위로 해가 뜨는 순간을 위해 지은 집.</h2>
-    <p style="margin: 0; max-width: 560px; font-weight: 300; font-size: 17px; line-height: 1.9; color: %(mute)s">노출 콘크리트와 우드, 통창 하나. 꾸밈은 최소로 덜어내고 빛과 바다가 인테리어를 대신합니다.</p>
+    <p style="margin: 0; max-width: 560px; font-weight: 300; font-size: 17px; line-height: 1.9; color: %(mute)s">노출 콘크리트와 우드, 통창 하나.<br>꾸밈은 덜어내고, 빛과 바다가 인테리어를 대신합니다.</p>
   </div>
 
   <div style="padding: 130px 60px 0; display: flex; flex-direction: column; gap: 56px">
@@ -264,7 +264,6 @@ def detail():
     %(closing)s
     <div style="position: absolute; left: 60px; right: 60px; top: 110px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
       <h2 style="margin: 0; %(mar)s; font-weight: 400; font-size: 50px; line-height: 1.24">Let your days<br>flow with the sea.</h2>
-      <span style="%(mar)s; font-size: 13px; letter-spacing: 0.34em; color: %(mute)s">RANOK · 아침이라는 뜻</span>
     </div>
   </div>
 </div>''' % dict(bg=BG, txt=TXT, mute=MUTE, hair=HAIR, amb=AMB, cream=CREAM, cink=CINK, cmute=CMUTE, chair=CHAIR,
@@ -394,6 +393,70 @@ def landing_defaults(spaces, rooms):
              nights=1, guests=2, booked=False, notBooked=True)
     with open(os.path.join(HERE, '..', '..', 'tools', 'ranok_landing_defaults.json'), 'w', encoding='utf-8') as fh:
         json.dump(d, fh, ensure_ascii=False, indent=1)
+
+
+def real_map(w=1312, h=640):
+    """Road-map style view of the south-east Jeju coast around Namwon (real places and road numbers; RANOK's pin is
+    fictional). Drawn like a map app: pale land, blue sea, white roads with casing, numbered route shields, labels."""
+    import math
+    land, sea, park, citrus = '#EEEBE4', '#BFD6E3', '#DCE6D3', '#E6E2CF'
+    # coastline from west (Seogwipo) to east (Pyoseon), y grows south
+    coast = [(0, 452), (70, 446), (120, 462), (170, 452), (230, 470), (300, 480), (360, 474), (420, 488), (480, 494),
+             (540, 486), (600, 498), (660, 506), (720, 500), (780, 516), (840, 522), (900, 514), (960, 528), (1020, 538),
+             (1080, 530), (1140, 546), (1200, 556), (1260, 548), (1312, 560)]
+    land_d = 'M0 0 H%d V%d ' % (w, coast[-1][1]) + ' '.join('L%d %d' % (x, y) for x, y in reversed(coast)) + ' Z'
+    def path(pts):
+        return 'M' + ' L'.join('%d %d' % p for p in pts)
+    def road(pts, wdt, fill='#FFFFFF', case='#D2CCBF'):
+        d = path(pts)
+        return ('<path d="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round"/>'
+                '<path d="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round"/>' % (d, case, wdt + 3, d, fill, wdt))
+    il_jil = [(0, 400), (120, 404), (240, 418), (360, 424), (480, 436), (600, 444), (720, 448), (840, 462), (960, 474), (1080, 480), (1200, 494), (1312, 500)]
+    namjo = [(668, 0), (662, 90), (676, 180), (660, 270), (670, 360), (676, 446)]
+    seoseong = [(1150, 0), (1160, 120), (1176, 240), (1190, 380), (1196, 488)]
+    minor = [[(240, 418), (230, 300), (250, 160), (238, 0)], [(480, 436), (500, 300), (470, 180)], [(840, 462), (850, 360), (820, 250), (840, 120)],
+             [(960, 474), (978, 520)], [(600, 444), (604, 492)], [(360, 424), (352, 476)], [(720, 448), (740, 380), (800, 340), (900, 330)]]
+    rng = __import__('random').Random(7)
+    parcels = ''
+    for _ in range(70):
+        x, y = rng.randint(10, w - 60), rng.randint(40, 420)
+        pw, ph = rng.randint(30, 70), rng.randint(20, 46)
+        parcels += '<rect x="%d" y="%d" width="%d" height="%d" rx="2" fill="%s" opacity=".75" transform="rotate(%d %d %d)"/>' % (
+            x, y, pw, ph, citrus if rng.random() < .7 else park, rng.randint(-14, 14), x, y)
+    def label(x, y, t, size=15, col='#5B5850', weight=500, anchor='middle'):
+        return ('<text x="%d" y="%d" font-size="%d" font-weight="%d" fill="%s" text-anchor="%s" '
+                'style="paint-order:stroke;stroke:#F6F4EF;stroke-width:4px;font-family:\'Noto Sans KR\',sans-serif">%s</text>' % (x, y, size, weight, col, anchor, t))
+    def shield(x, y, n, col='#2F6DB5'):
+        return ('<rect x="%d" y="%d" width="44" height="22" rx="4" fill="%s"/><text x="%d" y="%d" font-size="13" font-weight="700" fill="#fff" '
+                'text-anchor="middle" style="font-family:Inter,sans-serif">%s</text>' % (x - 22, y - 11, col, x, y + 5, n))
+    def poi(x, y, t, col='#3E7C59', dy=-14):
+        return '<circle cx="%d" cy="%d" r="6" fill="%s" stroke="#fff" stroke-width="2"/>%s' % (x, y, col, label(x, y + dy, t, 14, '#3E4A43', 500))
+    pin_x, pin_y = 900, 506
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" style="display:block;width:100%%;height:auto" role="img" '
+           'aria-label="라녹 위치 지도: 제주 서귀포시 남원읍 해안, 일주동로와 남조로 인근">' % (w, h),
+           '<rect width="%d" height="%d" fill="%s"/>' % (w, h, sea),
+           '<path d="%s" fill="%s"/>' % (land_d, land), parcels,
+           '<path d="%s" fill="none" stroke="#9DBBCB" stroke-width="2"/>' % path(coast),
+           ''.join(road(m, 5) for m in minor), road(namjo, 9, '#FBE3A4', '#D8B65E'), road(seoseong, 9, '#FBE3A4', '#D8B65E'),
+           road(il_jil, 11, '#F7C873', '#C9983F'),
+           shield(560, 428, '1132'), shield(684, 130, '1118'), shield(1172, 180, '1119'),
+           label(140, 380, '서귀포 시내 방면 ←', 14, '#6B675E', 500),
+           label(668, 22, '↑ 제주시 · 제주국제공항', 14, '#6B675E', 500),
+           label(340, 590, '서 귀 포 앞 바 다', 16, '#6E93A8', 400),
+           label(920, 610, '남 원 앞 바 다', 16, '#6E93A8', 400),
+           label(700, 300, '남원읍', 20, '#3F3C36', 700), label(380, 330, '하례리', 15), label(1040, 380, '태흥리', 15), label(1240, 430, '표선면', 17, '#3F3C36', 700),
+           poi(300, 478, '쇠소깍'), poi(520, 490, '위미항', '#2F6DB5'), poi(668, 452, '남원포구', '#2F6DB5', 22), poi(800, 518, '큰엉해안경승지', dy=24), poi(1250, 548, '표선해수욕장', dy=24),
+           '<line x1="40" y1="%d" x2="140" y2="%d" stroke="#5B5850" stroke-width="3"/>' % (h - 34, h - 34),
+           '<line x1="40" y1="%d" x2="40" y2="%d" stroke="#5B5850" stroke-width="3"/><line x1="140" y1="%d" x2="140" y2="%d" stroke="#5B5850" stroke-width="3"/>' % (h - 40, h - 28, h - 40, h - 28),
+           label(90, h - 44, '2km', 13, '#5B5850', 500),
+           '<g transform="translate(%d 40)"><circle r="20" fill="#fff" stroke="#D2CCBF"/><path d="M0 -13 L6 4 L0 0 L-6 4 Z" fill="#C8102E"/><text y="16" font-size="10" text-anchor="middle" fill="#5B5850" style="font-family:Inter,sans-serif">N</text></g>' % (w - 44),
+           '<g transform="translate(%d %d)"><ellipse cy="2" rx="9" ry="4" fill="rgba(0,0,0,.25)"/>'
+           '<path d="M0 0 C-4 -12 -18 -20 -18 -34 A18 18 0 1 1 18 -34 C18 -20 4 -12 0 0 Z" fill="#0A0F12"/><circle cy="-34" r="7" fill="#E7B070"/></g>' % (pin_x, pin_y),
+           '<g transform="translate(%d %d)"><rect x="-70" y="-104" width="140" height="44" rx="6" fill="#0A0F12"/>'
+           '<text y="-84" font-size="16" fill="#ECE8DF" text-anchor="middle" style="font-family:Marcellus,serif;letter-spacing:.18em">RANOK</text>'
+           '<text y="-67" font-size="11" fill="#9AA5AA" text-anchor="middle" style="font-family:\'Noto Sans KR\',sans-serif">라녹 · 가상 위치</text></g>' % (pin_x, pin_y),
+           '</svg>']
+    return ''.join(out)
 
 
 def nav_btn(side, hole, label):
@@ -526,9 +589,9 @@ def landing():
     %(h_loc)s
     %(map)s
     <div style="display: flex; flex-wrap: wrap; gap: 12px 40px; font-size: 16px; font-weight: 300; color: %(mute)s">
-      <span>제주특별자치도 서귀포시 남원읍 (가상 주소)</span><span>제주국제공항에서 차로 약 1시간</span><span>독채별 전용 주차</span>
+      <span>제주특별자치도 서귀포시 남원읍 (가상 주소)</span><span>제주국제공항 → 남조로(1118) 경유 차로 약 1시간</span><span>서귀포 시내 → 일주동로(1132) 약 25분</span><span>독채별 전용 주차</span>
     </div>
-    <p style="margin: 0; font-size: 13px; font-weight: 300; color: %(mute)s">지도와 장소 이름은 가상 브랜드를 위한 일러스트입니다.</p>
+    <p style="margin: 0; font-size: 13px; font-weight: 300; color: %(mute)s">주변 지명과 도로 번호는 실제 기준이며, 라녹의 위치는 가상입니다.</p>
   </div>
 
   <div id="reserve" style="padding: 150px clamp(16px, 4vw, 64px); max-width: 1312px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px">
@@ -571,7 +634,7 @@ def landing():
                 h_amen=sec_head % ('AMENITY', '머무는 동안<br>쓸 수 있는 것들'),
                 h_loc=sec_head % ('LOCATION', '오시는 길'),
                 sprev=nav_btn('left', 'spPrev', '이전 공간'), snext=nav_btn('right', 'spNext', '다음 공간'),
-                map=mp.svg('display:block;width:100%;height:auto', label='라녹 주변 명소 일러스트 지도'),
+                map='<div style="border: 1px solid %s; overflow: hidden; border-radius: 4px">%s</div>' % (HAIR, real_map()),
                 amen=amen, rules=rules, stn=st_n, stg=st_g)
     css = ('a{color:%s;text-decoration:none}a:hover{color:%s}\nbutton{cursor:pointer}\nhtml{scroll-behavior:smooth}\n' % (TXT, AMB))
     write('Landing.dc.html', page('RANOK 숙소 홈페이지와 예약', 1440, 5300, root, css, script))

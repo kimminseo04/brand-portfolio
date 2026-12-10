@@ -34,7 +34,7 @@ const boards = {
       "Landing.html",
       "랜딩페이지 · RANOK 예약",
       1440,
-      7317
+      7238
     ]
   ],
   "nocturne": [
@@ -170,7 +170,7 @@ const boards = {
       "Landing.html",
       "랜딩페이지 · MUON",
       1440,
-      4336
+      4333
     ]
   ]
 };

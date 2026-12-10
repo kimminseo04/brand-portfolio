@@ -37,7 +37,7 @@ PERIOD = '[MM.DD] – [MM.DD]'
 
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Archivo+Black'
          '&family=Abril+Fatface&family=Bagel+Fat+One&family=Cinzel:wght@400;600&family=Kaushan+Script&family=Playfair+Display:ital,wght@0,400;0,700;1,400'
-         '&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Marcellus&family=Inter:wght@400;600;800'
+         '&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Marcellus&family=Inter:wght@400;600;800'
          '&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">')
 
 KS = "font-family:'Noto Sans KR',sans-serif"
@@ -323,7 +323,7 @@ def still():
         + '<div style="position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(180deg,rgba(231,227,219,.92) 30%,rgba(231,227,219,0))"></div>'
         + '<div style="position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(0deg,rgba(231,227,219,.95) 25%,rgba(231,227,219,0))"></div>'
         + '<div style="position:absolute;left:72px;top:60px;right:72px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.32em;color:#6E675E"><span>MUON — STILL</span><span>CANDLE<span style="letter-spacing:.04em"> · 캔들</span></span></div>'
-        + ('<div style="position:absolute;left:66px;top:96px;%s;font-weight:300;font-size:168px;line-height:.9;color:%s;letter-spacing:-2px">%s</div>'
+        + ('<div style="position:absolute;left:66px;top:96px;%s;font-weight:600;font-size:168px;line-height:.9;color:%s;letter-spacing:-2px">%s</div>'
            % (SERIF, INK, en.replace(' ', '<br><span style="font-style:italic;color:%s">' % COPPER) + '</span>'))
         + '<div style="position:absolute;left:74px;top:410px;%s;font-size:28px;font-weight:500;color:%s">%s · 캔들 기획전</div>' % (KSER, INK, ko)
         + sticker(780, 150, 210, COPPER, '#F4EFE6', [('45', 'font-family:Inter,sans-serif;font-weight:400;font-size:62px;letter-spacing:-2px'), ('HOURS', SERIF + ';font-size:24px;letter-spacing:.2em;margin-top:2px'), ('200g 소이 왁스', '%s;font-size:13px;margin-top:6px' % KS)],
@@ -351,7 +351,7 @@ def supper():
         + '<div style="position:absolute;left:0;top:0;bottom:0;width:560px;background:linear-gradient(90deg,rgba(231,227,219,.96) 64%,rgba(231,227,219,0))"></div>'
         + '<div style="position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(180deg,rgba(231,227,219,.85),rgba(231,227,219,0))"></div>'
         + '<div style="position:absolute;left:72px;right:72px;top:60px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.32em;color:#6E675E"><span>MUON — N°02 SLOW SUPPER</span><span>TABLEWARE<span style="letter-spacing:.04em"> · 테이블웨어</span></span></div>'
-        + ('<div style="position:absolute;left:66px;top:110px;%s;font-weight:300;font-size:150px;line-height:.86;color:%s;letter-spacing:-3px">Slow<br><i style="color:%s">Supper</i></div>'
+        + ('<div style="position:absolute;left:66px;top:110px;%s;font-weight:600;font-size:150px;line-height:.86;color:%s;letter-spacing:-3px">Slow<br><i style="color:%s">Supper</i></div>'
            % (SERIF, INK, COPPER))
         + '<div style="position:absolute;left:74px;top:398px;display:inline-flex;gap:10px;align-items:center;border:1px solid %s;color:%s;padding:9px 16px;font-size:15px;letter-spacing:.2em">%s<span style="%s;letter-spacing:0;font-weight:500">· %s</span></div>' % (COPPER, COPPER, en, KS, ko)
         + ('<div style="position:absolute;left:76px;top:480px;width:380px"><div style="%s;font-style:italic;font-size:34px;line-height:1.2;color:%s">Every meal is a warm welcome. Nothing more.</div>'
