@@ -620,7 +620,11 @@ def build_detail():
                    for k, v in [('종류', '싱글몰트 스카치 위스키 (아일라 스타일)'), ('숙성', '10년 · 버번 캐스크'), ('도수', LIQUOR['stac']['abv']), ('가격', LIQUOR['stac']['price']),
                                 ('용량', LIQUOR['stac']['vol']), ('원재료', LIQUOR['stac']['ingr']), ('추천 음용법', LIQUOR['stac']['serve'])])
     # charcoal close-up band (ref 04): bottle lying diagonally on charcoal, cropped
-    cph = photo_box('nocturne', 'n08_stac_charcoal', 860, 520, '50% 50%', False)
+    # the v1 charcoal shot has a blank label (code label no longer drawn): use the printed tube shot until GPT re-sends n08
+    import hashlib
+    n08 = os.path.join(ROOT, 'assets', 'nocturne', 'n08_stac_charcoal.jpg')
+    old = os.path.exists(n08) and hashlib.md5(open(n08, 'rb').read()).hexdigest() == '191f6df74b2a2f8639a9bb5526ef6cf3'
+    cph = photo_box('nocturne', 'n13_stac_tube', 860, 520, '50% 66%', False) if old else photo_box('nocturne', 'n08_stac_charcoal', 860, 520, '50% 50%', False)
     close = ('<div style="position:relative;height:520px;overflow:hidden;background:#080706">'
              + (cph or (glow(600, 120, 360, '#C7783A', .35)
              + '<div style="position:absolute;left:-40px;top:300px">%s</div>' % charcoal(960, 240, 17)
