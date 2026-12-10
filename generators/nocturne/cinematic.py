@@ -279,6 +279,11 @@ def photo_size(path_url):
 PRINTED = {'gin', 'glow', 'feliz', 'stac'}
 
 
+def full_copy(b):
+    # the Korean line translates the whole confirmed copy, so show the whole English line too
+    return b['copy'] + (' ' + b['copy2'] if b.get('copy2') else '')
+
+
 def label_overlay(key, scale, dx=0, dy=0):
     if key in PRINTED:
         return ''
@@ -307,7 +312,7 @@ def banner_photo(b, bg, light):
                 'linear-gradient(transparent,black 3%,black 89%,transparent);mask-composite:intersect"></div>')
     sc = 1080.0 / w
     top = 'rgba(255,255,255,.85)' if light else bg
-    dy = 120
+    dy = 200 if b['key'] in ('gin', 'stac') else 120  # keep the bottle cap clear of the track line
     mk = 'linear-gradient(180deg,rgba(0,0,0,0) %spx,#000 %spx)' % (dy, dy + 220)
     return ('<div style="position:absolute;inset:0;background:%s"></div>'
             '<div style="position:absolute;inset:0;background:url(%s) 50%% %spx/1080px auto no-repeat;-webkit-mask-image:%s;mask-image:%s"></div>'
@@ -500,7 +505,7 @@ def build_cards():
                 '<span style="%s;font-style:italic;font-size:24px;color:%s">%s</span>'
                 '<span style="font-size:17px;color:%s">%s</span></div></div>'
                 % (stage_small(b, 260, 300, k), PLAY, BRASS, b['track'], KSANS, MUTE_D, b['type_ko'], b['abv'], b['mark'] + ' — ' + b['mark_ko'],
-                   b['font'], col if b['key'] not in ('stac',) else '#E9D2A6', nm, PLAY, IVORY, b['copy'], MUTE_D, b['ko']))
+                   b['font'], col if b['key'] not in ('stac',) else '#E9D2A6', nm, PLAY, IVORY, full_copy(b), MUTE_D, b['ko']))
         return card_frame(n, (
             '<div style="position:absolute;left:80px;right:80px;top:130px;display:flex;flex-direction:column;gap:12px">'
             '<span style="%s;font-style:italic;font-size:28px;color:%s">%s</span>'
@@ -600,7 +605,7 @@ def build_detail():
         '<span style="font-size:15px;color:%(sub)s">싱글몰트 스카치 위스키 · [00]년 숙성 · [00]%% ABV · [000]ML</span></div></div>'
         '<div style="padding:30px 72px 110px;display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center">'
         '<p style="margin:0;%(cor)s;font-style:italic;font-size:50px;line-height:1.15">Pick a night. Any night.</p>'
-        '<p style="margin:0;font-size:18px;color:%(sub)s">아무 밤이나 골라봐. 따뜻하고, 느리고, 깊게 스모키하게.</p></div>'
+        '<p style="margin:0;font-size:18px;color:%(sub)s">아무 밤이나 골라봐.</p></div>'
         '%(s1)s%(close)s%(s2)s%(s3)s%(s4)s'
         '<div style="padding:100px 72px 70px;display:flex;flex-direction:column;align-items:center;gap:22px;border-top:1px solid #241d17;text-align:center">'
         '%(wm)s<p style="margin:20px 0 0;font-size:13px;line-height:1.7;color:%(sub)s;max-width:620px">%(notice)s</p></div>'
@@ -652,7 +657,7 @@ def build_landing():
             '<span style="%s;font-style:italic;font-size:21px;color:%s">%s</span>'
             '<span style="font-size:15px;color:%s">%s</span></div></div>'
             % (_mix(col, '#0A0808', .16), stage_small_wide(b, k), MUTE_D, b['track'], b['type_ko'], b['abv'],
-               b['font'], col if b['key'] != 'stac' else '#E9D2A6', nm, PLAY, IVORY, b['copy'], MUTE_D, b['ko']))
+               b['font'], col if b['key'] != 'stac' else '#E9D2A6', nm, PLAY, IVORY, full_copy(b), MUTE_D, b['ko']))
     s = B['stac']
     root = (
         '<div style="width:100%%;box-sizing:border-box;background:#070606;color:%(iv)s;%(ks)s;overflow:hidden">'

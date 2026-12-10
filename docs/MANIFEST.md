@@ -23,7 +23,7 @@
 | `canvases/nocturne/Card_03.dc.html`<br>카드뉴스 3/4 | `1_NOCTURNE/Card_03.jpg` | 1080×1350 | `preview/nocturne/Card_03.html` | `exports/B/nocturne/Card_03.jpg` | `assets/nocturne/n05_snow.jpg`<br>`assets/nocturne/n06_glow.jpg`<br>`assets/nocturne/n07_stac.jpg` |
 | `canvases/nocturne/Card_04.dc.html`<br>카드뉴스 4/4 | `1_NOCTURNE/Card_04.jpg` | 1080×1350 | `preview/nocturne/Card_04.html` | `exports/B/nocturne/Card_04.jpg` | `assets/nocturne/n01_lineup.jpg` |
 | `canvases/nocturne/Detail_Stacvore.dc.html`<br>상세페이지 · STACVORE | `1_NOCTURNE/Detail_Stacvore.jpg` | 860×4387 | `preview/nocturne/Detail_Stacvore.html` | `exports/B/nocturne/Detail_Stacvore.jpg` | `assets/nocturne/n07_stac.jpg`<br>`assets/nocturne/n08_stac_charcoal.jpg` |
-| `canvases/nocturne/Landing.dc.html`<br>랜딩페이지 · NOCTURNE & CO. | `1_NOCTURNE/Landing.jpg` | 1440×4224 | `preview/nocturne/Landing.html` | `exports/B/nocturne/Landing.jpg` | `assets/nocturne/n01_lineup.jpg`<br>`assets/nocturne/n02_gin.jpg`<br>`assets/nocturne/n03_fizz.jpg`<br>`assets/nocturne/n04_feliz.jpg`<br>`assets/nocturne/n05_snow.jpg`<br>`assets/nocturne/n06_glow.jpg`<br>`assets/nocturne/n07_stac.jpg` |
+| `canvases/nocturne/Landing.dc.html`<br>랜딩페이지 · NOCTURNE & CO. | `1_NOCTURNE/Landing.jpg` | 1440×4252 | `preview/nocturne/Landing.html` | `exports/B/nocturne/Landing.jpg` | `assets/nocturne/n01_lineup.jpg`<br>`assets/nocturne/n02_gin.jpg`<br>`assets/nocturne/n03_fizz.jpg`<br>`assets/nocturne/n04_feliz.jpg`<br>`assets/nocturne/n05_snow.jpg`<br>`assets/nocturne/n06_glow.jpg`<br>`assets/nocturne/n07_stac.jpg` |
 | `canvases/nocturne/Main.dc.html`<br>배너 · NOCTURNE & CO. | `1_NOCTURNE/Main.jpg` | 1080×1080 | `preview/nocturne/Main.html` | `exports/B/nocturne/Main.jpg` | `assets/nocturne/n01_lineup.jpg` |
 
 ## MUON
