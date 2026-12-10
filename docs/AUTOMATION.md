@@ -19,10 +19,9 @@ npm install -g @openai/codex
 gh auth login
 codex login
 cd $HOME
+git clone -b claude/automation https://github.com/kimminseo04/brand-portfolio.git relay-src
+Copy-Item -Recurse relay-src\tools\relay $HOME\brand-relay
 git clone https://github.com/kimminseo04/brand-portfolio.git
-git -C brand-portfolio checkout origin/claude/automation -- tools/relay
-Copy-Item -Recurse brand-portfolio\tools\relay $HOME\brand-relay
-git -C brand-portfolio checkout -- .
 ```
 (스크립트가 실행 중 저장소를 GPT 브랜치로 바꾸므로, 스크립트는 저장소 밖 `~\brand-relay`에 복사해 둡니다.)
 `gh auth login`은 GitHub.com → HTTPS → 브라우저 로그인, `codex login`은 ChatGPT 계정 로그인을 고르면 됩니다.
