@@ -22,6 +22,7 @@ SPACES = [
 ]
 TIME_PHOTO = ['r01_0600_sunrise', 'r02_1000_terrace', 'r03_1700_bluehour', 'r04_2200_night']
 ROOM_PHOTO = ['r05_horizon_room', 'r06_tide_suite', 'r07_salt_house']
+import json
 import shutil
 import sys
 
@@ -276,55 +277,97 @@ def detail():
 
 
 # =====================================================================
-LANDING_SCRIPT = r'''class Component extends DCLogic {
+# Landing = a stay homepage (refs: Stayfolio stay pages, stay1meter.imweb.me SPACE page): hero, about,
+# a space-by-space photo gallery, villa details, amenities, house rules, location, reservation.
+# gallery: (new photo name, fallbacks..., EN label, KO label, caption). New names are requested from GPT
+# (docs/briefs/gpt-photo-requests.md); until they arrive the closest existing photo stands in.
+GALLERY = [
+    (('r14_exterior_aerial', 'r00_main_bluehour'), 'EXTERIOR', '외관 전경', '현무암 돌담 안에 낮게 앉은 독채 세 동, 그 앞은 바로 바다.'),
+    (('r15_entrance_stonewall', 'r02_1000_terrace'), 'ENTRANCE', '돌담 입구', '돌담 사이 좁은 길을 지나면 시야가 한 번에 열립니다.'),
+    (('r16_living_poolview', 'r05_horizon_room'), 'LIVING', '거실', '몇 계단 내려앉은 거실. 앉으면 풀과 바다의 수면이 이어집니다.'),
+    (('r17_kitchen_dining', 'r08_brunch'), 'KITCHEN · DINING', '주방 · 다이닝', '서서 요리하면 바다가 보이는 높이의 아일랜드 주방.'),
+    (('r13_bedroom', 'r07_salt_house'), 'BEDROOM 1', '침실 1 · 바다', '눈을 뜨면 가장 먼저 바다가 보이는 침대.'),
+    (('r18_bedroom_garden', 'r06_tide_suite'), 'BEDROOM 2', '침실 2 · 정원', '세 면의 창으로 귤밭과 오름이 들어오는 방.'),
+    (('r12_bathtub', 'r06_tide_suite'), 'BATH', '통창 욕조', '욕조 너머로 파도가 보이는 바스룸.'),
+    (('r11_jacuzzi', 'r05_horizon_room'), 'JACUZZI', '노천 자쿠지', '돌담으로 둘러싼 노천탕. 지붕 대신 하늘.'),
+    (('r10_private_pool', 'r01_0600_sunrise'), 'PRIVATE POOL', '프라이빗 온수풀', '사계절 데워 둔 물, 수평선과 높이를 맞춘 풀.'),
+    (('r19_rooftop_sunset', 'r03_1700_bluehour'), 'ROOFTOP', '루프탑 데크', '원형 계단을 오르면 노을이 지는 수평선.'),
+    (('r20_garden_bbq', 'r07_salt_house'), 'GARDEN · BBQ', '정원 · 바비큐 마당', '올리브나무 아래 화로와 긴 테이블.'),
+    (('r21_night_exterior', 'r04_2200_night'), 'NIGHT', '밤의 라녹', '불을 낮추면 파도 소리만 남습니다.'),
+]
+VILLA_PHOTO = [('r22_villa_horizon', 'r05_horizon_room'), ('r23_villa_tide', 'r06_tide_suite'), ('r24_villa_salt', 'r07_salt_house')]
+VILLA_PARTS = [
+    ['침실 1 (킹)', '거실 겸 다이닝', '욕실 1 · 통창 욕조', '오션뷰 노천 자쿠지', '테라스'],
+    ['침실 2 (퀸 2)', '거실 · 아일랜드 주방', '욕실 2', '야외 온수 풀', '노천탕', '루프탑 데크'],
+    ['본채 침실 2 · 별채 침실 1', '거실 · 다이닝 · 주방', '욕실 3', '온수 풀', '노천탕', '바비큐 마당 · 화로'],
+]
+AMENITY = [
+    ('wave', '사계절 온수 풀', '연중 운영, 수온 약 30°C'),
+    ('wave', '노천 자쿠지', '무료 · 입실 2일 전 신청'),
+    ('dining', '브런치 바구니', '무료 · 체크인 2일 전 신청'),
+    ('dining', '주방', '인덕션 · 오븐 · 식기 일체'),
+    ('building', '바비큐 · 화로', 'Salt House 마당'),
+    ('car', '전용 주차', '독채별 1–2대'),
+]
+RULES = [
+    ('체크인 · 체크아웃', '%s · %s' % (RF['checkin'], RF['checkout'])),
+    ('기준 · 최대 인원', '객실별 상이 (객실 안내 참고) · 영유아 포함'),
+    ('수영장 · 자쿠지', '풀은 07:00–22:00 · 자쿠지는 입실 2일 전 신청'),
+    ('브런치', RF['breakfast']),
+    ('반려동물', '동반 불가'),
+    ('흡연', '전 구역 금연 (실외 포함)'),
+]
+
+
+def gallery_items():
+    out = []
+    for names, en, ko, cap in GALLERY:
+        nm = pick(*names)
+        out.append(dict(en=en, ko=ko, cap=cap, url=find_photo('ranok', nm) or '', real=nm == names[0]))
+    return out
+
+
+def villa_items():
+    out = []
+    for rm, ph, parts in zip(RF['rooms'], VILLA_PHOTO, VILLA_PARTS):
+        out.append(dict(name=rm['name'], cap=rm['cap'], desc=rm['desc'], rate=rm['rate'], max=rm['max'], feat=rm['feat'],
+                        size=rm['size'], price=rm['price'], url=find_photo('ranok', pick(*ph)) or '', parts=parts))
+    return out
+
+
+LANDING_SCRIPT = r"""class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { time: 2, room: 0, nights: 1, guests: 2, booked: false };
+    this.state = { sp: 0, room: 0, nights: 1, guests: 2, booked: false };
   }
   renderVals() {
     const s = this.state;
-    const times = [
-      { label: '프라이빗 온수풀', copy: '사계절 데워 둔 물, 수평선과 높이를 맞춘 풀.' },
-      { label: '오션뷰 자쿠지', copy: '따뜻한 물에 몸을 담그고 바다만 바라보는 시간.' },
-      { label: '통창 욕조', copy: '욕조 너머로 파도가 보이는 바스룸.' },
-      { label: '침실', copy: '눈을 뜨면 가장 먼저 바다가 보이는 침대.' }
-    ];
-    const rooms = [
-      { name: 'Horizon Room', cap: '기준 2인 · 최대 3인', desc: '오션뷰 자쿠지와 통창 욕조, 1베드 독채', rate: 298000, max: 3 },
-      { name: 'Tide Suite', cap: '기준 4인 · 최대 4인', desc: '야외 온수 풀과 노천탕, 루프탑 데크가 있는 2베드 독채', rate: 400000, max: 4 },
-      { name: 'Salt House', cap: '기준 4인 · 최대 6인', desc: '본채와 별채, 온수 풀 · 노천탕 · 바비큐 마당', rate: 600000, max: 6 }
-    ];
+    const spaces = __SPACES__;
+    const rooms = __ROOMS__;
     const on = '#ECE8DF', off = 'transparent', line = '#3A474D', dark = '#0A0F12';
+    const n = spaces.length;
     return {
-      o: {
-        t0: s.time === 0 ? 1 : 0, t1: s.time === 1 ? 1 : 0, t2: s.time === 2 ? 1 : 0, t3: s.time === 3 ? 1 : 0,
-        r0: s.room === 0 ? 1 : 0, r1: s.room === 1 ? 1 : 0, r2: s.room === 2 ? 1 : 0
-      },
-      timeLabel: times[s.time].label,
-      timeCopy: times[s.time].copy,
-      times: times.map((t, i) => ({
-        label: t.label,
-        border: i === s.time ? on : line,
-        bg: i === s.time ? on : off,
-        fg: i === s.time ? dark : on,
-        pick: () => this.setState({ time: i })
+      sp: spaces[s.sp],
+      spNo: String(s.sp + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0'),
+      spaces: spaces.map((t, i) => ({
+        ko: t.ko, url: t.url,
+        ring: i === s.sp ? on : 'transparent',
+        dim: i === s.sp ? 1 : 0.55,
+        pick: () => this.setState({ sp: i })
       })),
-      timePrev: () => this.setState({ time: (s.time + 3) % 4 }),
-      timeNext: () => this.setState({ time: (s.time + 1) % 4 }),
+      spPrev: () => this.setState({ sp: (s.sp + n - 1) % n }),
+      spNext: () => this.setState({ sp: (s.sp + 1) % n }),
       rooms: rooms.map((r, i) => ({
-        name: r.name,
-        cap: r.cap,
+        name: r.name, cap: r.cap, url: r.url, feat: r.feat, size: r.size, price: r.price,
+        parts: r.parts.join(' · '),
         border: i === s.room ? on : line,
         bg: i === s.room ? on : off,
         fg: i === s.room ? dark : on,
         pick: () => this.setState({ room: i, guests: Math.min(s.guests, r.max), booked: false })
       })),
-      roomPrev: () => this.setState({ room: (s.room + 2) % 3, guests: Math.min(s.guests, rooms[(s.room + 2) % 3].max), booked: false }),
-      roomNext: () => this.setState({ room: (s.room + 1) % 3, guests: Math.min(s.guests, rooms[(s.room + 1) % 3].max), booked: false }),
       roomName: rooms[s.room].name,
-      roomDesc: rooms[s.room].desc,
-      priceText: (rooms[s.room].rate * s.nights).toLocaleString('ko-KR') + '원',
       roomCap: rooms[s.room].cap,
+      priceText: (rooms[s.room].rate * s.nights).toLocaleString('ko-KR') + '원',
       nights: s.nights,
       guests: s.guests,
       nightsUp: () => this.setState({ nights: Math.min(14, s.nights + 1), booked: false }),
@@ -336,12 +379,21 @@ LANDING_SCRIPT = r'''class Component extends DCLogic {
       notBooked: !s.booked
     };
   }
-}'''
+}"""
 
 
-def layer(sc, hole, label=None):
-    return ('<div style="position: absolute; left: 0; top: 0; width: 100%%; height: 100%%; opacity: {{%s}}; transition: opacity 0.9s ease">%s</div>'
-            % (hole, sc.svg('display:block;width:100%;height:100%', label=label)))
+def landing_defaults(spaces, rooms):
+    """The default state's renderVals, for tools/preview.py (static preview of the landing)."""
+    on, off, line, dark = '#ECE8DF', 'transparent', '#3A474D', '#0A0F12'
+    d = dict(sp=spaces[0], spNo='01 / %02d' % len(spaces),
+             spaces=[dict(ko=t['ko'], url=t['url'], ring=on if i == 0 else 'transparent', dim=1 if i == 0 else .55) for i, t in enumerate(spaces)],
+             rooms=[dict(name=r['name'], cap=r['cap'], url=r['url'], feat=r['feat'], size=r['size'], price=r['price'],
+                         parts=' · '.join(r['parts']), border=on if i == 0 else line, bg=on if i == 0 else off,
+                         fg=dark if i == 0 else on) for i, r in enumerate(rooms)],
+             roomName=rooms[0]['name'], roomCap=rooms[0]['cap'], priceText='{:,}원'.format(rooms[0]['rate']),
+             nights=1, guests=2, booked=False, notBooked=True)
+    with open(os.path.join(HERE, '..', '..', 'tools', 'ranok_landing_defaults.json'), 'w', encoding='utf-8') as fh:
+        json.dump(d, fh, ensure_ascii=False, indent=1)
 
 
 def nav_btn(side, hole, label):
@@ -352,101 +404,137 @@ def nav_btn(side, hole, label):
 
 
 def landing():
-    labels = [sp[3] for sp in SPACES]
-    hero_layers = ''.join(layer(with_photo(sea_scene(1312, 656, t, hz=.56, right=.42, seed=20 + t), 'ranok', pick(SPACES[t][0], SPACES[t][1])), 'o.t%d' % t, '라녹 %s' % labels[t]) for t in range(4))
-    room_layers = ''.join(layer(with_photo(room_scene(1312, 600, t, v, seed=30 + v), 'ranok', ROOM_PHOTO[v]), 'o.r%d' % v) for v, t in ((0, 2), (1, 0), (2, 3)))
+    spaces, rooms = gallery_items(), villa_items()
+    script = LANDING_SCRIPT.replace('__SPACES__', json.dumps(spaces, ensure_ascii=False)).replace('__ROOMS__', json.dumps(rooms, ensure_ascii=False))
+    landing_defaults(spaces, rooms)
     mp = local_map(1312, 720)
-    stepper = '''<div style="display: flex; flex-direction: column; gap: 12px">
+    stepper = """<div style="display: flex; flex-direction: column; gap: 12px">
           <span style="font-size: 14px; letter-spacing: 0.2em; color: %(mute)s">%(lab)s</span>
           <div style="display: flex; align-items: center; gap: 16px">
             <button aria-label="%(lab)s 줄이기" onClick="{{ %(down)s }}" style="width: 48px; height: 48px; border: 1px solid #4A565C; background: transparent; font-size: 22px; color: %(txt)s">−</button>
             <span style="font-size: 22px; width: 64px; text-align: center">{{%(val)s}}%(unit)s</span>
             <button aria-label="%(lab)s 늘리기" onClick="{{ %(up)s }}" style="width: 48px; height: 48px; border: 1px solid #4A565C; background: transparent; font-size: 22px; color: %(txt)s">+</button>
           </div>
-        </div>'''
+        </div>"""
     st_n = stepper % dict(mute=MUTE, txt=TXT, lab='숙박', down='nightsDown', up='nightsUp', val='nights', unit='박')
     st_g = stepper % dict(mute=MUTE, txt=TXT, lab='인원', down='guestsDown', up='guestsUp', val='guests', unit='명')
-    info = ''
-    for name, lab, val in INFO:
-        info += ('<div style="display: flex; flex-direction: column; gap: 10px">%s<span style="font-size: 13px; color: %s">%s</span>'
-                 '<span style="font-size: 17px; color: %s">%s</span></div>' % (ic(name, 30, CINK, 1.1), CMUTE, lab, CINK, val))
+    amen = ''.join('<div style="display: flex; gap: 18px; align-items: flex-start; padding: 26px 0; border-top: 1px solid %s">%s'
+                   '<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 17px">%s</span>'
+                   '<span style="font-size: 14px; font-weight: 300; color: %s">%s</span></div></div>' % (HAIR, ic(i, 28, AMB, 1.1), t, MUTE, d)
+                   for i, t, d in AMENITY)
+    rules = ''.join('<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 22px 0; border-top: 1px solid %s">'
+                    '<span style="flex: 0 0 180px; font-size: 15px; color: %s">%s</span><span style="flex: 1 1 260px; font-size: 16px">%s</span></div>'
+                    % (CHAIR, CMUTE, k, v) for k, v in RULES)
+    hero_url = find_photo('ranok', pick('r14_exterior_aerial', 'r00_main_bluehour'))
+    about_url = find_photo('ranok', pick('r15_entrance_stonewall', 'r11_jacuzzi', 'r02_1000_terrace'))
+    sec_head = ('<div style="display: flex; flex-direction: column; gap: 14px">'
+                '<span style="%s; font-size: 13px; letter-spacing: 0.3em; color: %s">%%s</span>'
+                '<h2 style="margin: 0; font-weight: 300; font-size: 36px; line-height: 1.45">%%s</h2></div>' % (MAR, AMB))
 
-    root = '''<div style="width: 100%%; min-height: 100vh; box-sizing: border-box; background: %(bg)s; color: %(txt)s; %(ks)s">
+    root = """<div style="width: 100%%; min-height: 100vh; box-sizing: border-box; background: %(bg)s; color: %(txt)s; %(ks)s">
 
-  <div style="display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; padding: 26px 64px">
+  <div style="position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 14px 18px; justify-content: space-between; align-items: center; padding: 20px clamp(16px, 4vw, 64px); background: rgba(10,15,18,.92); border-bottom: 1px solid %(hair)s">
     %(logo)s
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 30px; %(mar)s; font-size: 13px; letter-spacing: 0.2em">
-      <a href="#rooms">ROOMS</a><a href="#local">LOCAL</a><a href="#info">INFO</a>
-      <a href="#reserve" style="%(ks)s; letter-spacing: 0.1em; padding: 12px 22px; border: 1px solid #4A565C">예약</a>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; %(mar)s; font-size: 13px; letter-spacing: 0.2em">
+      <a href="#about">ABOUT</a><a href="#space">SPACE</a><a href="#villas">VILLAS</a><a href="#amenity">AMENITY</a><a href="#guide">GUIDE</a><a href="#location">LOCATION</a>
+      <a href="#reserve" style="%(ks)s; letter-spacing: 0.1em; padding: 11px 20px; background: %(cream)s; color: %(cink)s">예약하기</a>
     </div>
   </div>
 
-  <div style="padding: 16px 64px 0; max-width: 1440px; margin: 0 auto; box-sizing: border-box">
-    <div style="position: relative; width: 100%%; padding-bottom: 50%%; overflow: hidden; background: #000">
-      %(hero)s
-      %(tprev)s%(tnext)s
-      <span style="position: absolute; left: 28px; bottom: 22px; %(mar)s; font-size: 14px; letter-spacing: 0.24em; color: %(txt)s">{{timeLabel}}</span>
+  <div style="position: relative; height: min(86vh, 860px); min-height: 520px; background: #000 url(%(hero)s) center/cover; overflow: hidden">
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,15,18,.15) 40%%, rgba(10,15,18,.85))"></div>
+    <div style="position: absolute; left: clamp(16px, 4vw, 64px); right: clamp(16px, 4vw, 64px); bottom: 64px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <span style="%(mar)s; font-size: 14px; letter-spacing: 0.32em; color: %(amb)s">JEJU · OCEANFRONT PRIVATE POOL VILLA</span>
+        <h1 style="margin: 0; %(mar)s; font-weight: 400; font-size: clamp(56px, 9vw, 120px); line-height: .95; letter-spacing: 0.06em">RANOK</h1>
+        <p style="margin: 0; font-weight: 300; font-size: 20px; line-height: 1.7">바다 바로 앞, 돌담 안의 독채 세 동.<br><span style="%(mar)s; font-size: 16px; letter-spacing: 0.08em; color: %(mute)s">Sea air. Open horizon. Nowhere to be.</span></p>
+      </div>
+      <a href="#reserve" style="padding: 16px 28px; border: 1px solid %(txt)s; font-size: 15px; letter-spacing: 0.1em">객실 예약 →</a>
     </div>
-    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px">
-      <sc-for list="{{times}}" as="t" hint-placeholder-count="4">
-        <button onClick="{{ t.pick }}" style="min-height: 44px; padding: 10px 22px; %(ks)s; font-size: 14px; letter-spacing: 0.08em; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+  </div>
+
+  <div id="about" style="padding: 150px clamp(16px, 4vw, 64px) 0; max-width: 1312px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+    <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 28px">
+      %(h_about)s
+      <p style="margin: 0; font-weight: 300; font-size: 17px; line-height: 2; color: %(mute)s">라녹(RANOK)은 '아침'이라는 뜻입니다. 서귀포 남원 바닷가, 현무암 돌담으로 둘러싼 대지에 독채 세 동을 낮게 앉혔습니다. 노출 콘크리트와 삼나무, 석회 미장으로 꾸밈을 덜어내고, 모든 방의 창을 수평선에 맞췄습니다.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; border-top: 1px solid %(hair)s; padding-top: 26px">
+        <div><div style="%(mar)s; font-size: 34px">3</div><div style="font-size: 14px; color: %(mute)s">독채 · 동</div></div>
+        <div><div style="%(mar)s; font-size: 34px">12</div><div style="font-size: 14px; color: %(mute)s">공간 · 사진 갤러리</div></div>
+        <div><div style="%(mar)s; font-size: 34px">16:00</div><div style="font-size: 14px; color: %(mute)s">체크인 · 11:00 체크아웃</div></div>
+      </div>
+    </div>
+    <div style="flex: 1 1 460px; aspect-ratio: 4 / 3; background: #000 url(%(about)s) center/cover"></div>
+  </div>
+
+  <div id="space" style="padding: 150px clamp(16px, 4vw, 64px) 0; max-width: 1312px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px">
+      %(h_space)s
+      <span style="%(mar)s; font-size: 15px; letter-spacing: 0.2em; color: %(mute)s">{{spNo}}</span>
+    </div>
+    <div style="position: relative; width: 100%%; aspect-ratio: 3 / 2; background: #000 url({{sp.url}}) center/cover">
+      %(sprev)s%(snext)s
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 28px 24px; background: linear-gradient(0deg, rgba(10,15,18,.85), rgba(10,15,18,0)); display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline">
+        <span style="%(mar)s; font-size: 14px; letter-spacing: 0.24em; color: %(amb)s">{{sp.en}}</span>
+        <span style="font-size: 22px">{{sp.ko}}</span>
+        <span style="font-size: 16px; font-weight: 300; color: %(mute)s">{{sp.cap}}</span>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px">
+      <sc-for list="{{spaces}}" as="t" hint-placeholder-count="12">
+        <button onClick="{{ t.pick }}" aria-label="{{t.ko}}" style="padding: 0; border: 2px solid {{t.ring}}; background: #000; color: %(txt)s; text-align: left; opacity: {{t.dim}}">
+          <div style="aspect-ratio: 3 / 2; background: url({{t.url}}) center/cover"></div>
+          <div style="padding: 8px 10px; font-size: 13px; %(ks)s">{{t.ko}}</div>
+        </button>
       </sc-for>
     </div>
-    <div style="display: flex; flex-direction: column; align-items: center; gap: 20px; padding-top: 84px; text-align: center">
-      <h1 style="margin: 0; font-weight: 300; font-size: 34px; line-height: 1.7">바다향. 탁 트인 수평선.<br>일렁이는 파도. 서둘러 갈 곳은 없어.</h1>
-      <p style="margin: 0; %(mar)s; font-size: 14px; letter-spacing: 0.24em; color: %(mute)s">SEA AIR. OPEN HORIZON. ROLLING WAVES. NOWHERE TO BE.</p>
-      <p style="margin: 10px 0 0; font-weight: 300; font-size: 17px; color: %(txt)s">{{timeCopy}}</p>
+  </div>
+
+  <div id="villas" style="padding: 150px clamp(16px, 4vw, 64px) 0; max-width: 1312px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+    %(h_villas)s
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%%, 360px), 1fr)); gap: 28px">
+      <sc-for list="{{rooms}}" as="rm" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; background: #0F161A; border: 1px solid %(hair)s">
+          <div style="aspect-ratio: 4 / 3; background: #000 url({{rm.url}}) center/cover"></div>
+          <div style="padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1">
+            <span style="%(mar)s; font-size: 32px; line-height: 1">{{rm.name}}</span>
+            <span style="font-size: 15px; color: %(amb)s">{{rm.size}} · {{rm.cap}}</span>
+            <span style="font-size: 15px; font-weight: 300; color: %(mute)s">{{rm.feat}}</span>
+            <p style="margin: 4px 0 0; padding: 14px 0 0; border-top: 1px solid %(hair)s; font-size: 14px; line-height: 1.9; color: %(txt)s">{{rm.parts}}</p>
+            <div style="margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid %(hair)s">
+              <span style="font-size: 16px">{{rm.price}}</span>
+              <a href="#reserve" onClick="{{ rm.pick }}" style="font-size: 14px; color: %(amb)s">이 객실 예약 →</a>
+            </div>
+          </div>
+        </div>
+      </sc-for>
     </div>
   </div>
 
-  <div id="rooms" style="padding: 170px 64px 0; max-width: 1440px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
-    <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
-      <h2 style="margin: 0; %(mar)s; font-weight: 400; font-size: 36px; letter-spacing: 0.16em">ROOMS</h2>
-      <p style="margin: 0; font-weight: 300; font-size: 18px; line-height: 1.8; color: %(mute)s">모든 객실에서 수평선이 보입니다.<br>방마다 다른 방식으로 바다를 들입니다.</p>
-    </div>
-    <div style="position: relative; width: 100%%; padding-bottom: 45.73%%; overflow: hidden; background: #000">
-      %(rooms)s
-      %(rprev)s%(rnext)s
-      <a href="#reserve" style="position: absolute; right: 28px; bottom: 22px; font-size: 14px; color: %(txt)s">자세히 보기 →</a>
-    </div>
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <span style="%(mar)s; font-size: 40px; line-height: 1">{{roomName}}</span>
-        <span style="font-weight: 300; font-size: 16px; color: %(mute)s">{{roomDesc}} {{roomCap}}.</span>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px">
-        <sc-for list="{{rooms}}" as="rm" hint-placeholder-count="3">
-          <button onClick="{{ rm.pick }}" style="min-height: 44px; padding: 10px 20px; %(mar)s; font-size: 14px; letter-spacing: 0.08em; border: 1px solid {{rm.border}}; background: {{rm.bg}}; color: {{rm.fg}}">{{rm.name}}</button>
-        </sc-for>
-      </div>
+  <div id="amenity" style="padding: 150px clamp(16px, 4vw, 64px) 0; max-width: 1312px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px">
+    <div style="flex: 1 1 320px">%(h_amen)s</div>
+    <div style="flex: 2 1 520px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 40px">%(amen)s</div>
+  </div>
+
+  <div id="guide" style="margin-top: 150px; padding: 110px clamp(16px, 4vw, 64px); background: %(cream)s; color: %(cink)s">
+    <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
+      <div style="display: flex; flex-direction: column; gap: 12px"><span style="%(mar)s; font-size: 13px; letter-spacing: 0.3em; color: %(cmute)s">GUIDE</span><h2 style="margin: 0; font-weight: 400; font-size: 34px">이용 안내</h2></div>
+      <div>%(rules)s</div>
     </div>
   </div>
 
-  <div id="local" style="padding: 170px 64px 0; max-width: 1440px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 44px">
-    <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
-      <span style="%(mar)s; font-size: 13px; letter-spacing: 0.3em; color: %(amb)s">LOCAL</span>
-      <h2 style="margin: 0; font-weight: 400; font-size: 34px">주변 명소</h2>
-    </div>
+  <div id="location" style="padding: 150px clamp(16px, 4vw, 64px) 0; max-width: 1312px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+    %(h_loc)s
     %(map)s
-    <p style="margin: 0; text-align: center; font-size: 13px; font-weight: 300; color: %(mute)s">지도와 장소 이름은 가상 브랜드를 위한 일러스트입니다.</p>
-  </div>
-
-  <div id="info" style="margin-top: 170px; padding: 120px 64px; background: %(cream)s; color: %(cink)s">
-    <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
-      <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
-        <span style="%(mar)s; font-size: 12px; letter-spacing: 0.3em; color: %(cmute)s">INFORMATION</span>
-        <h2 style="margin: 0; font-weight: 400; font-size: 34px">숙소 정보</h2>
-      </div>
-      <div style="border-top: 1px solid %(chair)s; padding-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 48px 40px">
-        %(info)s
-      </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px 40px; font-size: 16px; font-weight: 300; color: %(mute)s">
+      <span>제주특별자치도 서귀포시 남원읍 (가상 주소)</span><span>제주국제공항에서 차로 약 1시간</span><span>독채별 전용 주차</span>
     </div>
+    <p style="margin: 0; font-size: 13px; font-weight: 300; color: %(mute)s">지도와 장소 이름은 가상 브랜드를 위한 일러스트입니다.</p>
   </div>
 
-  <div id="reserve" style="padding: 160px 64px; max-width: 1440px; margin: 0 auto; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px">
+  <div id="reserve" style="padding: 150px clamp(16px, 4vw, 64px); max-width: 1312px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px">
     <div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 34px">
-      <span style="%(mar)s; font-size: 13px; letter-spacing: 0.3em; color: %(amb)s">RESERVE</span>
-      <h2 style="margin: 0; font-weight: 300; font-size: 48px; line-height: 1.35">바다 앞에서<br>하룻밤.</h2>
+      <span style="%(mar)s; font-size: 13px; letter-spacing: 0.3em; color: %(amb)s">RESERVATION</span>
+      <h2 style="margin: 0; font-weight: 300; font-size: 44px; line-height: 1.35">바다 앞에서<br>하룻밤.</h2>
       <div style="display: flex; flex-direction: column; gap: 12px">
         <span style="font-size: 14px; letter-spacing: 0.2em; color: %(mute)s">객실</span>
         <sc-for list="{{rooms}}" as="room" hint-placeholder-count="3">
@@ -458,11 +546,10 @@ def landing():
         %(stg)s
       </div>
     </div>
-
     <div style="flex: 1 1 380px; box-sizing: border-box; padding: 44px; background: %(cream)s; color: %(cink)s; display: flex; flex-direction: column; gap: 24px; align-self: flex-start">
       <span style="%(mar)s; font-size: 13px; letter-spacing: 0.3em; color: %(cmute)s">YOUR STAY</span>
       <span style="%(mar)s; font-size: 42px; line-height: 1.1">{{roomName}}</span>
-      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 17px; font-weight: 300"><span>{{nights}}박 · {{guests}}명</span><span>요금 {{priceText}} <span style="font-size: 13px; opacity: .7">(비수기 주중 기준)</span></span></div>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 17px; font-weight: 300"><span>{{nights}}박 · {{guests}}명 · {{roomCap}}</span><span>요금 {{priceText}} <span style="font-size: 13px; opacity: .7">(비수기 주중 기준)</span></span></div>
       <sc-if value="{{ notBooked }}" hint-placeholder-val="{{ true }}">
         <button onClick="{{ book }}" style="min-height: 56px; padding: 18px; %(ks)s; font-size: 16px; letter-spacing: 0.14em; background: %(cink)s; color: %(cream)s; border: none">예약 요청하기</button>
       </sc-if>
@@ -472,18 +559,22 @@ def landing():
     </div>
   </div>
 
-  <div style="padding: 56px 64px; background: #070B0D; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: center; font-size: 13px; color: %(mute)s">
+  <div style="padding: 56px clamp(16px, 4vw, 64px); background: #070B0D; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: center; font-size: 13px; color: %(mute)s">
     %(logo)s
-    <div style="display: flex; flex-wrap: wrap; gap: 12px 32px"><span>주소 제주특별자치도 서귀포시 남원읍 (가상 주소)</span><span>문의 064-555-0108</span><span>포트폴리오용 가상 브랜드입니다.</span></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px 32px"><span>주소 제주특별자치도 서귀포시 남원읍 (가상 주소)</span><span>문의 064-555-0108</span><span>포트폴리오용 가상 브랜드입니다. 정보는 비슷한 실제 숙소를 참고했습니다.</span></div>
   </div>
-</div>''' % dict(bg=BG, txt=TXT, mute=MUTE, amb=AMB, cream=CREAM, cink=CINK, cmute=CMUTE, chair=CHAIR, mar=MAR, ks=KS,
-                logo=logo(22), hero=hero_layers, rooms=room_layers,
-                tprev=nav_btn('left', 'timePrev', '이전 시간대'), tnext=nav_btn('right', 'timeNext', '다음 시간대'),
-                rprev=nav_btn('left', 'roomPrev', '이전 객실'), rnext=nav_btn('right', 'roomNext', '다음 객실'),
+</div>""" % dict(bg=BG, txt=TXT, mute=MUTE, amb=AMB, cream=CREAM, cink=CINK, cmute=CMUTE, chair=CHAIR, hair=HAIR, mar=MAR, ks=KS,
+                logo=logo(22), hero=hero_url, about=about_url,
+                h_about=sec_head % ('ABOUT', '돌담 안의 세 채,<br>창은 모두 수평선을 향해.'),
+                h_space=sec_head % ('SPACE', '공간 둘러보기'),
+                h_villas=sec_head % ('VILLAS', '독채 세 동'),
+                h_amen=sec_head % ('AMENITY', '머무는 동안<br>쓸 수 있는 것들'),
+                h_loc=sec_head % ('LOCATION', '오시는 길'),
+                sprev=nav_btn('left', 'spPrev', '이전 공간'), snext=nav_btn('right', 'spNext', '다음 공간'),
                 map=mp.svg('display:block;width:100%;height:auto', label='라녹 주변 명소 일러스트 지도'),
-                info=info, stn=st_n, stg=st_g)
-    css = ('a{color:%s;text-decoration:none}a:hover{color:%s}\nbutton{cursor:pointer}\n' % (TXT, AMB))
-    write('Landing.dc.html', page('RANOK 랜딩페이지와 예약', 1440, 5300, root, css, LANDING_SCRIPT))
+                amen=amen, rules=rules, stn=st_n, stg=st_g)
+    css = ('a{color:%s;text-decoration:none}a:hover{color:%s}\nbutton{cursor:pointer}\nhtml{scroll-behavior:smooth}\n' % (TXT, AMB))
+    write('Landing.dc.html', page('RANOK 숙소 홈페이지와 예약', 1440, 5300, root, css, script))
 
 
 if __name__ == '__main__':

@@ -157,14 +157,15 @@ def landing_pages():
              event('nocturne', 'LINE-UP · 라인업', 'SIX MOODS', '여섯 가지 기분 · 여섯 곡', '※ 포트폴리오용 가상 브랜드입니다. 과도한 음주는 건강에 해로우며, 임신 중 음주는 태아의 건강을 해칠 수 있습니다.', n_tiles)),
             ('muon', 3, 'CANDLE · TABLEWARE · LIGHT',
              event('muon', 'COLLECTION · 컬렉션', 'WARM WEEK', '웜 위크 · 세 가지 라인', '※ 포트폴리오용 가상 브랜드입니다. 제품 정보는 비슷한 실제 판매 상품을 참고했습니다.', m_tiles)),
-            ('ranok', 2, '제주 서귀포 · 오션뷰 독채 3동',
-             event('ranok', 'THE VILLAS · 독채', 'PRIVATE POOL VILLA', '프라이빗 풀빌라 · 독채 3동', '체크인 %s · 체크아웃 %s · %s' % (R['checkin'], R['checkout'], R['pool']), r_tiles))]
+            # RANOK landing is a stay homepage with its own VILLAS section: announce bar only
+            ('ranok', 0, '제주 서귀포 · 오션뷰 독채 3동', None)]
     for brand, at, line, ev in jobs:
         path = os.path.join(ROOT, 'canvases', brand, 'Landing.dc.html')
         src = open(path, encoding='utf-8').read()
         if 'data-promo' in src:
             continue
-        src = insert(src, at, ev)
+        if ev:
+            src = insert(src, at, ev)
         src = with_fonts(insert(src, 0, announce(brand, line)))
         open(path, 'w', encoding='utf-8').write(src)
 
