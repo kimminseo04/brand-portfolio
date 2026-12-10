@@ -263,8 +263,9 @@ def feliz():
               '<div style="margin-top:4px;%s;font-size:12px;font-weight:700">히비스커스 데킬라</div></div></div>'
               % (ink, red, en.title(), KS, red, ko, 'LATE NIGHT · 늦게까지', red, LIQUOR['feliz']['abv'], KS))
     inner = (
-        photo('nocturne', 'n04_feliz', 0, 0, 1080, 1080, 1000, (300, 80))
-        + '<div style="position:absolute;inset:0;background:linear-gradient(90deg,#1A0710 0%,rgba(26,7,16,.88) 38%,rgba(26,7,16,.15) 66%,rgba(26,7,16,0) 80%)"></div>'
+        photo('nocturne', 'n04_feliz', 0, 0, 1080, 1080, 900, (230, 230))
+        + '<div style="position:absolute;left:0;right:0;top:0;height:400px;background:linear-gradient(180deg,#1A0710 58%,rgba(26,7,16,0))"></div>'
+        + '<div style="position:absolute;inset:0;background:linear-gradient(90deg,#1A0710 0%,rgba(26,7,16,.85) 34%,rgba(26,7,16,.1) 56%,rgba(26,7,16,0) 66%)"></div>'
         + '<div style="position:absolute;inset:0;background:radial-gradient(60% 50% at 75% 40%,rgba(255,62,138,.28),rgba(0,0,0,0))"></div>'
         + '<div style="position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(0deg,#1A0710 20%,rgba(26,7,16,0))"></div>'
         + confetti
@@ -276,7 +277,7 @@ def feliz():
            '<p style="margin:12px 0 0;font-family:\'Abril Fatface\',serif;font-size:26px;line-height:1.2;color:#FFE3EE">Made for nights that don\'t end early.</p>'
            '<p style="margin:6px 0 0;font-size:18px;color:#FFC9DD">일찍 끝나지 않는 밤을 위해.</p></div>')
         + ticket
-        + sticker(860, 760, 150, '#9BE15D', ink, [('SALT', 'font-size:22px'), ('&amp;', 'font-family:\'Abril Fatface\',serif;font-size:26px'), ('LIME', 'font-size:22px'), ('소금과 라임', '%s;font-size:12px;font-weight:700;margin-top:4px' % KS)], rot=12)
+        + sticker(890, 120, 150, '#9BE15D', ink, [('SALT', 'font-size:22px'), ('&amp;', 'font-family:\'Abril Fatface\',serif;font-size:26px'), ('LIME', 'font-size:22px'), ('소금과 라임', '%s;font-size:12px;font-weight:700;margin-top:4px' % KS)], rot=12)
         + ('<div style="position:absolute;left:60px;right:60px;bottom:58px;display:flex;justify-content:space-between;border-top:1px solid rgba(255,242,247,.25);padding-top:14px;font-size:15px;letter-spacing:.12em;color:#FFE3EE">'
            '<span>SIP SLOW. PARTY FAST. · 천천히 마시고, 신나게 놀자.</span><span>%s ABV · %s</span></div>' % (LIQUOR['feliz']['abv'], LIQUOR['feliz']['vol'].upper()))
         + notice(NOTICE_LIQUOR, '#D9A9BC'))
