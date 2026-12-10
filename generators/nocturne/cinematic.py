@@ -178,9 +178,9 @@ BOTTLE_H = {'gin': 470, 'can': 380, 'makgeolli': 470, 'tequila': 380, 'whisky': 
 GLASS_H = {'rocks': 150, 'highball': 250, 'shot': 120, 'bowl': 92, 'mug': 160}
 
 
-def stage(b, width, height, scale=1.0, seed=1, floor_y=None):
+def stage(b, width, height, scale=1.0, seed=1, floor_y=None, role='scene'):
     """Product + glass + atmosphere in a width×height box (absolute children)."""
-    ph = photo_stage(b, width, height)
+    ph = photo_stage(b, width, height, role=role)
     if ph:
         return ph
     L = LOOK[b['key']]
@@ -278,6 +278,24 @@ def photo_size(path_url):
 
 PRINTED = {'gin', 'glow', 'feliz', 'stac'}
 
+# v2 photo roles: a product appears as a scene on its banner, as a clean pack shot in cards and
+# landing tiles, and (STACVORE) as a tube shot on the detail hero, so one photo is not repeated
+# across the set. Each role falls back to the scene photo until GPT delivers the file.
+ROLE_PHOTO = {'pack': 'n_pack_%s', 'hero': {'stac': 'n13_stac_tube'}}
+
+
+def photo_name(key, role='scene'):
+    alt = ROLE_PHOTO.get(role)
+    name = alt.get(key) if isinstance(alt, dict) else (alt % key if alt else None)
+    if name and find_photo('nocturne', name):
+        return name
+    return N_PHOTO[key]
+
+
+def printed(key):
+    # a product whose v2 pack shot exists has its label printed in the photo: no code label on top
+    return key in PRINTED or bool(find_photo('nocturne', 'n_pack_%s' % key))
+
 
 def full_copy(b):
     # the Korean line translates the whole confirmed copy, so show the whole English line too
@@ -285,7 +303,7 @@ def full_copy(b):
 
 
 def label_overlay(key, scale, dx=0, dy=0):
-    if key in PRINTED:
+    if printed(key):
         return ''
     out = []
     for k in (key, key + '2'):
@@ -304,7 +322,7 @@ def banner_photo(b, bg, light):
     if not url:
         return None
     w, h = photo_size(url)
-    if b['key'] in PRINTED:
+    if printed(b['key']):
         # Keep the printed package clear of the title and bottom copy.
         return (f'<div style="position:absolute;inset:0;background:{bg}"></div>'
                 f'<div style="position:absolute;left:365px;top:294px;width:650px;height:650px;'
@@ -325,17 +343,17 @@ def banner_photo(b, bg, light):
 FOCUS = {'gin': .66, 'fizz': .66, 'feliz': .7, 'snow': .73, 'glow': .66, 'stac': .72}  # product x in the photo
 
 
-def photo_stage(b, width, height, focus=True):
+def photo_stage(b, width, height, focus=True, role='scene'):
     """Product photo filling a width×height box (cover), labelled, edges feathered.
     Narrow boxes slide toward the product (FOCUS) so it stays in frame."""
-    url = find_photo('nocturne', N_PHOTO[b['key']])
+    url = find_photo('nocturne', photo_name(b['key'], role))
     if not url:
         return None
     pw, phh = photo_size(url)
     sc = max(width / float(pw), height / float(phh))
-    fx = FOCUS[b['key']] if focus and b['key'] not in PRINTED else .5
+    fx = FOCUS[b['key']] if focus and not printed(b['key']) else .5
     px = min(1, max(0, (fx * pw * sc - width / 2) / (pw * sc - width))) if pw * sc > width + 1 else .5
-    ph = photo_box('nocturne', N_PHOTO[b['key']], f(width), f(height), pos='%s%% 50%%' % f(px * 100),
+    ph = photo_box('nocturne', photo_name(b['key'], role), f(width), f(height), pos='%s%% 50%%' % f(px * 100),
                    fade=LOOK[b['key']]['bg'] if b['key'] != 'snow' else None)
     dx, dy = (width - pw * sc) * px, (height - phh * sc) / 2
     return ('<div style="position:absolute;left:0;top:0;width:%spx;height:%spx;overflow:hidden">%s%s</div>'
@@ -414,9 +432,11 @@ def lineup_labels(W, H, pw=1672, ph=941):
                    % (f(ox + cx * sc - w / 2), f(oy + cy * sc), f(w), f(sc), rot, html) for cx, cy, w, rot, html in LINEUP_LABELS)
 
 
-def lineup(width, fy, scale, seed=11, light_bg=False, brands=None):
+def lineup(width, fy, scale, seed=11, light_bg=False, brands=None, photo='n01_lineup'):
     """Six bottles side by side on one surface, each in its own light."""
-    ph = photo_box('nocturne', 'n01_lineup', f(width), f(fy + 60)) if brands is None else None
+    if photo != 'n01_lineup' and not find_photo('nocturne', photo):
+        photo = 'n01_lineup'  # until the v2 group shot for this board exists
+    ph = photo_box('nocturne', photo, f(width), f(fy + 60)) if brands is None else None
     if ph:  # soft rectangular edges (an oval feather erased the outer bottles)
         mk = 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)'
         ph = ph.replace('no-repeat"', 'no-repeat;-webkit-mask-image:%s;mask-image:%s;-webkit-mask-composite:source-in;mask-composite:intersect"' % (mk, mk))
@@ -456,7 +476,7 @@ def build_main():
         '<div style="position:absolute;left:60px;right:60px;bottom:52px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.2em;color:%(md)s">'
         '<span style="%(pl)s;font-style:italic;letter-spacing:0;font-size:17px">Every mood has its own song.</span>'
         '<span style="letter-spacing:.04em">모든 기분에는 저마다의 노래가 있어.</span><span>EST. 2026</span></div>'
-        '%(notice)s</div>') % dict(notice=notice_line(MUTE_D, 16), iv=IVORY, md=MUTE_D, ks=KSANS, pl=PLAY, lineup=lineup(1020, 440, .62),
+        '%(notice)s</div>') % dict(notice=notice_line(MUTE_D, 16), iv=IVORY, md=MUTE_D, ks=KSANS, pl=PLAY, lineup=lineup(1020, 440, .62, photo='n11_main_square'),
                          gt=gold_text(PLAY + ';font-weight:400;font-size:104px;line-height:1;letter-spacing:.01em;white-space:nowrap'))
     write('Main.dc.html', page('NOCTURNE &amp; CO. 메인 배너', 1080, 1080, root))
 
@@ -526,14 +546,14 @@ def build_cards():
         '<h1 style="margin:26px 0 0;%s">Pour the mood.<br><span style="font-style:italic">Play the moment.</span></h1>'
         '<p style="margin:0;font-size:22px;color:%s">기분을 따르고, 순간을 연주해.</p></div>'
         '<div style="position:absolute;left:80px;right:80px;bottom:56px;text-align:center;font-size:13px;letter-spacing:.2em;color:%s">%s</div>'
-    ) % (lineup(1020, 520, .6, 31), PLAY, IVORY, MUTE_D, gold_text(PLAY + ';font-weight:400;font-size:100px;line-height:1.05'), MUTE_D, MUTE_D,
+    ) % (lineup(1020, 520, .6, 31, photo='n12_card4_pour'), PLAY, IVORY, MUTE_D, gold_text(PLAY + ';font-weight:400;font-size:100px;line-height:1.05'), MUTE_D, MUTE_D,
          ' · '.join(b['name'] for b in SIDE_A + SIDE_B)))
     for n, c in enumerate([c1, c2, c3, c4], 1):
         write('Card_%02d.dc.html' % n, page('카드뉴스 %d' % n, 1080, 1350, c, 'ko'))
 
 
 def stage_small(b, w, h, seed):
-    ph = photo_stage(b, w, h)
+    ph = photo_stage(b, w, h, role='pack')
     if ph:
         return ph
     L = LOOK[b['key']]
@@ -610,7 +630,7 @@ def build_detail():
         '<div style="padding:100px 72px 70px;display:flex;flex-direction:column;align-items:center;gap:22px;border-top:1px solid #241d17;text-align:center">'
         '%(wm)s<p style="margin:20px 0 0;font-size:13px;line-height:1.7;color:%(sub)s;max-width:620px">%(notice)s</p></div>'
         '</div>') % dict(
-        fg=fg, sub=sub, ks=KSANS, cor=cor, stage=stage(s, 860, 760, 1.15, seed=13),
+        fg=fg, sub=sub, ks=KSANS, cor=cor, stage=stage(s, 860, 760, 1.15, seed=13, role='hero'),
         gt=gold_text(cin + ';font-weight:400;font-size:96px;letter-spacing:.1em;line-height:1'),
         s1=sec('01', 'NAME', '이름', '<div style="display:flex;flex-direction:column;gap:18px"><span style="%s;font-size:44px">Stac + Mhòr</span>'
                '<p style="margin:0;font-size:18px;line-height:1.85;color:%s">게일어로 \'바위 기둥\'과 \'거대한\'. 거친 파도를 맞으면서도 수백 년을 홀로 서 있는 '
@@ -709,7 +729,7 @@ def build_landing():
 
 
 def stage_small_wide(b, seed):
-    return '<div class="lp-tile-in" style="position:absolute;left:50%%;margin-left:-200px;top:0;width:400px;height:340px;transform-origin:top center">%s</div>' % stage(b, 400, 340, .55, seed=seed + 60)
+    return '<div class="lp-tile-in" style="position:absolute;left:50%%;margin-left:-200px;top:0;width:400px;height:340px;transform-origin:top center">%s</div>' % stage(b, 400, 340, .55, seed=seed + 60, role='pack')
 
 
 DETAIL_H = 4387
