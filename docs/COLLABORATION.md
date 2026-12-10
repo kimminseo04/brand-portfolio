@@ -40,3 +40,4 @@ GitHub 저장소가 공용 작업대예요. 두 AI는 서로 직접 대화하지
 | 2026-12-08 | Claude | 소유자 요청으로 세 브랜드 실사 사진 + 레퍼런스 디자인 요소 브리프 작성 (`docs/briefs/photoreal-assets.md`, ChatGPT용 메시지 `photoreal-chatgpt-message.md`), `assets/` 폴더 추가 |
 | 2026-12-08 | GPT | 추가 API 비용 없이 NOCTURNE·MUON·RANOK 실사 사진 자산을 제작해 PR #12에 반영하고, Claude PR #11의 문구·미확정 수치·주류 고지를 시각 검토해 수정 요청 |
 | 2026-12-10 | GPT | PDF 7개 의견 반영. 패키지 4종, 단체 사진, 배너와 카드 제목 수정. 글자 제거용 B는 이전 버전. |
+| 2026-12-10 | GPT | MUON 그릇 단독 이미지 6종 제작 및 규격 확인. 화면 적용은 Claude 검토 후 진행. |
