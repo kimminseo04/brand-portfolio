@@ -320,6 +320,10 @@ def detail():
                  '밥공기': 'm08_set_rice', '오벌 플래터': 'm08_set_oval'}
 
     def set_tile(name, fn, bg):
+        # owner 2026-12-10: THE SET shows the pieces alone, no backdrop -> transparent cut-outs when present
+        cut = find_photo('muon', SET_PHOTO[name].replace('m08_set_', 'm08_cut_'))
+        if cut:
+            return ('<div role="img" aria-label="%s" style="aspect-ratio: 7 / 6; background: url(%s) center/82%% no-repeat"></div>' % (name, cut))
         url = find_photo('muon', SET_PHOTO[name])
         if url:
             return '<div role="img" aria-label="%s" style="aspect-ratio: 7 / 6; background: #DAD5CA url(%s) center/cover"></div>' % (name, url)
@@ -461,7 +465,8 @@ def landing():
     t2.top(quatrefoil('cream', 73, 90, True), 190, 210, 330, -8)
     t2.top(plate_top('cream', 74, .62, 100, True), 400, 390, 380)
     t2.top(plate_top('sage', 75, .64, 50, True), 170, 470, 190)
-    with_photo(t2, 'muon', 'm03_supper_top')
+    # bright ivory-linen tableware shot for the collection tile (owner 2026-12-10); supper top-down until it arrives
+    with_photo(t2, 'muon', 'm11_supper_bright' if find_photo('muon', 'm11_supper_bright') else 'm03_supper_top')
     t3 = Scene(600, 600)
     flat(t3, '#221F1B', '#161411', (0, 0, 0, 1))
     j = uid()
