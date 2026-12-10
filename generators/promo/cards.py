@@ -364,7 +364,7 @@ def r_card2():
 
 def r_card3():
     en, ko = UMBRELLA['ranok']
-    rooms = [(rm['name'], rm['cap'] + ' · ' + rm['price'], ph, tag) for rm, ph, tag in zip(RAF['rooms'], ('r05_horizon_room', 'r06_tide_suite', 'r07_salt_house'), ('JACUZZI', 'POOL', 'POOL+BBQ'))]
+    rooms = [(rm['name'], rm['cap'] + ' · ' + rm['price'], ph, tag) for rm, ph, tag in zip(RAF['rooms'], [pick('ranok', n, f) for n, f in (('r22_villa_horizon', 'r05_horizon_room'), ('r23_villa_tide', 'r06_tide_suite'), ('r24_villa_salt', 'r07_salt_house'))], ('JACUZZI', 'POOL', 'POOL+BBQ'))]
     rows = ''
     for i, (n, p, ph, tag) in enumerate(rooms):
         y = 470 + i * 220

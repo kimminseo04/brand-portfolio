@@ -180,7 +180,7 @@ def info_items():
 
 
 def detail():
-    hero = with_photo(sea_scene(740, 860, 2, hz=.6, right=.56, seed=5), 'ranok', 'r03_1700_bluehour')
+    hero = with_photo(sea_scene(740, 860, 2, hz=.6, right=.56, seed=5), 'ranok', pick('r14_exterior_aerial', 'r03_1700_bluehour'))
     day = [
         (0, '06:00', '일출', '커튼을 열면 수평선 위로 첫 빛이 올라옵니다.'),
         (1, '10:00', '테라스 브런치', '바닷바람을 맞으며 천천히 먹는 늦은 아침.'),
@@ -203,7 +203,7 @@ def detail():
     ]
     rms = ''
     for v, t, nm, spec, de in rooms:
-        sc = with_photo(room_scene(740, 380, t, v, seed=11 + v), 'ranok', ROOM_PHOTO[v])
+        sc = with_photo(room_scene(740, 380, t, v, seed=11 + v), 'ranok', pick(('r22_villa_horizon', 'r23_villa_tide', 'r24_villa_salt')[v], ROOM_PHOTO[v]))
         rms += '''<div style="display: flex; flex-direction: column; gap: 18px">
       %(svg)s
       <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px">
