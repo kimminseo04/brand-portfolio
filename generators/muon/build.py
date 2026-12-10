@@ -339,10 +339,11 @@ def detail():
         ''' % dict(svg=set_tile(name, fn, bg), kserif=KSERIF, n=name, s=spec, mute=MUTE, hair=HAIR)
 
     cols = ''
-    for nm, g, ko in (('Cream', 'cream', '크림'), ('Sage', 'sage', '세이지'), ('Terracotta', 'clay', '테라코타')):
+    # glaze swatches cropped from the real set photos (owner-referenced v2 set, 2026-12-10)
+    for nm, g, ko in (('Cream', 'cream', '크림'), ('Charcoal', 'charcoal', '차콜'), ('Clay', 'clay', '클레이'), ('Slate', 'bluegrey', '슬레이트')):
         cs = Scene(230, 230)
-        cs.top(plate_top(g, 60 + len(nm), .66, 70, True), 115, 115, 206)
-        gurl = find_photo('muon', 'm09_glaze_%s' % nm.lower())
+        cs.top(plate_top(g if g in ('cream', 'sage', 'clay') else 'cream', 60 + len(nm), .66, 70, True), 115, 115, 206)
+        gurl = find_photo('muon', 'm09_glaze_%s' % g)
         swatch = ('<div role="img" aria-label="%s 유약" style="aspect-ratio: 1; background: url(%s) center/cover"></div>' % (nm, gurl)) if gurl else cs.svg('display:block;width:100%;height:auto')
         cols += '''<div style="display: flex; flex-direction: column; gap: 12px">%s<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid %s; padding-top: 10px"><span style="font-size: 18px; font-weight: 500">%s</span><span style="font-size: 13px; color: %s">%s</span></div></div>
         ''' % (swatch, HAIR, nm, MUTE, ko)
@@ -389,7 +390,7 @@ def detail():
 
   <div style="display: flex; gap: 40px; padding: 100px 60px 0">
     %(l4)s
-    <div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+    <div style="flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
       %(cols)s
     </div>
   </div>
@@ -413,7 +414,8 @@ def detail():
   </div>
 </div>''' % dict(stone=STONE, ink=INK, hair=HAIR, mute=MUTE, cu=COPPER_T, serif=SERIF, kserif=KSERIF,
                 hero=hs.svg('display:block;width:100%;height:auto', label='SLOW SUPPER 식기를 위에서 본 모습'),
-                still=ss.svg('display:block;width:100%;height:auto', label='SLOW SUPPER 식기를 옆에서 본 모습'),
+                still=(('<div role="img" aria-label="SLOW SUPPER 식기 세트" style="aspect-ratio: 16 / 9; background: url(%s) center/cover"></div>' % find_photo('muon', 'm08_set_group'))
+                       if find_photo('muon', 'm08_set_group') else ss.svg('display:block;width:100%;height:auto', label='SLOW SUPPER 식기를 옆에서 본 모습')),
                 l1=label('/01', 'CONCEPT'), l2=label('/02', 'THE SET'),
                 l4=label('/03', 'COLOR'), l5=label('/04', 'SPEC &amp; CARE'),
                 grid=grid, cols=cols,

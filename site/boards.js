@@ -164,7 +164,7 @@ const boards = {
       "Detail_SlowSupper.html",
       "상세페이지 · SLOW SUPPER",
       860,
-      5014
+      4911
     ],
     [
       "Landing.html",
