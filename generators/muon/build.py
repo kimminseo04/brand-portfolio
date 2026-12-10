@@ -490,7 +490,7 @@ def landing():
   <div id="collection" style="padding: 150px 64px 0; max-width: 1312px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
     <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
       <span style="font-size: 12px; letter-spacing: 0.3em; color: %(cu)s">/02  COLLECTION</span>
-      <h2 style="margin: 0; %(serif)s; font-weight: 300; font-size: 64px; letter-spacing: 0.12em; line-height: 1">COLLECTION</h2>
+      <h2 style="margin: 0; %(serif)s; font-weight: 300; font-size: clamp(36px, 9vw, 64px); letter-spacing: 0.12em; line-height: 1">COLLECTION</h2>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 32px">%(tiles)s</div>
   </div>
