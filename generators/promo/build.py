@@ -178,55 +178,100 @@ def snow():
 
 
 def glow():
+    """Typographic poster: the confirmed copy as a giant stacked headline over a night skyline, hanging price tag."""
     en, ko = P('glow')
-    orange, cream = '#E8743B', '#F6DCC8'
-    bulbs = ('radial-gradient(circle,#FFE3A8 0 4px,rgba(255,200,120,.55) 5px,rgba(0,0,0,0) 9px) 0 0/34px 34px')
-    sign = ('<div style="position:absolute;left:90px;top:96px;width:900px;height:380px;border-radius:40px;background:#2A0710;'
-            'box-shadow:0 0 0 14px #4A0F1C,0 0 80px rgba(232,116,59,.35)">'
-            '<div style="position:absolute;inset:14px;border-radius:30px;background:%s;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);'
-            '-webkit-mask-composite:xor;mask-composite:exclude;padding:20px"></div>'
-            '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">'
-            '<div style="font-family:\'Archivo Black\',sans-serif;font-size:118px;line-height:.95;color:%s;text-shadow:0 0 18px rgba(255,190,140,.7),0 0 2px #fff">%s</div>'
-            '<div style="margin-top:14px;%s;font-weight:900;font-size:30px;color:%s;letter-spacing:.2em">%s · UP TO [00]%%</div></div></div>'
-            % (bulbs, cream, en.replace('-', '&#8209;').replace(' ', '<br><span style="color:%s">' % orange) + '</span>', KS, orange, ko))
+    orange, cream, wine = '#E8743B', '#F6DCC8', '#5A0F1F'
+    import random as _r
+    rnd = _r.Random(7)
+    sky = ''
+    x = 0
+    while x < 1080:
+        w = rnd.choice([60, 80, 100, 120]); h = rnd.choice([90, 130, 170, 210, 250])
+        wins = ''.join('<span style="position:absolute;left:%dpx;top:%dpx;width:8px;height:12px;background:%s"></span>'
+                       % (rnd.randrange(8, w - 14), rnd.randrange(14, h - 20), rnd.choice(['#F2A65A', '#F6DCC8', '#3A0A14', '#3A0A14']))
+                       for _ in range(w // 16))
+        sky += '<div style="position:absolute;left:%dpx;bottom:0;width:%dpx;height:%dpx;background:#22060C">%s</div>' % (x, w - 4, h, wins)
+        x += w
+    tag = ('<div style="position:absolute;left:800px;top:120px;width:240px;height:400px;transform:rotate(6deg);transform-origin:50%% 0">'
+           '<div style="position:absolute;left:118px;top:-150px;width:2px;height:160px;background:%s;opacity:.7"></div>'
+           '<div style="position:absolute;inset:0;background:%s;clip-path:polygon(20%% 0,80%% 0,100%% 14%%,100%% 100%%,0 100%%,0 14%%);'
+           'box-shadow:0 20px 40px rgba(0,0,0,.4)"></div>'
+           '<div style="position:absolute;left:106px;top:22px;width:28px;height:28px;border-radius:50%%;background:%s"></div>'
+           '<div style="position:absolute;left:0;right:0;top:74px;text-align:center;color:%s">'
+           '<div style="font-family:\'Archivo Black\',sans-serif;font-size:30px;line-height:1">%s</div>'
+           '<div style="margin-top:6px;%s;font-weight:900;font-size:20px">%s</div>'
+           '<div style="margin:22px auto 0;width:170px;border-top:2px dashed rgba(42,7,16,.35)"></div>'
+           '<div style="margin-top:18px;font-family:\'Archivo Black\',sans-serif;font-size:18px">UP TO</div>'
+           '<div style="font-family:Anton,sans-serif;font-size:84px;line-height:1">[00]%%</div>'
+           '<div style="margin-top:14px;font-family:\'Archivo Black\',sans-serif;font-size:20px">[YOUR PRICE]</div>'
+           '<div style="margin-top:4px;%s;font-size:13px;font-weight:700">할인가</div></div></div>'
+           % (cream, orange, wine, '#2A0710', en, KS, ko, KS))
     inner = (
-        photo('nocturne', 'n06_glow', 0, 330, 1080, 750, 860, (170, -60))
-        + '<div style="position:absolute;left:0;right:0;top:330px;height:260px;background:linear-gradient(180deg,#3A0A14,rgba(58,10,20,0))"></div>'
-        + '<div style="position:absolute;left:0;right:0;bottom:0;height:320px;background:linear-gradient(0deg,#1E0509 15%,rgba(30,5,9,0))"></div>'
-        + '<div style="position:absolute;left:0;right:0;top:46px;text-align:center;font-size:13px;letter-spacing:.32em;color:#C9A595">NOCTURNE &amp; CO. · GLOW WINE<span style="letter-spacing:.04em"> · 뱅쇼 캔</span></div>'
-        + sign
-        + '<div style="position:absolute;left:70px;bottom:120px;width:640px">'
-          '<p style="margin:0;font-family:\'Archivo Black\',sans-serif;font-size:42px;line-height:1.1;color:#fff">Hot wine for cold cities.</p>'
-          '<p style="margin:10px 0 0;font-size:19px;color:#D8BFB2">차가운 도시를 위한 따뜻한 와인.</p></div>'
-        + sticker(820, 760, 170, orange, '#2A0710', [('SERVE', 'font-size:18px'), ('WARM', 'font-size:30px'), ('OR COLD', 'font-size:18px'), ('따뜻하게도, 차갑게도', '%s;font-size:11px;font-weight:700;margin-top:6px' % KS)], rot=10)
-        + ('<div style="position:absolute;left:70px;right:70px;bottom:58px;display:flex;justify-content:space-between;border-top:1px solid rgba(246,220,200,.25);padding-top:14px;font-size:15px;letter-spacing:.12em;color:#E8D3C6">'
-           '<span>%s</span><span>ORANGE · CINNAMON · CLOVE</span><span>[00]%% ABV</span></div>' % PERIOD)
+        '<div style="position:absolute;inset:0;background:linear-gradient(180deg,#14040A 0%,#3A0A14 60%,#5A0F1F 100%)"></div>'
+        + '<div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(246,220,200,.5) 0 1px,rgba(0,0,0,0) 2px) 0 0/90px 70px;opacity:.5"></div>'
+        + photo('nocturne', 'n06_glow', 0, 0, 1080, 1080, 900, (250, 230),
+                extra='-webkit-mask-image:linear-gradient(180deg,transparent 230px,#000 420px);mask-image:linear-gradient(180deg,transparent 230px,#000 420px)')
+        + '<div style="position:absolute;inset:0;background:linear-gradient(90deg,#14040A 0%,rgba(20,4,10,.9) 40%,rgba(20,4,10,.1) 68%,rgba(20,4,10,0) 85%)"></div>'
+        + '<div style="position:absolute;left:0;right:0;top:0;height:260px;background:linear-gradient(180deg,#14040A 30%,rgba(20,4,10,0))"></div>'
+        + '<div style="position:absolute;left:0;right:0;bottom:0;height:230px;background:linear-gradient(0deg,#14040A 35%,rgba(20,4,10,0))"></div>'
+
+        + '<div style="position:absolute;left:64px;top:56px;font-size:13px;letter-spacing:.32em;color:#C9A595">NOCTURNE &amp; CO. · GLOW WINE<span style="letter-spacing:.04em"> · 뱅쇼 캔</span></div>'
+        + ('<h1 style="position:absolute;left:58px;top:100px;margin:0;font-family:\'Archivo Black\',sans-serif;font-weight:400;font-size:128px;line-height:.92;color:%s;letter-spacing:-3px">'
+           'HOT<br><span style="color:%s">WINE</span><span style="display:block;margin-top:14px;font-size:78px;line-height:.98;letter-spacing:-1px">FOR COLD<br>CITIES.</span></h1>' % (cream, orange))
+        + '<div style="position:absolute;left:66px;top:560px;%s;font-weight:700;font-size:26px;color:%s">차가운 도시를 위한 따뜻한 와인.</div>' % (KS, cream)
+        + tag
+        + ('<div style="position:absolute;left:66px;top:620px;display:flex;gap:10px">%s</div>'
+           % ''.join('<span style="border:1px solid rgba(246,220,200,.5);color:%s;border-radius:999px;padding:8px 14px;font-size:15px">%s</span>' % (cream, t)
+                     for t in ('ORANGE · 오렌지', 'CINNAMON · 시나몬', 'CLOVE · 정향')))
+        + ('<div style="position:absolute;left:66px;top:684px;font-family:\'Archivo Black\',sans-serif;font-size:20px;color:%s">SERVE WARM OR COLD'
+           '<span style="%s;font-weight:500;font-size:16px;color:#D8BFB2"> · 따뜻하게도, 차갑게도</span></div>' % (orange, KS))
+        + ('<div style="position:absolute;left:66px;right:66px;bottom:58px;display:flex;justify-content:space-between;border-top:1px solid rgba(246,220,200,.25);padding-top:14px;font-size:15px;letter-spacing:.12em;color:#E8D3C6">'
+           '<span>%s</span><span>%s · %s</span><span>[00]%% ABV</span></div>' % (PERIOD, en, ko))
         + notice(NOTICE_LIQUOR, '#B0928A'))
-    return board(inner, '#3A0A14', '#fff')
+    return board(inner, '#14040A', '#fff')
 
 
 def feliz():
+    """Party ticket: neon night photo, giant outlined title, confetti, tear-off admission ticket with period + price."""
     en, ko = P('feliz')
-    pink, red = '#FF3E8A', '#E1062C'
-
-    def bubble(t, size, col, shade):
-        sh = ','.join('%dpx %dpx 0 %s' % (i, i, shade) for i in range(1, 9))
-        return ('<div style="font-family:\'Bagel Fat One\',sans-serif;font-size:%spx;line-height:.88;color:%s;'
-                'text-shadow:%s,10px 14px 24px rgba(80,0,30,.45);-webkit-text-stroke:2px rgba(255,255,255,.35)">%s</div>' % (size, col, sh, t))
+    pink, red, ink = '#FF3E8A', '#E1062C', '#1A0710'
+    import random as _r
+    rnd = _r.Random(3)
+    confetti = ''.join('<span style="position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx;background:%s;transform:rotate(%ddeg);opacity:.9"></span>'
+                       % (rnd.randrange(0, 1080), rnd.randrange(96, 560), rnd.choice([6, 8, 10]), rnd.choice([14, 18, 22]),
+                          rnd.choice([pink, '#FFD23F', '#FFFFFF', red, '#9BE15D']), rnd.randrange(0, 180)) for _ in range(46))
+    ticket = ('<div style="position:absolute;left:60px;top:700px;width:600px;height:170px;transform:rotate(-3deg);display:flex;'
+              'filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))">'
+              '<div style="flex:1;background:#FFF2F7;color:%s;padding:20px 26px;position:relative;'
+              '-webkit-mask:radial-gradient(circle 14px at 100%% 50%%,#0000 98%%,#000) ;mask:radial-gradient(circle 14px at 100%% 50%%,#0000 98%%,#000)">'
+              '<div style="font-family:\'Archivo Black\',sans-serif;font-size:14px;letter-spacing:.3em;color:%s">ADMIT ONE · 입장권</div>'
+              '<div style="margin-top:8px;font-family:\'Abril Fatface\',serif;font-size:40px;line-height:1">%s</div>'
+              '<div style="margin-top:6px;%s;font-weight:900;font-size:20px;color:%s">%s · %s</div></div>'
+              '<div style="width:180px;background:%s;color:#fff;border-left:3px dashed #FFF2F7;display:flex;flex-direction:column;align-items:center;justify-content:center;'
+              '-webkit-mask:radial-gradient(circle 14px at 0 50%%,#0000 98%%,#000);mask:radial-gradient(circle 14px at 0 50%%,#0000 98%%,#000)">'
+              '<div style="font-family:Anton,sans-serif;font-size:66px;line-height:1">[00]%%</div>'
+              '<div style="font-family:\'Archivo Black\',sans-serif;font-size:20px">OFF</div>'
+              '<div style="margin-top:4px;%s;font-size:12px;font-weight:700">파티 위크 한정</div></div></div>'
+              % (ink, red, en.title(), KS, red, ko, PERIOD, red, KS))
     inner = (
-        '<div style="position:absolute;inset:0;background:radial-gradient(90% 80% at 30% 20%,#FF7AB0 0%,#FF3E8A 45%,#C8073A 100%)"></div>'
-        + '<div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.18) 0 2px,rgba(0,0,0,0) 3px) 0 0/38px 38px"></div>'
-        + photo('nocturne', 'n04_feliz', 520, 360, 520, 600, 900, (-235, -130), extra='border-radius:260px 260px 40px 40px;box-shadow:0 30px 70px rgba(90,0,30,.5);border:10px solid #FFE3EE')
-        + '<div style="position:absolute;left:60px;top:60px;font-size:13px;letter-spacing:.32em;color:#FFE3EE">NOCTURNE &amp; CO. · HIBISCUS TEQUILA BLANCO<span style="letter-spacing:.04em"> · 히비스커스 데킬라</span></div>'
-        + '<div style="position:absolute;left:52px;top:104px">' + bubble(en.split()[0], 210, '#FFF2F7', '#B3002E') + bubble(en.split()[1], 210, '#FFD23F', '#B3002E') + '</div>'
-        + '<div style="position:absolute;left:66px;top:520px;%s;font-weight:900;font-size:40px;color:#fff;text-shadow:3px 3px 0 #B3002E">%s</div>' % (KS, ko)
-        + '<div style="position:absolute;left:66px;top:590px;font-family:\'Abril Fatface\',serif;font-size:66px;line-height:1;color:#fff">Feliz Noche</div>'
-        + '<div style="position:absolute;left:66px;top:684px;width:440px"><p style="margin:0;font-family:\'Abril Fatface\',serif;font-size:25px;line-height:1.2;color:#FFF2F7">Made for nights that don\'t end early.</p>'
-          '<p style="margin:8px 0 0;font-size:18px;color:#FFE3EE">일찍 끝나지 않는 밤을 위해.</p></div>'
-        + sticker(380, 820, 170, '#FFD23F', red, [('[00]%', 'font-family:Anton,sans-serif;font-size:58px'), ('OFF', 'font-size:24px;margin-top:2px'), ('파티 위크 한정', '%s;font-size:12px;font-weight:700;margin-top:6px' % KS)], rot=-10)
-        + ('<div style="position:absolute;left:66px;bottom:58px;font-size:15px;letter-spacing:.12em;color:#FFF2F7">%s · SIP SLOW. PARTY FAST. · [00]%% ABV</div>' % PERIOD)
-        + notice(NOTICE_LIQUOR, '#FFD9E6'))
-    return board(inner, pink, '#fff')
+        photo('nocturne', 'n04_feliz', 0, 0, 1080, 1080, 1000, (300, 80))
+        + '<div style="position:absolute;inset:0;background:linear-gradient(90deg,#1A0710 0%,rgba(26,7,16,.88) 38%,rgba(26,7,16,.15) 66%,rgba(26,7,16,0) 80%)"></div>'
+        + '<div style="position:absolute;inset:0;background:radial-gradient(60% 50% at 75% 40%,rgba(255,62,138,.28),rgba(0,0,0,0))"></div>'
+        + '<div style="position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(0deg,#1A0710 20%,rgba(26,7,16,0))"></div>'
+        + confetti
+        + '<div style="position:absolute;left:60px;top:58px;font-size:13px;letter-spacing:.32em;color:#FFC9DD">NOCTURNE &amp; CO. · HIBISCUS TEQUILA BLANCO<span style="letter-spacing:.04em"> · 히비스커스 데킬라</span></div>'
+        + ('<div style="position:absolute;left:52px;top:96px;font-family:Anton,sans-serif;font-size:250px;line-height:.86;letter-spacing:-2px">'
+           '<div style="color:transparent;-webkit-text-stroke:3px #FFF2F7">%s</div><div style="color:%s;text-shadow:0 0 40px rgba(255,62,138,.6)">%s</div></div>'
+           % (en.split()[0], pink, en.split()[1]))
+        + ('<div style="position:absolute;left:64px;top:548px;width:520px"><div style="font-family:\'Abril Fatface\',serif;font-size:56px;line-height:1;color:#fff">Feliz Noche</div>'
+           '<p style="margin:12px 0 0;font-family:\'Abril Fatface\',serif;font-size:26px;line-height:1.2;color:#FFE3EE">Made for nights that don\'t end early.</p>'
+           '<p style="margin:6px 0 0;font-size:18px;color:#FFC9DD">일찍 끝나지 않는 밤을 위해.</p></div>')
+        + ticket
+        + sticker(860, 760, 150, '#9BE15D', ink, [('SALT', 'font-size:22px'), ('&amp;', 'font-family:\'Abril Fatface\',serif;font-size:26px'), ('LIME', 'font-size:22px'), ('소금과 라임', '%s;font-size:12px;font-weight:700;margin-top:4px' % KS)], rot=12)
+        + ('<div style="position:absolute;left:60px;right:60px;bottom:58px;display:flex;justify-content:space-between;border-top:1px solid rgba(255,242,247,.25);padding-top:14px;font-size:15px;letter-spacing:.12em;color:#FFE3EE">'
+           '<span>SIP SLOW. PARTY FAST. · 천천히 마시고, 신나게 놀자.</span><span>[YOUR PRICE] · [00]% ABV</span></div>')
+        + notice(NOTICE_LIQUOR, '#D9A9BC'))
+    return board(inner, ink, '#fff')
 
 
 def stac():
@@ -375,8 +420,8 @@ BANNERS = [
     ('nocturne', 'Promo_RedNoelGin', '홍보 배너 · RED NOEL GIN', gin, '#070607'),
     ('nocturne', 'Promo_MidnightFizz', '홍보 배너 · MIDNIGHT FIZZ', fizz, '#0B0B0C'),
     ('nocturne', 'Promo_SnowRiot', '홍보 배너 · SNOW RIOT', snow, '#F4F1EA'),
-    ('nocturne', 'Promo_GlowWine', '홍보 배너 · GLOW WINE', glow, '#3A0A14'),
-    ('nocturne', 'Promo_FelizNoche', '홍보 배너 · FELIZ NOCHE', feliz, '#FF3E8A'),
+    ('nocturne', 'Promo_GlowWine', '홍보 배너 · GLOW WINE', glow, '#14040A'),
+    ('nocturne', 'Promo_FelizNoche', '홍보 배너 · FELIZ NOCHE', feliz, '#1A0710'),
     ('nocturne', 'Promo_Stacvore', '홍보 배너 · STACVORE', stac, '#0D0B0A'),
     ('muon', 'Promo_Still', '홍보 배너 · STILL', still, STONE),
     ('muon', 'Promo_SlowSupper', '홍보 배너 · SLOW SUPPER', supper, STONE),
