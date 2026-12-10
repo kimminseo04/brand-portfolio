@@ -10,6 +10,9 @@ track numbers, a tempo marking per brand (proposal — owner to confirm).
 """
 import math
 import os
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'common'))
+from photo import cylinder, grain_css, contact_shadow  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'canvases', 'nocturne')
@@ -29,39 +32,39 @@ FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:
 BRANDS = [
     dict(key='gin', track='A1', name='RED NOEL GIN', html='<span style="color:#FF1F3D">RED</span><br>NOEL<br>GIN',
          font="font-family: 'Anton', sans-serif", upper=True, kind='gin', type='CRAFT RED GIN', type_ko='레드 크래프트 진',
-         abv='40%', bg='#0A0A0A', fg='#F4F4F4', sub='#9A9EA4', accent='#FF1F3D', label='#FF1F3D', label_fg='#0A0A0A',
+         abv='[00]%', bg='#0A0A0A', fg='#F4F4F4', sub='#9A9EA4', accent='#FF1F3D', label='#FF1F3D', label_fg='#0A0A0A',
          copy='Not every gin plays it safe.', ko='모든 진이 무난할 필요는 없지.',
          mark='Allegro con fuoco', mark_ko='빠르게, 불꽃처럼', notes=['CRANBERRY', 'HIBISCUS', 'PINK PEPPER'], notes_ko='크랜베리 · 히비스커스 · 핑크페퍼',
          size=168, lh=0.88),
     dict(key='fizz', track='A2', name='MIDNIGHT FIZZ', html='MID<span style="color:#E0123F">N</span>IGHT<br>FIZZ',
          font="font-family: 'Bebas Neue', sans-serif", upper=True, kind='can', type='WHISKY HIGHBALL · BLACK CHERRY',
-         type_ko='위스키 하이볼 캔', abv='7%', bg='#0B0A10', fg='#F2EEE6', sub='#9C97A6', accent='#E3C27A',
+         type_ko='위스키 하이볼 캔', abv='[00]%', bg='#0B0A10', fg='#F2EEE6', sub='#9C97A6', accent='#E3C27A',
          label='#E0123F', label_fg='#F2EEE6', can=('#17151C', '#2C2933', '#E0123F', '#E3C27A'),
          copy='Crack it open. The night just started.', ko='캔을 따. 밤은 이제 시작이야.',
          mark='Vivace', mark_ko='생기 있게, 빠르게', notes=['12:00 AM', 'FIZZ FIRST. PLANS LATER.'], notes_ko='자정 12시 · 탄산 먼저, 계획은 나중에.',
          size=190, lh=0.86),
     dict(key='feliz', track='A3', name='FELIZ NOCHE', html='Feliz<br><span style="color:#E1062C">Noche</span>',
          font="font-family: 'Abril Fatface', serif", upper=False, kind='tequila', type='HIBISCUS TEQUILA · BLANCO',
-         type_ko='히비스커스 데킬라', abv='35%', bg='#FF3E8A', fg='#14070C', sub='#5A1630', accent='#E1062C',
+         type_ko='히비스커스 데킬라', abv='[00]%', bg='#FF3E8A', fg='#14070C', sub='#5A1630', accent='#E1062C',
          label='#E1062C', label_fg='#FFE3EE',
          copy="Made for nights that don't end early.", ko='일찍 끝나지 않는 밤을 위해.',
          mark='Presto festoso', mark_ko='아주 빠르게, 축제처럼', notes=['SIP SLOW. PARTY FAST.'], notes_ko='천천히 마시고, 신나게 놀자.',
          size=150, lh=0.92, disc='#14070C'),
     dict(key='snow', track='B1', name='SNOW RIOT', html='SNOW<br>RIOT',
          font="font-family: 'Noto Serif KR', serif; font-weight: 300; letter-spacing: 0.24em", upper=True,
-         kind='makgeolli', type='SPARKLING MAKGEOLLI', type_ko='스파클링 막걸리', abv='6%', bg='#F7F5F0',
+         kind='makgeolli', type='SPARKLING MAKGEOLLI', type_ko='스파클링 막걸리', abv='[00]%', bg='#F7F5F0',
          fg='#1A1A1A', sub='#77736B', accent='#C8102E', label='#F7F5F0', label_fg='#C8102E',
          copy='Pure white. Then, a whisper.', ko='완전한 하양. 그리고, 속삭임.',
          mark='Pianissimo', mark_ko='아주 여리게', notes=['RICE', 'QUIET FIZZ'], notes_ko='쌀 · 조용한 탄산', size=118, lh=1.15),
     dict(key='glow', track='B2', name='GLOW WINE', html='GLOW<br><span style="color:#E8743B">WINE</span>',
          font="font-family: 'Archivo Black', sans-serif", upper=True, kind='can', type='SPICED WINE CAN · SERVE WARM OR COLD',
-         type_ko='뱅쇼 캔', abv='9%', bg='#2A0710', fg='#F6E7DA', sub='#B58C7E', accent='#E8743B',
+         type_ko='뱅쇼 캔', abv='[00]%', bg='#2A0710', fg='#F6E7DA', sub='#B58C7E', accent='#E8743B',
          label='#E8743B', label_fg='#2A0710', can=('#5A0F1F', '#8A1C33', '#E8743B', '#F6E7DA'),
          copy='Hot wine for cold cities.', ko='차가운 도시를 위한 따뜻한 와인.',
          mark='Con calore', mark_ko='따뜻하게', notes=['ORANGE', 'CINNAMON', 'CLOVE'], notes_ko='오렌지 · 시나몬 · 정향', size=132, lh=0.95),
     dict(key='stac', track='B3', name='STACVORE', html='STACVORE',
          font="font-family: 'Cinzel', serif; letter-spacing: 0.08em", upper=True, kind='whisky',
-         type='ISLAY STYLE SINGLE MALT · HEAVILY PEATED', type_ko='피티드 싱글몰트', abv='46%', bg='#0D0B0A',
+         type='ISLAY STYLE SINGLE MALT · HEAVILY PEATED', type_ko='피티드 싱글몰트', abv='[00]%', bg='#0D0B0A',
          fg='#EDE3D2', sub='#9C8E7A', accent='#B08D57', label='#8C4A1C', label_fg='#EDE3D2',
          copy='Pick a night. Any night.', copy2='Warm, slow, and deeply smoky.',
          ko='아무 밤이나 골라봐. 따뜻하고, 느리고, 깊게 스모키하게.',
@@ -148,6 +151,20 @@ def disc(size, label=None, label_fg=IVORY, text='', sub='', base='#111113', wedg
 
 
 # ---------------------------------------------------------------- bottles
+SIL = {
+    'gin': ('M88 62 H142 V120 C142 140 210 150 214 186 V474 Q214 498 190 498 H40 Q16 498 16 474 V186 C20 150 88 140 88 120 Z', (16, 214, 62, 498), 'glass',
+            ('M80 8 Q80 0 88 0 H142 Q150 0 150 8 V62 H80 Z', (80, 150, 0, 62), 'metal')),
+    'can': ('M14 34 Q14 28 22 28 H178 Q186 28 186 34 V372 Q186 392 166 392 H34 Q14 392 14 372 Z', (14, 186, 28, 392), 'metal',
+            ('M22 22 Q22 8 40 8 H160 Q178 8 178 22 V30 H22 Z', (22, 178, 8, 30), 'metal')),
+    'makgeolli': ('M74 44 H126 V70 C126 96 190 110 190 170 V446 Q190 476 160 476 H40 Q10 476 10 446 V170 C10 110 74 96 74 70 Z', (10, 190, 44, 476), 'ceramic',
+                  ('M70 6 Q70 0 76 0 H124 Q130 0 130 6 V44 H70 Z', (70, 130, 0, 44), 'ceramic')),
+    'tequila': ('M104 58 H146 V92 C146 104 236 116 236 190 V350 Q236 394 192 394 H58 Q14 394 14 350 V190 C14 116 104 104 104 92 Z', (14, 236, 58, 394), 'glass',
+                ('M100 0 H150 V58 H100 Z', (100, 150, 0, 58), 'ceramic')),
+    'whisky': ('M76 62 H124 V108 C124 128 192 132 192 170 V482 Q192 496 178 496 H22 Q8 496 8 482 V170 C8 132 76 128 76 108 Z', (8, 192, 62, 496), 'glass',
+               ('M70 4 Q70 0 74 0 H126 Q130 0 130 4 V58 H70 Z', (70, 130, 0, 58), 'metal')),
+}
+
+
 def bottle(b, h):
     """Product drawn as inline SVG, `h` px tall."""
     i = uid()
@@ -224,10 +241,14 @@ def bottle(b, h):
                 '<text x="100" y="300" text-anchor="middle" font-family="Cinzel, serif" font-size="20" letter-spacing="2" fill="#0D0B0A">STACVORE</text>'
                 '<line x1="70" y1="316" x2="130" y2="316" stroke="#8C4A1C"/>'
                 '<text x="100" y="342" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="13" fill="#3B2617">Single Malt Scotch Whisky</text>'
-                '<text x="100" y="362" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="13" fill="#3B2617">Aged 10 Years</text>'
+                '<text x="100" y="362" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="13" fill="#3B2617">Aged [00] Years</text>'
                 '<text x="100" y="404" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="7" letter-spacing="2" fill="#3B2617">NOCTURNE &amp; CO.</text>'
                 '<rect x="22" y="170" width="10" height="310" fill="#fff" opacity=".08"/>')
     body = body.replace('{i}', i)
+    sil, (x0, x1, y0, y1), mat, cap = SIL[kind]
+    rim = b.get('accent', '#ffffff') if b['key'] != 'snow' else '#ffffff'
+    body += cylinder(sil, x0, x1, y0, y1, mat, rim, .55 if b['key'] == 'snow' else 1.0)
+    body += cylinder(cap[0], *cap[1], cap[2], '#ffffff', .8)
     return ('<svg width="%s" height="%s" viewBox="0 0 %d %d" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible">%s</svg>'
             % (f(w), f(h), vb[0], vb[1], body))
 
@@ -246,10 +267,10 @@ def wordmark(size, color=IVORY, amp=BRASS):
 def page(title, w, h, root, lang='en', body_bg=BLACK, css=''):
     return ('<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<title>%s</title>\n'
             '<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n%s\n<style>\n'
-            'body{margin:0;background:%s}\na{color:inherit;text-decoration:none}\n%s</style>\n</helmet>\n%s\n</x-dc>\n'
+            'body{margin:0;background:%s;word-break:keep-all}\na{color:inherit;text-decoration:none}\n%s\n%s</style>\n</helmet>\n%s\n</x-dc>\n'
             '<script type="text/x-dc" data-dc-script data-props=\'{"$preview":{"width":%d,"height":%d}}\'>\n'
             'class Component extends DCLogic { renderVals() { return {}; } }\n</script>\n</body>\n</html>\n'
-            % (lang, title, FONTS, body_bg, css, root, w, h))
+            % (lang, title, FONTS, body_bg, grain_css(.09, .35 if body_bg != '#F7F5F0' else 0), css, root, w, h))
 
 
 def write(name, text):
@@ -466,16 +487,16 @@ def build_detail():
         '<span style="font-size:17px;color:%s;line-height:1.7">%s</span></div></div>' % (cin, acc, n, KSERIF, t, sub, d)
         for n, t, d in [('I', '피트로 말리다', '보리를 가마에서 피트 연기로 말려 깊은 스모크 향을 입힙니다.'),
                         ('II', '구리 증류기로 두 번', '구리 단식 증류기에서 두 번 증류해 묵직한 바디를 만듭니다.'),
-                        ('III', '오크통에서 10년', '바닷바람이 닿는 저장고에서 10년, 천천히 호박색으로 익어갑니다.')])
+                        ('III', '오크통에서 [00]년', '바닷바람이 닿는 저장고에서 [00]년, 천천히 호박색으로 익어갑니다.')])
     spec = ''.join(
         '<div style="display:flex;padding:20px 0;border-bottom:1px solid #241d17;font-size:18px">'
         '<span style="width:200px;color:%s">%s</span><span>%s</span></div>' % (sub, k, v)
-        for k, v in [('종류', '싱글몰트 스카치 위스키 (아일라 스타일)'), ('숙성', '10년'), ('도수', '46%'),
-                     ('용량', '700ml'), ('추천 음용법', '니트 또는 물 몇 방울'), ('트랙', 'SIDE B · B3 — Lento e profondo (느리게, 그리고 깊게)')])
+        for k, v in [('종류', '싱글몰트 스카치 위스키 (아일라 스타일)'), ('숙성', '[00]년'), ('도수', '[00]%'),
+                     ('용량', '[000]ml'), ('추천 음용법', '니트 또는 물 몇 방울'), ('트랙', 'SIDE B · B3 — Lento e profondo (느리게, 그리고 깊게)')])
     root = (
         '<div style="width:860px;box-sizing:border-box;background:%(bg)s;color:%(fg)s;%(ks)s">'
         '<div style="padding:56px 72px 0;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.26em;color:%(sub)s">'
-        '<span>%(wm)s</span><span>SIDE B · TRACK B3<span style="letter-spacing:.04em;opacity:.8"> · B면 3번</span></span><span>46%% ABV · 700ML</span></div>'
+        '<span>%(wm)s</span><span>SIDE B · TRACK B3<span style="letter-spacing:.04em;opacity:.8"> · B면 3번</span></span><span>[00]%% ABV · [000]ML</span></div>'
         '<div style="position:relative;height:1060px;overflow:hidden">'
         '<div style="position:absolute;left:130px;top:150px;width:860px;height:860px">%(disc)s</div>'
         '<div style="position:absolute;left:310px;top:250px;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6))">%(bottle)s</div>'
@@ -483,8 +504,8 @@ def build_detail():
         '</div>'
         '<div style="padding:0 72px 110px;display:flex;flex-direction:column;gap:24px;align-items:center;text-align:center">'
         '<h1 style="margin:0;%(cin)s;font-weight:400;font-size:92px;letter-spacing:.08em">STACVORE</h1>'
-        '<span style="%(cor)s;font-style:italic;font-size:24px;color:%(sub)s">Single Malt Scotch Whisky · Aged 10 Years</span>'
-        '<span style="font-size:15px;color:%(sub)s">싱글몰트 스카치 위스키 · 10년 숙성</span>'
+        '<span style="%(cor)s;font-style:italic;font-size:24px;color:%(sub)s">Single Malt Scotch Whisky · Aged [00] Years</span>'
+        '<span style="font-size:15px;color:%(sub)s">싱글몰트 스카치 위스키 · [00]년 숙성</span>'
         '<div style="width:60px;height:1px;background:%(acc)s;margin:10px 0"></div>'
         '<p style="margin:0;%(cor)s;font-style:italic;font-size:46px;line-height:1.2">Pick a night. Any night.<br>'
         '<span style="color:%(acc)s">Warm, slow, and deeply smoky.</span></p>'

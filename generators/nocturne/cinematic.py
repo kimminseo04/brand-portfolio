@@ -14,6 +14,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import (B, SIDE_A, SIDE_B, BLACK, IVORY, BRASS, MUTE_D, PLAY, KSANS, KSERIF, NOTICE, FILES,
                    bottle, page, write, wordmark, uid, f)
+from photo import contact_shadow, cylinder, photo_box, find_photo, ROOT  # noqa: E402
+N_PHOTO = {'gin': 'n02_gin', 'fizz': 'n03_fizz', 'feliz': 'n04_feliz', 'snow': 'n05_snow', 'glow': 'n06_glow', 'stac': 'n07_stac'}
 
 GOLD = 'linear-gradient(180deg,#F3DDB0 0%,#C9A46A 45%,#8E6A3A 100%)'
 
@@ -160,7 +162,12 @@ def glass(kind, liquid, h, light='#fff', ice=False):
     defs = ('<defs><linearGradient id="{i}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%s" stop-opacity=".95"/>'
             '<stop offset="1" stop-color="%s"/></linearGradient></defs>' % (light if kind != 'bowl' else lq[0], lq[1]))
     hl = '<rect x="%s" y="10" width="5" height="%s" fill="#fff" opacity=".35"/>' % (f(vb[0] * .14), f(vb[1] * .8)) if kind not in ('bowl',) else ''
-    svg = (defs + '<g style="mix-blend-mode:normal">' + body + '</g>' + hl).replace('{i}', i)
+    GSIL = {'rocks': ('M8 8 H162 L154 150 Q153 158 144 158 H26 Q17 158 16 150 Z', (8, 162, 8, 158)),
+            'highball': ('M10 4 H90 L84 196 H16 Z', (10, 90, 4, 196)),
+            'shot': ('M8 6 H112 L98 154 H22 Z', (8, 112, 6, 154)),
+            'mug': ('M10 6 H110 V140 Q110 156 94 156 H26 Q10 156 10 140 Z', (10, 110, 6, 156))}
+    over = cylinder(GSIL[kind][0], *GSIL[kind][1], 'glass', light, .8) if kind in GSIL else ''
+    svg = (defs + '<g style="mix-blend-mode:normal">' + body + '</g>' + hl + over).replace('{i}', i)
     svg = svg.replace('stop-color="%s" stop-opacity=".95"' % light, 'stop-color="%s" stop-opacity=".95"' % lq[0])
     return ('<svg width="%s" height="%s" viewBox="0 0 %d %d" style="display:block;overflow:visible">%s</svg>'
             % (f(w), f(h), vb[0], vb[1], svg))
@@ -173,6 +180,9 @@ GLASS_H = {'rocks': 150, 'highball': 250, 'shot': 120, 'bowl': 92, 'mug': 160}
 
 def stage(b, width, height, scale=1.0, seed=1, floor_y=None):
     """Product + glass + atmosphere in a width×height box (absolute children)."""
+    ph = photo_stage(b, width, height)
+    if ph:
+        return ph
     L = LOOK[b['key']]
     light = L['light'] if b['key'] != 'snow' else '#FFFFFF'
     fy = floor_y if floor_y is not None else height * .86
@@ -202,6 +212,7 @@ def stage(b, width, height, scale=1.0, seed=1, floor_y=None):
     bw = float(bsvg.split('width="')[1].split('"')[0])
     bx = cx - bw * .78
     shadow = 'rgba(0,0,0,.6)' if b['key'] != 'snow' else 'rgba(60,50,40,.18)'
+    out.append(contact_shadow(bx + bw / 2, fy, bw * 1.5, b['key'] != 'snow', .85 if b['key'] != 'snow' else .3))
     out.append('<div style="position:absolute;left:%spx;top:%spx;filter:drop-shadow(0 0 30px %s) drop-shadow(0 24px 30px %s)">%s</div>'
                % (f(bx), f(fy - bh), light + '55' if b['key'] != 'snow' else 'rgba(255,255,255,0)', shadow, bsvg))
     out.append('<div style="position:absolute;left:%spx;top:%spx;transform:scaleY(-1);transform-origin:top;opacity:.14;'
@@ -232,6 +243,100 @@ COPY_FONT = {'gin': "font-family:'Anton',sans-serif;text-transform:uppercase", '
              'glow': "font-family:'Archivo Black',sans-serif", 'stac': "font-family:'Cormorant Garamond',serif;font-style:italic"}
 
 
+
+# ---------------------------------------------------------------- photo labels
+# GPT's product photos have blank labels; the brand name is set here, in photo pixel space (1254 px wide),
+# as (centre x, centre y, width, html). Placed only when that photo is in assets/.
+LABELS = {
+    'gin': (878, 700, 200, '<div style="font-family:Anton,sans-serif;line-height:.95;color:#FFE9EC;opacity:.86;text-shadow:0 0 6px rgba(255,40,70,.5)">'
+                           '<div style="font-size:52px;color:#FF5A70">RED</div><div style="font-size:40px">NOEL GIN</div>'
+                           '<div style="font-family:\'Noto Sans KR\',sans-serif;font-size:9px;letter-spacing:.3em;margin-top:8px">NOCTURNE &amp; CO.</div></div>'),
+    'fizz': (966, 600, 190, '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:58px;letter-spacing:.06em;color:#E3C27A;opacity:.92;'
+                            'transform:rotate(-90deg);white-space:nowrap">MIDNIGHT <span style="color:#E0123F">FIZZ</span></div>'),
+    'feliz': (899, 735, 300, '<div style="font-family:\'Abril Fatface\',serif;font-size:46px;line-height:1;color:#FFE3EE;opacity:.9;'
+                             'text-shadow:0 1px 8px rgba(120,0,40,.45)">Feliz<br>Noche</div>'),
+    'snow': (915, 600, 120, '<div style="display:flex;flex-direction:column;align-items:center;gap:150px">'
+                            '<div style="writing-mode:vertical-rl;font-family:\'Noto Serif KR\',serif;font-weight:300;font-size:24px;letter-spacing:.34em;color:#3A3835;opacity:.78">SNOW RIOT</div>'
+                            '</div>'),
+    'snow2': (915, 769, 44, '<div style="font-family:\'Noto Serif KR\',serif;font-size:30px;line-height:1;color:#FBF8F2;opacity:.95">雪</div>'),
+    'glow': (982, 640, 300, '<div style="font-family:\'Archivo Black\',sans-serif;font-size:44px;line-height:1;color:#F6DCC8;opacity:.9">GLOW<br>'
+                            '<span style="color:#F08A4B">WINE</span></div>'),
+    'stac': (886, 665, 226, '<div style="font-family:Cinzel,serif;color:#1C140E;opacity:.88;display:flex;flex-direction:column;align-items:center;gap:12px">'
+                            '<div style="font-size:30px;letter-spacing:.08em">STACVORE</div><div style="width:70px;height:1px;background:#8C4A1C"></div>'
+                            '<div style="font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:19px;color:#3B2617">Single Malt Scotch Whisky</div>'
+                            '<div style="font-family:\'Noto Sans KR\',sans-serif;font-size:9px;letter-spacing:.3em;margin-top:26px;color:#3B2617">NOCTURNE &amp; CO.</div></div>'),
+}
+
+
+def photo_size(path_url):
+    try:
+        from PIL import Image
+        return Image.open(os.path.join(ROOT, path_url.replace('../../', ''))).size
+    except Exception:
+        return (1254, 1254)
+
+
+def full_copy(b):
+    # the Korean line translates the whole confirmed copy, so show the whole English line too
+    return b['copy'] + (' ' + b['copy2'] if b.get('copy2') else '')
+
+
+def label_overlay(key, scale, dx=0, dy=0):
+    out = []
+    for k in (key, key + '2'):
+        if k not in LABELS:
+            continue
+        cx, cy, w, html = LABELS[k]
+        out.append('<div style="position:absolute;left:%spx;top:%spx;width:%spx;height:0;display:flex;align-items:center;justify-content:center;'
+                   'text-align:center;transform:scale(%s);transform-origin:center">%s</div>'
+                   % (f(cx * scale + dx - w / 2), f(cy * scale + dy), f(w), f(scale * 1.0), html))
+    return ''.join(out)
+
+
+def banner_photo(b, bg, light):
+    """Full-bleed product photo with labels and soft fades for the title and copy."""
+    url = find_photo('nocturne', N_PHOTO[b['key']])
+    if not url:
+        return None
+    w, h = photo_size(url)
+    sc = 1080.0 / w
+    top = 'rgba(255,255,255,.85)' if light else bg
+    dy = 200 if b['key'] in ('gin', 'stac') else 120  # keep the bottle cap clear of the track line
+    mk = 'linear-gradient(180deg,rgba(0,0,0,0) %spx,#000 %spx)' % (dy, dy + 220)
+    return ('<div style="position:absolute;inset:0;background:%s"></div>'
+            '<div style="position:absolute;inset:0;background:url(%s) 50%% %spx/1080px auto no-repeat;-webkit-mask-image:%s;mask-image:%s"></div>'
+            '<div style="position:absolute;inset:0">%s</div>'
+            '<div style="position:absolute;left:0;right:0;top:0;height:330px;background:linear-gradient(180deg,%s 0%%,rgba(0,0,0,0) 100%%)"></div>'
+            '<div style="position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(0deg,%s 0%%,%s 45%%,rgba(0,0,0,0) 100%%)"></div>'
+            % ('#F1EFEA' if light else bg, url, dy, mk, mk, label_overlay(b['key'], sc, 0, dy), top, top, top.replace('.85', '.6') if light else bg + 'B3'))
+
+
+FOCUS = {'gin': .66, 'fizz': .66, 'feliz': .7, 'snow': .73, 'glow': .66, 'stac': .72}  # product x in the photo
+
+
+def photo_stage(b, width, height, focus=True):
+    """Product photo filling a width×height box (cover), labelled, edges feathered.
+    Narrow boxes slide toward the product (FOCUS) so it stays in frame."""
+    url = find_photo('nocturne', N_PHOTO[b['key']])
+    if not url:
+        return None
+    pw, phh = photo_size(url)
+    sc = max(width / float(pw), height / float(phh))
+    fx = FOCUS[b['key']] if focus else .5
+    px = min(1, max(0, (fx * pw * sc - width / 2) / (pw * sc - width))) if pw * sc > width + 1 else .5
+    ph = photo_box('nocturne', N_PHOTO[b['key']], f(width), f(height), pos='%s%% 50%%' % f(px * 100),
+                   fade=LOOK[b['key']]['bg'] if b['key'] != 'snow' else None)
+    dx, dy = (width - pw * sc) * px, (height - phh * sc) / 2
+    return ('<div style="position:absolute;left:0;top:0;width:%spx;height:%spx;overflow:hidden">%s%s</div>'
+            % (f(width), f(height), ph, label_overlay(b['key'], sc, dx, dy)))
+
+
+def notice_line(color, bottom=18):
+    """Fictional-brand note + alcohol warning, required on every liquor artboard."""
+    return ('<p style="position:absolute;left:40px;right:40px;bottom:%dpx;margin:0;text-align:center;font-size:11px;'
+            'line-height:1.4;letter-spacing:0;color:%s;opacity:.75">%s</p>' % (bottom, color, NOTICE))
+
+
 def banner(b):
     L = LOOK[b['key']]
     light = b['key'] == 'snow'
@@ -251,21 +356,21 @@ def banner(b):
     root = (
         '<div style="width:1080px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;'
         'background:radial-gradient(120%% 90%% at 50%% 55%%,%(bg2)s 0%%,%(bg)s 70%%);color:%(fg)s;%(ks)s">'
-        '<div style="position:absolute;left:0;top:250px;width:1080px;height:660px">%(stage)s</div>'
+        '%(stage)s'
         '<div style="position:absolute;left:0;right:0;top:64px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">'
         '<span style="font-size:14px;letter-spacing:.34em;color:%(sub)s">%(type)s<span style="letter-spacing:.04em"> · %(type_ko)s</span></span>'
         '<h1 style="margin:0;%(ts)s">%(title)s</h1>'
         '<span style="font-size:13px;letter-spacing:.3em;color:%(sub)s">NOCTURNE &amp; CO. · %(side)s · TRACK %(track)s'
         '<span style="letter-spacing:.04em"> · %(side_ko)s %(no)s번</span></span></div>'
-        '<div style="position:absolute;left:60px;right:60px;bottom:56px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">'
+        '<div style="position:absolute;left:60px;right:60px;bottom:60px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">'
         '<p style="margin:0;%(cf)s;font-size:%(cs)spx;line-height:1.15;color:%(fg)s">%(copy)s</p>'
         '<p style="margin:0;font-size:18px;color:%(sub)s">%(ko)s</p>'
         '<div style="width:100%%;height:1px;background:%(sub)s;opacity:.35;margin-top:8px"></div>'
         '<div style="width:100%%;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.2em;color:%(sub)s">'
         '<span>%(notes)s</span><span style="letter-spacing:.04em">%(notes_ko)s</span><span>%(abv)s ABV</span></div></div>'
-        '</div>') % dict(
+        '%(notice)s</div>') % dict(notice=notice_line(sub), 
         bg=L['bg'], bg2=('#FFFFFF' if light else _mix(L['light'], L['bg'])), fg=fg, sub=sub, ks=KSANS,
-        stage=stage(b, 1080, 660, 1.0, seed=SEEDS[b['key']]),
+        stage=banner_photo(b, L['bg'], light) or ('<div style="position:absolute;left:0;top:250px;width:1080px;height:660px">%s</div>' % stage(b, 1080, 660, 1.0, seed=SEEDS[b['key']])),
         type=b['type'], type_ko=b['type_ko'], ts=title_style, title=title_html, side='SIDE ' + b['track'][0],
         track=b['track'], side_ko=b['track'][0] + '면', no=b['track'][1], cf=COPY_FONT[b['key']], cs=cs, copy=copy,
         ko=b['ko'], notes=' · '.join(b['notes']), notes_ko=b['notes_ko'], abv=b['abv'])
@@ -279,8 +384,32 @@ def _mix(c1, c2, t=.22):
 
 
 # ---------------------------------------------------------------- main banner (line-up)
+LINEUP_LABELS = [  # (cx, cy, width, rotate, html) in n01_lineup.jpg pixels (1672x941); containers are blank, names are code text
+    (277, 610, 360, -90, '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:50px;letter-spacing:.06em;color:#E3C27A;white-space:nowrap">MIDNIGHT <span style="color:#E0123F">FIZZ</span></div>'),
+    (434, 390, 160, 0, '<div style="font-family:\'Archivo Black\',sans-serif;font-size:34px;line-height:1;color:#F6DCC8">GLOW<br><span style="color:#F08A4B">WINE</span></div>'),
+    (677, 470, 190, 0, '<div style="font-family:Anton,sans-serif;line-height:.95;color:#FFE9EC;opacity:.9"><div style="font-size:50px;color:#FF5A70">RED</div><div style="font-size:36px">NOEL GIN</div></div>'),
+    (922, 400, 180, 0, '<div style="font-family:\'Noto Serif KR\',serif;font-weight:300;color:#2A2622;display:flex;flex-direction:column;align-items:center;gap:10px"><div style="font-size:44px;line-height:1;color:#C8102E">雪</div><div style="font-size:17px;letter-spacing:.3em">SNOW RIOT</div></div>'),
+    (1085, 690, 300, 0, '<div style="font-family:\'Abril Fatface\',serif;font-size:50px;line-height:1;color:#FFE3EE;text-shadow:0 1px 8px rgba(120,0,40,.45)">Feliz Noche</div>'),
+    (1350, 440, 220, 0, '<div style="font-family:Cinzel,serif;color:#F6E6C8;text-shadow:0 1px 6px rgba(40,15,0,.7);display:flex;flex-direction:column;align-items:center;gap:8px"><div style="font-size:30px;letter-spacing:.08em">STACVORE</div><div style="width:60px;height:1px;background:#E7B070"></div></div>'),
+]
+
+
+def lineup_labels(W, H, pw=1672, ph=941):
+    sc = max(W / pw, H / ph)
+    ox, oy = (W - pw * sc) / 2, (H - ph * sc) / 2
+    return ''.join('<div style="position:absolute;left:%spx;top:%spx;width:%spx;height:0;display:flex;align-items:center;justify-content:center;'
+                   'text-align:center;transform:scale(%s) rotate(%sdeg);transform-origin:center">%s</div>'
+                   % (f(ox + cx * sc - w / 2), f(oy + cy * sc), f(w), f(sc), rot, html) for cx, cy, w, rot, html in LINEUP_LABELS)
+
+
 def lineup(width, fy, scale, seed=11, light_bg=False, brands=None):
     """Six bottles side by side on one surface, each in its own light."""
+    ph = photo_box('nocturne', 'n01_lineup', f(width), f(fy + 60)) if brands is None else None
+    if ph:  # soft rectangular edges (an oval feather erased the outer bottles)
+        mk = 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)'
+        ph = ph.replace('no-repeat"', 'no-repeat;-webkit-mask-image:%s;mask-image:%s;-webkit-mask-composite:source-in;mask-composite:intersect"' % (mk, mk))
+    if ph:
+        return ph + lineup_labels(width, fy + 60)
     out = [bokeh(width, fy, '#C9A46A', 18, seed, top=0, bottom=fy - 60, op=(.05, .18))]
     brands = brands or (SIDE_A + SIDE_B)
     slot = width / len(brands)
@@ -312,10 +441,10 @@ def build_main():
         '<h1 style="margin:0;%(gt)s">NOCTURNE <span style="font-style:italic">&amp;</span> CO.</h1>'
         '<p style="margin:0;%(pl)s;font-style:italic;font-size:44px;color:%(iv)s;line-height:1.1">Pour the mood. Play the moment.</p>'
         '<p style="margin:0;font-size:18px;color:%(md)s">기분을 따르고, 순간을 연주해.</p></div>'
-        '<div style="position:absolute;left:60px;right:60px;bottom:48px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.2em;color:%(md)s">'
+        '<div style="position:absolute;left:60px;right:60px;bottom:52px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.2em;color:%(md)s">'
         '<span style="%(pl)s;font-style:italic;letter-spacing:0;font-size:17px">Every mood has its own song.</span>'
         '<span style="letter-spacing:.04em">모든 기분에는 저마다의 노래가 있어.</span><span>EST. 2026</span></div>'
-        '</div>') % dict(iv=IVORY, md=MUTE_D, ks=KSANS, pl=PLAY, lineup=lineup(1020, 440, .62),
+        '%(notice)s</div>') % dict(notice=notice_line(MUTE_D, 16), iv=IVORY, md=MUTE_D, ks=KSANS, pl=PLAY, lineup=lineup(1020, 440, .62),
                          gt=gold_text(PLAY + ';font-weight:400;font-size:104px;line-height:1;letter-spacing:.01em;white-space:nowrap'))
     write('Main.dc.html', page('NOCTURNE &amp; CO. 메인 배너', 1080, 1080, root))
 
@@ -326,12 +455,14 @@ def card_frame(n, inner, bg='radial-gradient(110% 80% at 50% 45%,#1A140F 0%,#070
             '%s'
             '<div style="position:absolute;left:80px;right:80px;top:60px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.3em;color:%s">'
             '<span>NOCTURNE &amp; CO.</span><span>POUR THE MOOD<span style="letter-spacing:.04em"> · 기분을 따라</span></span><span>%02d / 04</span></div>'
-            '</div>' % (bg, IVORY, KSANS, inner, MUTE_D, n))
+            '%s</div>' % (bg, IVORY, KSANS, inner, MUTE_D, n, notice_line(MUTE_D, 22)))
 
 
 def build_cards():
     s = B['stac']
-    hero = ('<div style="position:absolute;left:0;top:0;width:1080px;height:1350px">'
+    hero_ph = photo_box('nocturne', 'n09_stac_glass', 1080, 1350, '50% 70%')
+    hero = (hero_ph + '<div style="position:absolute;left:0;right:0;top:0;height:520px;background:linear-gradient(180deg,rgba(7,6,6,.85),rgba(7,6,6,0))"></div>'
+            '<div style="position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(0deg,rgba(7,6,6,.92),rgba(7,6,6,0))"></div>') if hero_ph else ('<div style="position:absolute;left:0;top:0;width:1080px;height:1350px">'
             + bokeh(1080, 900, '#E7B070', 22, 21, top=40, bottom=880, op=(.06, .28)) + '</div>'
             + glow(540, 760, 420, '#C7783A', .45)
             + '<div style="position:absolute;left:340px;top:560px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))">%s</div>' % glass('rocks', '#B8692A', 380, '#E7B070', True)
@@ -362,7 +493,7 @@ def build_cards():
                 '<span style="%s;font-style:italic;font-size:24px;color:%s">%s</span>'
                 '<span style="font-size:17px;color:%s">%s</span></div></div>'
                 % (stage_small(b, 260, 300, k), PLAY, BRASS, b['track'], KSANS, MUTE_D, b['type_ko'], b['abv'], b['mark'] + ' — ' + b['mark_ko'],
-                   b['font'], col if b['key'] not in ('stac',) else '#E9D2A6', nm, PLAY, IVORY, b['copy'], MUTE_D, b['ko']))
+                   b['font'], col if b['key'] not in ('stac',) else '#E9D2A6', nm, PLAY, IVORY, full_copy(b), MUTE_D, b['ko']))
         return card_frame(n, (
             '<div style="position:absolute;left:80px;right:80px;top:130px;display:flex;flex-direction:column;gap:12px">'
             '<span style="%s;font-style:italic;font-size:28px;color:%s">%s</span>'
@@ -390,6 +521,9 @@ def build_cards():
 
 
 def stage_small(b, w, h, seed):
+    ph = photo_stage(b, w, h)
+    if ph:
+        return ph
     L = LOOK[b['key']]
     col = L['light'] if b['key'] != 'snow' else '#FFFFFF'
     bh = BOTTLE_H[b['kind']] * .5
@@ -432,18 +566,19 @@ def build_detail():
         '<span style="font-size:17px;color:%s;line-height:1.7">%s</span></div></div>' % (cin, acc, n, KSERIF, t, sub, d)
         for n, t, d in [('I', '피트로 말리다', '보리를 가마에서 피트 연기로 말려 깊은 스모크 향을 입힙니다.'),
                         ('II', '구리 증류기로 두 번', '구리 단식 증류기에서 두 번 증류해 묵직한 바디를 만듭니다.'),
-                        ('III', '오크통에서 10년', '바닷바람이 닿는 저장고에서 10년, 천천히 호박색으로 익어갑니다.')])
+                        ('III', '오크통에서 [00]년', '바닷바람이 닿는 저장고에서 [00]년, 천천히 호박색으로 익어갑니다.')])
     spec = ''.join('<div style="display:flex;padding:20px 0;border-bottom:1px solid #241d17;font-size:18px">'
                    '<span style="width:200px;color:%s">%s</span><span>%s</span></div>' % (sub, k, v)
-                   for k, v in [('종류', '싱글몰트 스카치 위스키 (아일라 스타일)'), ('숙성', '10년'), ('도수', '46%'),
-                                ('용량', '700ml'), ('추천 음용법', '니트 또는 물 몇 방울')])
+                   for k, v in [('종류', '싱글몰트 스카치 위스키 (아일라 스타일)'), ('숙성', '[00]년'), ('도수', '[00]%'),
+                                ('용량', '[000]ml'), ('추천 음용법', '니트 또는 물 몇 방울')])
     # charcoal close-up band (ref 04): bottle lying diagonally on charcoal, cropped
+    cph = photo_box('nocturne', 'n08_stac_charcoal', 860, 520, '50% 50%', False)
     close = ('<div style="position:relative;height:520px;overflow:hidden;background:#080706">'
-             + glow(600, 120, 360, '#C7783A', .35)
+             + (cph or (glow(600, 120, 360, '#C7783A', .35)
              + '<div style="position:absolute;left:-40px;top:300px">%s</div>' % charcoal(960, 240, 17)
              + '<div style="position:absolute;left:120px;top:-140px;transform:rotate(-58deg);transform-origin:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.8))">%s</div>' % bottle(s, 760)
              + '<div style="position:absolute;left:560px;top:30px">%s</div>' % glass('rocks', '#B8692A', 170, '#E7B070', True)
-             + '<div style="position:absolute;left:0;top:200px">%s</div>' % smoke(860, 320, '#C7783A', 23, .5)
+             + '<div style="position:absolute;left:0;top:200px">%s</div>' % smoke(860, 320, '#C7783A', 23, .5)))
              + '</div><div style="padding:44px 72px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">'
                '<span style="%s;font-style:italic;font-size:36px;color:%s">Warm, slow, and deeply smoky.</span>'
                '<span style="font-size:15px;color:%s">따뜻하고, 느리고, 깊게 스모키하게.</span></div>' % (cor, fg, sub))
@@ -454,11 +589,11 @@ def build_detail():
         '<div style="position:absolute;left:0;right:0;top:60px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">'
         '<span style="font-size:13px;letter-spacing:.34em;color:%(sub)s">NOCTURNE &amp; CO. · SIDE B · TRACK B3<span style="letter-spacing:.04em"> · B면 3번</span></span>'
         '<h1 style="margin:0;%(gt)s">STACVORE</h1>'
-        '<span style="%(cor)s;font-style:italic;font-size:24px;color:%(sub)s">Single Malt Scotch Whisky · Aged 10 Years</span>'
-        '<span style="font-size:15px;color:%(sub)s">싱글몰트 스카치 위스키 · 10년 숙성 · 46%% ABV · 700ML</span></div></div>'
+        '<span style="%(cor)s;font-style:italic;font-size:24px;color:%(sub)s">Single Malt Scotch Whisky · Aged [00] Years</span>'
+        '<span style="font-size:15px;color:%(sub)s">싱글몰트 스카치 위스키 · [00]년 숙성 · [00]%% ABV · [000]ML</span></div></div>'
         '<div style="padding:30px 72px 110px;display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center">'
         '<p style="margin:0;%(cor)s;font-style:italic;font-size:50px;line-height:1.15">Pick a night. Any night.</p>'
-        '<p style="margin:0;font-size:18px;color:%(sub)s">아무 밤이나 골라봐. 따뜻하고, 느리고, 깊게 스모키하게.</p></div>'
+        '<p style="margin:0;font-size:18px;color:%(sub)s">아무 밤이나 골라봐.</p></div>'
         '%(s1)s%(close)s%(s2)s%(s3)s%(s4)s'
         '<div style="padding:100px 72px 70px;display:flex;flex-direction:column;align-items:center;gap:22px;border-top:1px solid #241d17;text-align:center">'
         '%(wm)s<p style="margin:20px 0 0;font-size:13px;line-height:1.7;color:%(sub)s;max-width:620px">%(notice)s</p></div>'
@@ -510,7 +645,7 @@ def build_landing():
             '<span style="%s;font-style:italic;font-size:21px;color:%s">%s</span>'
             '<span style="font-size:15px;color:%s">%s</span></div></div>'
             % (_mix(col, '#0A0808', .16), stage_small_wide(b, k), MUTE_D, b['track'], b['type_ko'], b['abv'],
-               b['font'], col if b['key'] != 'stac' else '#E9D2A6', nm, PLAY, IVORY, b['copy'], MUTE_D, b['ko']))
+               b['font'], col if b['key'] != 'stac' else '#E9D2A6', nm, PLAY, IVORY, full_copy(b), MUTE_D, b['ko']))
     s = B['stac']
     root = (
         '<div style="width:100%%;box-sizing:border-box;background:#070606;color:%(iv)s;%(ks)s;overflow:hidden">'

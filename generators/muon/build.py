@@ -5,6 +5,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from objects import (Scene, uid, _r as r, plate_top, quatrefoil, vase_tall, bottle, bowl_side, tumbler,
                      candle, stones, lamp, icon, CHALK, COPPER, GREIGE, CHAR, SHADOW)
+from photo import grain_css, with_photo, find_photo  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'canvases', 'muon')
@@ -24,12 +25,13 @@ FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamon
 
 
 def page(title, lang, w, h, root, css=''):
-    body_css = 'body{margin:0;background:#E7E3DB}' if w in (860, 1440) else 'body{margin:0}'
+    body_css = ('body{margin:0;background:#E7E3DB;word-break:keep-all}' if w in (860, 1440)
+                else 'body{margin:0;word-break:keep-all}')
     return ('<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<title>%s</title>\n'
             '<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n%s\n<style>\n%s\n%s</style>\n</helmet>\n'
             '%s\n</x-dc>\n<script type="text/x-dc" data-dc-script data-props=\'{"$preview":{"width":%d,"height":%d}}\'>\n'
             'class Component extends DCLogic { renderVals() { return {}; } }\n</script>\n</body>\n</html>\n'
-            % (lang, title, FONTS, body_css, css, root, w, h))
+            % (lang, title, FONTS, body_css + grain_css(.08), css, root, w, h))
 
 
 def write(name, text):
@@ -80,6 +82,7 @@ FILL = 'position:absolute;left:0;top:0;width:%dpx;height:%dpx'
 
 def banner_main():
     sc = Scene(1080, 1080)
+    with_photo(sc, 'muon', 'm01_hero_still_life', '50% 50%')
     backdrop(sc, ground=836)
     sc.side(vase_tall(), 172, 944, 1.3)
     sc.side(bottle(), 340, 964, 1.55)
@@ -109,6 +112,7 @@ def banner_main():
 
 def banner_still():
     sc = Scene(1080, 1080)
+    with_photo(sc, 'muon', 'm02_still_candle', scrim=('bottom', 'rgba(231,227,219,.92)', 300))
     flat(sc, '#EAE6DE', '#DDD8CD', (0, 0, 0, 1))
     i = uid()
     sc.raw('<radialGradient id="%sg" cx="50%%" cy="50%%" r="50%%"><stop offset="0" stop-color="#F6BE72" stop-opacity=".22"/><stop offset="1" stop-color="#F6BE72" stop-opacity="0"/></radialGradient>' % i,
@@ -133,6 +137,7 @@ def banner_still():
 
 def banner_supper():
     sc = Scene(1080, 1080)
+    with_photo(sc, 'muon', 'm03_supper_banner', scrim=('bottom', 'rgba(231,227,219,.8)', 300))
     flat(sc, '#E6E3D9', '#DDDACF')
     sc.top(quatrefoil('cream', 11, 110), 190, 240, 600, -8)
     sc.top(quatrefoil('cream', 12, 90, True), 150, 790, 460, 12)
@@ -150,13 +155,14 @@ def banner_supper():
     <div style="width: 100%%; height: 1px; background: %(hair)s; margin: 14px 0 12px"></div>
     <span style="font-size: 13px; letter-spacing: 0.12em; color: %(mute)s">TABLEWARE · 테이블웨어</span>
   </div>
-  <p style="position: absolute; left: 660px; top: 884px; width: 324px; margin: 0; %(serif)s; font-style: italic; font-weight: 400; font-size: 30px; line-height: 1.28">Every meal is a warm welcome. Nothing more.</p>
-</div>''' % dict(ink=INK, mute=MUTE, hair=HAIR, serif=SERIF, kserif=KSERIF, svg=sc.svg(FILL % (1080, 1080)), icons=icons)
+  <p style="position: absolute; %(cpos)s; width: 330px; margin: 0; %(serif)s; font-style: italic; font-weight: 500; font-size: 34px; line-height: 1.25">Every meal is a warm welcome. Nothing more.</p>
+</div>''' % dict(cpos=('left: 120px; top: 930px' if find_photo('muon', 'm03_supper_banner') else 'left: 660px; top: 884px'), ink=INK, mute=MUTE, hair=HAIR, serif=SERIF, kserif=KSERIF, svg=sc.svg(FILL % (1080, 1080)), icons=icons)
     write('Banner_SlowSupper.dc.html', page('MUON SLOW SUPPER 배너', 'ko', 1080, 1080, root))
 
 
 def banner_afterglow():
     sc = Scene(1080, 1080)
+    with_photo(sc, 'muon', 'm05_afterglow_lamp')
     flat(sc, '#221F1B', '#161411', (0, 0, 0, 1))
     i = uid()
     sc.raw('<linearGradient id="%ss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D2925"/><stop offset="1" stop-color="#1B1815"/></linearGradient>'
@@ -192,6 +198,7 @@ def card_1():
     sc.top(plate_top('cream', 21, .62, 110, True), 810, 1010, 580)
     sc.top(quatrefoil('cream', 22, 90, True), 250, 1130, 430, 10)
     sc.top(plate_top('sage', 23, .64, 60, True), 560, 1275, 190)
+    with_photo(sc, 'muon', 'm03_supper_top', '50% 60%', flip=True, box=(470, 500, 610, 850), bg='#E9E5DC', feather=('rect', 90))
     root = '''<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; color: %(ink)s; font-family: 'Noto Sans KR', sans-serif">
   %(svg)s
   %(meta)s
@@ -216,10 +223,13 @@ def card_2():
         sc = Scene(190, 190)
         if kind == 'plate':
             sc.top(plate_top('cream', 31, .66, 60, True), 95, 95, 176)
+            with_photo(sc, 'muon', 'm04_supper_detail')
         elif kind == 'lamp':
             sc.side(lamp(GREIGE, True, glow=False), 95, 184, .46)
+            with_photo(sc, 'muon', 'm05_afterglow_lamp', '85% 50%')
         else:
             sc.side(candle(COPPER, True, None, glow=False), 95, 186, .85)
+            with_photo(sc, 'muon', 'm02_still_candle', '50% 60%')
         last = ' border-bottom: 1px solid %s;' % HAIR if k == 2 else ''
         html += '''<div style="display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 44px 0; border-top: 1px solid %(hair)s;%(last)s">
         <div style="display: flex; flex-direction: column; gap: 12px; flex: 1">
@@ -250,6 +260,7 @@ def card_3():
            '<rect y="1040" width="1080" height="310" fill="url(#%ss)"/><rect y="1040" width="1080" height="1.5" fill="#fff" opacity=".12"/>'
            '<ellipse cx="540" cy="1050" rx="320" ry="36" fill="url(#%sr)"/>' % (i, i))
     sc.side(candle(COPPER, True, 'MUON'), 540, 1046, 2.3)
+    with_photo(sc, 'muon', 'm02_still_candle', '50% 62%', box=(96, 560, 888, 540), bg='#161411')
     root = '''<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; color: #F1E8D8; font-family: 'Noto Sans KR', sans-serif">
   %(svg)s
   %(meta)s
@@ -275,6 +286,7 @@ def label(num, text):
 def detail():
     # hero scene
     hs = Scene(740, 620)
+    with_photo(hs, 'muon', 'm03_supper_top')
     flat(hs, '#D9D4C9', '#CBC5B8')
     hs.top(quatrefoil('cream', 41, 100), 200, 215, 330, -6)
     hs.top(plate_top('cream', 42, .62, 110, True), 528, 330, 400)
@@ -282,6 +294,7 @@ def detail():
     hs.top(plate_top('clay', 44, .6, 50, True), 626, 570, 120)
     # side-view still life
     ss = Scene(740, 520)
+    with_photo(ss, 'muon', 'm04_supper_detail')
     backdrop(ss, ground=392, folds=True)
     ss.side(tumbler(GREIGE), 110, 468, 1.35)
     ss.side(bowl_side(GREIGE), 330, 480, 1.2)
@@ -399,6 +412,7 @@ def detail():
 
 def landing():
     hs = Scene(1312, 620)
+    with_photo(hs, 'muon', 'm01_hero_still_life', '0% 100%')
     backdrop(hs, ground=500)
     hs.side(vase_tall(), 230, 600, 1.35)
     hs.side(bottle(), 410, 612, 1.5)
@@ -414,6 +428,7 @@ def landing():
 
     about = sq(lambda s: (s.top(quatrefoil('cream', 71, 90), 220, 230, 360, -8),
                           s.top(plate_top('sage', 72, .64, 60, True), 400, 420, 300)), size=560)
+    with_photo(about, 'muon', 'm06_vase')
     t1 = Scene(600, 600)
     flat(t1, '#E9E5DC', '#DDD8CD', (0, 0, 0, 1))
     i = uid()
@@ -421,17 +436,20 @@ def landing():
            '<rect y="470" width="600" height="130" fill="url(#%ss)"/><rect y="470" width="600" height="2" fill="#fff" opacity=".5"/>' % i)
     t1.side(candle(COPPER, True, 'STILL'), 270, 490, 1.9)
     t1.side(stones(), 470, 494, .9)
+    with_photo(t1, 'muon', 'm02_still_candle')
     t2 = Scene(600, 600)
     flat(t2, '#E1DDD3', '#D6D1C5')
     t2.top(quatrefoil('cream', 73, 90, True), 190, 210, 330, -8)
     t2.top(plate_top('cream', 74, .62, 100, True), 400, 390, 380)
     t2.top(plate_top('sage', 75, .64, 50, True), 170, 470, 190)
+    with_photo(t2, 'muon', 'm03_supper_top')
     t3 = Scene(600, 600)
     flat(t3, '#221F1B', '#161411', (0, 0, 0, 1))
     j = uid()
     t3.raw('<linearGradient id="%ss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D2925"/><stop offset="1" stop-color="#1B1815"/></linearGradient>' % j,
            '<rect y="500" width="600" height="100" fill="url(#%ss)"/><rect y="500" width="600" height="1.5" fill="#fff" opacity=".12"/>' % j)
     t3.side(lamp(GREIGE, True), 300, 500, 1.05)
+    with_photo(t3, 'muon', 'm05_afterglow_lamp')
 
     def tile(sc, kind, name, sub, dark=False):
         c = '#F1E8D8' if dark else INK
@@ -443,8 +461,8 @@ def landing():
       </a>''' % dict(svg=sc.svg('display:block;width:100%;height:auto'), hair=HAIR, serif=SERIF, n=name, m=MUTE, k=kind, s=sub)
 
     tiles = (tile(t1, 'CANDLE', 'STILL', 'Stillness, scented. — 향이 있는 고요함.') +
-             tile(t2, 'TABLEWARE', 'Slow Supper', 'Every meal is a warm welcome. Nothing more.') +
-             tile(t3, 'LIGHT', 'Afterglow', 'Just enough light to change everything.'))
+             tile(t2, 'TABLEWARE', 'Slow Supper', 'Every meal is a warm welcome. Nothing more. — 모든 식사는 따뜻한 환대야. 그 이상은 필요 없어.') +
+             tile(t3, 'LIGHT', 'Afterglow', 'Just enough light to change everything. — 모든 걸 바꾸기에 딱 충분한 빛.'))
 
     root = '''<div style="width: 100%%; box-sizing: border-box; background: %(stone)s; color: %(ink)s; font-family: 'Noto Sans KR', sans-serif">
 
@@ -473,7 +491,7 @@ def landing():
   <div id="collection" style="padding: 150px 64px 0; max-width: 1312px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
     <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
       <span style="font-size: 12px; letter-spacing: 0.3em; color: %(cu)s">/02  COLLECTION</span>
-      <h2 style="margin: 0; %(serif)s; font-weight: 300; font-size: 64px; letter-spacing: 0.12em; line-height: 1">COLLECTION</h2>
+      <h2 style="margin: 0; %(serif)s; font-weight: 300; font-size: clamp(36px, 9vw, 64px); letter-spacing: 0.12em; line-height: 1">COLLECTION</h2>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 32px">%(tiles)s</div>
   </div>
