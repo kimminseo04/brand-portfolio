@@ -156,7 +156,7 @@ def n_side(n, side_en, side_ko, title, brands, nxt):
         en, ko = P(b['key'])
         name_style = b['font'] + ';font-size:%dpx;line-height:1;color:%s' % (46 if b['key'] != 'snow' else 40, b['accent'] if b['key'] not in ('snow',) else '#FFFFFF')
         if b['key'] == 'feliz':
-            name_style = b['font'] + ';font-size:48px;line-height:1;color:#FF5C9C'
+            name_style = b['font'] + ';font-size:50px;line-height:1;color:#FF5C9C'
         acc = b['accent'] if b['key'] not in ('snow', 'stac') else ('#C8102E' if b['key'] == 'snow' else '#8C4A1C')
         rows += ('<div style="position:absolute;left:64px;top:%dpx;width:952px;height:268px;background:#141215;border:1px solid #241f1c"></div>' % y
                  + fit('nocturne', pb.cinematic.photo_name(b['key'], 'pack'), 64, y, 230, 268)

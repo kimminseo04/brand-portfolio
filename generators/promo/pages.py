@@ -110,7 +110,7 @@ def announce(brand):
             '<span style="%s;font-weight:700;font-size:14px">%s · UP TO [00]%% · %s</span></div>' % (t['acc'], t['acc_fg'], en, KS, ko, PERIOD))
 
 
-def tile(brand, photo_name, name, sub, label, theme):
+def tile(brand, photo_name, name, sub, label, theme, name_font=None):
     en, ko = label
     return ('<div style="background:%s;border:1px solid %s;padding:20px;display:flex;flex-direction:column;align-items:center;text-align:center">'
             '<div style="position:relative;width:240px;height:280px">%s</div>'
@@ -119,7 +119,7 @@ def tile(brand, photo_name, name, sub, label, theme):
             '<div style="margin-top:12px">%s</div>'
             '<div style="margin-top:12px;display:flex;gap:14px;align-items:baseline;justify-content:center">'
             '<span style="font-family:Anton,sans-serif;font-size:32px;white-space:nowrap;color:%s">[00]%% OFF</span><span style="font-size:15px;color:%s">[YOUR PRICE]</span></div></div>'
-            % (theme['tile'], theme['line'], fit(brand, photo_name, 0, 0, 240, 280), theme['serif'], name, theme['sub'], sub,
+            % (theme['tile'], theme['line'], fit(brand, photo_name, 0, 0, 240, 280), name_font or theme['serif'], name, theme['sub'], sub,
                chip('%s · <span style="%s;font-weight:700;letter-spacing:0">%s</span>' % (en, KS, ko), theme['acc'], theme['acc_fg'], 13),
                theme['fg'], theme['sub']))
 
@@ -142,7 +142,7 @@ def landing_pages():
     tm = dict(THEME['muon'], tile='#EFEBE4')
     tr = dict(THEME['ranok'], tile='#0F161A')
     n_tiles = ''.join(tile('nocturne', pb.cinematic.photo_name(b['key'], 'pack'), b['name'] if b['key'] != 'feliz' else 'Feliz Noche',
-                           b['type_ko'], P(b['key']), tn) for b in SIDE_A + SIDE_B)
+                           b['type_ko'], P(b['key']), tn, b['font'].replace(' 0.24em', ' .12em')) for b in SIDE_A + SIDE_B)
     m_tiles = ''.join(tile('muon', ph, n, k, P(key), tm) for n, k, key, ph in pc.MUON_PROMO)
     r_tiles = ''.join(tile('ranok', ph, n, p + ' · 1박', P('ranok'), tr)
                       for n, p, ph in [('Horizon Room', '2인', 'r05_horizon_room'), ('Tide Suite', '2–3인', 'r06_tide_suite'), ('Salt House', '4인 독채', 'r07_salt_house')])
