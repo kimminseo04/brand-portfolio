@@ -25,13 +25,13 @@ KSERIF = "font-family: 'Noto Serif KR', serif"
 
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400'
          '&amp;family=Anton&amp;family=Bebas+Neue&amp;family=Abril+Fatface&amp;family=Archivo+Black'
-         '&amp;family=Cinzel:wght@400;500&amp;family=Cormorant+Garamond:ital,wght@0,400;1,400'
+         '&amp;family=Cinzel:wght@400;500;600&amp;family=Kaushan+Script&amp;family=Cormorant+Garamond:ital,wght@0,400;1,400'
          '&amp;family=Noto+Serif+KR:wght@300;400&amp;family=Noto+Sans+KR:wght@300;400;500;700&amp;display=swap" rel="stylesheet">')
 
 # Tempo markings are new copy: proposals for the owner, not confirmed.
 BRANDS = [
     dict(key='gin', track='A1', name='RED NOEL GIN', html='<span style="color:#FF1F3D">RED</span><br>NOEL<br>GIN',
-         font="font-family: 'Anton', sans-serif", upper=True, kind='gin', type='CRAFT RED GIN', type_ko='레드 크래프트 진',
+         font="font-family: 'Cinzel', serif; font-weight: 600", upper=True, kind='gin', type='CRAFT RED GIN', type_ko='레드 크래프트 진',
          abv='[00]%', bg='#0A0A0A', fg='#F4F4F4', sub='#9A9EA4', accent='#FF1F3D', label='#FF1F3D', label_fg='#0A0A0A',
          copy='Not every gin plays it safe.', ko='모든 진이 무난할 필요는 없지.',
          mark='Allegro con fuoco', mark_ko='빠르게, 불꽃처럼', notes=['CRANBERRY', 'HIBISCUS', 'PINK PEPPER'], notes_ko='크랜베리 · 히비스커스 · 핑크페퍼',
@@ -44,7 +44,7 @@ BRANDS = [
          mark='Vivace', mark_ko='생기 있게, 빠르게', notes=['12:00 AM', 'FIZZ FIRST. PLANS LATER.'], notes_ko='자정 12시 · 탄산 먼저, 계획은 나중에.',
          size=190, lh=0.86),
     dict(key='feliz', track='A3', name='FELIZ NOCHE', html='Feliz<br><span style="color:#E1062C">Noche</span>',
-         font="font-family: 'Abril Fatface', serif", upper=False, kind='tequila', type='HIBISCUS TEQUILA · BLANCO',
+         font="font-family: 'Kaushan Script', cursive", upper=False, kind='tequila', type='HIBISCUS TEQUILA · BLANCO',
          type_ko='히비스커스 데킬라', abv='[00]%', bg='#FF3E8A', fg='#14070C', sub='#5A1630', accent='#E1062C',
          label='#E1062C', label_fg='#FFE3EE',
          copy="Made for nights that don't end early.", ko='일찍 끝나지 않는 밤을 위해.',
@@ -57,8 +57,8 @@ BRANDS = [
          copy='Pure white. Then, a whisper.', ko='완전한 하양. 그리고, 속삭임.',
          mark='Pianissimo', mark_ko='아주 여리게', notes=['RICE', 'QUIET FIZZ'], notes_ko='쌀 · 조용한 탄산', size=118, lh=1.15),
     dict(key='glow', track='B2', name='GLOW WINE', html='GLOW<br><span style="color:#E8743B">WINE</span>',
-         font="font-family: 'Archivo Black', sans-serif", upper=True, kind='can', type='SPICED WINE CAN · SERVE WARM OR COLD',
-         type_ko='뱅쇼 캔', abv='[00]%', bg='#2A0710', fg='#F6E7DA', sub='#B58C7E', accent='#E8743B',
+         font="font-family: 'Archivo Black', sans-serif", upper=True, kind='can', type='SPICED WINE · SERVE WARM OR COLD',
+         type_ko='뱅쇼', abv='[00]%', bg='#2A0710', fg='#F6E7DA', sub='#B58C7E', accent='#E8743B',
          label='#E8743B', label_fg='#2A0710', can=('#5A0F1F', '#8A1C33', '#E8743B', '#F6E7DA'),
          copy='Hot wine for cold cities.', ko='차가운 도시를 위한 따뜻한 와인.',
          mark='Con calore', mark_ko='따뜻하게', notes=['ORANGE', 'CINNAMON', 'CLOVE'], notes_ko='오렌지 · 시나몬 · 정향', size=132, lh=0.95),

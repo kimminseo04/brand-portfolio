@@ -27,7 +27,7 @@ NOTICE_OTHER = '※ 포트폴리오용 가상 브랜드입니다. [ ] 표시는 
 PERIOD = '[MM.DD] – [MM.DD]'
 
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Archivo+Black'
-         '&family=Abril+Fatface&family=Bagel+Fat+One&family=Cinzel:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400'
+         '&family=Abril+Fatface&family=Bagel+Fat+One&family=Cinzel:wght@400;600&family=Kaushan+Script&family=Playfair+Display:ital,wght@0,400;0,700;1,400'
          '&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Marcellus&family=Inter:wght@400;600;800'
          '&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">')
 
@@ -215,7 +215,7 @@ def glow():
         + '<div style="position:absolute;left:0;right:0;top:0;height:260px;background:linear-gradient(180deg,#14040A 30%,rgba(20,4,10,0))"></div>'
         + '<div style="position:absolute;left:0;right:0;bottom:0;height:230px;background:linear-gradient(0deg,#14040A 35%,rgba(20,4,10,0))"></div>'
 
-        + '<div style="position:absolute;left:64px;top:56px;font-size:13px;letter-spacing:.32em;color:#C9A595">NOCTURNE &amp; CO. · GLOW WINE<span style="letter-spacing:.04em"> · 뱅쇼 캔</span></div>'
+        + '<div style="position:absolute;left:64px;top:56px;font-size:13px;letter-spacing:.32em;color:#C9A595">NOCTURNE &amp; CO. · GLOW WINE<span style="letter-spacing:.04em"> · 뱅쇼</span></div>'
         + ('<h1 style="position:absolute;left:58px;top:100px;margin:0;font-family:\'Archivo Black\',sans-serif;font-weight:400;font-size:128px;line-height:.92;color:%s;letter-spacing:-3px">'
            'HOT<br><span style="color:%s">WINE</span><span style="display:block;margin-top:14px;font-size:78px;line-height:.98;letter-spacing:-1px">FOR COLD<br>CITIES.</span></h1>' % (cream, orange))
         + '<div style="position:absolute;left:66px;top:560px;%s;font-weight:700;font-size:26px;color:%s">차가운 도시를 위한 따뜻한 와인.</div>' % (KS, cream)
@@ -263,7 +263,7 @@ def feliz():
         + ('<div style="position:absolute;left:52px;top:96px;font-family:Anton,sans-serif;font-size:250px;line-height:.86;letter-spacing:-2px">'
            '<div style="color:transparent;-webkit-text-stroke:3px #FFF2F7">%s</div><div style="color:%s;text-shadow:0 0 40px rgba(255,62,138,.6)">%s</div></div>'
            % (en.split()[0], pink, en.split()[1]))
-        + ('<div style="position:absolute;left:64px;top:548px;width:520px"><div style="font-family:\'Abril Fatface\',serif;font-size:56px;line-height:1;color:#fff">Feliz Noche</div>'
+        + ('<div style="position:absolute;left:64px;top:548px;width:520px"><div style="font-family:\'Kaushan Script\',cursive;font-size:60px;line-height:1;color:#fff">Feliz Noche</div>'
            '<p style="margin:12px 0 0;font-family:\'Abril Fatface\',serif;font-size:26px;line-height:1.2;color:#FFE3EE">Made for nights that don\'t end early.</p>'
            '<p style="margin:6px 0 0;font-size:18px;color:#FFC9DD">일찍 끝나지 않는 밤을 위해.</p></div>')
         + ticket
