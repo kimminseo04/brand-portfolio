@@ -344,12 +344,27 @@ def banner_photo(b, bg, light):
 FOCUS = {'gin': .66, 'fizz': .66, 'feliz': .7, 'snow': .73, 'glow': .66, 'stac': .72}  # product x in the photo
 
 
+def pack_bg(url):
+    """Backdrop colour of a pack shot, sampled from its top-left corner."""
+    try:
+        from PIL import Image
+        im = Image.open(os.path.join(ROOT, 'canvases', 'nocturne', url)).convert('RGB')
+        return '#%02X%02X%02X' % im.getpixel((8, 8))
+    except Exception:
+        return '#D8D8DA'
+
+
 def photo_stage(b, width, height, focus=True, role='scene'):
     """Product photo filling a width×height box (cover), labelled, edges feathered.
     Narrow boxes slide toward the product (FOCUS) so it stays in frame."""
-    url = find_photo('nocturne', photo_name(b['key'], role))
+    name = photo_name(b['key'], role)
+    url = find_photo('nocturne', name)
     if not url:
         return None
+    if name.startswith('n_pack_'):
+        # studio pack shot (grey seamless): show the whole bottle on its own backdrop, never cropped or vignetted
+        return ('<div style="position:absolute;left:0;top:0;width:%spx;height:%spx;overflow:hidden;background:%s url(%s) center/contain no-repeat"></div>'
+                % (f(width), f(height), pack_bg(url), url))
     pw, phh = photo_size(url)
     sc = max(width / float(pw), height / float(phh))
     fx = FOCUS[b['key']] if focus and not printed(b['key']) else .5
