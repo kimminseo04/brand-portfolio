@@ -18,15 +18,18 @@ winget install --id Git.Git -e
 npm install -g @openai/codex
 gh auth login
 codex login
+cd $HOME
 git clone https://github.com/kimminseo04/brand-portfolio.git
-cd brand-portfolio
-git checkout gpt/photoreal-assets
+git -C brand-portfolio checkout origin/claude/automation -- tools/relay
+Copy-Item -Recurse brand-portfolio\tools\relay $HOME\brand-relay
+git -C brand-portfolio checkout -- .
 ```
+(스크립트가 실행 중 저장소를 GPT 브랜치로 바꾸므로, 스크립트는 저장소 밖 `~\brand-relay`에 복사해 둡니다.)
 `gh auth login`은 GitHub.com → HTTPS → 브라우저 로그인, `codex login`은 ChatGPT 계정 로그인을 고르면 됩니다.
 
 ## 실행
 ```
-powershell -ExecutionPolicy Bypass -File tools\relay\gpt-relay.ps1
+powershell -ExecutionPolicy Bypass -File $HOME\brand-relay\gpt-relay.ps1 -Workdir $HOME\brand-portfolio
 ```
 - 처음 실행 때는 기존 댓글을 건너뛰고, 그 뒤 새 댓글부터 반응합니다.
 - 한 번만 확인하고 끝내기: 끝에 `-Once`.
