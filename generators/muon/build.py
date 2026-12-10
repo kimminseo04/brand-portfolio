@@ -514,11 +514,7 @@ def landing():
 
 
 if __name__ == '__main__':
-    banner_main()
-    # line banners are now the promo banners (generators/promo/build.py -> Promo_*.dc.html)
-    card_1()
-    card_2()
-    card_3()
+    # main banner, line banners and card news are now promo-style (generators/promo/build.py, cards.py)
     detail()
     landing()
     print('ok')

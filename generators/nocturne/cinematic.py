@@ -738,8 +738,7 @@ LANDING_H = 4224
 
 def main():
     # product banners are now the promo banners (generators/promo/build.py -> Promo_*.dc.html)
-    build_main()
-    build_cards()
+    # main banner and card news are now promo-style (generators/promo/cards.py)
     build_detail()
     build_landing()
     print('wrote canvases/nocturne (cinematic)')
