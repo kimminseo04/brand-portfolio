@@ -26,9 +26,10 @@ def main():
             html = open(p, encoding='utf-8').read()
             photos = sorted(set(re.findall(r'assets/%s/[\w.-]+\.(?:jpg|jpeg|png|webp)' % b, html)))
             fr = frames.get(name, {})
+            orig = '— (신규 홍보 배너)' if name.startswith('Promo_') else '`%s/%s.jpg`' % (ORIG[b], name)
             size = '%s×%s' % (fr.get('w', '?'), fr.get('h', '?'))
-            lines.append('| `canvases/%s/%s.dc.html`<br>%s | `%s/%s.jpg` | %s | `preview/%s/%s.html` | `exports/B/%s/%s.jpg` | %s |'
-                         % (b, name, fr.get('title', ''), ORIG[b], name, size, b, name, b, name, '<br>'.join('`%s`' % x for x in photos) or '—'))
+            lines.append('| `canvases/%s/%s.dc.html`<br>%s | %s | %s | `preview/%s/%s.html` | `exports/B/%s/%s.jpg` | %s |'
+                         % (b, name, fr.get('title', ''), orig, size, b, name, b, name, '<br>'.join('`%s`' % x for x in photos) or '—'))
             total += 1
         lines.append('')
     lines.insert(5, '총 %d개 시안.' % total)
