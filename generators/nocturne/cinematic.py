@@ -690,14 +690,17 @@ def build_landing():
         tiles += (
             '<div style="flex:1 1 380px;min-width:0;background:radial-gradient(100%% 80%% at 50%% 40%%,%s 0%%,#0A0808 75%%);'
             'border:1px solid #1E1A16;display:flex;flex-direction:column">'
-            '<div style="position:relative;height:340px;overflow:hidden">%s</div>'
+            '%s'
             '<div style="padding:28px 32px 36px;display:flex;flex-direction:column;gap:10px">'
             '<span style="font-size:12px;letter-spacing:.26em;color:%s">%s · %s · %s</span>'
             '<span style="%s;font-size:40px;line-height:1;color:%s">%s</span>'
             '<span style="%s;font-style:italic;font-size:21px;color:%s">%s</span>'
-            '<span style="font-size:15px;color:%s">%s</span></div></div>'
-            % (_mix(col, '#0A0808', .16), stage_small_wide(b, k), MUTE_D, b['track'], b['type_ko'], b['abv'],
-               b['font'], col if b['key'] != 'stac' else '#E9D2A6', nm, PLAY, IVORY, full_copy(b), MUTE_D, b['ko']))
+            '<span style="font-size:15px;color:%s">%s</span>'
+            '<div style="margin-top:8px;padding-top:14px;border-top:1px solid #2A2420;display:flex;justify-content:space-between;align-items:baseline;gap:12px">'
+            '<span style="font-size:14px;letter-spacing:.08em;color:%s">%s · %s</span><span style="font-size:22px;font-weight:700;color:%s">%s</span></div></div></div>'
+            % (_mix(col, '#0A0808', .16), lineup_photo(b, k), MUTE_D, b['track'], b['type_ko'], b['abv'],
+               b['font'], col if b['key'] != 'stac' else '#E9D2A6', nm, PLAY, IVORY, full_copy(b), MUTE_D, b['ko'],
+               MUTE_D, LIQUOR[b['key']]['abv'], LIQUOR[b['key']]['vol'], IVORY, LIQUOR[b['key']]['price']))
     s = B['stac']
     root = (
         '<div style="width:100%%;box-sizing:border-box;background:#070606;color:%(iv)s;%(ks)s;overflow:hidden">'
@@ -746,6 +749,15 @@ def build_landing():
         sstage=stage(s, 560, 640, 1.0, seed=29), sgt=gold_text("font-family:'Cinzel',serif;font-weight:400;font-size:84px;letter-spacing:.1em;line-height:1"),
         ssub=s['sub'], notice=NOTICE)
     write('Landing.dc.html', page('NOCTURNE &amp; CO. 랜딩페이지', 1440, LANDING_H, root, 'ko', '#070606', css))
+
+
+def lineup_photo(b, seed):
+    """Line-up card picture: the product's own square scene photo, whole (owner 2026-12-10: real backgrounds,
+    nothing cut off at top or bottom); the drawn stage only when no photo exists."""
+    url = find_photo('nocturne', N_PHOTO[b['key']])
+    if url:
+        return '<div role="img" aria-label="%s" style="aspect-ratio:1;background:#000 url(%s) center/cover"></div>' % (b['name'], url)
+    return '<div style="position:relative;height:340px;overflow:hidden">%s</div>' % stage_small_wide(b, seed)
 
 
 def stage_small_wide(b, seed):

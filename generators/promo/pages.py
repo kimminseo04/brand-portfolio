@@ -153,8 +153,8 @@ def landing_pages():
     r_tiles = ''.join(tile('ranok', ph, rm['name'], rm['cap'], (rm['size'], ''), tr, spec=rm['feat'], price=rm['price'])
                       for rm, ph in zip(R['rooms'], ('r05_horizon_room', 'r06_tide_suite', 'r07_salt_house')))
     r_tiles = r_tiles.replace(' · <span style="%s;font-weight:700;letter-spacing:0"></span>' % KS, '')
-    jobs = [('nocturne', 2, '6 MOODS · 여섯 가지 기분 · SIDE A + SIDE B',
-             event('nocturne', 'LINE-UP · 라인업', 'SIX MOODS', '여섯 가지 기분 · 여섯 곡', '※ 포트폴리오용 가상 브랜드입니다. 과도한 음주는 건강에 해로우며, 임신 중 음주는 태아의 건강을 해칠 수 있습니다.', n_tiles)),
+    # NOCTURNE: one line-up only (owner 2026-12-10) — the landing's own line-up carries photo, price and ABV
+    jobs = [('nocturne', 2, '6 MOODS · 여섯 가지 기분', None),
             ('muon', 3, 'CANDLE · TABLEWARE · LIGHT',
              event('muon', 'COLLECTION · 컬렉션', 'WARM WEEK', '웜 위크 · 세 가지 라인', '※ 포트폴리오용 가상 브랜드입니다. 제품 정보는 비슷한 실제 판매 상품을 참고했습니다.', m_tiles)),
             # RANOK landing is a stay homepage with its own VILLAS section: announce bar only

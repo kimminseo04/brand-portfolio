@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from objects import (Scene, uid, _r as r, plate_top, quatrefoil, vase_tall, bottle, bowl_side, tumbler,
                      candle, stones, lamp, icon, CHALK, COPPER, GREIGE, CHAR, SHADOW)
 from photo import grain_css, with_photo, find_photo  # noqa: E402
+from facts import MUON as MUON_F  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'canvases', 'muon')
@@ -315,7 +316,8 @@ def detail():
         ('머그', '용량 350ml · 12,900원', lambda s: s.side(tumbler(GREIGE), 175, 232, 1.75), ('#DAD5CA', '#CFC9BC')),
     ]
     # real photo of each piece where it exists (tools/muon_set.py), else the drawn one
-    SET_PHOTO = {'디너 플레이트': 'm08_set_dinner', '디저트 플레이트': 'm08_set_dessert', '딥 볼': 'm08_set_bowl', '머그': 'm08_set_mug'}
+    SET_PHOTO = {'디너 플레이트': 'm08_set_dinner', '디저트 플레이트': 'm08_set_dessert', '딥 볼': 'm08_set_bowl', '머그': 'm08_set_mug',
+                 '밥공기': 'm08_set_rice', '오벌 플래터': 'm08_set_oval'}
 
     def set_tile(name, fn, bg):
         url = find_photo('muon', SET_PHOTO[name])
@@ -323,6 +325,10 @@ def detail():
             return '<div role="img" aria-label="%s" style="aspect-ratio: 7 / 6; background: #DAD5CA url(%s) center/cover"></div>' % (name, url)
         return tile(fn, bg)
 
+    # add-on pieces sold separately (only when their photo exists)
+    for nm, size, price in MUON_F['supper'].get('addons', []):
+        if find_photo('muon', SET_PHOTO[nm]):
+            items.append((nm, '%s · %s · 단품' % (size, price), None, None))
     grid = ''
     for name, spec, fn, bg in items:
         grid += '''<div style="display: flex; flex-direction: column; gap: 14px">

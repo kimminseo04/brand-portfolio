@@ -28,6 +28,8 @@ MUON = {
     # ref: ProCook Boston stoneware 27cm (dishwasher · microwave safe) · Zara Home stoneware 4,900–20,900원
     'supper': dict(items=[('디너 플레이트', '지름 27cm', '20,900원'), ('디저트 플레이트', '지름 20cm', '15,900원'),
                           ('딥 볼', '지름 15cm', '12,900원'), ('머그', '용량 350ml', '12,900원')],
+                   # add-ons (owner 2026-12-10): ref 세라믹몽 백자 볼 S 20,400~24,000원 · 백자 오벌 플레이트 28,000~28,900원
+                   addons=[('밥공기', '지름 11.5cm', '22,000원'), ('오벌 플래터', '28 × 19cm', '28,000원')],
                    set_price='4P 세트 62,600원', care='식기세척기 사용 가능 · 전자레인지 사용 가능 · 오븐 불가'),
     # ref: linen-shade ceramic table lamps (22.5"/57cm tall, E26 base)
     'glowlamp': dict(price='129,000원', spec='리넨 갓 · 도자 받침 · 높이 57cm · E26 전구'),
