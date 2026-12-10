@@ -46,14 +46,14 @@
   },
   {
    "name": "Tide Suite",
-   "cap": "기준 2인 · 최대 4인",
+   "cap": "기준 4인 · 최대 4인",
    "border": "#3A474D",
    "bg": "transparent",
    "fg": "#ECE8DF"
   },
   {
    "name": "Salt House",
-   "cap": "기준 4인 · 최대 8인",
+   "cap": "기준 4인 · 최대 6인",
    "border": "#3A474D",
    "bg": "transparent",
    "fg": "#ECE8DF"
@@ -66,5 +66,5 @@
  "guests": 2,
  "booked": false,
  "notBooked": true,
- "priceText": "297,000원"
+ "priceText": "298,000원"
 }

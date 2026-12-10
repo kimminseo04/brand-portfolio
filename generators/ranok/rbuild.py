@@ -161,7 +161,7 @@ def card_3():
 # =====================================================================
 INFO = [
     ('building', '객실', '독채 3동 · Horizon · Tide · Salt'),
-    ('person', '객실 정원', '기준 2–4명 · 최대 8명'),
+    ('person', '객실 정원', '기준 2–4명 · 최대 6명'),
     ('clock', '체크인 · 체크아웃', '%s · %s' % (RF['checkin'], RF['checkout'])),
     ('dining', '조식', RF['breakfast']),
     ('wave', '전망', '전 객실 오션뷰'),
@@ -290,9 +290,9 @@ LANDING_SCRIPT = r'''class Component extends DCLogic {
       { label: '침실', copy: '눈을 뜨면 가장 먼저 바다가 보이는 침대.' }
     ];
     const rooms = [
-      { name: 'Horizon Room', cap: '기준 2인 · 최대 3인', desc: '오션뷰 자쿠지와 통창 욕조, 1베드 독채', rate: 297000 },
-      { name: 'Tide Suite', cap: '기준 2인 · 최대 4인', desc: '사계절 온수 프라이빗 풀과 자쿠지, 2베드 독채', rate: 480000 },
-      { name: 'Salt House', cap: '기준 4인 · 최대 8인', desc: '온수 풀 · 야외 자쿠지 · 바비큐 데크, 3베드 218㎡ 단독 2층', rate: 775000 }
+      { name: 'Horizon Room', cap: '기준 2인 · 최대 3인', desc: '오션뷰 자쿠지와 통창 욕조, 1베드 독채', rate: 298000, max: 3 },
+      { name: 'Tide Suite', cap: '기준 4인 · 최대 4인', desc: '야외 온수 풀과 노천탕, 루프탑 데크가 있는 2베드 독채', rate: 400000, max: 4 },
+      { name: 'Salt House', cap: '기준 4인 · 최대 6인', desc: '본채와 별채, 온수 풀 · 노천탕 · 바비큐 마당', rate: 600000, max: 6 }
     ];
     const on = '#ECE8DF', off = 'transparent', line = '#3A474D', dark = '#0A0F12';
     return {
@@ -317,10 +317,10 @@ LANDING_SCRIPT = r'''class Component extends DCLogic {
         border: i === s.room ? on : line,
         bg: i === s.room ? on : off,
         fg: i === s.room ? dark : on,
-        pick: () => this.setState({ room: i, booked: false })
+        pick: () => this.setState({ room: i, guests: Math.min(s.guests, r.max), booked: false })
       })),
-      roomPrev: () => this.setState({ room: (s.room + 2) % 3, booked: false }),
-      roomNext: () => this.setState({ room: (s.room + 1) % 3, booked: false }),
+      roomPrev: () => this.setState({ room: (s.room + 2) % 3, guests: Math.min(s.guests, rooms[(s.room + 2) % 3].max), booked: false }),
+      roomNext: () => this.setState({ room: (s.room + 1) % 3, guests: Math.min(s.guests, rooms[(s.room + 1) % 3].max), booked: false }),
       roomName: rooms[s.room].name,
       roomDesc: rooms[s.room].desc,
       priceText: (rooms[s.room].rate * s.nights).toLocaleString('ko-KR') + '원',
@@ -329,7 +329,7 @@ LANDING_SCRIPT = r'''class Component extends DCLogic {
       guests: s.guests,
       nightsUp: () => this.setState({ nights: Math.min(14, s.nights + 1), booked: false }),
       nightsDown: () => this.setState({ nights: Math.max(1, s.nights - 1), booked: false }),
-      guestsUp: () => this.setState({ guests: Math.min(4, s.guests + 1), booked: false }),
+      guestsUp: () => this.setState({ guests: Math.min(rooms[s.room].max, s.guests + 1), booked: false }),
       guestsDown: () => this.setState({ guests: Math.max(1, s.guests - 1), booked: false }),
       book: () => this.setState({ booked: true }),
       booked: s.booked,

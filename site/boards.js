@@ -28,13 +28,13 @@ const boards = {
       "Detail_Ranok.html",
       "상세페이지 · RANOK",
       860,
-      8261
+      8263
     ],
     [
       "Landing.html",
       "랜딩페이지 · RANOK 예약",
       1440,
-      6128
+      6153
     ]
   ],
   "nocturne": [
