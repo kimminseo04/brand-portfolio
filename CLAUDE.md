@@ -26,7 +26,12 @@ Read `docs/PROJECT_BRIEF.md` first: confirmed copy, colours, fonts, what was rej
 python3 generators/muon/build.py      # rewrites canvases/muon/*.dc.html (not canvas.json)
 python3 generators/ranok/rbuild.py    # rewrites canvases/ranok/*.dc.html (not canvas.json)
 python3 tools/preview.py              # writes preview/ ; open preview/index.html
+python3 generators/web/build.py       # writes web/ : responsive sites + card news per topic (주류·홈리빙·숙소)
+node tools/export_web_cards.js        # card news JPGs per topic and ratio into exports/cards_web/
 ```
+
+- `web/` — responsive HTML: `index.html` hub; `<brand>/index.html` homepage + product page (stacvore / slow-supper / villa);
+  `cards/<brand>.html` card news that reflows to 4:5 · 1:1 · 9:16 · 16:9. Edit `generators/web/*.py`, not web/.
 
 ## Live canvases (claude.ai, owner-only)
 - NOCTURNE & CO.: https://claude.ai/artifact/MmGwpSvHqeV4dyzrTnPR3f

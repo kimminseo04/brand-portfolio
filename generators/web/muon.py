@@ -1,0 +1,240 @@
+"""MUON 無溫 responsive website: web/muon/index.html (home, from the landing) and web/muon/slow-supper.html
+(product page, from the SLOW SUPPER detail page, with a live set builder)."""
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'common'))
+from common import doc, img, NOTICE_MUON, svg_file
+from facts import MUON as MF
+
+FONTS = 'family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@400;500;700'
+
+LOGO = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#8C4F2C"/>'
+        '<text x="32" y="41" text-anchor="middle" font-family="serif" font-size="24" fill="#F3EDE3">無溫</text></svg>')
+
+CSS = """
+/* VOICE everyday-quiet: a ceramic studio's catalogue
+   IDEA a wabi-sabi catalogue page: huge thin wordmark, still lifes, numbered /01 chapters
+   PICTURE the still-life photographs, large and calm
+   COLOUR stone #E7E3DB ground, ink #2A2825, one copper #8C4F2C; dark #1E1B18 only for evening bands
+   TYPE Cormorant Garamond 300 + Noto Serif KR, Noto Sans KR for small info
+   LAYOUT laptop: wordmark across, photo band, 3-up collection; phone: one column, photo first */
+:root{--bg:#E7E3DB;--ink:#2A2825;--cop:#8C4F2C;--mute:#6E6860;--line:#CFC8BC;--card:#EFEBE4;--dark:#1E1B18;color-scheme:light}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 'Noto Serif KR',serif}
+h1,h2,h3,p{margin:0;font-weight:400}
+.bar{background:var(--cop);color:#F3EDE3;text-align:center;font:500 13px/1.4 'Noto Sans KR',sans-serif;letter-spacing:.12em;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.bar b{font-weight:700;margin-right:10px}
+.hd{position:sticky;top:0;z-index:20;background:rgba(231,227,219,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd .in{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;min-height:58px;flex-wrap:wrap;padding-block:6px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.3em;text-decoration:none}
+.hd nav{display:flex;gap:4px 22px;flex-wrap:wrap;font:500 13px 'Noto Sans KR',sans-serif;letter-spacing:.14em}
+.hd nav a{text-decoration:none;padding:8px 0}
+.hd nav a:hover{color:var(--cop)}
+.lab{font:500 13px 'Noto Sans KR',sans-serif;letter-spacing:.16em;color:var(--cop)}
+.btn{display:inline-flex;align-items:center;gap:.5em;font:500 15px 'Noto Sans KR',sans-serif;border:1px solid var(--ink);background:none;color:var(--ink);padding:12px 22px;border-radius:999px;text-decoration:none;cursor:pointer;min-height:44px}
+.btn.fill{background:var(--cop);border-color:var(--cop);color:#F3EDE3}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.word{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(84px,21vw,320px);line-height:.85;letter-spacing:.04em;text-align:center;padding-block:clamp(24px,4vw,56px) 10px}
+.tagrow{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;border-block:1px solid var(--line);padding:14px 0;font:13px 'Noto Sans KR',sans-serif;letter-spacing:.1em}
+.tagrow i{font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:0;text-align:center}
+.tagrow span:last-child{text-align:right}
+.heroph{aspect-ratio:21/9;overflow:hidden;margin-top:28px}
+.heroph img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.sec{padding-block:clamp(64px,9vw,128px)}
+.center{text-align:center}
+.h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(44px,6vw,84px);line-height:1;letter-spacing:.02em;margin-top:10px}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.line{background:var(--card);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.line .ph{aspect-ratio:4/5;overflow:hidden;margin-bottom:10px}
+.line .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.line:hover .ph img{transform:scale(1.04)}
+.line h3{font-family:'Cormorant Garamond',serif;font-size:32px;letter-spacing:.04em;line-height:1}
+.line h3 small{font-family:'Noto Serif KR',serif;font-size:15px;margin-left:8px;color:var(--mute);letter-spacing:0}
+.line .en{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.3}
+.line .ko{color:var(--mute);font-size:15px}
+.line .pill{align-self:flex-start;font:700 12px 'Noto Sans KR',sans-serif;background:var(--cop);color:#F3EDE3;padding:4px 10px;letter-spacing:.04em}
+.line .sp{font:14px 'Noto Sans KR',sans-serif;color:var(--mute)}
+.line .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-family:'Noto Sans KR',sans-serif}
+.line .pr{font-weight:700;font-size:18px;white-space:nowrap}
+.line .go{font-size:14px;letter-spacing:.1em;white-space:nowrap}
+.note{font:13px 'Noto Sans KR',sans-serif;color:var(--mute);margin-top:12px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.about .ph{aspect-ratio:4/5;overflow:hidden}
+.about .ph img{width:100%;height:100%;object-fit:cover}
+.about h2{font-size:clamp(30px,3.6vw,46px);line-height:1.35;margin:14px 0 22px}
+.about p{color:var(--mute);max-width:44ch}
+.story{background:var(--dark);color:#F1E6D3}
+.story h2{font-size:clamp(32px,4.4vw,58px);line-height:1.3;margin:16px 0 20px}
+.story h2 b{color:#C98A5E;font-weight:600}
+.story p{color:#BDB2A2;max-width:46ch;margin-inline:auto}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:44px}
+.grid4 img{width:100%;aspect-ratio:1;object-fit:cover}
+.ft-site{border-top:1px solid var(--line);padding-block:44px calc(32px + env(safe-area-inset-bottom,0px));font:14px 'Noto Sans KR',sans-serif;color:var(--mute)}
+.ft-site .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px}
+.ft-site .logo{color:var(--ink)}
+.ft-site nav{display:flex;flex-direction:column;gap:4px}
+.ft-site nav a{text-decoration:none}
+.ft-site .n{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px}
+@media(max-width:900px){.lines{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hd .in{flex-wrap:nowrap;flex-direction:column;align-items:flex-start;gap:0}.hd nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.hd nav a{white-space:nowrap;margin-right:16px}.lines{grid-template-columns:minmax(0,1fr)}.tagrow{grid-template-columns:1fr;text-align:center}.tagrow span:last-child{text-align:center}.heroph{aspect-ratio:4/5}.ft-site .in{grid-template-columns:minmax(0,1fr)}}
+"""
+
+
+def header(home=True):
+    p = '' if home else 'index.html'
+    return ('<div class="bar"><b>WARM WEEK</b>웜 위크 · CANDLE · TABLEWARE · LIGHT</div>'
+            '<header class="hd g"><div class="in"><a class="logo" href="index.html">MUON</a><nav aria-label="메뉴">'
+            '<a href="%s#about">ABOUT</a><a href="%s#collection">COLLECTION</a><a href="slow-supper.html">SLOW SUPPER</a><a href="%s#story">STORY</a>'
+            '<a href="../cards/muon.html">카드뉴스</a></nav></div></header>') % (p, p, p)
+
+
+def footer():
+    return ('<footer class="ft-site g"><div class="in"><div><a class="logo" href="index.html">MUON · 無溫</a>'
+            '<p style="margin-top:10px">Make room for warmth. — 온기가 머물 자리를 만들어.</p></div>'
+            '<nav aria-label="바닥 메뉴"><a href="index.html#collection">컬렉션</a><a href="slow-supper.html">SLOW SUPPER</a><a href="index.html#story">이야기</a><a href="../index.html">포트폴리오 홈</a></nav>'
+            '<p class="n">%s</p></div></footer>') % NOTICE_MUON
+
+
+LINES = [('STILL', '캔들', 'Stillness, scented.', '향이 있는 고요함.', 'WARM WEEK · 웜 위크', MF['still']['spec'], MF['still']['price'], 'm02_still_candle', '#collection'),
+         ('SLOW SUPPER', '테이블웨어', 'Every meal is a warm welcome. Nothing more.', '모든 식사는 따뜻한 환대야. 그 이상은 필요 없어.',
+          'TABLE FOR ONE · 나를 위한 식탁', 'STONEWARE · 4 PIECES', MF['supper']['set_price'], 'm11_supper_bright', 'slow-supper.html'),
+         ('AFTERGLOW', '조명', 'Just enough light to change everything.', '모든 걸 바꾸기에 딱 충분한 빛.', 'NEW LIGHT · 새 조명 출시',
+          MF['glowlamp']['spec'], MF['glowlamp']['price'], 'm05_afterglow_lamp', '#collection')]
+
+
+def home():
+    lines = ''.join(('<a class="line" href="%s"><div class="ph">%s</div><h3>%s<small>%s</small></h3><span class="pill">%s</span>'
+                     '<p class="en">%s</p><p class="ko">%s</p><span class="sp">%s</span><div class="ft"><span class="pr">%s</span>'
+                     '<span class="go">%s</span></div></a>') % (
+        href, img('muon', ph, a + ' ' + b, sizes='(min-width:900px) 400px, (min-width:600px) 45vw, 92vw'), a, b, tag, en, ko, sp, pr,
+        '자세히 →' if href.endswith('.html') else 'WARM WEEK')
+        for a, b, en, ko, tag, sp, pr, ph, href in LINES)
+    body = (header() + '<main>'
+            '<section class="g"><div class="in"><h1 class="word">MUON</h1>'
+            '<div class="tagrow"><span>無溫 · HOME LIVING</span><i>Make room for warmth.</i><span>온기가 머물 자리를 만들어.</span></div>'
+            '<div class="heroph">%s</div></div></section>'
+            '<section class="sec g" id="collection"><div class="in center"><p class="lab">/02 COLLECTION · 컬렉션</p><h2 class="h2">WARM WEEK</h2>'
+            '<p style="margin-top:12px">웜 위크 · 세 가지 라인</p><div class="lines" style="text-align:left">%s</div>'
+            '<p class="note">%s</p></div></section>'
+            '<section class="sec g" id="about" style="padding-top:0"><div class="in about"><div class="ph">%s</div><div><p class="lab">/01 ABOUT</p>'
+            '<h2>더하는 대신 덜어내서<br>남는 것.</h2><p>불빛 하나, 그릇 하나, 향 하나만으로 충분한 집을 위해 MUON을 만들었습니다. 아무것도 없지만, 따뜻한 자리.</p>'
+            '<div style="margin-top:28px"><a class="btn" href="slow-supper.html">SLOW SUPPER 보기 →</a></div></div></div></section>'
+            '<section class="sec g story" id="story"><div class="in center"><p class="lab" style="color:#C98A5E">/03 STORY</p>'
+            '<h2><b>無</b> 비어 있음, <b>溫</b> 따뜻함.</h2><p>비워서 남는 것이 따뜻함이 된다는 믿음으로, 무온은 집 안의 작은 자리를 만듭니다.</p>'
+            '<div class="grid4">%s</div></div></section>'
+            '</main>' + footer()) % (
+        img('muon', 'm01_hero_still_life', '구리 캔들과 돌, 연청 접시가 놓인 정물', eager=True),
+        lines, NOTICE_MUON.lstrip('※ '),
+        img('muon', 'm06_vase', '마른 가지가 꽂힌 백토 화병', sizes='(min-width:900px) 560px, 92vw'),
+        ''.join(img('muon', n, a, sizes='(min-width:900px) 300px, 45vw') for n, a in
+                [('m07_grid_a', 'MUON 정물 1'), ('m07_grid_b', 'MUON 정물 2'), ('m07_grid_c', 'MUON 정물 3'), ('m07_grid_d', 'MUON 정물 4')]))
+    doc('muon/index.html', 'MUON 無溫 — Make room for warmth.', '불빛 하나, 그릇 하나, 향 하나. 홈리빙 브랜드 MUON의 웜 위크 컬렉션 (포트폴리오용 가상 브랜드).',
+        FONTS, CSS, body, scheme='light', theme='#E7E3DB', icon='logo.svg')
+
+
+DCSS = """
+.ptop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding-block:clamp(28px,4vw,56px)}
+.ptop .ph{position:relative;min-height:520px}
+.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ptop h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(52px,6.4vw,96px);line-height:.95;letter-spacing:.02em}
+.ptop .en{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;margin-top:14px}
+.ptop .ko{color:var(--mute)}
+.chip{display:inline-block;font:700 12px 'Noto Sans KR',sans-serif;background:var(--cop);color:#F3EDE3;padding:5px 11px;letter-spacing:.04em;margin-top:18px}
+.build{margin-top:22px;border-top:1px solid var(--line)}
+.build label{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-family:'Noto Sans KR',sans-serif;font-size:15px;cursor:pointer}
+.build input{width:20px;height:20px;accent-color:var(--cop);flex:none}
+.build .nm{flex:1}
+.build .nm small{display:block;color:var(--mute);font-size:13px}
+.build .p{white-space:nowrap;font-variant-numeric:tabular-nums}
+.build .fixed{cursor:default}
+.tot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:18px;font-family:'Noto Sans KR',sans-serif}
+.tot b{font-size:30px;white-space:nowrap}
+.tot small{display:block;color:var(--mute);font-size:13px}
+.msg{font:14px 'Noto Sans KR',sans-serif;color:var(--cop);margin-top:10px;min-height:1.4em}
+.chap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px clamp(24px,4vw,64px);border-top:1px solid var(--line);padding-block:clamp(48px,7vw,96px)}
+.chap>.lab{padding-top:10px}
+.chap h2{font-size:clamp(28px,3.4vw,42px);line-height:1.35}
+.chap p.d{color:var(--mute);margin-top:16px;max-width:56ch}
+.wide{aspect-ratio:16/9;overflow:hidden;margin-top:32px}
+.wide img{width:100%;height:100%;object-fit:cover}
+.set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
+.it .ph{aspect-ratio:7/6;overflow:hidden;background:#F1EEE8}
+.it .ph img{width:100%;height:100%;object-fit:cover}
+.it h3{font-size:22px;margin-top:14px}
+.it p{font:14px 'Noto Sans KR',sans-serif;color:var(--mute)}
+.it .tag{font:700 11px 'Noto Sans KR',sans-serif;border:1px solid var(--cop);color:var(--cop);padding:2px 7px;margin-left:8px;vertical-align:middle;letter-spacing:.04em}
+.sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.sw img{width:100%;aspect-ratio:1;object-fit:cover}
+.sw p{display:flex;justify-content:space-between;margin-top:10px;font-family:'Noto Sans KR',sans-serif}
+.sw b{font-weight:500}
+.spec{width:100%;border-collapse:collapse;font:15px 'Noto Sans KR',sans-serif}
+.spec th,.spec td{text-align:left;padding:15px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.spec th{font-weight:400;color:var(--mute);width:34%}
+.faq{margin-top:28px;border-top:1px solid var(--ink)}
+.faq p{display:flex;justify-content:space-between;gap:12px;padding:18px 4px;border-bottom:1px solid var(--line);font-size:17px}
+.close{background:var(--dark);color:#F1E6D3;text-align:center}
+.close p.big{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(48px,7vw,104px);line-height:1}
+.close p.big i{color:#C98A5E}
+@media(max-width:900px){.ptop{grid-template-columns:minmax(0,1fr)}.ptop .ph{min-height:0;aspect-ratio:4/5}.chap{grid-template-columns:minmax(0,1fr)}.set{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.set{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 12px}.it h3{font-size:18px}.spec th{width:auto}}
+"""
+
+
+def won(n):
+    return '{:,}원'.format(n)
+
+
+def slow_supper():
+    s = MF['supper']
+    num = lambda p: int(p.replace(',', '').replace('원', ''))
+    items = s['items'] + s['addons']
+    pics = ['m08_set_dinner', 'm08_set_dessert', 'm08_set_bowl', 'm08_set_mug', 'm08_set_rice', 'm08_set_oval']
+    grid = ''.join('<div class="it"><div class="ph">%s</div><h3>%s%s</h3><p>%s · %s</p></div>' % (
+        img('muon', pics[i], it[0], sizes='(min-width:900px) 400px, 45vw'), it[0], '<span class="tag">단품</span>' if i >= 4 else '', it[1], it[2])
+        for i, it in enumerate(items))
+    base = sum(num(p) for _, _, p in s['items'])
+    fixed = ''.join('<label class="fixed"><input type="checkbox" checked disabled><span class="nm">%s<small>%s · 세트 구성</small></span><span class="p">%s</span></label>' % it for it in s['items'])
+    add = ''.join('<label><input type="checkbox" id="add%d" data-p="%d"><span class="nm">%s 추가<small>%s · 단품</small></span><span class="p">+%s</span></label>' % (
+        i, num(p), n, sz, p) for i, (n, sz, p) in enumerate(s['addons']))
+    body = (header(False) + '<main>'
+            '<section class="g"><div class="in ptop"><div class="ph">%s</div><div>'
+            '<p class="lab">SLOW SUPPER · N°02</p><h1 style="margin-top:12px">SLOW<br>SUPPER</h1>'
+            '<p class="en">Every meal is a warm welcome. Nothing more.</p><p class="ko">모든 식사는 따뜻한 환대야. 그 이상은 필요 없어.</p>'
+            '<span class="chip">TABLE FOR ONE · 나를 위한 식탁</span>'
+            '<div class="build" role="group" aria-label="세트 구성">%s%s</div>'
+            '<div class="tot"><div><small>4P 세트 + 선택한 단품</small><b id="tot">%s</b></div><button class="btn fill" type="button" id="buy">구매하기 →</button></div>'
+            '<p class="msg" id="msg" role="status"></p>'
+            '<p style="font:13px \'Noto Sans KR\',sans-serif;color:var(--mute)">관리 · %s</p></div></div></section>'
+            '<section class="g"><div class="in"><div class="chap"><p class="lab">/01 CONCEPT</p><div><h2>나를 위한 한 끼도,<br>대접입니다.</h2>'
+            '<p class="d">손님이 올 때만 꺼내는 그릇이 아니라, 혼자 먹는 평범한 저녁에도 꺼내고 싶은 그릇. SLOW SUPPER는 장식을 덜어내고 흙의 질감과 여백만 남겼습니다.</p>'
+            '<div class="wide">%s</div></div></div>'
+            '<div class="chap"><p class="lab">/02 THE SET</p><div class="set">%s</div></div>'
+            '<div class="chap"><p class="lab">/03 COLOR</p><div class="sw"><div>%s<p><b>Pale Celadon</b><span>연청</span></p></div><div>%s<p><b>Ivory White</b><span>백자</span></p></div></div></div>'
+            '<div class="chap"><p class="lab">/04 SPEC &amp; CARE</p><div><div class="scroll"><table class="spec"><tbody>'
+            '<tr><th>소재</th><td>스톤웨어 (연청 · 백자 반유광 유약)</td></tr><tr><th>식기세척기</th><td>사용 가능</td></tr><tr><th>전자레인지 · 오븐</th><td>전자레인지 가능 · 오븐 불가</td></tr>'
+            '<tr><th>세트 구성</th><td>디너 플레이트 · 디저트 플레이트 · 딥 볼 · 머그 (4P)</td></tr></tbody></table></div>'
+            '<div class="faq"><p>배송은 얼마나 걸리나요?<span>→</span></p><p>선물 포장이 가능한가요?<span>→</span></p><p>사용 전에 길들여야 하나요?<span>→</span></p></div>'
+            '<p class="note">%s</p></div></div></div></section>'
+            '<section class="sec g close"><div class="in"><p class="big">Make room <i>for warmth.</i></p><p style="margin-top:14px">MUON · 無溫</p>'
+            '<div style="margin-top:28px"><a class="btn" style="color:#F1E6D3;border-color:#F1E6D3" href="index.html#collection">다른 라인 보기 →</a></div></div></section>'
+            '</main>' + footer()) % (
+        img('muon', 'm03_supper_top', '연청 그릇 세트가 차려진 저녁 식탁', eager=True, sizes='(min-width:900px) 55vw, 100vw'),
+        fixed, add, won(base), s['care'],
+        img('muon', 'm08_set_group', 'SLOW SUPPER 세트 전체', sizes='(min-width:900px) 900px, 92vw'), grid,
+        img('muon', 'm09_glaze_celadon', '연청 유약 질감', sizes='400px'), img('muon', 'm09_glaze_ivory', '백자 유약 질감', sizes='400px'),
+        NOTICE_MUON)
+    js = """
+const base = %d, tot = document.getElementById('tot'), adds = [...document.querySelectorAll('[data-p]')];
+const calc = () => base + adds.filter(a => a.checked).reduce((s, a) => s + +a.dataset.p, 0);
+adds.forEach(a => a.addEventListener('change', () => { tot.textContent = calc().toLocaleString('ko-KR') + '원'; }));
+document.getElementById('buy').onclick = () => { document.getElementById('msg').textContent = '합계 ' + calc().toLocaleString('ko-KR') + '원 — 포트폴리오용 가상 상품이라 실제 구매는 되지 않아요.'; };
+""" % base
+    doc('muon/slow-supper.html', 'SLOW SUPPER — MUON 無溫', '혼자 먹는 저녁에도 꺼내고 싶은 연청·백자 스톤웨어 4P 세트 (포트폴리오용 가상 브랜드).',
+        FONTS, CSS + DCSS + '.scroll{overflow-x:auto}', body, js, scheme='light', theme='#E7E3DB', icon='logo.svg')
+
+
+def build():
+    svg_file('muon/logo.svg', LOGO)
+    home(); slow_supper()
+
+
+if __name__ == '__main__':
+    build()
