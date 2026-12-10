@@ -25,7 +25,8 @@ FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamon
 
 
 def page(title, lang, w, h, root, css=''):
-    body_css = 'body{margin:0;background:#E7E3DB}' if w in (860, 1440) else 'body{margin:0}'
+    body_css = ('body{margin:0;background:#E7E3DB;word-break:keep-all}' if w in (860, 1440)
+                else 'body{margin:0;word-break:keep-all}')
     return ('<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<title>%s</title>\n'
             '<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n%s\n<style>\n%s\n%s</style>\n</helmet>\n'
             '%s\n</x-dc>\n<script type="text/x-dc" data-dc-script data-props=\'{"$preview":{"width":%d,"height":%d}}\'>\n'
@@ -460,8 +461,8 @@ def landing():
       </a>''' % dict(svg=sc.svg('display:block;width:100%;height:auto'), hair=HAIR, serif=SERIF, n=name, m=MUTE, k=kind, s=sub)
 
     tiles = (tile(t1, 'CANDLE', 'STILL', 'Stillness, scented. — 향이 있는 고요함.') +
-             tile(t2, 'TABLEWARE', 'Slow Supper', 'Every meal is a warm welcome. Nothing more.') +
-             tile(t3, 'LIGHT', 'Afterglow', 'Just enough light to change everything.'))
+             tile(t2, 'TABLEWARE', 'Slow Supper', 'Every meal is a warm welcome. Nothing more. — 모든 식사는 따뜻한 환대야. 그 이상은 필요 없어.') +
+             tile(t3, 'LIGHT', 'Afterglow', 'Just enough light to change everything. — 모든 걸 바꾸기에 딱 충분한 빛.'))
 
     root = '''<div style="width: 100%%; box-sizing: border-box; background: %(stone)s; color: %(ink)s; font-family: 'Noto Sans KR', sans-serif">
 

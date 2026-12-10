@@ -31,7 +31,7 @@ EMPTY_SCRIPT = 'class Component extends DCLogic { renderVals() { return {}; } }'
 
 def page(title, w, h, root, css='', script=EMPTY_SCRIPT):
     return ('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<title>%s</title>\n'
-            '<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n%s\n<style>\nbody{margin:0;background:%s}\n%s</style>\n</helmet>\n'
+            '<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n%s\n<style>\nbody{margin:0;background:%s;word-break:keep-all}\n%s</style>\n</helmet>\n'
             '%s\n</x-dc>\n<script type="text/x-dc" data-dc-script data-props=\'{"$preview":{"width":%d,"height":%d}}\'>\n%s\n</script>\n</body>\n</html>\n'
             % (title, FONTS, BG, grain_css(.1) + css, root, w, h, script))
 
@@ -90,7 +90,7 @@ def card_1():
   <div style="position: absolute; left: 96px; right: 96px; top: 836px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
     <p style="margin: 0; %(ks)s; font-weight: 300; font-size: 22px; color: %(mute)s">바다 앞 숙소에서</p>
     <h1 style="margin: 0; %(ks)s; font-weight: 300; font-size: 76px; line-height: 1.3; letter-spacing: -0.01em">아무것도<br>안 하는 법</h1>
-    <span style="%(mar)s; font-size: 18px; letter-spacing: 0.42em; color: %(amb)s; margin-top: 6px">FIVE WAYS</span>
+    <span style="%(mar)s; font-size: 18px; letter-spacing: 0.42em; color: %(amb)s; margin-top: 6px">FIVE WAYS<span style="letter-spacing: 0.04em"> · 다섯 가지</span></span>
   </div>
   <span style="position: absolute; left: 0; right: 0; top: 1252px; text-align: center; %(ks)s; font-size: 15px; color: %(mute)s">옆으로 넘겨보세요 →</span>
 </div>''' % dict(bg=BG, txt=TXT, mute=MUTE, amb=AMB, mar=MAR, ks=KS, top=topbar('01 / 03'),
