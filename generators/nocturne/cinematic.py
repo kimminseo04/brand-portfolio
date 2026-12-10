@@ -276,7 +276,12 @@ def photo_size(path_url):
         return (1254, 1254)
 
 
+PRINTED = {'gin', 'glow', 'feliz', 'stac'}
+
+
 def label_overlay(key, scale, dx=0, dy=0):
+    if key in PRINTED:
+        return ''
     out = []
     for k in (key, key + '2'):
         if k not in LABELS:
@@ -294,6 +299,12 @@ def banner_photo(b, bg, light):
     if not url:
         return None
     w, h = photo_size(url)
+    if b['key'] in PRINTED:
+        # Keep the printed package clear of the title and bottom copy.
+        return (f'<div style="position:absolute;inset:0;background:{bg}"></div>'
+                f'<div style="position:absolute;left:365px;top:294px;width:650px;height:650px;'
+                f'background:url({url}) center/cover;mask-image:linear-gradient(90deg,transparent,black 18%,black 86%,transparent),'
+                'linear-gradient(transparent,black 3%,black 89%,transparent);mask-composite:intersect"></div>')
     sc = 1080.0 / w
     top = 'rgba(255,255,255,.85)' if light else bg
     dy = 120
@@ -317,7 +328,7 @@ def photo_stage(b, width, height, focus=True):
         return None
     pw, phh = photo_size(url)
     sc = max(width / float(pw), height / float(phh))
-    fx = FOCUS[b['key']] if focus else .5
+    fx = FOCUS[b['key']] if focus and b['key'] not in PRINTED else .5
     px = min(1, max(0, (fx * pw * sc - width / 2) / (pw * sc - width))) if pw * sc > width + 1 else .5
     ph = photo_box('nocturne', N_PHOTO[b['key']], f(width), f(height), pos='%s%% 50%%' % f(px * 100),
                    fade=LOOK[b['key']]['bg'] if b['key'] != 'snow' else None)
@@ -345,7 +356,8 @@ def banner(b):
         title_style += ';color:%s' % (b['accent'] if b['key'] not in ('fizz', 'glow', 'snow') else fg)
     title_html = name if b['key'] != 'fizz' else 'MID<span style="color:#E0123F">N</span>IGHT FIZZ'
     if b['key'] == 'glow':
-        title_html = 'GLOW <span style="color:#E8743B">WINE</span>'
+        title_style += ";font-family:Georgia,serif;font-weight:900;letter-spacing:-5px;font-size:135px"
+        title_html = 'Glow <span style="color:#E8743B">Wine</span>'
     copy = b['copy'] + (' ' + b['copy2'] if b.get('copy2') else '')
     cs = {'gin': 34, 'fizz': 40, 'feliz': 30, 'snow': 30, 'glow': 28, 'stac': 34}[b['key']]
     root = (
@@ -363,7 +375,7 @@ def banner(b):
         '<div style="width:100%%;height:1px;background:%(sub)s;opacity:.35;margin-top:8px"></div>'
         '<div style="width:100%%;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.2em;color:%(sub)s">'
         '<span>%(notes)s</span><span style="letter-spacing:.04em">%(notes_ko)s</span><span>%(abv)s ABV</span></div></div>'
-        '%(notice)s</div>') % dict(notice=notice_line(sub), 
+        '%(notice)s</div>') % dict(notice=notice_line(sub),
         bg=L['bg'], bg2=('#FFFFFF' if light else _mix(L['light'], L['bg'])), fg=fg, sub=sub, ks=KSANS,
         stage=banner_photo(b, L['bg'], light) or ('<div style="position:absolute;left:0;top:250px;width:1080px;height:660px">%s</div>' % stage(b, 1080, 660, 1.0, seed=SEEDS[b['key']])),
         type=b['type'], type_ko=b['type_ko'], ts=title_style, title=title_html, side='SIDE ' + b['track'][0],
@@ -404,7 +416,7 @@ def lineup(width, fy, scale, seed=11, light_bg=False, brands=None):
         mk = 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)'
         ph = ph.replace('no-repeat"', 'no-repeat;-webkit-mask-image:%s;mask-image:%s;-webkit-mask-composite:source-in;mask-composite:intersect"' % (mk, mk))
     if ph:
-        return ph + lineup_labels(width, fy + 60)
+        return ph
     out = [bokeh(width, fy, '#C9A46A', 18, seed, top=0, bottom=fy - 60, op=(.05, .18))]
     brands = brands or (SIDE_A + SIDE_B)
     slot = width / len(brands)
@@ -472,7 +484,7 @@ def build_cards():
         '<p style="margin:0;font-size:20px;color:%s">오늘 기분엔 어떤 한 잔이 어울릴까?</p></div>'
         '<div style="position:absolute;left:80px;right:80px;bottom:60px;display:flex;justify-content:space-between;font-size:16px;color:%s">'
         '<span>NOCTURNE &amp; CO.</span><span>옆으로 넘겨서 확인하기 →</span></div>'
-    ) % (BRASS, gold_text(PLAY + ';font-style:italic;font-weight:400;font-size:150px;line-height:1.05'), MUTE_D, KSERIF, MUTE_D, MUTE_D))
+    ) % (BRASS, gold_text("font-family:Arial,sans-serif;font-weight:700;letter-spacing:-6px;font-size:122px;line-height:1.12"), MUTE_D, KSERIF, MUTE_D, MUTE_D))
 
     def side(n, label, title, brands, nxt):
         rows = ''
