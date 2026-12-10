@@ -296,7 +296,7 @@ def banner_photo(b, bg, light):
     w, h = photo_size(url)
     sc = 1080.0 / w
     top = 'rgba(255,255,255,.85)' if light else bg
-    dy = 120
+    dy = 200 if b['key'] in ('gin', 'stac') else 120  # keep the bottle cap clear of the track line
     mk = 'linear-gradient(180deg,rgba(0,0,0,0) %spx,#000 %spx)' % (dy, dy + 220)
     return ('<div style="position:absolute;inset:0;background:%s"></div>'
             '<div style="position:absolute;inset:0;background:url(%s) 50%% %spx/1080px auto no-repeat;-webkit-mask-image:%s;mask-image:%s"></div>'
