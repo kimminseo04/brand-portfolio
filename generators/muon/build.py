@@ -340,7 +340,7 @@ def detail():
 
     cols = ''
     # glaze swatches cropped from the real set photos (owner-referenced v2 set, 2026-12-10)
-    for nm, g, ko in (('Cream', 'cream', '크림'), ('Charcoal', 'charcoal', '차콜'), ('Clay', 'clay', '클레이'), ('Slate', 'bluegrey', '슬레이트')):
+    for nm, g, ko in (('Pale Celadon', 'celadon', '연청'), ('Ivory White', 'ivory', '백자')):
         cs = Scene(230, 230)
         cs.top(plate_top(g if g in ('cream', 'sage', 'clay') else 'cream', 60 + len(nm), .66, 70, True), 115, 115, 206)
         gurl = find_photo('muon', 'm09_glaze_%s' % g)
@@ -390,7 +390,7 @@ def detail():
 
   <div style="display: flex; gap: 40px; padding: 100px 60px 0">
     %(l4)s
-    <div style="flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+    <div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
       %(cols)s
     </div>
   </div>
@@ -419,7 +419,7 @@ def detail():
                 l1=label('/01', 'CONCEPT'), l2=label('/02', 'THE SET'),
                 l4=label('/03', 'COLOR'), l5=label('/04', 'SPEC &amp; CARE'),
                 grid=grid, cols=cols,
-                r1=row('소재', '스톤웨어 (무광 유약)'), r2=row('식기세척기', '사용 가능'), r3=row('전자레인지 · 오븐', '전자레인지 가능 · 오븐 불가', True),
+                r1=row('소재', '스톤웨어 (연청 · 백자 반유광 유약)'), r2=row('식기세척기', '사용 가능'), r3=row('전자레인지 · 오븐', '전자레인지 가능 · 오븐 불가', True),
                 f1=faq('배송은 얼마나 걸리나요?'), f2=faq('선물 포장이 가능한가요?'), f3=faq('사용 전에 길들여야 하나요?', True))
     write('Detail_SlowSupper.dc.html', page('MUON SLOW SUPPER 상세페이지', 'ko', 860, 4300, root,
                                             'a{color:%s;text-decoration:none}a:hover{color:%s}\n' % (INK, COPPER_T)))
