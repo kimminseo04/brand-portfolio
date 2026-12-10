@@ -1,5 +1,6 @@
-{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-08T01:55:19Z"},"title":"NOCTURNE & CO. 포트폴리오","launch":{"view":"canvas"},"pages":[],"boards":{
-"Main.dc.html":{"x":0,"y":0,"w":1080,"h":1080,"title":"배너 · NOCTURNE & CO."},
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-08T01:55:19Z"},
+"title":"NOCTURNE & CO. 포트폴리오","launch":{"view":"canvas"},
+"pages":[],"boards":{"Main.dc.html":{"x":0,"y":0,"w":1080,"h":1080,"title":"배너 · NOCTURNE & CO."},
 "Banner_RedNoelGin.dc.html":{"x":1160,"y":0,"w":1080,"h":1080,"title":"배너 · RED NOEL GIN"},
 "Banner_MidnightFizz.dc.html":{"x":2320,"y":0,"w":1080,"h":1080,"title":"배너 · MIDNIGHT FIZZ"},
 "Banner_SnowRiot.dc.html":{"x":3480,"y":0,"w":1080,"h":1080,"title":"배너 · SNOW RIOT"},
@@ -11,10 +12,15 @@
 "Card_03.dc.html":{"x":2320,"y":1500,"w":1080,"h":1350,"title":"카드뉴스 3/4"},
 "Card_04.dc.html":{"x":3480,"y":1500,"w":1080,"h":1350,"title":"카드뉴스 4/4"},
 "Detail_Stacvore.dc.html":{"x":0,"y":3250,"w":860,"h":4387,"title":"상세페이지 · STACVORE"},
-"Landing.dc.html":{"x":1000,"y":3250,"w":1440,"h":4252,"title":"랜딩페이지 · NOCTURNE & CO.","expand":"fill"}
-},"order":["Main.dc.html","Banner_RedNoelGin.dc.html","Banner_MidnightFizz.dc.html","Banner_SnowRiot.dc.html","Banner_GlowWine.dc.html","Banner_FelizNoche.dc.html","Banner_Stacvore.dc.html","Card_01.dc.html","Card_02.dc.html","Card_03.dc.html","Card_04.dc.html","Detail_Stacvore.dc.html","Landing.dc.html"],
-"notes":{
-"t1":{"x":0,"y":-300,"text":"Banners — 1080 × 1080","kind":"title1","maxW":8040},
+"Landing.dc.html":{"x":1000,"y":3250,"w":1440,"h":4252,"title":"랜딩페이지 · NOCTURNE & CO.","expand":"fill"},
+"Promo_RedNoelGin.dc.html":{"x":0,"y":-1780,"w":1080,"h":1080,"title":"홍보 배너 · RED NOEL GIN"},
+"Promo_MidnightFizz.dc.html":{"x":1160,"y":-1780,"w":1080,"h":1080,"title":"홍보 배너 · MIDNIGHT FIZZ"},
+"Promo_SnowRiot.dc.html":{"x":2320,"y":-1780,"w":1080,"h":1080,"title":"홍보 배너 · SNOW RIOT"},
+"Promo_GlowWine.dc.html":{"x":3480,"y":-1780,"w":1080,"h":1080,"title":"홍보 배너 · GLOW WINE"},
+"Promo_FelizNoche.dc.html":{"x":4640,"y":-1780,"w":1080,"h":1080,"title":"홍보 배너 · FELIZ NOCHE"},
+"Promo_Stacvore.dc.html":{"x":5800,"y":-1780,"w":1080,"h":1080,"title":"홍보 배너 · STACVORE"}},
+"order":["Promo_RedNoelGin.dc.html","Promo_MidnightFizz.dc.html","Promo_SnowRiot.dc.html","Promo_GlowWine.dc.html","Promo_FelizNoche.dc.html","Promo_Stacvore.dc.html","Main.dc.html","Banner_RedNoelGin.dc.html","Banner_MidnightFizz.dc.html","Banner_SnowRiot.dc.html","Banner_GlowWine.dc.html","Banner_FelizNoche.dc.html","Banner_Stacvore.dc.html","Card_01.dc.html","Card_02.dc.html","Card_03.dc.html","Card_04.dc.html","Detail_Stacvore.dc.html","Landing.dc.html"],"notes":{"t1":{"x":0,"y":-300,"text":"Banners — 1080 × 1080","kind":"title1","maxW":8040},
 "t2":{"x":0,"y":1200,"text":"Card News — Pour the mood","kind":"title1","maxW":4560},
-"t3":{"x":0,"y":2950,"text":"Detail Page & Landing Page","kind":"title1","maxW":2440}
-},"designSystems":[]}
+"t3":{"x":0,"y":2950,"text":"Detail Page & Landing Page","kind":"title1","maxW":2440},
+"t_promo":{"x":0,"y":-2080,"text":"Promo Banners — 홍보 배너 (제품별 1장)","kind":"title1","maxW":6960}},
+"designSystems":[]}
