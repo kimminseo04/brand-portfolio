@@ -137,7 +137,7 @@ def banner_still():
 
 def banner_supper():
     sc = Scene(1080, 1080)
-    with_photo(sc, 'muon', 'm03_supper_banner', scrim=('bottom', 'rgba(231,227,219,.55)', 260))
+    with_photo(sc, 'muon', 'm03_supper_banner', scrim=('bottom', 'rgba(231,227,219,.8)', 300))
     flat(sc, '#E6E3D9', '#DDDACF')
     sc.top(quatrefoil('cream', 11, 110), 190, 240, 600, -8)
     sc.top(quatrefoil('cream', 12, 90, True), 150, 790, 460, 12)
@@ -155,7 +155,7 @@ def banner_supper():
     <div style="width: 100%%; height: 1px; background: %(hair)s; margin: 14px 0 12px"></div>
     <span style="font-size: 13px; letter-spacing: 0.12em; color: %(mute)s">TABLEWARE · 테이블웨어</span>
   </div>
-  <p style="position: absolute; %(cpos)s; width: 324px; margin: 0; %(serif)s; font-style: italic; font-weight: 400; font-size: 30px; line-height: 1.28">Every meal is a warm welcome. Nothing more.</p>
+  <p style="position: absolute; %(cpos)s; width: 330px; margin: 0; %(serif)s; font-style: italic; font-weight: 500; font-size: 34px; line-height: 1.25">Every meal is a warm welcome. Nothing more.</p>
 </div>''' % dict(cpos=('left: 120px; top: 930px' if find_photo('muon', 'm03_supper_banner') else 'left: 660px; top: 884px'), ink=INK, mute=MUTE, hair=HAIR, serif=SERIF, kserif=KSERIF, svg=sc.svg(FILL % (1080, 1080)), icons=icons)
     write('Banner_SlowSupper.dc.html', page('MUON SLOW SUPPER 배너', 'ko', 1080, 1080, root))
 
