@@ -3,152 +3,170 @@
   "key": "nocturne",
   "name": "NOCTURNE & CO.",
   "title": "Every mood has its own song.",
-  "tone": "빠른 템포 · 비트에 맞춘 컷 · 6병을 차례로",
+  "tone": "뮤직비디오형 · A면은 빠르게, 판을 뒤집으면 B면은 느리게",
   "notice": "※ 포트폴리오용 가상 브랜드입니다. 과도한 음주는 건강에 해로우며, 임신 중 음주는 태아의 건강을 해칠 수 있습니다.",
-  "bgm": "비트감 있는 재즈·로파이 1곡 (저작권 무료 음원, 소유자 선택)",
+  "bgm": "한 곡이 A면에서 빠르고, 0:23 판을 뒤집는 순간 느려지는 구성 (저작권 무료 음원, 소유자 선택). 각 제품의 “의식 소리”를 다운비트에 맞춤",
   "shots": [
    {
     "id": "N01",
     "start": 0,
-    "end": 4,
+    "end": 2,
     "frame": null,
     "focal": 0.5,
-    "what": "검은 화면에서 바늘이 LP에 내려앉는 순간",
-    "camera": "매크로, 고정 → 아주 느린 푸시인",
-    "en": "Every mood has its own song.",
-    "ko": "모든 기분에는 저마다의 노래가 있어.",
-    "sound": "바늘 닿는 소리, 레코드 잡음",
-    "prompt": "Extreme macro shot of a brass tonearm lowering its needle onto a spinning black vinyl record in a dark room, warm amber rim light, dust glinting, shallow depth of field, slow push in, cinematic, moody. Audio: soft needle drop and vinyl crackle. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "what": "검은 화면, 바늘이 LP에 내려앉음",
+    "camera": "매크로, 고정",
+    "en": "",
+    "ko": "",
+    "sound": "바늘 닿는 소리 (첫 비트)",
+    "prompt": "Extreme macro of a brass tonearm needle touching down on a spinning black vinyl record in darkness, warm amber rim light catching the grooves, shallow depth of field, cinematic. Audio: needle drop and soft crackle. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "N02",
-    "start": 4,
-    "end": 8,
-    "frame": "nocturne/n00_main_hero",
+    "start": 2,
+    "end": 5,
+    "frame": null,
     "focal": 0.5,
-    "what": "여섯 병이 선 바, 조명이 박자에 맞춰 켜짐",
-    "camera": "천천히 푸시인",
-    "en": "SIX MOODS",
-    "ko": "여섯 가지 기분",
-    "sound": "바 앰비언스",
-    "prompt": "The bottles stand still on the dark bar while the warm background bar lights pulse gently to a beat, subtle haze drifting, slow cinematic push in. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "what": "위에서 본 회전하는 LP, 빛이 홈을 따라 돎 — NOCTURNE & CO. 워드마크",
+    "camera": "탑뷰, 고정",
+    "en": "Every mood has its own song.",
+    "ko": "모든 기분에는 저마다의 노래가 있어.",
+    "sound": "레코드 잡음 + 음악 시작",
+    "prompt": "Top-down view of a black vinyl record spinning on a dark turntable, a ring of warm brass light travels around the grooves, minimal and graphic, static camera. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "N03",
-    "start": 8,
-    "end": 15,
+    "start": 5,
+    "end": 11,
     "frame": "nocturne/n02_gin",
     "focal": 0.55,
-    "what": "A1 RED NOEL GIN — 잔에 얼음이 떨어지며 붉은 물방울이 튐",
-    "camera": "왼쪽으로 천천히 아크",
+    "what": "A1 RED NOEL GIN — 얼음이 잔에 “딸깍” 떨어지는 순간이 비트",
+    "camera": "빠른 푸시인",
     "en": "Not every gin plays it safe.",
     "ko": "모든 진이 무난할 필요는 없지.",
-    "sound": "얼음 떨어지는 소리",
-    "prompt": "A clear ice cube drops into the crimson gin and tonic glass beside the bottle, slow-motion crimson splash, petals tremble, camera slowly arcs to the left, glossy bar reflections. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "sound": "얼음 딸깍 (다운비트)",
+    "prompt": "In the first second a clear ice cube drops into the crimson gin and tonic glass with a crisp clink, then a quick confident push in toward the red bottle, glossy bar reflections, punchy and bold. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "N04",
-    "start": 15,
-    "end": 22,
+    "start": 11,
+    "end": 17,
     "frame": "nocturne/n03_fizz",
     "focal": 0.5,
-    "what": "A2 MIDNIGHT FIZZ — 캔 표면에 물방울이 흐르고 탄산이 오름",
-    "camera": "빠른 푸시인",
+    "what": "A2 MIDNIGHT FIZZ — 캔 따는 “칙” 소리와 함께 탄산이 치솟음",
+    "camera": "스냅 줌",
     "en": "Crack it open. The night just started.",
     "ko": "캔을 따. 밤은 이제 시작이야.",
-    "sound": "캔 따는 소리, 탄산",
-    "prompt": "Cold condensation droplets run down the black can, bubbles rise fast in the iced highball glass next to it, a quick energetic push in, neon bar light flickers. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "sound": "캔 따는 소리 (다운비트)",
+    "prompt": "In the first second a burst of fine mist sprays from the top of the open black can as if just cracked, bubbles shoot up in the iced highball glass, a fast snap zoom in, neon bar light flickers, energetic. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "N05",
-    "start": 22,
-    "end": 29,
+    "start": 17,
+    "end": 23,
     "frame": "nocturne/n04_feliz",
     "focal": 0.5,
-    "what": "A3 FELIZ NOCHE — 분홍 색종이가 쏟아지고 조명이 지나감",
+    "what": "A3 FELIZ NOCHE — 색종이가 “펑” 쏟아지며 분홍 조명이 훑음",
     "camera": "고정, 빛 스윕",
     "en": "Made for nights that don't end early.",
     "ko": "일찍 끝나지 않는 밤을 위해.",
-    "sound": "파티 앰비언스",
-    "prompt": "Pink and red confetti falls slowly in front of the bottle, a beam of magenta party light sweeps across the glass and makes it glint, festive but elegant, static camera. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "sound": "색종이 펑 (다운비트)",
+    "prompt": "In the first second pink and red confetti bursts down in front of the bottle, a magenta party light sweeps across and the glass glints, playful and festive, static camera. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "N06",
-    "start": 29,
-    "end": 36,
-    "frame": "nocturne/n05_snow",
+    "start": 23,
+    "end": 26,
+    "frame": null,
     "focal": 0.5,
-    "what": "B1 SNOW RIOT — 하얀 막걸리가 흰 사발로 천천히 따라짐",
-    "camera": "슬로모션, 고정",
-    "en": "Pure white. Then, a whisper.",
-    "ko": "완전한 하양. 그리고, 속삭임.",
-    "sound": "조용히 따르는 소리",
-    "prompt": "Milky white sparkling makgeolli pours slowly into the white ceramic bowl in slow motion, tiny bubbles, soft pure white daylight, calm and quiet, static camera. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "what": "판이 천천히 멈추고 빛이 차갑게 바뀜 — 템포가 느려지며 SIDE B로",
+    "camera": "탑뷰, 고정",
+    "en": "SIDE B",
+    "ko": "고요한 기분",
+    "sound": "턴테이블 멈추는 소리, 템포 다운",
+    "prompt": "Top-down view of the black vinyl record on a dark turntable slowing to a stop, the warm light around it dims to a soft cool glow, calm transition, static camera. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "N07",
-    "start": 36,
-    "end": 43,
-    "frame": "nocturne/n06_glow",
+    "start": 26,
+    "end": 33,
+    "frame": "nocturne/n05_snow",
     "focal": 0.5,
-    "what": "B2 GLOW WINE — 잔에서 김이 오르고 도시 불빛이 반짝임",
-    "camera": "천천히 돌리 인",
-    "en": "Hot wine for cold cities.",
-    "ko": "차가운 도시를 위한 따뜻한 와인.",
-    "sound": "잔잔한 바 소음",
-    "prompt": "Steam curls up from the glass mug of hot mulled wine, the city lights in the window bokeh twinkle, orange slice glistens, slow dolly in, warm cosy night. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "what": "B1 SNOW RIOT — 하얀 막걸리가 흰 사발로 천천히 따라짐",
+    "camera": "고정",
+    "en": "Pure white. Then, a whisper.",
+    "ko": "완전한 하양. 그리고, 속삭임.",
+    "sound": "조용히 따르는 소리",
+    "prompt": "Milky white sparkling makgeolli pours slowly into the white ceramic bowl, tiny bubbles rising, soft pure white daylight, very calm, static camera, quiet whisper-like sound. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "N08",
-    "start": 43,
-    "end": 51,
+    "start": 33,
+    "end": 40,
+    "frame": "nocturne/n06_glow",
+    "focal": 0.5,
+    "what": "B2 GLOW WINE — 잔에서 김이 천천히 오르고 도시 불빛이 반짝임",
+    "camera": "아주 느린 돌리 인",
+    "en": "Hot wine for cold cities.",
+    "ko": "차가운 도시를 위한 따뜻한 와인.",
+    "sound": "김 오르는 소리, 먼 도시 소음",
+    "prompt": "Steam curls slowly up from the glass mug of hot mulled wine, city lights in the window bokeh softly twinkle, very slow dolly in, warm and quiet night. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "flow": true
+   },
+   {
+    "id": "N09",
+    "start": 40,
+    "end": 48,
     "frame": "nocturne/n07_stac",
     "focal": 0.5,
     "what": "B3 STACVORE — 뒤편 바위 기둥에 파도가 부서지고 안개가 흐름",
     "camera": "아주 느린 푸시인",
     "en": "Pick a night. Any night.",
     "ko": "아무 밤이나 골라봐.",
-    "sound": "거친 파도",
-    "prompt": "Behind the whisky bottle, dark waves crash against the tall sea stack and sea mist drifts across, the amber whisky in the glass catches the light, very slow push in, dramatic and smoky. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
-    "flow": true
-   },
-   {
-    "id": "N09",
-    "start": 51,
-    "end": 56,
-    "frame": "nocturne/n01_lineup",
-    "focal": 0.5,
-    "what": "여섯 병 위로 빛이 왼쪽에서 오른쪽으로 지나감",
-    "camera": "고정",
-    "en": "SIDE A + SIDE B",
-    "ko": "여섯 가지 기분",
-    "sound": "박자 마무리",
-    "prompt": "A soft beam of warm light sweeps slowly from left to right across the six bottles on the black marble steps, each bottle glows as it passes, static camera. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "sound": "거친 파도 한 번",
+    "prompt": "Behind the whisky bottle, a dark wave crashes against the tall sea stack and sea mist drifts across, the amber whisky in the glass catches the light, very slow push in, deep and smoky. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "N10",
-    "start": 56,
+    "start": 48,
+    "end": 54,
+    "frame": "nocturne/n01_lineup",
+    "focal": 0.5,
+    "what": "여섯 병 위로 빛이 왼쪽에서 오른쪽으로 지나감 — SIX MOODS",
+    "camera": "고정",
+    "en": "SIX MOODS",
+    "ko": "여섯 가지 기분",
+    "sound": "곡 마무리",
+    "prompt": "A soft beam of warm light sweeps slowly from left to right across the six bottles on the black marble steps, each bottle glows as it passes, static camera. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "flow": true
+   },
+   {
+    "id": "N11",
+    "start": 54,
     "end": 60,
     "frame": "END",
     "focal": 0.5,
-    "what": "엔드 카드 (Claude 제작)",
+    "what": "엔드 카드 (Claude 제작) · 경고 문구",
     "camera": "—",
     "en": "Pour the mood. Play the moment.",
     "ko": "기분을 따르고, 순간을 연주해.",
-    "sound": "음악 끝",
+    "sound": "마지막 음",
     "prompt": "",
     "flow": false
    }
   ],
   "short": [
+   [
+    "N01",
+    1
+   ],
    [
     "N03",
     1.5
@@ -162,10 +180,6 @@
     1.5
    ],
    [
-    "N06",
-    1.5
-   ],
-   [
     "N07",
     1.5
    ],
@@ -175,21 +189,62 @@
    ],
    [
     "N09",
-    2
+    1.5
    ],
    [
     "N10",
-    4
+    2
+   ],
+   [
+    "N11",
+    3
    ]
-  ]
+  ],
+  "analysis": {
+   "refs": [
+    [
+     "Johnnie Walker “Keep Walking” (Anomaly, 2021)",
+     "걷기에 관한 명곡 세 곡을 매시업한 30초. 음악이 이야기의 뼈대이고 편집이 박자를 따라감.",
+     "https://lbbonline.com/news/johnnie-walker-keeps-on-walking-with-musical-mash-up-spot"
+    ],
+    [
+     "Johnnie Walker × Damien Chazelle (2025)",
+     "평론에서 “뻔한 슬로모션 따르기와 잔 클로즈업” 대신 다른 방향을 택했다고 평가.",
+     "https://www.creativeboom.com/news/this-french-new-wave-take-on-sabrina-carpenter-is-genius-in-a-bottle/"
+    ],
+    [
+     "Hendrick's “A Most Unusual Gin” (2000–2024)",
+     "제품 설명보다 브랜드만의 세계(빅토리아풍 초현실)를 일관되게 밀어 기억에 남김.",
+     "https://ipa.co.uk/knowledge/case-studies/a-most-unusual-way-to-advertise-hendrick-s-gin-2000-2024/"
+    ],
+    [
+     "국민건강증진법 제8조의2 (2021 개정)",
+     "광고에서 음주 행위 묘사·음주 권장·미성년자 등장 금지, 경고 문구 필수.",
+     "https://www.ytn.co.kr/_ln/0103_202106301246082766"
+    ],
+    [
+     "Google YouTube ABCD",
+     "첫 5초 안에 브랜드, 첫 5초에 컷 2개 이상, 소리 없이도 읽히는 자막 카드.",
+     "https://www.youtube.com/intl/en_ae/ads/abcds-of-effective-video-ads"
+    ]
+   ],
+   "applied": [
+    "음악이 뼈대: “여섯 기분 = 여섯 곡” 콘셉트 그대로 LP 한 장의 A면·B면으로 구성",
+    "A면(대담한 기분) 컷은 6초로 빠르게, 0:23에 판을 뒤집고 B면(고요한 기분)은 7~8초로 느리게 — 템포 자체가 두 기분",
+    "뻔한 슬로모션 따르기 대신 제품마다 “의식 소리”(얼음, 캔, 색종이, 따르기, 김, 파도)를 박자에 맞춤",
+    "0:02에 워드마크, 첫 5초에 컷 3개",
+    "트랙 번호·이름 자막 카드로 소리 없이도 읽히게",
+    "마시는 장면·사람 얼굴 없음, 엔드 카드에 경고 문구"
+   ]
+  }
  },
  {
   "key": "muon",
   "name": "MUON 無溫",
   "title": "Make room for warmth.",
-  "tone": "느린 ASMR · 노을 → 램프 → 식탁 → 캔들",
+  "tone": "초 하나가 타는 동안의 저녁 · 긴 컷 · 로고는 마지막에만",
   "notice": "※ 포트폴리오용 가상 브랜드입니다. 제품 정보는 비슷한 실제 판매 상품을 참고했습니다.",
-  "bgm": "음악 없이 생활 소리만 (ASMR), 필요하면 아주 낮은 피아노 1곡",
+  "bgm": "음악 없음. 생활 소리(스위치, 도자기, 성냥, 촛불)만",
   "shots": [
    {
     "id": "M01",
@@ -200,57 +255,57 @@
     "what": "노을빛이 벽을 따라 천천히 움직이고 먼지가 떠다님",
     "camera": "고정",
     "en": "",
-    "ko": "아무것도 없지만, 따뜻한.",
+    "ko": "",
     "sound": "방 안의 고요, 먼 새소리",
-    "prompt": "Late afternoon sunlight slowly slides across the plaster wall behind the still life, dust motes float in the beam, the candle flame barely moves, completely static camera, calm, quiet, ASMR. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "prompt": "Late afternoon sunlight slowly slides across the plaster wall behind the still life, dust motes float in the beam, completely static camera, calm, quiet, ASMR. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "M02",
     "start": 8,
-    "end": 15,
-    "frame": "muon/m06_vase",
-    "focal": 0.45,
-    "what": "마른 가지 그림자가 벽에서 살짝 흔들림",
-    "camera": "고정",
-    "en": "",
-    "ko": "",
-    "sound": "바람 소리 아주 작게",
-    "prompt": "The shadow of the dried branch sways gently on the wall as a soft breeze passes, warm low sun, static camera, slow and quiet. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "end": 16,
+    "frame": null,
+    "focal": 0.5,
+    "what": "물레 위에서 연청 흙을 빚는 손 — 손으로 빚은 스톤웨어",
+    "camera": "클로즈업, 고정",
+    "en": "SLOW SUPPER",
+    "ko": "손으로 빚은 스톤웨어",
+    "sound": "물레 도는 소리, 물기",
+    "prompt": "Close-up of two hands shaping a pale grey-green clay bowl on a turning potter's wheel, wet clay glistening, throwing rings forming, soft window light, warm neutral studio, no face visible, calm and tactile. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "M03",
-    "start": 15,
-    "end": 23,
+    "start": 16,
+    "end": 24,
     "frame": "muon/m05_afterglow_lamp",
     "focal": 0.5,
     "what": "방이 저물고 리넨 갓 조명이 켜짐",
     "camera": "고정 → 아주 느린 푸시인",
-    "en": "Just enough light to change everything.",
-    "ko": "모든 걸 바꾸기에 딱 충분한 빛.",
+    "en": "AFTERGLOW",
+    "ko": "",
     "sound": "스위치 딸깍",
     "prompt": "The room dims into dusk, then the linen shade lamp switches on and its warm glow slowly fills the corner, very slow push in, cosy evening. Audio: a soft switch click. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "M04",
-    "start": 23,
-    "end": 31,
+    "start": 24,
+    "end": 34,
     "frame": "muon/m03_supper_top",
     "focal": 0.5,
-    "what": "손이 연청 볼을 접시 위에 조용히 내려놓음",
-    "camera": "고정",
-    "en": "Every meal is a warm welcome. Nothing more.",
-    "ko": "모든 식사는 따뜻한 환대야. 그 이상은 필요 없어.",
+    "what": "나를 위한 한 끼 — 손이 연청 볼을 접시 위에 조용히 내려놓음 (긴 컷)",
+    "camera": "고정, 10초 롱테이크",
+    "en": "SLOW SUPPER",
+    "ko": "",
     "sound": "도자기 닿는 소리",
-    "prompt": "A hand gently places the pale celadon bowl onto the stacked plates, a soft ceramic clink, candlelight flickers in the background, static camera, slow and intimate, ASMR. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "prompt": "A hand slowly and carefully places the pale celadon bowl onto the stacked plates, a soft ceramic clink, the hand withdraws and the table rests in candlelight, static camera, unhurried, intimate, ASMR. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "M05",
-    "start": 31,
-    "end": 37,
+    "start": 34,
+    "end": 40,
     "frame": "muon/m04_plate_macro",
     "focal": 0.5,
     "what": "유약 표면 매크로, 물레 자국을 따라 미끄러지듯",
@@ -263,39 +318,39 @@
    },
    {
     "id": "M06",
-    "start": 37,
-    "end": 45,
+    "start": 40,
+    "end": 48,
     "frame": "muon/m02_still_candle",
     "focal": 0.55,
-    "what": "성냥을 켜고 심지에 불이 붙고 연기가 피어오름",
+    "what": "성냥을 긋고 심지에 불이 붙고 연기가 피어오름",
     "camera": "고정",
-    "en": "Stillness, scented.",
-    "ko": "향이 있는 고요함.",
+    "en": "STILL",
+    "ko": "",
     "sound": "성냥 긋는 소리",
     "prompt": "A match is struck just out of frame and lights the candle wick in the copper vessel, the flame grows and a thin ribbon of smoke rises, static camera, calm, ASMR. Audio: match strike. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "M07",
-    "start": 45,
-    "end": 53,
+    "start": 48,
+    "end": 54,
     "frame": "muon/m00_main_still_life",
     "focal": 0.5,
-    "what": "정물 전체가 보이도록 천천히 뒤로 빠짐",
-    "camera": "천천히 풀백",
+    "what": "타임랩스로 초가 조금 녹고 방 전체가 따뜻하게 남음",
+    "camera": "천천히 풀백 + 타임랩스",
     "en": "",
     "ko": "",
     "sound": "촛불 소리",
-    "prompt": "Slow pull back revealing the whole still life, candle flame flickering softly, warm stone tones, quiet and balanced. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "prompt": "Gentle timelapse as the candle burns slightly lower and the evening light deepens, slow pull back revealing the whole still life, warm and quiet. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "M08",
-    "start": 53,
+    "start": 54,
     "end": 60,
     "frame": "END",
     "focal": 0.5,
-    "what": "엔드 카드 (Claude 제작)",
+    "what": "엔드 카드 (Claude 제작) · 여기서 처음 로고와 카피",
     "camera": "—",
     "en": "Make room for warmth.",
     "ko": "온기가 머물 자리를 만들어.",
@@ -321,135 +376,176 @@
     "M08",
     3
    ]
-  ]
+  ],
+  "analysis": {
+   "refs": [
+    [
+     "Diptyque “Light on, time off” (2026)",
+     "캔들이 타는 과정을 실제 시간에 가깝게 따라가는 명상적 필름. 잘게 쪼갠 디지털 콘텐츠를 일부러 거부.",
+     "https://marketech-apac.com/diptyque-spotlights-slow-living-with-new-global-campaign-centred-on-its-signature-candle/"
+    ],
+    [
+     "MUJI “Pleasant, Somehow” (Kenya Hara, 2020)",
+     "세계의 청소 장면을 모은 30초. 사라고 말하지 않고, 로고는 맨 마지막에만.",
+     "https://www.ndc.co.jp/en/works/muji-kimochi-2020/"
+    ],
+    [
+     "Aesop “The Guild of Artisans” (2014)",
+     "흙 묻은 손으로 그릇을 빚는 과정 필름. 만드는 손이 곧 품질의 증거.",
+     "https://hypebeast.com/2014/11/aesop-guild-of-artisans-film"
+    ]
+   ],
+   "applied": [
+    "“초 하나가 타는 동안의 저녁” 한 흐름으로, 컷을 6~10초로 길게",
+    "사라는 말 대신 일상의 동작(불 켜기, 그릇 놓기, 성냥 긋기)을 보여주기",
+    "물레 위 연청 흙을 빚는 손 컷을 새로 추가 (손으로 빚은 스톤웨어)",
+    "자막은 제품명만 왼쪽 아래에 작게, 카피와 로고는 마지막 엔드 카드에만",
+    "음악 없이 생활 소리만 (ASMR)",
+    "15초 세로 컷은 ABCD에 맞춰 첫 화면부터 MUON 표시"
+   ]
+  }
  },
  {
   "key": "ranok",
   "name": "RANOK 라녹",
   "title": "Let your days flow with the sea.",
-  "tone": "시네마틱 · 06:00 → 22:00 · 파도 소리와 빛의 변화",
+  "tone": "06:00 → 22:00 하루 · 얼굴 없는 투숙객 시점 · 질감 클로즈업",
   "notice": "※ 포트폴리오용 가상 브랜드입니다. 정보는 비슷한 실제 숙소를 참고했습니다.",
-  "bgm": "음악 없이 파도·바람 소리, 마지막에 낮은 현악 한 줄 (선택)",
+  "bgm": "내레이션 없음. 파도·바람 소리 위에 잔잔한 곡 1곡 (저작권 무료 음원, 소유자 선택)",
   "shots": [
    {
     "id": "R01",
     "start": 0,
-    "end": 8,
+    "end": 5,
+    "frame": "ranok/r14_exterior_aerial",
+    "focal": 0.5,
+    "what": "드론이 바다 쪽에서 돌담 안 독채 세 동으로 다가감 — RANOK · 제주 서귀포",
+    "camera": "드론 푸시인 하강",
+    "en": "RANOK",
+    "ko": "제주 서귀포 · 프라이빗 풀빌라",
+    "sound": "파도, 바람",
+    "prompt": "Aerial drone shot gliding in from the sea toward three low concrete villas inside basalt stone walls at early sunrise, gentle descent, soft pink light, cinematic. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "flow": true
+   },
+   {
+    "id": "R02",
+    "start": 5,
+    "end": 11,
     "frame": "ranok/r01_0600_sunrise",
     "focal": 0.5,
     "what": "06:00 수평선 위로 해가 뜨고 파도가 밀려옴",
     "camera": "고정, 구름 타임랩스",
     "en": "Sea air.",
-    "ko": "바다향.",
+    "ko": "06:00 · 바다향.",
     "sound": "파도, 새벽 바람",
-    "prompt": "Sunrise over the sea horizon in front of the concrete villa, the sun lifts slowly, waves roll in, clouds drift in gentle timelapse, static camera, cinematic. Audio: waves and morning wind. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
-    "flow": true
-   },
-   {
-    "id": "R02",
-    "start": 8,
-    "end": 14,
-    "frame": "ranok/r13_bedroom",
-    "focal": 0.5,
-    "what": "얇은 커튼이 바닷바람에 숨쉬듯 움직이고 침대에 빛이 듦",
-    "camera": "고정",
-    "en": "",
-    "ko": "알람을 끄고, 파도에 눈뜨기",
-    "sound": "커튼 스치는 소리",
-    "prompt": "A sheer curtain breathes softly in the sea breeze, early light moves across the bed sheets, the sea visible through the glass, static camera, peaceful morning. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "prompt": "Sunrise over the sea horizon in front of the concrete villa, the sun lifts slowly, waves roll in, clouds drift in gentle timelapse, static camera. Audio: waves and morning wind. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "R03",
-    "start": 14,
-    "end": 22,
-    "frame": "ranok/r02_1000_terrace",
+    "start": 11,
+    "end": 16,
+    "frame": "ranok/r13_bedroom",
     "focal": 0.5,
-    "what": "10:00 테라스 커피잔에서 김이 오름",
-    "camera": "천천히 돌리",
-    "en": "Open horizon.",
-    "ko": "탁 트인 수평선.",
-    "sound": "바람, 컵 내려놓는 소리",
-    "prompt": "Steam rises from the coffee on the terrace table, the open sea horizon behind, a light breeze moves the linen, slow lateral dolly, bright late morning. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "what": "손이 얇은 커튼을 걷고 바다 빛이 침대로 쏟아짐 (얼굴 없음)",
+    "camera": "고정",
+    "en": "",
+    "ko": "알람을 끄고, 파도에 눈뜨기",
+    "sound": "커튼 스치는 소리",
+    "prompt": "A hand slowly draws back the sheer curtain and morning sea light spills across the bed sheets, the sea visible through the glass, no face visible, static camera, peaceful. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "R04",
-    "start": 22,
-    "end": 30,
-    "frame": "ranok/r10_private_pool",
-    "focal": 0.55,
-    "what": "온수풀 수면이 잔잔히 일렁이고 김이 낮게 깔림",
-    "camera": "느린 팬",
+    "start": 16,
+    "end": 20,
+    "frame": "ranok/r15_entrance_stonewall",
+    "focal": 0.5,
+    "what": "현무암 돌담 질감 극단적 클로즈업, 빛이 훑고 지나감",
+    "camera": "매크로 슬라이드",
     "en": "",
-    "ko": "사계절 온수풀",
-    "sound": "물 찰랑임",
-    "prompt": "The water surface of the heated infinity pool ripples gently, low steam drifts over it toward the sea, slow pan to the right, calm and luxurious. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "ko": "",
+    "sound": "바람",
+    "prompt": "Extreme close-up sliding slowly along the porous black basalt stone wall, morning light grazing its texture, a blade of grass trembles, shallow depth of field. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "R05",
-    "start": 30,
-    "end": 36,
-    "frame": "ranok/r11_jacuzzi",
+    "start": 20,
+    "end": 27,
+    "frame": "ranok/r02_1000_terrace",
     "focal": 0.5,
-    "what": "자쿠지 위로 김이 돌고 뒤로 파도",
-    "camera": "고정",
-    "en": "Rolling waves.",
-    "ko": "일렁이는 파도.",
-    "sound": "보글거림, 파도",
-    "prompt": "Steam swirls above the round stone jacuzzi, waves break softly on the black rocks behind, static camera, golden light. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "what": "10:00 테라스, 손이 커피잔을 내려놓고 김이 오름",
+    "camera": "천천히 돌리",
+    "en": "Open horizon.",
+    "ko": "10:00 · 탁 트인 수평선.",
+    "sound": "컵 내려놓는 소리, 바람",
+    "prompt": "A hand sets a cup of coffee on the terrace table and steam rises, the open sea horizon behind, a light breeze moves the linen, slow lateral dolly, bright late morning, no face visible. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
     "id": "R06",
-    "start": 36,
-    "end": 44,
+    "start": 27,
+    "end": 34,
+    "frame": "ranok/r10_private_pool",
+    "focal": 0.55,
+    "what": "발이 온수풀에 천천히 들어가며 물결이 바다 쪽으로 퍼짐",
+    "camera": "로우 앵글, 고정",
+    "en": "",
+    "ko": "사계절 온수풀",
+    "sound": "물 찰랑임",
+    "prompt": "Low angle as two bare feet slowly slip into the heated infinity pool, ripples spread across the surface toward the sea, light steam drifts, static camera, calm and luxurious. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "flow": true
+   },
+   {
+    "id": "R07",
+    "start": 34,
+    "end": 40,
+    "frame": "ranok/r11_jacuzzi",
+    "focal": 0.5,
+    "what": "자쿠지 위로 김이 돌고 뒤로 파도",
+    "camera": "고정, 슬로모션",
+    "en": "Rolling waves.",
+    "ko": "일렁이는 파도.",
+    "sound": "보글거림, 파도",
+    "prompt": "Slow motion steam swirls above the round stone jacuzzi, waves break softly on the black rocks behind, static camera, golden light. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
+    "flow": true
+   },
+   {
+    "id": "R08",
+    "start": 40,
+    "end": 47,
     "frame": "ranok/r03_1700_bluehour",
     "focal": 0.5,
     "what": "17:00 하늘이 블루아워로 바뀌고 실내 불이 하나씩 켜짐",
     "camera": "고정, 타임랩스",
     "en": "Nowhere to be.",
-    "ko": "서둘러 갈 곳은 없어.",
+    "ko": "17:00 · 서둘러 갈 곳은 없어.",
     "sound": "저녁 파도",
     "prompt": "Timelapse as the sky turns to deep blue hour over the sea and the warm interior lights of the villa switch on one by one, static wide shot, cinematic. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
-    "id": "R07",
-    "start": 44,
-    "end": 52,
+    "id": "R09",
+    "start": 47,
+    "end": 53,
     "frame": "ranok/r09_night_waves",
     "focal": 0.5,
-    "what": "22:00 달빛 아래 파도",
+    "what": "22:00 달빛 아래 파도 — 파도 소리만",
     "camera": "고정",
     "en": "",
-    "ko": "22:00 파도 소리",
+    "ko": "22:00 · 파도 소리",
     "sound": "파도 소리만",
     "prompt": "Night waves roll onto the dark shore under soft moonlight, gentle foam, static camera, calm, the only sound is the waves. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
     "flow": true
    },
    {
-    "id": "R08",
-    "start": 52,
-    "end": 56,
-    "frame": "ranok/r14_exterior_aerial",
-    "focal": 0.5,
-    "what": "드론으로 돌담 안 독채 세 동에서 천천히 멀어짐",
-    "camera": "드론 풀백 상승",
-    "en": "",
-    "ko": "",
-    "sound": "파도",
-    "prompt": "Slow aerial drone pull back and rise above the three low concrete villas inside the basalt stone walls by the sea, soft evening light. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.",
-    "flow": true
-   },
-   {
-    "id": "R09",
-    "start": 56,
+    "id": "R10",
+    "start": 53,
     "end": 60,
     "frame": "END",
     "focal": 0.5,
-    "what": "엔드 카드 (Claude 제작)",
+    "what": "엔드 카드 (Claude 제작) · 독채 3동 + 예약하기",
     "camera": "—",
     "en": "Let your days flow with the sea.",
     "ko": "너의 하루가 바다와 함께 흐르게.",
@@ -461,24 +557,60 @@
   "short": [
    [
     "R01",
-    3
+    2
    ],
    [
-    "R03",
-    3
+    "R02",
+    2
    ],
    [
     "R06",
     3
    ],
    [
-    "R07",
+    "R08",
     3
    ],
    [
     "R09",
+    2
+   ],
+   [
+    "R10",
     3
    ]
-  ]
+  ],
+  "analysis": {
+   "refs": [
+    [
+     "Aman 브랜드 필름 (Sveti Stefan, Tokyo)",
+     "“말이 필요 없는” 감각적 필름. 정물 같은 인테리어 컷, 슬로모션, 극단적 클로즈업.",
+     "https://lbbonline.com/news/aman-hotel-group-launches-new-york-location-with-slick-spot"
+    ],
+    [
+     "Airbnb “Made Possible by Hosts” (2021)",
+     "실제 투숙 장면 같은 사진·영상에 음악만. 대본·내레이션이 없어 어디서나 통함.",
+     "https://news.airbnb.com/made-possible-by-hosts/"
+    ],
+    [
+     "제주 풀빌라 홍보영상 사례 (벵가스테이·흐레 등)",
+     "객실의 아침 → 정원·수영장 → 저녁의 하루 흐름, 드론으로 건물 배치와 주변 풍경, 28초~1분 40초.",
+     "https://match.dropshot.io/portfolio/aeQ1braFjjKIuOlJCvBd"
+    ],
+    [
+     "Google YouTube ABCD",
+     "첫 5초에 브랜드·장소, 소리 없이 읽히는 자막, 마지막에 행동 유도.",
+     "https://www.youtube.com/intl/en_ae/ads/abcds-of-effective-video-ads"
+    ]
+   ],
+   "applied": [
+    "드론 컷으로 시작해 첫 5초 안에 RANOK·제주 서귀포와 돌담 안 독채 배치를 보여주기",
+    "06:00 / 10:00 / 17:00 / 22:00 시간 자막을 장 구분처럼 써서 소리 없이도 하루 흐름이 읽히게",
+    "얼굴 없이 손과 발만 나오는 투숙객 시점 (커튼 걷기, 커피, 풀에 발 담그기)",
+    "현무암 돌담·물결 같은 질감 클로즈업을 사이사이에",
+    "내레이션 없이 파도 소리와 음악",
+    "마지막 엔드 카드에 독채 3동과 예약 행동 유도"
+   ]
+  }
  }
 ]

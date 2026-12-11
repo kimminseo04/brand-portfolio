@@ -42,6 +42,14 @@ nav.tabs .sum{margin-left:auto;align-self:center;font-size:14px;color:var(--mute
 .tl a{display:flex;flex-direction:column;justify-content:center;padding:0 6px;border-right:1px solid var(--bg);text-decoration:none;color:#fff;font:500 12px/1.2 'IBM Plex Mono',monospace;overflow:hidden;white-space:nowrap}
 .tl a small{opacity:.8;font-size:11px}
 .axis{display:flex;justify-content:space-between;font:12px 'IBM Plex Mono',monospace;color:var(--mute);margin-top:4px}
+.ana{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:16px}
+.ana>div{background:var(--paper);border:1px solid var(--line);padding:16px 18px}
+.ana h3{font-size:15px;margin-bottom:8px}
+.ana ol,.ana ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.ana li b{font-weight:600}
+.ana li span{color:var(--mute)}
+.ana a{color:var(--made);font-size:13px;white-space:nowrap}
+@media(max-width:900px){.ana{grid-template-columns:minmax(0,1fr)}}
 .short{margin-top:14px;font-size:14px;color:var(--mute)}
 .short b{color:var(--ink);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
@@ -179,19 +187,22 @@ def write(films, path):
                 body += '<p style="font-size:13px;color:var(--mute)">Flow 생성 없음 — Claude가 편집 단계에서 만들어요.</p>'
             cards += '<article class="shot" id="shot-%s"%s>%s<div class="bd">%s</div></article>' % (
                 s['id'], (' data-shot="%s"' % s['id']) if s['flow'] else '', fr, body)
+        ana = ('<div class="ana"><div><h3>실제 광고 분석</h3><ol>%s</ol></div><div><h3>이번 구성에 반영한 점</h3><ul>%s</ul></div></div>' % (
+            ''.join('<li><b>%s</b><br><span>%s</span> <a href="%s">출처</a></li>' % (esc(a), esc(b), esc(c)) for a, b, c in f['analysis']['refs']),
+            ''.join('<li>%s</li>' % esc(x) for x in f['analysis']['applied'])))
         short = ' → '.join('<b>%s</b> %ss' % (a, b) for a, b in f['short'])
         secs += ('<section class="film g" id="%s" style="--fb:%s;--ff:%s"><div class="in">'
                  '<div class="band"><div><h2>%s — %s</h2><p>%s · 음악: %s</p></div><span class="cnt" id="cnt-%s"></span></div>'
                  '<div class="tl" aria-label="60초 타임라인">%s</div><div class="axis"><span>0:00</span><span>0:15</span><span>0:30</span><span>0:45</span><span>1:00</span></div>'
-                 '<p class="short">15초 숏컷: %s</p><div class="grid">%s</div></div></section>') % (
-            f['key'], fb, ff, esc(f['name']), esc(f['title']), esc(f['tone']), esc(f['bgm']), f['key'], tl, short, cards)
+                 '%s<p class="short">15초 숏컷: %s</p><div class="grid">%s</div></div></section>') % (
+            f['key'], fb, ff, esc(f['name']), esc(f['title']), esc(f['tone']), esc(f['bgm']), f['key'], tl, ana, short, cards)
     data = json.dumps(films, ensure_ascii=False).replace('<', '\\u003c')
     page = ('<title>광고영상 스토리보드</title>\n'
             '<meta name="claude:search" content="세 가상 브랜드(NOCTURNE & CO. 주류, MUON 홈리빙, RANOK 숙소)의 60초 광고영상 스토리보드입니다. 컷마다 16:9 시작 프레임, 시간, 자막, 소리, 구글 Flow용 프롬프트가 있고, 컷별 진행 상태와 메모를 함께 기록합니다. 촬영 콘티, 영상 제작 보드와 비슷합니다.">\n'
             '<meta name="claude:viewport-fit-sides" content="cover">\n'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">\n'
             '<style>%s</style>\n'
-            '<header class="top g"><div class="in"><h1>광고영상 스토리보드 · 60초 3편</h1>'
+            '<header class="top g"><div class="in"><h1>광고영상 스토리보드 · 60초 3편 (실제 광고 분석 반영)</h1>'
             '<p class="lede">컷마다 구글 Flow에 넣을 시작 프레임과 프롬프트를 붙였어요. Flow에서 만든 뒤 상태를 눌러 두면 Claude가 이 보드를 읽고 편집을 이어가요.</p>'
             '<div class="flow"><div><b>1 · 프레임 올리기</b><span>Flow → Frames to Video, 16:9 · 8초. 시작 프레임 jpg를 올려요.</span></div>'
             '<div><b>2 · 프롬프트 붙여넣기</b><span>“프롬프트 복사”로 붙여넣고 1~2개 생성해요.</span></div>'
