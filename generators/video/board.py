@@ -50,6 +50,14 @@ nav.tabs .sum{margin-left:auto;align-self:center;font-size:14px;color:var(--mute
 .ana li span{color:var(--mute)}
 .ana a{color:var(--made);font-size:13px;white-space:nowrap}
 @media(max-width:900px){.ana{grid-template-columns:minmax(0,1fr)}}
+.log{font-size:17px;line-height:1.6;margin-top:10px;max-width:72ch;opacity:.95}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.spec div{background:var(--paper);border:1px solid var(--line);padding:12px 14px;font-size:14px}
+.spec b{display:block;font-size:12px;letter-spacing:.08em;color:var(--mute);margin-bottom:4px}
+.acts{display:flex;margin-top:14px;font-size:12px;font-weight:600}
+.acts span{border-left:2px solid var(--ink);padding:2px 6px;white-space:nowrap;overflow:hidden}
+.who{display:inline-block;font-size:11px;font-weight:600;border:1px solid var(--line);padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:middle;color:var(--mute)}
+@media(max-width:900px){.spec{grid-template-columns:minmax(0,1fr)}}
 .short{margin-top:14px;font-size:14px;color:var(--mute)}
 .short b{color:var(--ink);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
@@ -86,7 +94,7 @@ details.pr summary::-webkit-details-marker{display:none}
 .live{font-size:13px;color:var(--mute);padding-top:6px}
 footer{color:var(--mute);font-size:13px;padding-block:10px 40px}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grid,.flow{grid-template-columns:minmax(0,1fr)}.band{grid-template-columns:minmax(0,1fr)}.tl a span{display:none}}
+@media(max-width:600px){.grid,.flow{grid-template-columns:minmax(0,1fr)}.band{grid-template-columns:minmax(0,1fr)}.tl a span,.tl a small{display:none}.acts{font-size:11px}}
 """
 
 JS = r"""
@@ -158,6 +166,7 @@ def write(films, path):
     for f in films:
         fb, ac = ACC[f['key']]
         ff = '#ECEBE6' if f['key'] != 'muon' else '#2A2825'
+        acts = ''.join('<span style="flex:%d">%s</span>' % (b - a, esc(n)) for n, a, b in f['acts'])
         tl = ''.join('<a href="#shot-%s" data-id="%s"%s style="flex:%d"><span>%s</span><small>%s</small></a>' % (
             s['id'], s['id'], ' data-end="1"' if not s['flow'] else '', s['end'] - s['start'], s['id'], tc(s['start'])) for s in f['shots'])
         cards = ''
@@ -165,17 +174,18 @@ def write(films, path):
             cap = ''
             if s['en'] or s['ko']:
                 cap = '<p class="cap">%s%s%s</p>' % (esc(s['en']), '<br>' if s['en'] and s['ko'] else '', esc(s['ko']))
+            tcs = '%s · %s · %s–%s' % (s['id'], esc(s['act']), tc(s['start']), tc(s['end']))
             if s['frame'] == 'END':
-                fr = ('<div class="fr end"><b>%s</b><span>%s</span><span>%s</span><small>%s</small><span class="tc">%s–%s</span></div>' % (
-                    esc(f['name']), esc(s['en']), esc(s['ko']), esc(f['notice']), tc(s['start']), tc(s['end'])))
+                fr = ('<div class="fr end"><b>%s</b><span>%s</span><span>%s</span><small>%s</small><span class="tc">%s</span></div>' % (
+                    esc(f['name']), esc(s['en']), esc(s['ko']), esc(f['notice']), tcs))
             elif s['frame']:
-                fr = '<div class="fr"><img src="frames/%s.jpg" alt="%s 시작 프레임" loading="lazy"><span class="tc">%s · %s–%s</span><span class="st">대기</span>%s</div>' % (
-                    s['id'], s['id'], s['id'], tc(s['start']), tc(s['end']), cap)
+                fr = '<div class="fr"><img src="frames/%s.jpg" alt="%s 시작 프레임" loading="lazy"><span class="tc">%s</span><span class="st">대기</span>%s</div>' % (
+                    s['id'], s['id'], tcs, cap)
             else:
-                fr = '<div class="fr t2v"><b style="color:#fff">텍스트로 생성</b><span style="font-size:13px">시작 프레임 없이 프롬프트만</span><span class="tc">%s · %s–%s</span><span class="st">대기</span>%s</div>' % (
-                    s['id'], tc(s['start']), tc(s['end']), cap)
-            body = '<h3>%s</h3><dl class="meta"><dt>카메라</dt><dd>%s</dd><dt>소리</dt><dd>%s</dd>%s</dl>' % (
-                esc(s['what']), esc(s['camera']), esc(s['sound']),
+                fr = '<div class="fr t2v"><b style="color:#fff">텍스트로 생성</b><span style="font-size:13px">%s</span><span class="tc">%s</span><span class="st">대기</span>%s</div>' % (
+                    '인물 참조 이미지 + 프롬프트' if s['person'] else '시작 프레임 없이 프롬프트만', tcs, cap)
+            body = '<h3>%s%s</h3><dl class="meta"><dt>샷·카메라</dt><dd>%s</dd><dt>전환</dt><dd>%s</dd><dt>소리</dt><dd>%s</dd>%s</dl>' % (
+                esc(s['what']), '<span class="who">인물</span>' if s['person'] else '', esc(s['camera']), esc(s['trans']), esc(s['sound']),
                 ('<dt>시작 프레임</dt><dd>%s.jpg</dd>' % s['id']) if s['frame'] and s['frame'] != 'END' else '')
             if s['flow']:
                 body += ('<details class="pr"><summary>Flow 프롬프트 보기</summary><pre>%s</pre><button class="btn" type="button" data-copy>프롬프트 복사</button></details>'
@@ -187,30 +197,30 @@ def write(films, path):
                 body += '<p style="font-size:13px;color:var(--mute)">Flow 생성 없음 — Claude가 편집 단계에서 만들어요.</p>'
             cards += '<article class="shot" id="shot-%s"%s>%s<div class="bd">%s</div></article>' % (
                 s['id'], (' data-shot="%s"' % s['id']) if s['flow'] else '', fr, body)
-        ana = ('<div class="ana"><div><h3>실제 광고 분석</h3><ol>%s</ol></div><div><h3>이번 구성에 반영한 점</h3><ul>%s</ul></div></div>' % (
-            ''.join('<li><b>%s</b><br><span>%s</span> <a href="%s">출처</a></li>' % (esc(a), esc(b), esc(c)) for a, b, c in f['analysis']['refs']),
-            ''.join('<li>%s</li>' % esc(x) for x in f['analysis']['applied'])))
+        ana = ('<div class="ana"><div><h3>참고한 영화·광고 문법</h3><ol>%s</ol></div><div><h3>룩 · 소리</h3><ul><li><b>룩</b><br><span>%s</span></li><li><b>사운드 흐름</b><br><span>%s</span></li><li><b>음악</b><br><span>%s</span></li></ul></div></div>' % (
+            ''.join('<li><b>%s</b><br><span>%s</span></li>' % (esc(a), esc(b)) for a, b in f['refs']), esc(f['look']), esc(f['sound']), esc(f['bgm'])))
         short = ' → '.join('<b>%s</b> %ss' % (a, b) for a, b in f['short'])
+        n_flow = len([s for s in f['shots'] if s['flow']])
         secs += ('<section class="film g" id="%s" style="--fb:%s;--ff:%s"><div class="in">'
-                 '<div class="band"><div><h2>%s — %s</h2><p>%s · 음악: %s</p></div><span class="cnt" id="cnt-%s"></span></div>'
-                 '<div class="tl" aria-label="60초 타임라인">%s</div><div class="axis"><span>0:00</span><span>0:15</span><span>0:30</span><span>0:45</span><span>1:00</span></div>'
-                 '%s<p class="short">15초 숏컷: %s</p><div class="grid">%s</div></div></section>') % (
-            f['key'], fb, ff, esc(f['name']), esc(f['title']), esc(f['tone']), esc(f['bgm']), f['key'], tl, ana, short, cards)
+                 '<div class="band"><div><h2>%s — %s</h2><p class="log">%s</p><p style="margin-top:8px">%s · Flow %d컷</p></div><span class="cnt" id="cnt-%s"></span></div>'
+                 '<div class="acts">%s</div><div class="tl" aria-label="60초 타임라인">%s</div><div class="axis"><span>0:00</span><span>0:15</span><span>0:30</span><span>0:45</span><span>1:00</span></div>'
+                 '%s<p class="short">15초 세로 숏컷: %s</p><div class="grid">%s</div></div></section>') % (
+            f['key'], fb, ff, esc(f['name']), esc(f['title']), esc(f['logline']), esc(f['tone']), n_flow, f['key'], acts, tl, ana, short, cards)
     data = json.dumps(films, ensure_ascii=False).replace('<', '\\u003c')
     page = ('<title>광고영상 스토리보드</title>\n'
-            '<meta name="claude:search" content="세 가상 브랜드(NOCTURNE & CO. 주류, MUON 홈리빙, RANOK 숙소)의 60초 광고영상 스토리보드입니다. 컷마다 16:9 시작 프레임, 시간, 자막, 소리, 구글 Flow용 프롬프트가 있고, 컷별 진행 상태와 메모를 함께 기록합니다. 촬영 콘티, 영상 제작 보드와 비슷합니다.">\n'
+            '<meta name="claude:search" content="세 가상 브랜드(NOCTURNE & CO. 주류, MUON 홈리빙, RANOK 숙소)의 시네마틱 60초 광고영상 스토리보드입니다. 3막 구성과 로그라인, 룩, 컷마다 16:9 시작 프레임·샷 크기·전환·자막·소리·구글 Flow 프롬프트가 있고, 컷별 진행 상태와 메모를 함께 기록합니다. 영화 콘티, 촬영 보드와 비슷합니다.">\n'
             '<meta name="claude:viewport-fit-sides" content="cover">\n'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">\n'
             '<style>%s</style>\n'
-            '<header class="top g"><div class="in"><h1>광고영상 스토리보드 · 60초 3편 (실제 광고 분석 반영)</h1>'
-            '<p class="lede">컷마다 구글 Flow에 넣을 시작 프레임과 프롬프트를 붙였어요. Flow에서 만든 뒤 상태를 눌러 두면 Claude가 이 보드를 읽고 편집을 이어가요.</p>'
-            '<div class="flow"><div><b>1 · 프레임 올리기</b><span>Flow → Frames to Video, 16:9 · 8초. 시작 프레임 jpg를 올려요.</span></div>'
-            '<div><b>2 · 프롬프트 붙여넣기</b><span>“프롬프트 복사”로 붙여넣고 1~2개 생성해요.</span></div>'
-            '<div><b>3 · 상태·메모 남기기</b><span>마음에 들면 “채택”, 아니면 “다시”와 고칠 점을 적어요.</span></div>'
-            '<div><b>4 · 클립 전달 → Claude 편집</b><span>채택한 mp4를 컷 이름(예: N03.mp4)으로 보내면 자막·엔드 카드·15초 컷까지 붙여요.</span></div></div>'
+            '<header class="top g"><div class="in"><h1>광고영상 스토리보드 · 시네마틱 60초 3편</h1>'
+            '<p class="lede">세 편 모두 3막 구성의 짧은 영화로 짰어요. 얼굴이 나오지 않는 주인공, 영화 렌즈·화면비, 매치컷과 사운드 브리지로 이어요. 컷마다 구글 Flow에 넣을 시작 프레임과 프롬프트가 있어요.</p>'
+            '<div class="flow"><div><b>0 · 인물 참조 만들기</b><span>Flow에서 이미지로 주인공 뒷모습 1장(짧은 검은 머리, 크림색 리넨 셔츠)을 만들어 Ingredients에 저장해요.</span></div>'
+            '<div><b>1 · 프레임·프롬프트</b><span>Frames to Video(16:9, 8초)에 시작 프레임을 올리고 “프롬프트 복사”로 붙여넣어요. “인물” 컷은 참조 이미지도 함께 넣어요.</span></div>'
+            '<div><b>2 · 상태·메모</b><span>마음에 들면 “채택”, 아니면 “다시”와 고칠 점을 적어요. Claude가 이 보드를 읽고 프롬프트를 고쳐요.</span></div>'
+            '<div><b>3 · Claude 편집</b><span>채택한 클립에 레터박스, 색 보정, 필름 그레인, 자막, 엔드 카드, 경고 문구를 입히고 15초 세로 컷까지 만들어요.</span></div></div>'
             '<p class="live" id="live"></p></div></header>'
             '<nav class="tabs g" aria-label="영상"><div class="in" style="display:flex;gap:6px;width:100%%">%s<span class="sum" id="sum"></span></div></nav>'
-            '%s<footer class="g"><div class="in">자막은 모두 확정된 문구만 썼어요. 주류 영상에는 마시는 장면을 넣지 않고, 엔드 카드에 경고 문구를 넣어요. 포트폴리오용 가상 브랜드입니다.</div></footer>'
+            '%s<footer class="g"><div class="in">자막은 모두 확정된 문구만 썼어요. 주류 영상에는 사람이 나와도 마시는 장면은 없고, 엔드 카드에 경고 문구를 넣어요. 포트폴리오용 가상 브랜드입니다.</div></footer>'
             '<script type="application/json" id="data">%s</script>\n<script>\n{\n%s\n}\n</script>\n') % (CSS, tabs, secs, data, JS)
     with open(path, 'w', encoding='utf-8') as fh:
         fh.write(page)
