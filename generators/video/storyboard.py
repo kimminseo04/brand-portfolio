@@ -14,7 +14,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 FR = os.path.join(ROOT, 'exports', 'video', 'flow_frames')
-NO_TEXT = ' No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.'
+NO_TEXT = ' No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.'
 
 # id, start, end, frame (brand/asset or None), focal y (0-1), shot (KO), camera, caption EN, caption KO, sound, prompt
 LOOK = {
@@ -141,6 +141,22 @@ FILMS = [
 ]
 
 
+REF_IMAGE = ('Photorealistic cinematic still of a person seen from behind, standing still, short dark hair, oversized cream linen shirt, '
+             'relaxed posture, neutral grey background, soft natural light, full upper body, the face is not visible, 16:9.')
+
+MUSIC = {
+ 'nocturne': ('60-second instrumental neo-noir jazz score for a cinematic ad, no vocals. 0:00-0:12 soft rain ambience, then a lone muted trumpet over brushed drums, slow and mysterious. '
+              '0:12-0:27 upbeat swing at about 120 BPM: walking upright bass, punchy piano stabs and short saxophone riffs, a clear accent on every downbeat. '
+              '0:27-0:30 the music stops with a short vinyl scratch. 0:30-0:46 slow intimate late-night ballad at about 70 BPM: soft piano and breathy tenor saxophone. '
+              '0:46-0:55 gentle resolution on piano. 0:55-1:00 fade out into rain. Warm, smoky, analog, vinyl texture.'),
+ 'muon': ('60-second minimal solo felt piano for a quiet home-living ad, no vocals, no drums. About 60 BPM, sparse single notes and soft chords with long silences between them, '
+          'warm and intimate like a room at dusk. Builds very slightly around 0:20-0:45, then thins out to a few notes and ends softly at 1:00. Close-miked, soft pedal noise, calm.'),
+ 'ranok': ('60-second cinematic ambient score for a seaside villa film, no vocals, no drums. 0:00-0:14 dawn: airy pads and a slow rising piano motif. '
+           '0:14-0:48 a gentle flowing piece in a major key: soft piano arpeggios, warm low strings and a light nylon guitar, steady and unhurried. '
+           '0:48-0:56 night: strings fall away, a few quiet piano notes. 0:56-1:00 fade out. Spacious, natural, calm, about 72 BPM.'),
+}
+
+
 def crop_frame(src, fy, out, w=1920, h=1080):
     im = Image.open(os.path.join(ROOT, 'assets', src + '.jpg')).convert('RGB')
     s = max(w / im.width, h / im.height)
@@ -211,6 +227,8 @@ def build():
     sys.path.insert(0, HERE)
     import board
     board.write(films, os.path.join(ROOT, 'web', 'storyboard', 'index.html'))
+    import paste
+    paste.write(films, REF_IMAGE, MUSIC, os.path.join(ROOT, 'web', 'paste', 'index.html'), os.path.join(ROOT, 'docs', 'video', 'FLOW_PASTE.txt'))
     print('storyboard:', sum(len([s for s in f['shots'] if s['flow']]) for f in films), 'Flow shots,', sum(len([s for s in f['shots'] if s['frame'] and s['frame'] != 'END']) for f in films), 'frames')
 
 

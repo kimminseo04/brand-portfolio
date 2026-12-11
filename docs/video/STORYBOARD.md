@@ -42,79 +42,79 @@
 **N01** · 텍스트로 생성 · 인물 참조 사용
 
 ```
-Extreme wide shot of a narrow city alley at midnight in the rain, red and teal neon signs reflected in puddles, a person with a black umbrella walks slowly away from camera toward a small glowing doorway. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Extreme wide shot of a narrow city alley at midnight in the rain, red and teal neon signs reflected in puddles, a person with a black umbrella walks slowly away from camera toward a small glowing doorway. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **N02** · 텍스트로 생성 · 인물 참조 사용
 
 ```
-Close-up of a hand pushing open a heavy wooden door by its brass handle, warm amber light and soft haze spill out onto the wet street, raindrops in the light. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Close-up of a hand pushing open a heavy wooden door by its brass handle, warm amber light and soft haze spill out onto the wet street, raindrops in the light. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **N03** · 텍스트로 생성 · 인물 참조 사용
 
 ```
-Over-the-shoulder medium shot from behind as fingers flip through a crate of vinyl records in a dim bar, they pause on one sleeve and pull it out, subtle handheld movement, warm lamp light. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Over-the-shoulder medium shot from behind as fingers flip through a crate of vinyl records in a dim bar, they pause on one sleeve and pull it out, subtle handheld movement, warm lamp light. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **N04** · 텍스트로 생성
 
 ```
-Extreme macro of a brass tonearm needle touching down on a spinning black vinyl record, grooves catching amber light, shallow depth of field. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Extreme macro of a brass tonearm needle touching down on a spinning black vinyl record, grooves catching amber light, shallow depth of field. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **N05** · 시작 프레임 `N05.jpg`
 
 ```
-An ice cube drops into the crimson gin and tonic glass with a crisp clink, then a quick push in toward the red bottle, neon reflections on the bar. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+An ice cube drops into the crimson gin and tonic glass with a crisp clink, then a quick push in toward the red bottle, neon reflections on the bar. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **N06** · 시작 프레임 `N06.jpg`
 
 ```
-A burst of fine cold mist rises from the top of the open black can, bubbles shoot up in the iced highball glass beside it, fast snap zoom, neon flicker. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+A burst of fine cold mist rises from the top of the open black can, bubbles shoot up in the iced highball glass beside it, fast snap zoom, neon flicker. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **N07** · 시작 프레임 `N07.jpg`
 
 ```
-Pink and red confetti bursts down in front of the bottle while out-of-focus silhouettes dance in the magenta-lit background, a party light sweeps across the glass, static camera. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Pink and red confetti bursts down in front of the bottle while out-of-focus silhouettes dance in the magenta-lit background, a party light sweeps across the glass, static camera. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **N08** · 텍스트로 생성 · 인물 참조 사용
 
 ```
-Top-down close-up of a hand lifting the tonearm and flipping the vinyl record over on the turntable, as it does the warm amber light in the room cools to a soft blue. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Top-down close-up of a hand lifting the tonearm and flipping the vinyl record over on the turntable, as it does the warm amber light in the room cools to a soft blue. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **N09** · 시작 프레임 `N09.jpg`
 
 ```
-Milky white sparkling makgeolli pours slowly into the white ceramic bowl in slow motion, tiny bubbles rising, soft white light, very calm. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Milky white sparkling makgeolli pours slowly into the white ceramic bowl in slow motion, tiny bubbles rising, soft white light, very calm. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **N10** · 시작 프레임 `N10.jpg`
 
 ```
-Steam curls slowly from the glass mug of hot mulled wine, rain streaks down the window behind it and the city lights blur into bokeh, very slow dolly in. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Steam curls slowly from the glass mug of hot mulled wine, rain streaks down the window behind it and the city lights blur into bokeh, very slow dolly in. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **N11** · 시작 프레임 `N11.jpg`
 
 ```
-Behind the whisky bottle a huge dark wave crashes against the tall sea stack and sea mist rolls across, the amber whisky glows, very slow push in, dramatic. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Behind the whisky bottle a huge dark wave crashes against the tall sea stack and sea mist rolls across, the amber whisky glows, very slow push in, dramatic. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **N12** · 시작 프레임 `N12.jpg`
 
 ```
-A soft beam of warm light sweeps slowly from left to right across the six bottles on the black marble steps in an empty late-night bar, each bottle glows as it passes, static camera. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+A soft beam of warm light sweeps slowly from left to right across the six bottles on the black marble steps in an empty late-night bar, each bottle glows as it passes, static camera. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **N13** · 텍스트로 생성
 
 ```
-Extreme close-up of the tonearm lifting off the slowing vinyl record, the light dims, rain visible on the window in the soft background. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Extreme close-up of the tonearm lifting off the slowing vinyl record, the light dims, rain visible on the window in the soft background. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 엔드 카드 아래: ※ 포트폴리오용 가상 브랜드입니다. 과도한 음주는 건강에 해로우며, 임신 중 음주는 태아의 건강을 해칠 수 있습니다.
@@ -155,61 +155,61 @@ Extreme close-up of the tonearm lifting off the slowing vinyl record, the light 
 **M01** · 텍스트로 생성 · 인물 참조 사용
 
 ```
-Static wide shot of an empty minimal entrance hall at dusk, a key turns in the lock and the door opens, warm evening light falls across the stone floor, a person steps in seen only from behind. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Static wide shot of an empty minimal entrance hall at dusk, a key turns in the lock and the door opens, warm evening light falls across the stone floor, a person steps in seen only from behind. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M02** · 시작 프레임 `M02.jpg`
 
 ```
-Late afternoon sunlight slowly slides across the plaster wall behind the still life, dust motes float in the beam, completely static. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Late afternoon sunlight slowly slides across the plaster wall behind the still life, dust motes float in the beam, completely static. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M03** · 텍스트로 생성 · 인물 참조 사용
 
 ```
-Static medium shot from behind of a person setting a canvas bag down on a wooden bench and standing still at a large window, the sky fading from amber to dusk outside. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Static medium shot from behind of a person setting a canvas bag down on a wooden bench and standing still at a large window, the sky fading from amber to dusk outside. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M04** · 시작 프레임 `M04.jpg` · 인물 참조 사용
 
 ```
-A hand reaches into frame and switches on the linen shade lamp, its warm glow slowly fills the dim corner, static camera. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+A hand reaches into frame and switches on the linen shade lamp, its warm glow slowly fills the dim corner, static camera. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M05** · 텍스트로 생성
 
 ```
-Close-up of clay-dusted hands shaping a pale celadon bowl on a turning potter's wheel, wet clay glistening, throwing rings forming, soft studio window light. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Close-up of clay-dusted hands shaping a pale celadon bowl on a turning potter's wheel, wet clay glistening, throwing rings forming, soft studio window light. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M06** · 시작 프레임 `M06.jpg` · 인물 참조 사용
 
 ```
-A hand slowly and carefully places the pale celadon bowl onto the stacked plates with a soft ceramic clink, then withdraws, the table rests in candlelight, static camera, unhurried long take. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+A hand slowly and carefully places the pale celadon bowl onto the stacked plates with a soft ceramic clink, then withdraws, the table rests in candlelight, static camera, unhurried long take. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M07** · 시작 프레임 `M07.jpg`
 
 ```
-Macro shot gliding slowly across the glossy celadon glaze and the throwing rings of the plate, candlelight reflections slide over the surface. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Macro shot gliding slowly across the glossy celadon glaze and the throwing rings of the plate, candlelight reflections slide over the surface. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M08** · 시작 프레임 `M08.jpg` · 인물 참조 사용
 
 ```
-A hand strikes a match just at the edge of frame and lights the candle wick in the copper vessel, the flame grows and a thin ribbon of smoke rises, static camera. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+A hand strikes a match just at the edge of frame and lights the candle wick in the copper vessel, the flame grows and a thin ribbon of smoke rises, static camera. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M09** · 텍스트로 생성 · 인물 참조 사용
 
 ```
-Top-down static shot of a simple table set for one with pale celadon and ivory stoneware, steam rising from a rice bowl, a hand folds a linen napkin beside the plate, candle and lamp glow. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Top-down static shot of a simple table set for one with pale celadon and ivory stoneware, steam rising from a rice bowl, a hand folds a linen napkin beside the plate, candle and lamp glow. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M10** · 시작 프레임 `M10.jpg` · 인물 참조 사용
 
 ```
-Static wide shot as a person, seen from behind, sits down at the small candlelit table, a gentle timelapse as the candle burns slightly lower and the room deepens into warm evening. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Static wide shot as a person, seen from behind, sits down at the small candlelit table, a gentle timelapse as the candle burns slightly lower and the room deepens into warm evening. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 엔드 카드 아래: ※ 포트폴리오용 가상 브랜드입니다. 제품 정보는 비슷한 실제 판매 상품을 참고했습니다.
@@ -252,73 +252,73 @@ Static wide shot as a person, seen from behind, sits down at the small candlelit
 **R01** · 시작 프레임 `R01.jpg`
 
 ```
-Aerial drone shot gliding in from the sea toward three low concrete villas inside basalt stone walls at first light, gentle descent, soft pink dawn. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Aerial drone shot gliding in from the sea toward three low concrete villas inside basalt stone walls at first light, gentle descent, soft pink dawn. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **R02** · 시작 프레임 `R02.jpg` · 인물 참조 사용
 
 ```
-Steadicam follows a person from behind as their hand pushes open the wooden gate in the black basalt stone wall and they step through onto a gravel path, soft dawn light. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Steadicam follows a person from behind as their hand pushes open the wooden gate in the black basalt stone wall and they step through onto a gravel path, soft dawn light. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **R03** · 시작 프레임 `R03.jpg`
 
 ```
-Smooth steadicam glide into the minimal living room, the wall of glass ahead reveals the pool and the sea horizon, morning light. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Smooth steadicam glide into the minimal living room, the wall of glass ahead reveals the pool and the sea horizon, morning light. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **R04** · 시작 프레임 `R04.jpg`
 
 ```
-Sunrise over the sea horizon in front of the concrete villa, the sun lifts slowly, waves roll in, clouds drift in gentle timelapse, static camera. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Sunrise over the sea horizon in front of the concrete villa, the sun lifts slowly, waves roll in, clouds drift in gentle timelapse, static camera. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **R05** · 시작 프레임 `R05.jpg` · 인물 참조 사용
 
 ```
-A hand slowly draws back the sheer curtain and morning sea light spills across the bed sheets, the sea through the glass, static camera. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+A hand slowly draws back the sheer curtain and morning sea light spills across the bed sheets, the sea through the glass, static camera. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **R06** · 시작 프레임 `R06.jpg` · 인물 참조 사용
 
 ```
-A hand sets a cup of coffee on the terrace table and steam rises against the open sea horizon, a light breeze moves the linen, slow lateral dolly, bright late morning. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+A hand sets a cup of coffee on the terrace table and steam rises against the open sea horizon, a light breeze moves the linen, slow lateral dolly, bright late morning. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **R07** · 시작 프레임 `R07.jpg` · 인물 참조 사용
 
 ```
-Low angle slow motion as two bare feet slip into the heated infinity pool, ripples spread toward the sea, light steam drifts. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Low angle slow motion as two bare feet slip into the heated infinity pool, ripples spread toward the sea, light steam drifts. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **R08** · 시작 프레임 `R08.jpg` · 인물 참조 사용
 
 ```
-Wide static shot of a person seen from behind sitting on the rooftop deck at sunset, the linen shirt moving in the sea wind, the sun lowering into the horizon. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Wide static shot of a person seen from behind sitting on the rooftop deck at sunset, the linen shirt moving in the sea wind, the sun lowering into the horizon. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **R09** · 시작 프레임 `R09.jpg`
 
 ```
-Timelapse as the sky turns to deep blue hour over the sea and the warm interior lights of the villa switch on one by one, static wide shot. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Timelapse as the sky turns to deep blue hour over the sea and the warm interior lights of the villa switch on one by one, static wide shot. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **R10** · 시작 프레임 `R10.jpg`
 
 ```
-Slow motion steam swirls above the round stone jacuzzi in the fading light, waves break softly on the black rocks behind. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Slow motion steam swirls above the round stone jacuzzi in the fading light, waves break softly on the black rocks behind. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **R11** · 시작 프레임 `R11.jpg`
 
 ```
-Static wide night shot of the three villas glowing warmly behind the basalt walls, the dark sea beside them, a few stars. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Static wide night shot of the three villas glowing warmly behind the basalt walls, the dark sea beside them, a few stars. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **R12** · 시작 프레임 `R12.jpg`
 
 ```
-Night waves roll onto the dark shore under soft moonlight, gentle foam, static camera, the only sound is the waves. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. No people drinking.
+Night waves roll onto the dark shore under soft moonlight, gentle foam, static camera, the only sound is the waves. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 엔드 카드 아래: ※ 포트폴리오용 가상 브랜드입니다. 정보는 비슷한 실제 숙소를 참고했습니다.

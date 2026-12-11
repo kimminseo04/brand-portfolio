@@ -1,0 +1,247 @@
+구글 Flow 붙여넣기 순서 — 위에서부터 하나씩
+
+
+==== 준비 ====
+
+[01] 인물 참조 이미지 (한 번만)
+열 곳: Flow → 이미지 만들기
+올릴 파일: 없음
+참고: 만든 이미지를 저장해 두세요. “인물 참조” 표시가 있는 컷에서 Ingredients로 함께 넣어요.
+붙여넣기:
+Photorealistic cinematic still of a person seen from behind, standing still, short dark hair, oversized cream linen shirt, relaxed posture, neutral grey background, soft natural light, full upper body, the face is not visible, 16:9.
+
+==== NOCTURNE & CO. ====
+
+[02] N01 · 비 내리는 밤 골목, 네온이 웅덩이에 번지고 우산 쓴 사람이 멀어짐
+열 곳: Flow → Ingredients to Video · 16:9 · 8초
+올릴 파일: 인물 참조 이미지
+붙여넣기:
+Extreme wide shot of a narrow city alley at midnight in the rain, red and teal neon signs reflected in puddles, a person with a black umbrella walks slowly away from camera toward a small glowing doorway. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[03] N02 · 손이 황동 손잡이를 밀자 바 안의 따뜻한 빛이 쏟아짐
+열 곳: Flow → Ingredients to Video · 16:9 · 8초
+올릴 파일: 인물 참조 이미지
+붙여넣기:
+Close-up of a hand pushing open a heavy wooden door by its brass handle, warm amber light and soft haze spill out onto the wet street, raindrops in the light. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[04] N03 · 어깨 너머로, 손가락이 LP 상자를 넘기다 한 장에서 멈춤
+열 곳: Flow → Ingredients to Video · 16:9 · 8초
+올릴 파일: 인물 참조 이미지
+붙여넣기:
+Over-the-shoulder medium shot from behind as fingers flip through a crate of vinyl records in a dim bar, they pause on one sleeve and pull it out, subtle handheld movement, warm lamp light. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[05] N04 · 바늘이 판에 내려앉음 — NOCTURNE & CO. 타이틀
+열 곳: Flow → Text to Video · 16:9 · 8초
+올릴 파일: 없음
+붙여넣기:
+Extreme macro of a brass tonearm needle touching down on a spinning black vinyl record, grooves catching amber light, shallow depth of field. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[06] N05 · A1 RED NOEL GIN — 회전하는 판에서 잔 속 얼음으로 매치컷
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: N05.jpg
+붙여넣기:
+An ice cube drops into the crimson gin and tonic glass with a crisp clink, then a quick push in toward the red bottle, neon reflections on the bar. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[07] N06 · A2 MIDNIGHT FIZZ — 캔 위로 차가운 미스트, 탄산이 치솟음
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: N06.jpg
+붙여넣기:
+A burst of fine cold mist rises from the top of the open black can, bubbles shoot up in the iced highball glass beside it, fast snap zoom, neon flicker. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[08] N07 · A3 FELIZ NOCHE — 색종이가 쏟아지고 뒤편 흐린 실루엣들이 춤춤
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: N07.jpg
+붙여넣기:
+Pink and red confetti bursts down in front of the bottle while out-of-focus silhouettes dance in the magenta-lit background, a party light sweeps across the glass, static camera. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[09] N08 · 손이 톤암을 들고 판을 뒤집음 — 조명이 따뜻함에서 푸른빛으로 · SIDE B
+열 곳: Flow → Ingredients to Video · 16:9 · 8초
+올릴 파일: 인물 참조 이미지
+붙여넣기:
+Top-down close-up of a hand lifting the tonearm and flipping the vinyl record over on the turntable, as it does the warm amber light in the room cools to a soft blue. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[10] N09 · B1 SNOW RIOT — 하얀 막걸리가 흰 사발로 천천히
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: N09.jpg
+붙여넣기:
+Milky white sparkling makgeolli pours slowly into the white ceramic bowl in slow motion, tiny bubbles rising, soft white light, very calm. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[11] N10 · B2 GLOW WINE — 창밖 빗물 너머 도시 불빛, 잔에서 김이 오름
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: N10.jpg
+붙여넣기:
+Steam curls slowly from the glass mug of hot mulled wine, rain streaks down the window behind it and the city lights blur into bokeh, very slow dolly in. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[12] N11 · B3 STACVORE — 파도가 바위 기둥에 부서지며 클라이맥스
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: N11.jpg
+붙여넣기:
+Behind the whisky bottle a huge dark wave crashes against the tall sea stack and sea mist rolls across, the amber whisky glows, very slow push in, dramatic. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[13] N12 · 늦은 밤 텅 빈 바, 선반 위 여섯 병 위로 빛이 지나감
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: N12.jpg
+붙여넣기:
+A soft beam of warm light sweeps slowly from left to right across the six bottles on the black marble steps in an empty late-night bar, each bottle glows as it passes, static camera. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[14] N13 · 바늘이 들리고 판이 멈춤, 창밖 빗소리만
+열 곳: Flow → Text to Video · 16:9 · 8초
+올릴 파일: 없음
+붙여넣기:
+Extreme close-up of the tonearm lifting off the slowing vinyl record, the light dims, rain visible on the window in the soft background. Cinematic neo-noir look: shot on 35mm anamorphic lens with soft horizontal flares, 2.39:1 framing with the subject centred, Kodak Vision3 500T film grain, deep shadows, crimson and teal neon practical lighting, wet reflections, shallow depth of field. Nobody drinks on screen; glasses stay untouched. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[15] NOCTURNE & CO. 배경음악 60초
+열 곳: Flow Music (Lyria) → 새 곡 · 60초 · 보컬 없음
+올릴 파일: 없음
+붙여넣기:
+60-second instrumental neo-noir jazz score for a cinematic ad, no vocals. 0:00-0:12 soft rain ambience, then a lone muted trumpet over brushed drums, slow and mysterious. 0:12-0:27 upbeat swing at about 120 BPM: walking upright bass, punchy piano stabs and short saxophone riffs, a clear accent on every downbeat. 0:27-0:30 the music stops with a short vinyl scratch. 0:30-0:46 slow intimate late-night ballad at about 70 BPM: soft piano and breathy tenor saxophone. 0:46-0:55 gentle resolution on piano. 0:55-1:00 fade out into rain. Warm, smoky, analog, vinyl texture.
+
+==== MUON 無溫 ====
+
+[16] M01 · 빈 현관, 열쇠가 돌고 문이 열리며 저녁 빛이 들어옴
+열 곳: Flow → Ingredients to Video · 16:9 · 8초
+올릴 파일: 인물 참조 이미지
+붙여넣기:
+Static wide shot of an empty minimal entrance hall at dusk, a key turns in the lock and the door opens, warm evening light falls across the stone floor, a person steps in seen only from behind. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[17] M02 · 노을빛이 정물 뒤 벽을 따라 미끄러짐 (빈 공간 컷)
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: M02.jpg
+붙여넣기:
+Late afternoon sunlight slowly slides across the plaster wall behind the still life, dust motes float in the beam, completely static. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[18] M03 · 뒷모습, 가방을 내려놓고 창가에 서서 저무는 하늘을 봄
+열 곳: Flow → Ingredients to Video · 16:9 · 8초
+올릴 파일: 인물 참조 이미지
+붙여넣기:
+Static medium shot from behind of a person setting a canvas bag down on a wooden bench and standing still at a large window, the sky fading from amber to dusk outside. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[19] M04 · 손이 들어와 스위치를 켜고 리넨 갓 조명이 방을 채움
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: M04.jpg
+붙여넣기:
+A hand reaches into frame and switches on the linen shade lamp, its warm glow slowly fills the dim corner, static camera. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[20] M05 · (회상) 물레 위 연청 흙을 빚는 흙 묻은 손
+열 곳: Flow → Text to Video · 16:9 · 8초
+올릴 파일: 없음
+붙여넣기:
+Close-up of clay-dusted hands shaping a pale celadon bowl on a turning potter's wheel, wet clay glistening, throwing rings forming, soft studio window light. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[21] M06 · 같은 모양의 손이 완성된 연청 볼을 접시 위에 내려놓음 (롱테이크)
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: M06.jpg
+붙여넣기:
+A hand slowly and carefully places the pale celadon bowl onto the stacked plates with a soft ceramic clink, then withdraws, the table rests in candlelight, static camera, unhurried long take. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[22] M07 · 유약 표면 매크로, 물레 자국 위로 빛이 흐름
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: M07.jpg
+붙여넣기:
+Macro shot gliding slowly across the glossy celadon glaze and the throwing rings of the plate, candlelight reflections slide over the surface. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[23] M08 · 성냥을 긋고 심지에 불이 붙음
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: M08.jpg
+붙여넣기:
+A hand strikes a match just at the edge of frame and lights the candle wick in the copper vessel, the flame grows and a thin ribbon of smoke rises, static camera. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[24] M09 · 위에서 본 1인 식탁, 밥공기에서 김이 오르고 손이 냅킨을 접어 놓음
+열 곳: Flow → Ingredients to Video · 16:9 · 8초
+올릴 파일: 인물 참조 이미지
+붙여넣기:
+Top-down static shot of a simple table set for one with pale celadon and ivory stoneware, steam rising from a rice bowl, a hand folds a linen napkin beside the plate, candle and lamp glow. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[25] M10 · 뒷모습이 식탁에 앉고, 램프와 촛불 속에서 카메라가 그대로 머묾 · 초가 조금 녹음
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: M10.jpg
+붙여넣기:
+Static wide shot as a person, seen from behind, sits down at the small candlelit table, a gentle timelapse as the candle burns slightly lower and the room deepens into warm evening. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[26] MUON 無溫 배경음악 60초
+열 곳: Flow Music (Lyria) → 새 곡 · 60초 · 보컬 없음
+올릴 파일: 없음
+붙여넣기:
+60-second minimal solo felt piano for a quiet home-living ad, no vocals, no drums. About 60 BPM, sparse single notes and soft chords with long silences between them, warm and intimate like a room at dusk. Builds very slightly around 0:20-0:45, then thins out to a few notes and ends softly at 1:00. Close-miked, soft pedal noise, calm.
+
+==== RANOK 라녹 ====
+
+[27] R01 · 새벽 드론, 바다에서 돌담 안 독채 세 동으로 내려옴 — RANOK
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: R01.jpg
+붙여넣기:
+Aerial drone shot gliding in from the sea toward three low concrete villas inside basalt stone walls at first light, gentle descent, soft pink dawn. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[28] R02 · 손이 돌담 사이 나무 문을 밀고, 카메라가 뒤따라 들어감
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: R02.jpg
+붙여넣기:
+Steadicam follows a person from behind as their hand pushes open the wooden gate in the black basalt stone wall and they step through onto a gravel path, soft dawn light. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[29] R03 · 스테디캠이 거실로 흘러들며 통창 너머 바다가 드러남
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: R03.jpg
+붙여넣기:
+Smooth steadicam glide into the minimal living room, the wall of glass ahead reveals the pool and the sea horizon, morning light. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[30] R04 · 06:00 수평선 위로 해가 뜸
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: R04.jpg
+붙여넣기:
+Sunrise over the sea horizon in front of the concrete villa, the sun lifts slowly, waves roll in, clouds drift in gentle timelapse, static camera. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[31] R05 · 손이 얇은 커튼을 걷자 빛이 침대로 쏟아짐
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: R05.jpg
+붙여넣기:
+A hand slowly draws back the sheer curtain and morning sea light spills across the bed sheets, the sea through the glass, static camera. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[32] R06 · 10:00 손이 커피잔을 내려놓고 김이 수평선 앞에서 오름
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: R06.jpg
+붙여넣기:
+A hand sets a cup of coffee on the terrace table and steam rises against the open sea horizon, a light breeze moves the linen, slow lateral dolly, bright late morning. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[33] R07 · 맨발이 온수풀에 천천히 들어가며 물결이 바다 쪽으로
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: R07.jpg
+붙여넣기:
+Low angle slow motion as two bare feet slip into the heated infinity pool, ripples spread toward the sea, light steam drifts. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[34] R08 · 루프탑 데크에 앉은 뒷모습, 바람에 셔츠가 흔들리고 해가 짐
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: R08.jpg
+붙여넣기:
+Wide static shot of a person seen from behind sitting on the rooftop deck at sunset, the linen shirt moving in the sea wind, the sun lowering into the horizon. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[35] R09 · 17:00 블루아워, 실내 불이 하나씩 켜짐
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: R09.jpg
+붙여넣기:
+Timelapse as the sky turns to deep blue hour over the sea and the warm interior lights of the villa switch on one by one, static wide shot. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[36] R10 · 자쿠지 위로 김이 돌고 뒤로 어두워지는 바다
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: R10.jpg
+붙여넣기:
+Slow motion steam swirls above the round stone jacuzzi in the fading light, waves break softly on the black rocks behind. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[37] R11 · 밤의 라녹, 불 켜진 독채 세 동
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: R11.jpg
+붙여넣기:
+Static wide night shot of the three villas glowing warmly behind the basalt walls, the dark sea beside them, a few stars. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[38] R12 · 달빛 아래 파도 — 파도 소리만
+열 곳: Flow → Frames to Video · 16:9 · 8초
+올릴 파일: R12.jpg
+붙여넣기:
+Night waves roll onto the dark shore under soft moonlight, gentle foam, static camera, the only sound is the waves. Cinematic natural-light look: shot on 35mm anamorphic lens, 2.39:1 framing, Fuji Eterna film palette, golden and blue hour light, gentle film grain, wide lens, airy and contemplative. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+
+[39] RANOK 라녹 배경음악 60초
+열 곳: Flow Music (Lyria) → 새 곡 · 60초 · 보컬 없음
+올릴 파일: 없음
+붙여넣기:
+60-second cinematic ambient score for a seaside villa film, no vocals, no drums. 0:00-0:14 dawn: airy pads and a slow rising piano motif. 0:14-0:48 a gentle flowing piece in a major key: soft piano arpeggios, warm low strings and a light nylon guitar, steady and unhurried. 0:48-0:56 night: strings fall away, a few quiet piano notes. 0:56-1:00 fade out. Spacious, natural, calm, about 72 BPM.
+
+다 만들면: 다운로드한 영상·음악 파일을 Claude 채팅에 그대로 첨부 (파일 이름은 바꾸지 않아도 됨, 순서대로만).
