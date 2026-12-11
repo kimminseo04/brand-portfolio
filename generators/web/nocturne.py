@@ -102,7 +102,7 @@ p{margin:0}
 .gate .row{display:flex;gap:10px}
 .gate small{color:var(--mute);font-size:13px}
 @media(max-width:900px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.mani,.feat{grid-template-columns:minmax(0,1fr)}.feat .ph{min-height:300px}}
-@media(max-width:600px){.hd .in{flex-wrap:nowrap;flex-direction:column;align-items:flex-start;gap:0}.hd nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.hd nav a{white-space:nowrap;margin-right:16px}.tracks{grid-template-columns:minmax(0,1fr)}.hd nav{font-size:13px;gap:2px 14px}.ft-site .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero::after{background:linear-gradient(180deg,rgba(11,11,12,.15),rgba(11,11,12,.55) 38%,rgba(11,11,12,.97) 60%)}.hd .in{flex-wrap:nowrap;flex-direction:column;align-items:flex-start;gap:0}.hd nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.hd nav a{white-space:nowrap;margin-right:16px}.tracks{grid-template-columns:minmax(0,1fr)}.hd nav{font-size:13px;gap:2px 14px}.ft-site .in{grid-template-columns:minmax(0,1fr)}}
 """
 
 GATE_JS = """

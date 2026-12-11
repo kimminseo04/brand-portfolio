@@ -16,7 +16,10 @@
 <style>
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;overflow-x:clip}
+body{margin:0;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+h1{text-wrap:balance}
+h2,h3,h4,blockquote,p,li,dd,td,th,figcaption{text-wrap:pretty}
+.hd nav>a,.seg>*,.tabs>a{flex:none}
 img{display:block;max-width:100%}
 a{color:inherit}
 .g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -63,8 +66,9 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px;border-top:1px solid var(--line);padding-top:22px}
 .stats b{font-family:Marcellus,serif;font-weight:400;font-size:clamp(32px,4vw,48px);color:var(--amb);display:block;line-height:1.1}
 .stats span{font:14px 'Noto Sans KR',sans-serif;color:var(--sub)}
-.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
-.gal figure{flex:0 0 min(78vw,920px);margin:0;scroll-snap-align:start}
+.gal{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:6px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
 .gal .ph{aspect-ratio:3/2}
 .gal figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding-top:12px}
 .gal figcaption b{font:13px Marcellus,serif;letter-spacing:.2em;color:var(--amb);white-space:nowrap}

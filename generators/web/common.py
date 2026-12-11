@@ -40,7 +40,10 @@ def img(brand, name, alt, cls='', eager=False, sizes='100vw', style=''):
 BASE_CSS = """
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;overflow-x:clip}
+body{margin:0;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+h1{text-wrap:balance}
+h2,h3,h4,blockquote,p,li,dd,td,th,figcaption{text-wrap:pretty}
+.hd nav>a,.seg>*,.tabs>a{flex:none}
 img{display:block;max-width:100%}
 a{color:inherit}
 .g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
