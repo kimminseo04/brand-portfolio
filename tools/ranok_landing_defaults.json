@@ -1,67 +1,127 @@
 {
- "o": {
-  "t0": 0,
-  "t1": 0,
-  "t2": 1,
-  "t3": 0,
-  "r0": 1,
-  "r1": 0,
-  "r2": 0
+ "sp": {
+  "en": "EXTERIOR",
+  "ko": "외관 전경",
+  "cap": "현무암 돌담 안에 낮게 앉은 독채 세 동, 그 앞은 바로 바다.",
+  "url": "../../assets/ranok/r14_exterior_aerial.jpg",
+  "real": true
  },
- "timeLabel": "17:00 블루아워",
- "timeCopy": "하늘과 바다가 같은 색이 되는 시간.",
- "times": [
+ "spNo": "01 / 12",
+ "spaces": [
   {
-   "label": "06:00 일출",
-   "border": "#3A474D",
-   "bg": "transparent",
-   "fg": "#ECE8DF"
+   "ko": "외관 전경",
+   "url": "../../assets/ranok/r14_exterior_aerial.jpg",
+   "ring": "#ECE8DF",
+   "dim": 1
   },
   {
-   "label": "10:00 브런치",
-   "border": "#3A474D",
-   "bg": "transparent",
-   "fg": "#ECE8DF"
+   "ko": "돌담 입구",
+   "url": "../../assets/ranok/r15_entrance_stonewall.jpg",
+   "ring": "transparent",
+   "dim": 0.55
   },
   {
-   "label": "17:00 블루아워",
-   "border": "#ECE8DF",
-   "bg": "#ECE8DF",
-   "fg": "#0A0F12"
+   "ko": "거실",
+   "url": "../../assets/ranok/r16_living_poolview.jpg",
+   "ring": "transparent",
+   "dim": 0.55
   },
   {
-   "label": "22:00 파도 소리",
-   "border": "#3A474D",
-   "bg": "transparent",
-   "fg": "#ECE8DF"
+   "ko": "주방 · 다이닝",
+   "url": "../../assets/ranok/r17_kitchen_dining.jpg",
+   "ring": "transparent",
+   "dim": 0.55
+  },
+  {
+   "ko": "침실 1 · 바다",
+   "url": "../../assets/ranok/r13_bedroom.jpg",
+   "ring": "transparent",
+   "dim": 0.55
+  },
+  {
+   "ko": "침실 2 · 정원",
+   "url": "../../assets/ranok/r18_bedroom_garden.jpg",
+   "ring": "transparent",
+   "dim": 0.55
+  },
+  {
+   "ko": "통창 욕조",
+   "url": "../../assets/ranok/r12_bathtub.jpg",
+   "ring": "transparent",
+   "dim": 0.55
+  },
+  {
+   "ko": "노천 자쿠지",
+   "url": "../../assets/ranok/r11_jacuzzi.jpg",
+   "ring": "transparent",
+   "dim": 0.55
+  },
+  {
+   "ko": "프라이빗 온수풀",
+   "url": "../../assets/ranok/r10_private_pool.jpg",
+   "ring": "transparent",
+   "dim": 0.55
+  },
+  {
+   "ko": "루프탑 데크",
+   "url": "../../assets/ranok/r19_rooftop_sunset.jpg",
+   "ring": "transparent",
+   "dim": 0.55
+  },
+  {
+   "ko": "정원 · 바비큐 마당",
+   "url": "../../assets/ranok/r20_garden_bbq.jpg",
+   "ring": "transparent",
+   "dim": 0.55
+  },
+  {
+   "ko": "밤의 라녹",
+   "url": "../../assets/ranok/r21_night_exterior.jpg",
+   "ring": "transparent",
+   "dim": 0.55
   }
  ],
  "rooms": [
   {
    "name": "Horizon Room",
-   "cap": "2인",
+   "cap": "기준 2인 · 최대 3인",
+   "url": "../../assets/ranok/r22_villa_horizon.jpg",
+   "feat": "오션뷰 자쿠지 · 통창 욕조",
+   "size": "1베드 독채",
+   "price": "1박 298,000원부터",
+   "parts": "침실 1 (킹) · 거실 겸 다이닝 · 욕실 1 · 통창 욕조 · 오션뷰 노천 자쿠지 · 테라스",
    "border": "#ECE8DF",
    "bg": "#ECE8DF",
    "fg": "#0A0F12"
   },
   {
    "name": "Tide Suite",
-   "cap": "2–3인",
+   "cap": "기준 4인 · 최대 4인",
+   "url": "../../assets/ranok/r23_villa_tide.jpg",
+   "feat": "야외 온수 풀 · 노천탕 · 루프탑 데크",
+   "size": "2베드(퀸 2) 독채",
+   "price": "1박 400,000원부터",
+   "parts": "침실 2 (퀸 2) · 거실 · 아일랜드 주방 · 욕실 2 · 야외 온수 풀 · 노천탕 · 루프탑 데크",
    "border": "#3A474D",
    "bg": "transparent",
    "fg": "#ECE8DF"
   },
   {
    "name": "Salt House",
-   "cap": "4인",
+   "cap": "기준 4인 · 최대 6인",
+   "url": "../../assets/ranok/r24_villa_salt.jpg",
+   "feat": "온수 풀 · 노천탕 · 바비큐 마당",
+   "size": "본채 + 별채 독채",
+   "price": "1박 600,000원부터",
+   "parts": "본채 침실 2 · 별채 침실 1 · 거실 · 다이닝 · 주방 · 욕실 3 · 온수 풀 · 노천탕 · 바비큐 마당 · 화로",
    "border": "#3A474D",
    "bg": "transparent",
    "fg": "#ECE8DF"
   }
  ],
  "roomName": "Horizon Room",
- "roomDesc": "통창 너머 수평선 하나.",
- "roomCap": "2인",
+ "roomCap": "기준 2인 · 최대 3인",
+ "priceText": "298,000원",
  "nights": 1,
  "guests": 2,
  "booked": false,

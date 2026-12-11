@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* flat artwork of the SNOW RIOT body label (premium makgeolli: hanji paper, gold double rules, large red seal,
+   vertical Korean line), wrapped onto the bottle by tools/nocturne_fix.py. 1000 x 1000 = the arc it covers. */
+html,body{margin:0}
+.l{width:1000px;height:1000px;position:relative;overflow:hidden;background:#F2ECDF;font-family:'Noto Serif KR',serif;color:#1E1C1A}
+.paper{position:absolute;inset:0;opacity:.55}
+.rule{position:absolute;left:0;right:0;height:12px;border-top:3px solid #A98A55;border-bottom:1px solid #A98A55}
+.r1{top:34px}.r2{bottom:34px;transform:scaleY(-1)}
+.top{position:absolute;top:84px;left:0;right:0;text-align:center;font-size:24px;letter-spacing:.42em;color:#7A6A50;font-weight:600}
+.name{position:absolute;top:142px;left:0;right:0;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:96px;letter-spacing:.16em;line-height:1}
+.sub{position:absolute;top:258px;left:0;right:0;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:500;font-style:italic;font-size:32px;color:#5E564B;letter-spacing:.04em}
+.seal{position:absolute;left:50%;top:330px;margin-left:-150px;width:300px;height:300px;background:#B5121B;color:#FBF6EC;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:220px;line-height:1;box-shadow:inset 0 0 0 10px #B5121B,inset 0 0 0 14px rgba(251,246,236,.75)}
+.vert{position:absolute;top:340px;writing-mode:vertical-rl;font-size:30px;font-weight:600;letter-spacing:.34em;color:#3A352E}
+.v1{left:196px}.v2{right:196px;color:#7A6A50;font-weight:400;font-size:26px}
+.meta{position:absolute;top:676px;left:0;right:0;text-align:center;font-size:26px;letter-spacing:.22em;color:#4A443B}
+.dots{position:absolute;top:724px;left:0;right:0;text-align:center;font-size:22px;letter-spacing:.3em;color:#7A6A50}
+.ed{position:absolute;bottom:92px;left:0;right:0;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:34px;letter-spacing:.3em}
+.ed small{display:block;margin-top:6px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:20px;letter-spacing:.32em;color:#7A6A50}
+</style></head>
+<body><div class="l" id="l">
+<svg class="paper" viewBox="0 0 1000 1000" preserveAspectRatio="none"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency=".9 .035" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .5 0"/></filter><rect width="1000" height="1000" filter="url(#f)"/></svg>
+<div class="rule r1"></div><div class="rule r2"></div>
+<div class="top">SPARKLING MAKGEOLLI</div>
+<div class="name">SNOW RIOT</div>
+<div class="sub">Pure white. Then, a whisper.</div>
+<div class="vert v1">눈처럼 하얀 생막걸리</div>
+<div class="seal">雪</div>
+<div class="vert v2">쌀 · 누룩 · 천연 탄산</div>
+<div class="meta">6.5% · 935ml</div>
+<div class="dots">스파클링 막걸리</div>
+<div class="ed">LIMITED EDITION<small>NOCTURNE &amp; CO. · 한정판</small></div>
+</div></body></html>

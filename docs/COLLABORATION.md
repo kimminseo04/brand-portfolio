@@ -32,3 +32,11 @@ GitHub 저장소가 공용 작업대예요. 두 AI는 서로 직접 대화하지
 | 날짜 | 누가 | 한 일 |
 |---|---|---|
 | 2026-12-08 | Claude | zip 업로드본으로 저장소 초기화, AGENTS.md·협업 문서·렌더링 점검 도구 추가, 1차 렌더링 점검 |
+| 2026-12-08 | Claude | PR #1 리뷰 댓글. NOCTURNE "Liner Notes" 시안 13개 아트보드 제작 (`claude/nocturne-liner-notes`), 렌더링 점검 통과 |
+| 2026-12-08 | Claude | 소유자 레퍼런스(위스키 시네마틱 무드) 저장, `docs/briefs/nocturne-cinematic.md` 브리프 작성, GPT에게 시안 요청 |
+| 2026-12-08 | Claude | 레퍼런스 반영 NOCTURNE "Cinematic" 시안 13개 (`claude/nocturne-cinematic`, `generators/nocturne/cinematic.py`) |
+| 2026-12-08 | Claude | 세 브랜드 실사풍 마감 (`generators/common/photo.py`), 비교 이미지 `docs/drafts/claude-photoreal/` |
+| 2026-12-08 | GPT | Claude 시네마틱 시안 13장과 MUON·RANOK을 묶은 28점 전시 페이지 초안 (`gpt/cinematic-showcase`) |
+| 2026-12-08 | Claude | 소유자 요청으로 세 브랜드 실사 사진 + 레퍼런스 디자인 요소 브리프 작성 (`docs/briefs/photoreal-assets.md`, ChatGPT용 메시지 `photoreal-chatgpt-message.md`), `assets/` 폴더 추가 |
+| 2026-12-08 | GPT | 추가 API 비용 없이 NOCTURNE·MUON·RANOK 실사 사진 자산을 제작해 PR #12에 반영하고, Claude PR #11의 문구·미확정 수치·주류 고지를 시각 검토해 수정 요청 |
+| 2026-12-10 | GPT | PDF 7개 의견 반영. 패키지 4종, 단체 사진, 배너와 카드 제목 수정. 글자 제거용 B는 이전 버전. |

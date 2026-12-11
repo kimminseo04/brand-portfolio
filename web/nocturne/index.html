@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NOCTURNE & CO. — Pour the mood. Play the moment.</title>
+<meta name="description" content="기분마다 다른 곡을 한 잔에 담는 주류 하우스 NOCTURNE & CO.의 여섯 가지 라인업 (포트폴리오용 가상 브랜드).">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="NOCTURNE & CO. — Pour the mood. Play the moment.">
+<meta property="og:description" content="기분마다 다른 곡을 한 잔에 담는 주류 하우스 NOCTURNE & CO.의 여섯 가지 라인업 (포트폴리오용 가상 브랜드).">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@300;400&family=Anton&family=Bebas+Neue&family=Abril+Fatface&family=Archivo+Black&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+h1{text-wrap:balance}
+h2,h3,h4,blockquote,p,li,dd,td,th,figcaption{text-wrap:pretty}
+.hd nav>a,.seg>*,.tabs>a{flex:none}
+img{display:block;max-width:100%}
+a{color:inherit}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* VOICE occasion: a record label's night-time house for six spirits
+   IDEA an LP: side A bold moods, side B quiet moods, each bottle a numbered track
+   PICTURE full-bleed hero photograph of a poured glass; bottles as track cards
+   COLOUR black #0B0B0C ground, ivory ink, brass gold; each bottle keeps its own label colour
+   TYPE Playfair Display + Noto Sans KR; each brand's own display face on its name
+   LAYOUT laptop: hero full width, tracks 3 across, manifesto 2 columns; phone: one column */
+:root{--bg:#0B0B0C;--ink:#EDE6DA;--gold:#B08D57;--mute:#A49C90;--line:#2A2A2E;--card:#141416;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 'Noto Sans KR',system-ui,sans-serif}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,11,12,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd .in{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.logo{font-family:'Playfair Display',serif;font-size:20px;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.hd nav{display:flex;gap:4px 20px;flex-wrap:wrap;font-size:14px;letter-spacing:.08em}
+.hd nav a{text-decoration:none;opacity:.85;padding:8px 0}
+.hd nav a:hover{opacity:1;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:.5em;font:inherit;font-weight:500;border:1px solid var(--gold);color:var(--ink);background:none;padding:13px 22px;text-decoration:none;cursor:pointer;min-height:44px}
+.btn.fill{background:var(--gold);color:#0B0B0C;border-color:var(--gold)}
+.btn:hover{background:var(--ink);color:#0B0B0C;border-color:var(--ink)}
+.eyebrow{font-size:13px;letter-spacing:.2em;color:var(--gold)}
+h1,h2,h3{margin:0;font-weight:400}
+p{margin:0}
+.hero{position:relative;min-height:min(92svh,940px);display:grid;align-items:end}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.15),rgba(11,11,12,.1) 40%,rgba(11,11,12,.95))}
+.hero .in{position:relative;z-index:1;padding-block:80px 64px;width:100%}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(44px,7.4vw,104px);line-height:1.02;letter-spacing:-.02em;max-width:12ch}
+.hero h1 i{color:var(--gold)}
+.hero .ko{font-size:clamp(17px,1.8vw,21px);margin-top:16px}
+.hero .sub{color:var(--mute);margin-top:6px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.sec{padding-block:clamp(64px,9vw,120px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:36px}
+.sh h2{font-family:'Noto Serif KR',serif;font-size:clamp(30px,4vw,48px);line-height:1.2;letter-spacing:-.02em;margin-top:10px}
+.sh p{color:var(--mute);max-width:46ch}
+.sidelab{display:flex;align-items:baseline;gap:14px;margin:44px 0 18px;padding-top:18px;border-top:1px solid var(--line)}
+.sidelab b{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:26px;color:var(--gold)}
+.sidelab span{color:var(--mute);font-size:15px}
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tk{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.tk .ph{aspect-ratio:1;overflow:hidden;position:relative}
+.tk .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tk:hover .ph img{transform:scale(1.04)}
+.tk .no{position:absolute;left:14px;top:14px;background:rgba(11,11,12,.8);font-size:13px;letter-spacing:.12em;padding:5px 10px}
+.tk .bd{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tk .kind{font-size:13px;color:var(--mute);letter-spacing:.06em}
+.tk .nm{font-size:30px;line-height:1.1}
+.tk .tag{align-self:flex-start;font-family:'Archivo Black',sans-serif;font-size:12px;padding:4px 9px;letter-spacing:.03em}
+.tk .en{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;line-height:1.35}
+.tk .ko{color:var(--mute);font-size:15px}
+.tk dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+.tk dt{color:var(--mute)}
+.tk dd{margin:0}
+.tk .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:14px}
+.tk .pr{font-size:20px;font-weight:700;white-space:nowrap}
+.tk .spec{font-size:14px;color:var(--mute);white-space:nowrap}
+.tk a.more{font-size:14px;color:var(--gold);text-decoration:none;white-space:nowrap}
+.mani{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.mani blockquote{margin:0;font-family:'Noto Serif KR',serif;font-size:clamp(26px,3.2vw,40px);line-height:1.45;letter-spacing:-.01em}
+.mani .ph{aspect-ratio:16/9;overflow:hidden}
+.mani .ph img{width:100%;height:100%;object-fit:cover}
+.mani p{color:var(--mute);margin-top:22px;max-width:52ch}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#120E0B;border:1px solid #2b2119}
+.feat .ph{min-height:420px;position:relative}
+.feat .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feat .tx{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;gap:14px;justify-content:center}
+.feat h3{font-family:Cinzel,serif;font-size:clamp(40px,5vw,64px);color:#C9A46A;letter-spacing:.06em;line-height:1}
+.feat .q{font-family:'Playfair Display',serif;font-style:italic;font-size:24px}
+.feat p.d{color:var(--mute)}
+.tl{width:100%;border-collapse:collapse;font-size:15px}
+.tl th,.tl td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tl th{font-weight:500;color:var(--mute);font-size:13px;letter-spacing:.1em}
+.tl td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl td:first-child{color:var(--gold);white-space:nowrap}
+.scroll{overflow-x:auto}
+.ft-site{border-top:1px solid var(--line);padding-block:48px calc(36px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:14px}
+.ft-site .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:start}
+.ft-site .logo{color:var(--ink);font-size:24px}
+.ft-site nav{display:flex;flex-direction:column;gap:6px}
+.ft-site nav a{text-decoration:none}
+.warn{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;font-size:13px}
+.gate{position:fixed;inset:0;z-index:50;background:rgba(5,5,6,.96);display:grid;place-items:center;padding:24px}
+.gate .box{max-width:440px;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+.gate .logo{font-size:26px}
+.gate h2{font-family:'Noto Serif KR',serif;font-size:26px}
+.gate .row{display:flex;gap:10px}
+.gate small{color:var(--mute);font-size:13px}
+@media(max-width:900px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.mani,.feat{grid-template-columns:minmax(0,1fr)}.feat .ph{min-height:300px}}
+@media(max-width:600px){.hero::after{background:linear-gradient(180deg,rgba(11,11,12,.15),rgba(11,11,12,.55) 38%,rgba(11,11,12,.97) 60%)}.hd .in{flex-wrap:nowrap;flex-direction:column;align-items:flex-start;gap:0}.hd nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.hd nav a{white-space:nowrap;margin-right:16px}.tracks{grid-template-columns:minmax(0,1fr)}.hd nav{font-size:13px;gap:2px 14px}.ft-site .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="g-t"><div class="box"><span class="logo">NOCTURNE &amp; CO.</span><h2 id="g-t">만 19세 이상이신가요?</h2><p style="color:var(--mute)">이 사이트는 주류 정보를 담고 있어 성인만 볼 수 있어요.</p><div class="row"><button class="btn fill" id="g-yes" type="button">네, 19세 이상이에요</button><button class="btn" id="g-no" type="button">아니요</button></div><p id="g-msg" hidden>죄송해요. 만 19세 미만은 이용할 수 없어요.</p><small>포트폴리오용 가상 브랜드입니다.</small></div></div><header class="hd g"><div class="in"><a class="logo" href="index.html#top">NOCTURNE &amp; CO.</a><nav aria-label="메뉴"><a href="#lineup">LINE-UP 라인업</a><a href="#manifesto">MANIFESTO 선언문</a><a href="stacvore.html">STACVORE</a><a href="../cards/nocturne.html">카드뉴스</a></nav></div></header><main id="top"><section class="hero"><img class="" src="../img/nocturne/n00_main_hero.jpg" srcset="../img/nocturne/n00_main_hero-s.jpg 760w, ../img/nocturne/n00_main_hero.jpg 1600w" sizes="100vw" alt="어두운 바 위에 놓인 NOCTURNE의 한 잔" loading="eager" decoding="async"><div class="in g"><div class="in" style="padding:0"><p class="eyebrow">SIX MOODS · ONE HOUSE · 여섯 기분, 하나의 집</p><h1>Pour the mood. <i>Play the moment.</i></h1><p class="ko">기분을 따르고, 순간을 연주해.</p><p class="sub">Every mood has its own song. — 모든 기분에는 저마다의 노래가 있어.</p><div class="cta"><a class="btn fill" href="#lineup">라인업 보기 →</a><a class="btn" href="stacvore.html">STACVORE 한정 출시</a></div></div></div></section><section class="sec g" id="lineup"><div class="in"><div class="sh"><div><p class="eyebrow">LINE-UP · 라인업</p><h2>여섯 개의 술, 여섯 개의 곡</h2></div><p>앨범처럼 두 면으로 나눴어요. A면은 짜릿하고 대담한 기분, B면은 고요하고 따뜻한 기분이에요.</p></div><div class="sidelab"><b>Side A — bold moods</b><span>대담한 기분</span></div><div class="tracks"><article class="tk"><div class="ph"><img class="" src="../img/nocturne/n02_gin.jpg" srcset="../img/nocturne/n02_gin-s.jpg 760w, ../img/nocturne/n02_gin.jpg 1600w" sizes="(min-width:900px) 400px, (min-width:600px) 45vw, 92vw" alt="RED NOEL GIN 병 사진" loading="lazy" decoding="async"><span class="no">TRACK A1</span></div><div class="bd"><span class="kind">레드 크래프트 진 · 40%</span><h3 class="nm" style="font-family:Anton,sans-serif;color:#FF1F3D;letter-spacing:.02em">RED NOEL GIN</h3><span class="tag" style="background:#FF1F3D;color:#fff">NEW RELEASE · 신제품 출시</span><p class="en">Not every gin plays it safe.</p><p class="ko">모든 진이 무난할 필요는 없지.</p><dl><dt>원재료</dt><dd>주정(곡물), 주니퍼베리, 크랜베리, 히비스커스, 핑크페퍼, 레몬 필</dd><dt>추천 음용</dt><dd>진 45ml + 토닉워터 120ml, 크랜베리 몇 알</dd></dl><div class="ft"><span><span class="pr">49,000원</span> <span class="spec">40% · 700ml</span></span></div></div></article><article class="tk"><div class="ph"><img class="" src="../img/nocturne/n03_fizz.jpg" srcset="../img/nocturne/n03_fizz-s.jpg 760w, ../img/nocturne/n03_fizz.jpg 1600w" sizes="(min-width:900px) 400px, (min-width:600px) 45vw, 92vw" alt="MIDNIGHT FIZZ 병 사진" loading="lazy" decoding="async"><span class="no">TRACK A2</span></div><div class="bd"><span class="kind">위스키 하이볼 캔 · 9.5%</span><h3 class="nm" style="font-family:'Bebas Neue',sans-serif;color:#E3C27A;letter-spacing:.03em">MIDNIGHT FIZZ</h3><span class="tag" style="background:#E3C27A;color:#1a1206">OPEN AT MIDNIGHT · 자정에 따는 캔</span><p class="en">Crack it open. The night just started.</p><p class="ko">캔을 따. 밤은 이제 시작이야.</p><dl><dt>원재료</dt><dd>정제수, 위스키(스카치), 블랙체리 농축액, 정제당, 탄산가스, 구연산</dd><dt>추천 음용</dt><dd>차갑게, 얼음 가득 채운 잔에</dd></dl><div class="ft"><span><span class="pr">4,000원</span> <span class="spec">9.5% · 500ml</span></span></div></div></article><article class="tk"><div class="ph"><img class="" src="../img/nocturne/n04_feliz.jpg" srcset="../img/nocturne/n04_feliz-s.jpg 760w, ../img/nocturne/n04_feliz.jpg 1600w" sizes="(min-width:900px) 400px, (min-width:600px) 45vw, 92vw" alt="Feliz Noche 병 사진" loading="lazy" decoding="async"><span class="no">TRACK A3</span></div><div class="bd"><span class="kind">히비스커스 데킬라 · 35%</span><h3 class="nm" style="font-family:'Abril Fatface',serif;color:#FF3E8A;font-style:italic">Feliz Noche</h3><span class="tag" style="background:#E1062C;color:#fff">PARTY WEEK · 파티 위크</span><p class="en">Made for nights that don't end early.</p><p class="ko">일찍 끝나지 않는 밤을 위해.</p><dl><dt>원재료</dt><dd>블루 아가베 데킬라 블랑코, 히비스커스 꽃, 천연 향료</dd><dt>추천 음용</dt><dd>샷 30ml에 라임 한 조각, 굵은 소금</dd></dl><div class="ft"><span><span class="pr">37,000원</span> <span class="spec">35% · 750ml</span></span></div></div></article></div><div class="sidelab"><b>Side B — quiet moods</b><span>고요한 기분</span></div><div class="tracks"><article class="tk"><div class="ph"><img class="" src="../img/nocturne/n05_snow.jpg" srcset="../img/nocturne/n05_snow-s.jpg 760w, ../img/nocturne/n05_snow.jpg 1600w" sizes="(min-width:900px) 400px, (min-width:600px) 45vw, 92vw" alt="SNOW RIOT 병 사진" loading="lazy" decoding="async"><span class="no">TRACK B1</span></div><div class="bd"><span class="kind">스파클링 막걸리 · 6.5%</span><h3 class="nm" style="font-family:'Noto Serif KR',serif;font-weight:300;color:#fff;letter-spacing:.18em">SNOW RIOT</h3><span class="tag" style="background:#C8102E;color:#fff">LIMITED EDITION · 한정판</span><p class="en">Pure white. Then, a whisper.</p><p class="ko">완전한 하양. 그리고, 속삭임.</p><dl><dt>원재료</dt><dd>쌀(국내산), 정제수, 누룩, 효모 · 무방부제, 병 속 자연 발효 탄산</dd><dt>추천 음용</dt><dd>차게 해서, 흔들지 말고 천천히 따르기</dd></dl><div class="ft"><span><span class="pr">12,000원</span> <span class="spec">6.5% · 935ml</span></span></div></div></article><article class="tk"><div class="ph"><img class="" src="../img/nocturne/n06_glow.jpg" srcset="../img/nocturne/n06_glow-s.jpg 760w, ../img/nocturne/n06_glow.jpg 1600w" sizes="(min-width:900px) 400px, (min-width:600px) 45vw, 92vw" alt="GLOW WINE 병 사진" loading="lazy" decoding="async"><span class="no">TRACK B2</span></div><div class="bd"><span class="kind">뱅쇼 · 9.5%</span><h3 class="nm" style="font-family:'Archivo Black',sans-serif;color:#E8743B">GLOW WINE</h3><span class="tag" style="background:#E8743B;color:#2a0a10">HOT WINE NIGHTS · 따뜻한 와인의 밤</span><p class="en">Hot wine for cold cities.</p><p class="ko">차가운 도시를 위한 따뜻한 와인.</p><dl><dt>원재료</dt><dd>레드와인, 오렌지 필, 시나몬, 정향, 설탕</dd><dt>추천 음용</dt><dd>냄비에 데워 김이 오를 때까지, 끓이지 않기</dd></dl><div class="ft"><span><span class="pr">19,000원</span> <span class="spec">9.5% · 1L</span></span></div></div></article><article class="tk"><div class="ph"><img class="" src="../img/nocturne/n07_stac.jpg" srcset="../img/nocturne/n07_stac-s.jpg 760w, ../img/nocturne/n07_stac.jpg 1600w" sizes="(min-width:900px) 400px, (min-width:600px) 45vw, 92vw" alt="STACVORE 병 사진" loading="lazy" decoding="async"><span class="no">TRACK B3</span></div><div class="bd"><span class="kind">피티드 싱글몰트 · 46%</span><h3 class="nm" style="font-family:Cinzel,serif;color:#C9A46A;letter-spacing:.08em">STACVORE</h3><span class="tag" style="background:#8C4A1C;color:#fff">LIMITED RELEASE · 한정 출시</span><p class="en">Pick a night. Any night. Warm, slow, and deeply smoky.</p><p class="ko">아무 밤이나 골라봐. 따뜻하고, 느리고, 깊게 스모키하게.</p><dl><dt>원재료</dt><dd>맥아(피트 처리), 정제수, 효모 · 버번 캐스크 숙성</dd><dt>추천 음용</dt><dd>니트 또는 물 몇 방울</dd></dl><div class="ft"><span><span class="pr">105,000원</span> <span class="spec">46% · 700ml</span></span><a class="more" href="stacvore.html">자세히 보기 →</a></div></div></article></div></div></section><section class="sec g" id="manifesto" style="background:#100F0E"><div class="in mani"><div><p class="eyebrow">MANIFESTO · 선언문</p><blockquote style="margin-top:16px">술은 밤에만 마시는 게 아니라,<br>기분이 있는 순간마다 연주하는 것.</blockquote><p>NOCTURNE(야상곡)은 밤의 곡이지만, 서정적인 음악 그 자체를 뜻하기도 합니다. 우리는 기분마다 다른 곡을 한 잔에 담습니다.</p></div><div class="ph"><img class="" src="../img/nocturne/n01_lineup.jpg" srcset="../img/nocturne/n01_lineup-s.jpg 760w, ../img/nocturne/n01_lineup.jpg 1600w" sizes="(min-width:900px) 560px, 92vw" alt="여섯 병이 나란히 선 라인업" loading="lazy" decoding="async"></div></div></section><section class="sec g" id="stacvore"><div class="in"><p class="eyebrow" style="margin-bottom:14px">FEATURED · SIDE B · TRACK B3 · 추천 · B면 3번 트랙</p><div class="feat"><div class="ph"><img class="" src="../img/nocturne/n09_stac_glass.jpg" srcset="../img/nocturne/n09_stac_glass-s.jpg 760w, ../img/nocturne/n09_stac_glass.jpg 1600w" sizes="(min-width:900px) 600px, 92vw" alt="STACVORE 한 잔" loading="lazy" decoding="async"></div><div class="tx"><h3>STACVORE</h3><p class="q">Pick a night. Any night.</p><p>아무 밤이나 골라봐.</p><p class="d">게일어로 '거대한 바위 기둥'. 피트 연기, 바다 소금기, 다크 초콜릿. 따뜻하고, 느리고, 깊게 스모키하게.</p><p><span style="font-size:22px;font-weight:700">105,000원</span> <span style="color:var(--mute)">· 46% · 700ml · 10년 숙성</span></p><div><a class="btn fill" href="stacvore.html">STACVORE 자세히 보기 →</a></div></div></div></div></section><section class="sec g" style="padding-top:0"><div class="in"><div class="sh"><div><p class="eyebrow">TRACK LIST · 트랙 리스트</p><h2>한눈에 보는 여섯 곡</h2></div></div><div class="scroll"><table class="tl"><thead><tr><th>트랙</th><th>이름</th><th>종류</th><th>도수</th><th>용량</th><th>가격</th></tr></thead><tbody><tr><td>A1</td><td>RED NOEL GIN</td><td>레드 크래프트 진</td><td class="n">40%</td><td class="n">700ml</td><td class="n">49,000원</td></tr><tr><td>A2</td><td>MIDNIGHT FIZZ</td><td>위스키 하이볼 캔</td><td class="n">9.5%</td><td class="n">500ml</td><td class="n">4,000원</td></tr><tr><td>A3</td><td>FELIZ NOCHE</td><td>히비스커스 데킬라</td><td class="n">35%</td><td class="n">750ml</td><td class="n">37,000원</td></tr><tr><td>B1</td><td>SNOW RIOT</td><td>스파클링 막걸리</td><td class="n">6.5%</td><td class="n">935ml</td><td class="n">12,000원</td></tr><tr><td>B2</td><td>GLOW WINE</td><td>뱅쇼</td><td class="n">9.5%</td><td class="n">1L</td><td class="n">19,000원</td></tr><tr><td>B3</td><td>STACVORE</td><td>피티드 싱글몰트</td><td class="n">46%</td><td class="n">700ml</td><td class="n">105,000원</td></tr></tbody></table></div></div></section></main><footer class="ft-site g"><div class="in"><div><a class="logo" href="index.html">NOCTURNE &amp; CO.</a><p style="margin-top:10px">Pour the mood. Play the moment. — 기분을 따르고, 순간을 연주해.</p></div><nav aria-label="바닥 메뉴"><a href="index.html#lineup">라인업</a><a href="index.html#manifesto">선언문</a><a href="stacvore.html">STACVORE</a><a href="../index.html">포트폴리오 홈</a></nav><p class="warn">※ 포트폴리오용 가상 브랜드입니다. 과도한 음주는 건강에 해로우며, 임신 중 음주는 태아의 건강을 해칠 수 있습니다.</p></div></footer>
+<script>
+{
+
+const g = document.getElementById('gate');
+let ok = false;
+try { ok = sessionStorage.getItem('n_age') === '1'; } catch (e) {}
+if (!ok) g.hidden = false;
+document.getElementById('g-yes').onclick = () => { g.hidden = true; try { sessionStorage.setItem('n_age', '1'); } catch (e) {} };
+document.getElementById('g-no').onclick = () => { document.getElementById('g-msg').hidden = false; };
+
+}
+</script>
+</body>
+</html>
