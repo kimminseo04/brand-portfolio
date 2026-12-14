@@ -1,5 +1,6 @@
-<#
+﻿<#
   assemble-30s.ps1 — 30초 홍보 영상 편집 (세 브랜드 공용, ffmpeg만 사용)
+  인코딩: BOM 포함 UTF-8 로 저장할 것 (Windows PowerShell 5.1 은 BOM 없는 UTF-8 한글을 ANSI 로 읽어 구문 오류가 난다)
 
   설정: tools/video/<brand>_30s.json  (클립 구간, 자막, 임시 사진, 엔드 카드, 출력 경로)
   입력: <clipsDir>/clip1.mp4 … clipN.mp4  (Veo 8초 클립)

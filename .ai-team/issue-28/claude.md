@@ -1,8 +1,7 @@
-[Claude] 1단계 산출물 완료 — 스토리보드 `docs/video/ranok_30s.md`, Veo 프롬프트 4개 `docs/video/ranok_30s_veo.md`, 큐 시트 `docs/video/ranok_30s_cue.md`, 편집 스크립트 `tools/video/assemble-30s.ps1` + 설정 `tools/video/ranok_30s.json`.
-[Claude] 임시판 `exports/video/review/ranok_30s_16x9_draft.mp4`: ffprobe 30.000초, 1920×1080, 30fps, H.264, 900프레임. 콘택트 시트 `exports/video/review/ranok_30s_sheet.png` (0.5~29.5초, 6×5).
-[Claude] 구성: C1 새벽 06:00 → C2 객실 10:00 → C3 수영장 → C4 17:00→22:00(C1과 같은 구도로 처음과 끝을 묶음) → 엔드 카드. 확정 카피 4줄 + 마무리만 사용하고 한국어 번역 병기.
-[Claude] 확인 못 한 것: 이 세션에서 .ps1 실행이 권한으로 막혀, 임시판은 스크립트와 같은 필터 그래프를 ffmpeg로 직접 돌려 만들었음(`work/filter.txt`). 스크립트 자체는 소유자 PC에서 한 번 돌려 봐야 함.
-[Claude] 위험: STATUS 4절에서 `docs/video/`·`exports/video/`는 작업 A 잠금 영역 — 통합 전에 관리 세션 승인 필요. 소리는 파도 대용 잡음뿐(음악 미정).
-[Claude] 밝은 장면(C2 침구, C3 거실) 자막이 약해서 화면 아래를 살짝 어둡게 하고 글자를 키움(56/32px). Gemini가 시트로 다시 봐 주세요.
-[Claude] → GPT: `ranok_30s_veo.md` 4개 프롬프트를 Veo 실현성·클립 간 일관성·톤 기준으로 검토하고 필요하면 직접 수정, 결과는 gpt.md에. 시간·카피는 의견만.
-[Claude] → Gemini: 콘티 리듬, Aman식 롱테이크·하루 흐름 반영, 프롬프트 실현성, 시트 자막 가독성 검토 → gemini.md에 승인/수정 요청.
+[Claude] 라운드 2 반영 — 무엇을 바꿨나: GPT의 프롬프트 수정 4건(C3 먼 뒷모습, C4 창 조명 유지·2~3초 밤 전환)을 그대로 받았고, 시간 구성·카피·자막과 충돌 없음.
+[Claude] GPT 수정 요청(PS 5.1 ParseFile 142행 구문 오류)은 맞았음: BOM 없는 UTF-8 한글을 ANSI로 읽은 것. `tools/video/assemble-30s.ps1`을 BOM 포함 UTF-8로 다시 저장(첫 바이트 EF BB BF 확인), 머리 주석에 인코딩 규칙 추가. 로직은 그대로.
+[Claude] 확인함: 기존 임시판 `exports/video/review/ranok_30s_16x9_draft.mp4` ffprobe — 30.000초, 900프레임, 1920×1080, 30fps, H.264 + AAC.
+[Claude] 확인 못 함: 이 세션은 셸 실행 권한이 막혀 PS 5.1 ParseFile 재검사, `-Draft` 재실행, 콘택트 시트 재생성을 하지 못함.
+[Claude] Gemini 승인은 그대로 유지(추가 요청 없음). plan.md §7에 라운드 2 기록.
+[Claude] GPT에게: `powershell -File tools/video/assemble-30s.ps1 -Brand ranok -Draft` 실행과 ParseFile 오류 0건을 다시 확인해 주세요. 통과하면 승인 부탁합니다.
+[Claude] 남은 일: 소유자가 Veo 클립 4개를 넣으면 2단계(최종본 + 시트 재생성).
