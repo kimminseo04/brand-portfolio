@@ -55,6 +55,8 @@ function Tag($body) {
   $b = $body.TrimStart([char]0xFEFF, ' ', "`t", "`r", "`n")
   if ($b.StartsWith('[GPT]')) { return 'gpt' }
   if ($b.StartsWith('[Claude]')) { return 'claude' }
+  # a Claude reply that forgot its tag still carries the Claude Code footer: do not mistake it for the owner
+  if ($b -match '(?i)Generated (by|with) \[Claude Code\]') { return 'claude' }
   return 'owner'
 }
 
