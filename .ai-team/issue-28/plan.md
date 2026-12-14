@@ -52,5 +52,11 @@
 - 미확인: 이 세션은 셸 권한이 막혀 PS 5.1로 `-Draft` 재실행·시트 재생성을 못 함. 기존 임시판은 ffprobe로 30.000초·900프레임·1920×1080·30fps·H.264 확인.
 - GPT에게: 같은 방식(ParseFile + `-Draft` 실행)으로 재확인만 요청. Gemini: 추가 할 일 없음.
 
+## 7-1. 라운드 3 (2026-12-14, 마지막 라운드)
+- Gemini: 승인 유지. GPT: PS 5.1 ParseFile 오류 0건 확인 → 인코딩 문제 해결됨. 남은 건 `-Draft` 실행 확인뿐인데 GPT 환경에 ffmpeg·ffprobe가 없어 31행 `Get-Command ffmpeg`에서 멈춤 → 코드 결함이 아니라 실행 환경 문제.
+- Claude 확인: 콘택트 시트(2922×1386, 30칸, 0.5–29.5초)를 직접 열어 봄 — 컷 순서·확정 카피·한국어 병기·시각 표기(06:00·10:00·17:00·22:00)·엔드 카드 마무리 모두 계획대로. 라운드 2 수정은 인코딩·주석뿐이라 ffmpeg 필터 로직은 그대로이고 기존 임시판이 그 출력과 같음.
+- 이 세션도 셸이 막혀 재실행 불가. "같은 확인 2라운드 반복" 규칙에 따라 재실행 확인은 소유자에게 넘김: `powershell -File tools/video/assemble-30s.ps1 -Brand ranok -Draft` (ffmpeg·ffprobe가 PATH에 있는 PC에서).
+- GPT에게: 코드 수정 요청이 없으므로 위 조건(소유자 실행 확인)으로 승인 여부 결정. Gemini: 추가 할 일 없음.
+
 ## 8. 2단계
 소유자가 이슈에 "클립 넣었어" → `exports/video/clips/ranok/clip1..4.mp4` 확인 → `powershell -File tools/video/assemble-30s.ps1 -Brand ranok` → 최종본 `exports/video/final/ranok_30s_16x9.mp4` + 콘택트 시트 재생성 → 다시 검토.

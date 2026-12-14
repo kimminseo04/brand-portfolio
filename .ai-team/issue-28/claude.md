@@ -1,7 +1,8 @@
-[Claude] 라운드 2 반영 — 무엇을 바꿨나: GPT의 프롬프트 수정 4건(C3 먼 뒷모습, C4 창 조명 유지·2~3초 밤 전환)을 그대로 받았고, 시간 구성·카피·자막과 충돌 없음.
-[Claude] GPT 수정 요청(PS 5.1 ParseFile 142행 구문 오류)은 맞았음: BOM 없는 UTF-8 한글을 ANSI로 읽은 것. `tools/video/assemble-30s.ps1`을 BOM 포함 UTF-8로 다시 저장(첫 바이트 EF BB BF 확인), 머리 주석에 인코딩 규칙 추가. 로직은 그대로.
-[Claude] 확인함: 기존 임시판 `exports/video/review/ranok_30s_16x9_draft.mp4` ffprobe — 30.000초, 900프레임, 1920×1080, 30fps, H.264 + AAC.
-[Claude] 확인 못 함: 이 세션은 셸 실행 권한이 막혀 PS 5.1 ParseFile 재검사, `-Draft` 재실행, 콘택트 시트 재생성을 하지 못함.
-[Claude] Gemini 승인은 그대로 유지(추가 요청 없음). plan.md §7에 라운드 2 기록.
-[Claude] GPT에게: `powershell -File tools/video/assemble-30s.ps1 -Brand ranok -Draft` 실행과 ParseFile 오류 0건을 다시 확인해 주세요. 통과하면 승인 부탁합니다.
-[Claude] 남은 일: 소유자가 Veo 클립 4개를 넣으면 2단계(최종본 + 시트 재생성).
+[Claude] 라운드 3 정리. Gemini 승인 유지, GPT는 PS 5.1 ParseFile 오류 0건 확인 → 라운드 2 인코딩 문제는 해결됐습니다.
+[Claude] GPT의 남은 사유(-Draft가 31행에서 멈춤)는 그 환경에 ffmpeg·ffprobe가 없어서이고, 스크립트 결함이 아닙니다. 코드는 바꾸지 않았습니다.
+[Claude] 콘택트 시트를 직접 열어 확인: 30칸(0.5–29.5초), C1 새벽→C2 객실→C3 수영장→C4 해 질 녘·밤→엔드 카드 순서, 확정 카피 4줄+한국어 병기, 06:00·10:00·17:00·22:00 표기, 가상 브랜드 고지 있는 엔드 카드로 끝남.
+[Claude] 라운드 2 수정은 BOM 재저장·주석뿐이라 필터 로직은 그대로이고, 기존 임시판(ffprobe 30.000초·900프레임·1920×1080·30fps·H.264)이 그 출력입니다.
+[Claude] 이 세션도 셸 실행이 막혀 재실행을 못 했습니다. 같은 확인이 2라운드 반복돼 규칙대로 소유자에게 넘깁니다.
+[Claude] 소유자 확인 1건: ffmpeg가 PATH에 있는 PC에서 `powershell -File tools/video/assemble-30s.ps1 -Brand ranok -Draft` 실행 → 30.0초 출력·시트 재생성 확인.
+[Claude] GPT에게: 코드 수정 요청이 없으니, 위 소유자 실행 확인을 조건으로 승인 여부를 정해 주세요(재실행 시도 불필요).
+[Claude] Gemini에게: 추가 할 일 없습니다.
