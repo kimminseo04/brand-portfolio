@@ -24,7 +24,7 @@
 | 세션 | ID | 맡은 일 | 상태 (12-14) |
 |---|---|---|---|
 | 관리 (부모) | `session_0113BLebGkv6FdHmQ8rnn7eH` | 우선순위·배분, GPT 창구, 검토·통합, 최종 점검, 이 문서 관리 | 운영 중 |
-| 작업 A "Claude↔GPT 자동 협업 이어가기" | `session_0113BLedcufcKRy9VyW4FxxR` | 주 작업자: GPT PR 통합, 웹·배너, 광고영상 렌더 | 광고영상 6편 완성, 작업 B 미반영 6건 통합 완료(12-14, af8be3a). 대기 |
+| 작업 A "Claude↔GPT 자동 협업 이어가기" | `session_0113BLedcufcKRy9VyW4FxxR` | 주 작업자: GPT PR 통합, 웹·배너, 광고영상 렌더 | 광고영상 6편, 작업 B 6건, 소유자 확인 항목 수정 완료(12-14). 대기 |
 | 작업 B "28장 디자인 검토 (GPT 인계)" | `session_0113BLedYUWtACXqEq9ysy6X` | 28장 검토 수정 (`claude/photoreal`) | 검토 결과 회신 완료(12-14). 대기. 커밋 c754302는 로컬에만 있고 남은 수정은 작업 A가 옮김 |
 | Claude Code Project | `chan_012Y5NB43yXrbeHisinvqd9b` | (관리 세션에서 메시지 불가) | 확인만 |
 | GPT (ChatGPT·Codex) | - | 사진 생성, 비교안 | PR #12로만 연락 |
@@ -56,10 +56,8 @@
 - [x] 광고영상 최종본 `exports/video/final/` (작업 A, 12-14): 60초 16:9 ×3 + 15초 9:16 ×3. Flow 크레딧 소진으로 17컷은 사진 기반 임시 컷, 크레딧이 생기면 `docs/video/FLOW_17.txt`로 교체. 음악은 Flow Music 생성 대기(없이 환경음만)
 - [x] 작업 B 대기 질문: 회신함. 푸시·PR #13 댓글은 하지 않음
 - [x] 작업 B 검토 수정 중 미반영 6건 → 작업 A가 옮김 (af8be3a) (NOCTURNE 랜딩 라인업 크롭·390px 라인업, 상세 고지문 줄바꿈, RANOK 지도 라벨·640px 화살표, export_b.js 경로)
-- [ ] 소유자 확인 (작업 B 보고, 카피·사진이라 손대지 않음):
-  - 번역 누락: MUON COLLECTION Slow Supper·Afterglow, MUON 상세 "Make room for warmth.", RANOK 상세 "Let your days flow with the sea.", RANOK 카드 1 "FIVE WAYS"
-  - STACVORE 영어와 한국어 길이 불일치 (카드 3, 랜딩 타일)
-  - 사진: NOCTURNE 상세 라벨 빈 병, 히어로 아래 경계선, MANIFESTO 연기 얼룩, RANOK 상세 히어로 크롭, RANOK 카드 3 하단 대비, MUON SLOW SUPPER "환대" 겹침
+- [x] 소유자 확인 항목 중 카피 변경 없는 것 (작업 A, 12-14): 번역 보완 5곳, MANIFESTO 연기 얼룩·'연주' 서체, NOCTURNE 상세 히어로 경계선, RANOK 상세 히어로 크롭, RANOK 카드 3 대비, MUON SLOW SUPPER '환대' 겹침
+  - 확인 결과 이미 해결돼 있던 것: RANOK 카드 1 "FIVE WAYS · 다섯 가지", STACVORE 영어·한국어 길이(카드 3·랜딩 모두 전체 문장 병기), NOCTURNE 상세 라벨 빈 병(현재 n08 컷은 라벨 있음)
 
 ## 7. 보고 방식 (하위 세션)
 - 일 하나가 끝나면: 커밋·푸시 → 이 문서 3절 자기 상태와 6절 체크를 한 줄 갱신 → 부모 세션에 send_message로 한 줄 보고 (`[완료] 무엇 / 커밋 / 다음`).
