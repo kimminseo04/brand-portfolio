@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import (B, SIDE_A, SIDE_B, BLACK, IVORY, BRASS, MUTE_D, PLAY, KSANS, KSERIF, NOTICE, FILES,
                    bottle, page, write, wordmark, uid, f)
 from facts import LIQUOR  # noqa: E402
-from photo import contact_shadow, cylinder, photo_box, find_photo, ROOT  # noqa: E402
+from photo import contact_shadow, cylinder, photo_box, find_photo, ROOT, desktop1920, DESKTOP_W  # noqa: E402
 N_PHOTO = {'gin': 'n02_gin', 'fizz': 'n03_fizz', 'feliz': 'n04_feliz', 'snow': 'n05_snow', 'glow': 'n06_glow', 'stac': 'n07_stac'}
 
 GOLD = 'linear-gradient(180deg,#F3DDB0 0%,#C9A46A 45%,#8E6A3A 100%)'
@@ -745,7 +745,8 @@ def build_landing():
         gt=gold_text(PLAY + ';font-weight:400;font-size:92px;line-height:1.05'),
         sstage=stage(s, 560, 640, 1.0, seed=29), sgt=gold_text("font-family:'Cinzel',serif;font-weight:400;font-size:84px;letter-spacing:.1em;line-height:1"),
         ssub=s['sub'], notice=NOTICE)
-    write('Landing.dc.html', page('NOCTURNE &amp; CO. 랜딩페이지', 1440, LANDING_H, root, 'ko', '#070606', css))
+    root, css = desktop1920(root, css)
+    write('Landing.dc.html', page('NOCTURNE &amp; CO. 랜딩페이지', DESKTOP_W, LANDING_H, root, 'ko', '#070606', css))
 
 
 def lineup_photo(b, seed):

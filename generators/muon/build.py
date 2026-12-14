@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from objects import (Scene, uid, _r as r, plate_top, quatrefoil, vase_tall, bottle, bowl_side, tumbler,
                      candle, stones, lamp, icon, CHALK, COPPER, GREIGE, CHAR, SHADOW)
-from photo import grain_css, with_photo, find_photo  # noqa: E402
+from photo import grain_css, with_photo, find_photo, desktop1920, DESKTOP_W  # noqa: E402
 from facts import MUON as MUON_F  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -26,7 +26,7 @@ FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamon
 
 
 def page(title, lang, w, h, root, css=''):
-    body_css = ('body{margin:0;background:#E7E3DB;word-break:keep-all}' if w in (860, 1440)
+    body_css = ('body{margin:0;background:#E7E3DB;word-break:keep-all}' if w in (860, 1440, 1920)
                 else 'body{margin:0;word-break:keep-all}')
     return ('<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<title>%s</title>\n'
             '<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n%s\n<style>\n%s\n%s</style>\n</helmet>\n'
@@ -535,7 +535,8 @@ def landing():
                 hero=hs.svg('display:block;width:100%;height:auto', label='MUON 컬렉션 정물'),
                 about=about.svg('display:block;width:100%;height:auto'), tiles=tiles)
     css = 'a{color:%s;text-decoration:none}a:hover{color:%s}\n' % (INK, COPPER_T)
-    write('Landing.dc.html', page('MUON 랜딩페이지', 'ko', 1440, 3500, root, css))
+    root, css = desktop1920(root, css)
+    write('Landing.dc.html', page('MUON 랜딩페이지', 'ko', DESKTOP_W, 3500, root, css))
 
 
 if __name__ == '__main__':

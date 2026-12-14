@@ -8,6 +8,9 @@ def root_children(src):
     i = src.index('</helmet>')
     m = TAG.search(src, i)
     assert m and not m.group(1)
+    if 'zoom:' in src[m.start():m.end()]:  # 1920 desktop wrapper (photo.desktop1920): use the page root inside it
+        m = TAG.search(src, m.end())
+        assert m and not m.group(1)
     depth, start = 0, m.start()
     kids, kid_start = [], None
     for t in TAG.finditer(src, m.start()):

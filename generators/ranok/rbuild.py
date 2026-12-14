@@ -1,7 +1,7 @@
 import os
 import sys as _sys
 _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'common'))
-from photo import grain_css, with_photo, find_photo  # noqa: E402
+from photo import grain_css, with_photo, find_photo, desktop1920, DESKTOP_W  # noqa: E402
 from facts import RANOK as RF  # noqa: E402  (Jeju ocean-view private pool villas, owner 2026-12-10)
 
 
@@ -640,7 +640,8 @@ def landing():
     css = ('a{color:%s;text-decoration:none}a:hover{color:%s}\nbutton{cursor:pointer}\nhtml{scroll-behavior:smooth}\n' % (TXT, AMB)
            + '@media (max-width:640px){.lp-arrow{width:36px !important;height:36px !important;margin-top:-18px !important}.lp-arrow svg{width:20px;height:20px}'
            '.lp-pad{padding-left:20px !important;padding-right:20px !important}div.lp-pad[style*="bottom: 64px"]{left:20px !important;right:20px !important;padding:0 !important}}\n')
-    write('Landing.dc.html', page('RANOK 숙소 홈페이지와 예약', 1440, 5300, root, css, script))
+    root, css = desktop1920(root, css)
+    write('Landing.dc.html', page('RANOK 숙소 홈페이지와 예약', DESKTOP_W, 5300, root, css, script))
 
 
 if __name__ == '__main__':

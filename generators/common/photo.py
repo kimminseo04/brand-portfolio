@@ -168,3 +168,21 @@ def with_photo(sc, brand, name, pos='50% 50%', **kw):
     """Tag a Scene so Scene.svg() renders the photo instead when it exists (kw: box, bg, feather, flip)."""
     sc.photo = (brand, name, pos, kw)
     return sc
+
+
+# ---- 1920 desktop boards (owner 12-14): landing pages keep their 1440 composition and are shown
+# 4/3 larger on a 1920 board. CSS zoom also scales vw/vh, so those are scaled back by 3/4.
+DESKTOP_W = 1920
+_ZOOM = DESKTOP_W / 1440.0
+
+
+def _unzoom_viewport_units(text):
+    import re
+    return re.sub(r'(?<![\w.#-])(\d+(?:\.\d+)?)(vw|vh)\b',
+                  lambda m: '%g%s' % (round(float(m.group(1)) / _ZOOM, 3), m.group(2)), text)
+
+
+def desktop1920(root, css=''):
+    """Wrap a 1440-wide landing root for a 1920 board. Returns (root, css)."""
+    return ('<div style="zoom:%.7f">%s</div>' % (_ZOOM, _unzoom_viewport_units(root)),
+            _unzoom_viewport_units(css))
