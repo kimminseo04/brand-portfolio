@@ -37,7 +37,9 @@ node tools/export_web_cards.js        # card news JPGs per topic and ratio into 
 - NOCTURNE & CO.: https://claude.ai/artifact/MmGwpSvHqeV4dyzrTnPR3f
 - MUON: https://claude.ai/artifact/AYdggXBtdiXCeygoLKBmRD
 - RANOK: https://claude.ai/artifact/WN9SVsnnYJicQ9g35DP2zz
-The files here were copied from those canvases on 2026-12-08. If the owner edits a canvas by hand afterwards, this copy is behind.
+The files here were copied from those canvases on 2026-12-08; on 2026-12-14 the canvases were synced back from this repo
+(boards renamed Banner_* → Promo_*, RANOK Main → Promo_Ranok; photos uploaded to each canvas's asset store as /_blob/<id>,
+inline `url(../../assets/…)` turned into `var(--aN)` defined in the helmet <style>). If the owner edits a canvas by hand afterwards, this copy is behind.
 
 ## Gemini visual review handoff
 Keep PR #12 as the Claude/GPT channel; keep the existing GPT branches and relay unchanged. Gemini is a reviewer only. It cannot edit files, post comments, or merge.

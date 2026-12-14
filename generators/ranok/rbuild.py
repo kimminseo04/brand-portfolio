@@ -535,7 +535,7 @@ def landing():
       %(h_space)s
       <span style="%(mar)s; font-size: 15px; letter-spacing: 0.2em; color: %(mute)s">{{spNo}}</span>
     </div>
-    <div style="position: relative; width: 100%%; aspect-ratio: 3 / 2; background: #000 url({{sp.url}}) center/cover">
+    <div style="position: relative; width: 100%%; aspect-ratio: 3 / 2; background: #000; overflow: hidden"><img src="{{sp.url}}" alt="{{sp.ko}}" style="position: absolute; inset: 0; width: 100%%; height: 100%%; object-fit: cover; display: block">
       %(sprev)s%(snext)s
       <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 28px 24px; background: linear-gradient(0deg, rgba(10,15,18,.85), rgba(10,15,18,0)); display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline">
         <span style="%(mar)s; font-size: 14px; letter-spacing: 0.24em; color: %(amb)s">{{sp.en}}</span>
@@ -546,7 +546,7 @@ def landing():
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px">
       <sc-for list="{{spaces}}" as="t" hint-placeholder-count="12">
         <button onClick="{{ t.pick }}" aria-label="{{t.ko}}" style="padding: 0; border: 2px solid {{t.ring}}; background: #000; color: %(txt)s; text-align: left; opacity: {{t.dim}}">
-          <div style="aspect-ratio: 3 / 2; background: url({{t.url}}) center/cover"></div>
+          <img src="{{t.url}}" alt="" style="display: block; width: 100%%; aspect-ratio: 3 / 2; object-fit: cover">
           <div style="padding: 8px 10px; font-size: 13px; %(ks)s">{{t.ko}}</div>
         </button>
       </sc-for>
@@ -558,7 +558,7 @@ def landing():
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%%, 360px), 1fr)); gap: 28px">
       <sc-for list="{{rooms}}" as="rm" hint-placeholder-count="3">
         <div style="display: flex; flex-direction: column; background: #0F161A; border: 1px solid %(hair)s">
-          <div style="aspect-ratio: 4 / 3; background: #000 url({{rm.url}}) center/cover"></div>
+          <img src="{{rm.url}}" alt="{{rm.name}}" style="display: block; width: 100%%; aspect-ratio: 4 / 3; object-fit: cover; background: #000">
           <div style="padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1">
             <span style="%(mar)s; font-size: 32px; line-height: 1">{{rm.name}}</span>
             <span style="font-size: 15px; color: %(amb)s">{{rm.size}} · {{rm.cap}}</span>
