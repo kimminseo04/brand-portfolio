@@ -180,7 +180,7 @@ def info_items():
 
 
 def detail():
-    hero = with_photo(sea_scene(740, 860, 2, hz=.6, right=.56, seed=5), 'ranok', pick('r14_exterior_aerial', 'r03_1700_bluehour'))
+    hero = with_photo(sea_scene(740, 540, 2, hz=.6, right=.56, seed=5), 'ranok', pick('r14_exterior_aerial', 'r03_1700_bluehour'))
     day = [
         (0, '06:00', '일출', '커튼을 열면 수평선 위로 첫 빛이 올라옵니다.'),
         (1, '10:00', '테라스 브런치', '바닷바람을 맞으며 천천히 먹는 늦은 아침.'),
@@ -264,6 +264,7 @@ def detail():
     %(closing)s
     <div style="position: absolute; left: 60px; right: 60px; top: 110px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
       <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 60px; line-height: 1.12; letter-spacing: 0.01em">Let your days<br>flow with the sea.</h2>
+      <p style="margin: 0; %(ks)s; font-weight: 300; font-size: 19px; color: #DDE2E3">너의 하루가 바다와 함께 흐르게.</p>
     </div>
   </div>
 </div>''' % dict(bg=BG, txt=TXT, mute=MUTE, hair=HAIR, amb=AMB, cream=CREAM, cink=CINK, cmute=CMUTE, chair=CHAIR,

@@ -348,7 +348,7 @@ def supper():
                      % (INK, n, '#6E675E', d) for n, d, _ in items)
     inner = (
         photo('muon', pick('muon', 'm03_supper_banner'), 0, 0, 1080, 1080, 1120, (120, -40))
-        + '<div style="position:absolute;left:0;top:0;bottom:0;width:560px;background:linear-gradient(90deg,rgba(231,227,219,.96) 64%,rgba(231,227,219,0))"></div>'
+        + '<div style="position:absolute;left:0;top:0;bottom:0;width:640px;background:linear-gradient(90deg,rgba(231,227,219,.97) 70%,rgba(231,227,219,0))"></div>'
         + '<div style="position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(180deg,rgba(231,227,219,.85),rgba(231,227,219,0))"></div>'
         + '<div style="position:absolute;left:72px;right:72px;top:60px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.32em;color:#6E675E"><span>MUON — N°02 SLOW SUPPER</span><span>TABLEWARE<span style="letter-spacing:.04em"> · 테이블웨어</span></span></div>'
         + ('<div style="position:absolute;left:66px;top:110px;%s;font-weight:600;font-size:150px;line-height:.86;color:%s;letter-spacing:-3px">Slow<br><i style="color:%s">Supper</i></div>'

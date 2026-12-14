@@ -213,7 +213,7 @@ def slow_supper():
             '<tr><th>세트 구성</th><td>디너 플레이트 · 디저트 플레이트 · 딥 볼 · 머그 (4P)</td></tr></tbody></table></div>'
             '<div class="faq"><p>배송은 얼마나 걸리나요?<span>→</span></p><p>선물 포장이 가능한가요?<span>→</span></p><p>사용 전에 길들여야 하나요?<span>→</span></p></div>'
             '<p class="note">%s</p></div></div></div></section>'
-            '<section class="sec g close"><div class="in"><p class="big">Make room <i>for warmth.</i></p><p style="margin-top:14px">MUON · 無溫</p>'
+            '<section class="sec g close"><div class="in"><p class="big">Make room <i>for warmth.</i></p><p style="margin-top:14px">온기가 머물 자리를 만들어.</p><p style="margin-top:6px;opacity:.75">MUON · 無溫</p>'
             '<div style="margin-top:28px"><a class="btn" style="color:#F1E6D3;border-color:#F1E6D3" href="index.html#collection">다른 라인 보기 →</a></div></div></section>'
             '</main>' + footer()) % (
         img('muon', 'm03_supper_top', '연청 그릇 세트가 차려진 저녁 식탁', eager=True, sizes='(min-width:900px) 55vw, 100vw'),

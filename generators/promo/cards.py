@@ -386,8 +386,8 @@ def r_card3():
         + r_pill('<span style="%s;font-size:20px">%s</span><span style="font-size:15px;font-weight:700">%s · %s</span>' % (MAR, en, ko, '오션뷰 독채 3동'), 380)
         + rows
         + ('<div style="position:absolute;left:64px;right:64px;bottom:66px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1E2A30;padding-top:16px">'
-           '<span style="%s;font-size:15px;color:%s">RANOK · 아침이라는 뜻</span><span style="border:1px solid %s;color:%s;padding:12px 24px;%s;font-size:17px">예약하기 →</span></div>' % (KSER, RS, RT, RT, KSER))
-        + notice(NOTICE_OTHER, '#7F8A8F', 22))
+           '<span style="%s;font-size:15px;color:%s">RANOK · 아침이라는 뜻</span><span style="border:1px solid %s;color:%s;padding:12px 24px;%s;font-size:17px">예약하기 →</span></div>' % (KSER, '#C9D0D3', RT, RT, KSER))
+        + notice(NOTICE_OTHER, '#A9B3B7', 22))
     write('ranok', 'Card_03.dc.html', 'RANOK 카드뉴스 3 마무리', card(inner, RB, RT), RB)
 
 

@@ -171,7 +171,7 @@ def home():
             '<div class="sidelab"><b>Side A — bold moods</b><span>대담한 기분</span></div><div class="tracks">%s</div>'
             '<div class="sidelab"><b>Side B — quiet moods</b><span>고요한 기분</span></div><div class="tracks">%s</div></div></section>'
             '<section class="sec g" id="manifesto" style="background:#100F0E"><div class="in mani"><div><p class="eyebrow">MANIFESTO · 선언문</p>'
-            '<blockquote style="margin-top:16px">술은 밤에만 마시는 게 아니라,<br>기분이 있는 순간마다 연주하는 것.</blockquote>'
+            '<blockquote style="margin-top:16px">술은 밤에만 마시는 게 아니라,<br>기분이 있는 순간마다 <span style="font-style:italic;color:#E7C58E">연주</span>하는 것.</blockquote>'
             '<p>NOCTURNE(야상곡)은 밤의 곡이지만, 서정적인 음악 그 자체를 뜻하기도 합니다. 우리는 기분마다 다른 곡을 한 잔에 담습니다.</p></div>'
             '<div class="ph">%s</div></div></section>'
             '<section class="sec g" id="stacvore"><div class="in"><p class="eyebrow" style="margin-bottom:14px">FEATURED · SIDE B · TRACK B3 · 추천 · B면 3번 트랙</p>'
