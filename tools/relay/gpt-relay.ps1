@@ -34,10 +34,11 @@ $ReplyFile = Join-Path $Workdir '.relay\reply.md'
 
 function Log($m) { $l = '{0:yyyy-MM-dd HH:mm:ss}  {1}' -f (Get-Date), $m; Write-Host $l; Add-Content -Path $LogFile -Value $l -Encoding UTF8 }
 
-function Git { & git @args; if ($LASTEXITCODE) { throw "git $($args -join ' ') failed ($LASTEXITCODE)" } }
+# PowerShell names are case-insensitive: call git.exe, or 'git' would resolve to this function and recurse forever
+function Git { & git.exe @args; if ($LASTEXITCODE) { throw "git $($args -join ' ') failed ($LASTEXITCODE)" } }
 
 function Need($cmd) { if (-not (Get-Command $cmd -ErrorAction SilentlyContinue)) { throw "'$cmd' not found. See docs/AUTOMATION.md" } }
-Need gh; Need git; Need codex
+Need gh; Need git.exe; Need codex
 
 function Load-State {
   if (Test-Path $StateFile) { $s = Get-Content $StateFile -Raw -Encoding UTF8 | ConvertFrom-Json } else { $s = $null }
@@ -60,7 +61,7 @@ function Tag($body) {
 function Run-Turn($pr, $items) {
   Push-Location $Workdir
   try {
-    if (git status --porcelain -- . ':!.relay') { throw "uncommitted changes in $Workdir; clean it before the relay runs" }
+    if (git.exe status --porcelain -- . ':!.relay') { throw "uncommitted changes in $Workdir; clean it before the relay runs" }
     Git fetch -q origin
     Git checkout -q $Branch
     Git pull -q --ff-only origin $Branch
@@ -78,14 +79,14 @@ function Run-Turn($pr, $items) {
     # prompt goes through stdin ('-'): PowerShell 5.1 mangles quotes in long native arguments
     # 2>&1 on a native command turns stderr lines into errors under 'Stop' in PowerShell 5.1, so relax it here
     $ErrorActionPreference = 'Continue'
-    $prompt | codex exec --full-auto --skip-git-repo-check -C $Workdir - 2>&1 | ForEach-Object { "$_" } | Out-File -FilePath (Join-Path $StateDir 'last-codex.txt') -Encoding UTF8
+    $prompt | codex exec --sandbox workspace-write --skip-git-repo-check -C $Workdir - 2>&1 | ForEach-Object { "$_" } | Out-File -FilePath (Join-Path $StateDir 'last-codex.txt') -Encoding UTF8
     $codexExit = $LASTEXITCODE
     $ErrorActionPreference = 'Stop'
     Log "codex exited with $codexExit"
 
 
     Git add -A -- . ':!.relay'
-    $changed = git status --porcelain -- . ':!.relay'
+    $changed = git.exe status --porcelain -- . ':!.relay'
     if ($changed) {
       Git -c user.name=kimminseo04 -c user.email=kimminseo04@users.noreply.github.com commit -q -m "GPT relay: reply to PR #$pr"
       Git push -q origin $Branch
