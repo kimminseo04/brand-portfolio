@@ -461,7 +461,7 @@ def real_map(w=1312, h=640):
 
 def nav_btn(side, hole, label):
     pos = 'left: 12px' if side == 'left' else 'right: 12px'
-    return ('<button aria-label="%s" onClick="{{ %s }}" style="position: absolute; %s; top: 50%%; margin-top: -28px; width: 56px; height: 56px; border: none; border-radius: 50%%; '
+    return ('<button class="lp-arrow" aria-label="%s" onClick="{{ %s }}" style="position: absolute; %s; top: 50%%; margin-top: -28px; width: 56px; height: 56px; border: none; border-radius: 50%%; '
             'background: rgba(0,0,0,0.28); color: #ECE8DF; display: flex; align-items: center; justify-content: center; padding: 0">%s</button>'
             % (label, hole, pos, ic(side, 30, '#ECE8DF', 1)))
 
@@ -496,7 +496,7 @@ def landing():
 
     root = """<div style="width: 100%%; min-height: 100vh; box-sizing: border-box; background: %(bg)s; color: %(txt)s; %(ks)s">
 
-  <div style="position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 14px 18px; justify-content: space-between; align-items: center; padding: 20px clamp(16px, 4vw, 64px); background: rgba(10,15,18,.92); border-bottom: 1px solid %(hair)s">
+  <div class="lp-pad" style="position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 14px 18px; justify-content: space-between; align-items: center; padding: 20px clamp(16px, 4vw, 64px); background: rgba(10,15,18,.92); border-bottom: 1px solid %(hair)s">
     %(logo)s
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; %(mar)s; font-size: 13px; letter-spacing: 0.2em">
       <a href="#about">ABOUT</a><a href="#space">SPACE</a><a href="#villas">VILLAS</a><a href="#amenity">AMENITY</a><a href="#guide">GUIDE</a><a href="#location">LOCATION</a>
@@ -506,7 +506,7 @@ def landing():
 
   <div style="position: relative; height: min(86vh, 860px); min-height: 520px; background: #000 url(%(hero)s) center/cover; overflow: hidden">
     <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,15,18,.15) 40%%, rgba(10,15,18,.85))"></div>
-    <div style="position: absolute; left: clamp(16px, 4vw, 64px); right: clamp(16px, 4vw, 64px); bottom: 64px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px">
+    <div class="lp-pad" style="position: absolute; left: clamp(16px, 4vw, 64px); right: clamp(16px, 4vw, 64px); bottom: 64px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px">
       <div style="display: flex; flex-direction: column; gap: 16px">
         <span style="%(mar)s; font-size: 14px; letter-spacing: 0.32em; color: %(amb)s">JEJU · OCEANFRONT PRIVATE POOL VILLA</span>
         <h1 style="margin: 0; %(mar)s; font-weight: 400; font-size: clamp(56px, 9vw, 120px); line-height: .95; letter-spacing: 0.06em">RANOK</h1>
@@ -552,7 +552,7 @@ def landing():
     </div>
   </div>
 
-  <div id="villas" style="padding: 150px clamp(16px, 4vw, 64px) 0; max-width: 1312px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+  <div id="villas" class="lp-pad" style="padding: 150px clamp(16px, 4vw, 64px) 0; max-width: 1312px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
     %(h_villas)s
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%%, 360px), 1fr)); gap: 28px">
       <sc-for list="{{rooms}}" as="rm" hint-placeholder-count="3">
@@ -636,7 +636,9 @@ def landing():
                 sprev=nav_btn('left', 'spPrev', '이전 공간'), snext=nav_btn('right', 'spNext', '다음 공간'),
                 map='<div style="border: 1px solid %s; overflow: hidden; border-radius: 4px">%s</div>' % (HAIR, real_map()),
                 amen=amen, rules=rules, stn=st_n, stg=st_g)
-    css = ('a{color:%s;text-decoration:none}a:hover{color:%s}\nbutton{cursor:pointer}\nhtml{scroll-behavior:smooth}\n' % (TXT, AMB))
+    css = ('a{color:%s;text-decoration:none}a:hover{color:%s}\nbutton{cursor:pointer}\nhtml{scroll-behavior:smooth}\n' % (TXT, AMB)
+           + '@media (max-width:640px){.lp-arrow{width:36px !important;height:36px !important;margin-top:-18px !important}.lp-arrow svg{width:20px;height:20px}'
+           '.lp-pad{padding-left:20px !important;padding-right:20px !important}div.lp-pad[style*="bottom: 64px"]{left:20px !important;right:20px !important;padding:0 !important}}\n')
     write('Landing.dc.html', page('RANOK 숙소 홈페이지와 예약', 1440, 5300, root, css, script))
 
 

@@ -108,7 +108,7 @@ const boards = {
       "Detail_Stacvore.html",
       "상세페이지 · STACVORE",
       860,
-      5131
+      5108
     ],
     [
       "Landing.html",

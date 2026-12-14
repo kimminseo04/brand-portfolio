@@ -1,7 +1,7 @@
 // B export: each preview at its board size with all text hidden (photos and drawn scenes only).
 // Usage: node tools/export_b.js . exports/B
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
-(async()=>{const root=process.argv[2],out=process.argv[3];const b=await chromium.launch();
+(async()=>{const root=path.resolve(process.argv[2]||'.'),out=path.resolve(process.argv[3]||'exports/B');const b=await chromium.launch();
 const css='[style*="background-clip:text"],[style*="background-clip: text"]{background:none!important} *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important} input,button,select{border-color:transparent!important;background:transparent!important}';
 for(const brand of ['nocturne','muon','ranok']){fs.mkdirSync(path.join(out,brand),{recursive:true});
  for(const f of fs.readdirSync(path.join(root,'preview',brand)).filter(f=>f.endsWith('.html')&&f!=='index.html')){

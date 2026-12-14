@@ -336,7 +336,7 @@ def local_map(w=1312, h=720):
             g = '<path d="M-22 12 H22"/><path d="M-14 12 A14 14 0 0 1 14 12"/><path d="M0 -10 V-18M-16 -4 L-22 -10M16 -4 L22 -10"/>'
         sc.raw('', '<circle cx="%s" cy="%s" r="46" fill="#16323A" stroke="%s" stroke-width="1.2" opacity=".96"/>'
                    '<g transform="translate(%s %s)" fill="none" stroke="%s" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">%s</g>'
-                   '<text x="%s" y="%s" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="17" fill="%s">%s</text>' % (
+                   '<text x="%s" y="%s" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="17" fill="%s" stroke="#1C3D42" stroke-width="7" stroke-linejoin="round" paint-order="stroke">%s</text>' % (
                        r(cx), r(cy), C, r(cx), r(cy - 2), C, g, r(cx), r(cy + 72), C, name))
     sc.raw('', '<g transform="translate(%s %s)" fill="none" stroke="%s" stroke-width="1.3"><circle r="22"/><path d="M0 -16 L5 4 L0 0 L-5 4 Z"/>'
                '<text y="-30" text-anchor="middle" font-family="Marcellus, serif" font-size="14" fill="%s" stroke="none">N</text></g>' % (r(w - 70), r(70), C, C))

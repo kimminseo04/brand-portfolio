@@ -440,19 +440,19 @@ LINEUP_LABELS = [  # (cx, cy, width, rotate, html) in n01_lineup.jpg pixels (167
 ]
 
 
-def lineup_labels(W, H, pw=1672, ph=941):
+def lineup_labels(W, H, pw=1672, ph=941, py=.5):
     sc = max(W / pw, H / ph)
-    ox, oy = (W - pw * sc) / 2, (H - ph * sc) / 2
+    ox, oy = (W - pw * sc) / 2, (H - ph * sc) * py
     return ''.join('<div style="position:absolute;left:%spx;top:%spx;width:%spx;height:0;display:flex;align-items:center;justify-content:center;'
                    'text-align:center;transform:scale(%s) rotate(%sdeg);transform-origin:center">%s</div>'
                    % (f(ox + cx * sc - w / 2), f(oy + cy * sc), f(w), f(sc), rot, html) for cx, cy, w, rot, html in LINEUP_LABELS)
 
 
-def lineup(width, fy, scale, seed=11, light_bg=False, brands=None, photo='n01_lineup'):
+def lineup(width, fy, scale, seed=11, light_bg=False, brands=None, photo='n01_lineup', pos='50% 50%'):
     """Six bottles side by side on one surface, each in its own light."""
     if photo != 'n01_lineup' and not find_photo('nocturne', photo):
         photo = 'n01_lineup'  # until the v2 group shot for this board exists
-    ph = photo_box('nocturne', photo, f(width), f(fy + 60)) if brands is None else None
+    ph = photo_box('nocturne', photo, f(width), f(fy + 60), pos=pos) if brands is None else None
     if ph:  # soft rectangular edges (an oval feather erased the outer bottles)
         mk = 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)'
         ph = ph.replace('no-repeat"', 'no-repeat;-webkit-mask-image:%s;mask-image:%s;-webkit-mask-composite:source-in;mask-composite:intersect"' % (mk, mk))
@@ -648,7 +648,7 @@ def build_detail():
         '<p style="margin:0;font-size:18px;color:%(sub)s">아무 밤이나 골라봐.</p></div>'
         '%(s1)s%(close)s%(s2)s%(s3)s%(s4)s'
         '<div style="padding:100px 72px 70px;display:flex;flex-direction:column;align-items:center;gap:22px;border-top:1px solid #241d17;text-align:center">'
-        '%(wm)s<p style="margin:20px 0 0;font-size:13px;line-height:1.7;color:%(sub)s;max-width:620px">%(notice)s</p></div>'
+        '%(wm)s<p style="margin:20px 0 0;font-size:13px;line-height:1.7;color:%(sub)s;max-width:680px;word-break:keep-all">%(notice)s</p></div>'
         '</div>') % dict(
         fg=fg, sub=sub, ks=KSANS, cor=cor, stage=stage(s, 860, 760, 1.15, seed=13, role='hero'),
         gt=gold_text(cin + ';font-weight:400;font-size:96px;letter-spacing:.1em;line-height:1'),
@@ -669,12 +669,10 @@ def build_landing():
            # hero line-up: one row of six, scaled down with the viewport; two rows of three on phones
            '.lp-line{position:relative;height:500px;margin-top:56px}'
            '.lp-line .row6{position:absolute;left:50%;top:0;width:1200px;height:500px;transform:translateX(-50%) scale(1);transform-origin:top center}'
-           '.lp-line .row3{display:none}'
            '@media (max-width:1260px){.lp-line{height:400px}.lp-line .row6{transform:translateX(-50%) scale(.8)}}'
            '@media (max-width:1000px){.lp-line{height:310px}.lp-line .row6{transform:translateX(-50%) scale(.62)}}'
-           '@media (max-width:820px){.lp-line{height:auto}.lp-line .row6{display:none}'
-           '.lp-line .row3{display:block;position:relative;left:50%;width:600px;height:420px;margin-left:-300px}}'
-           '@media (max-width:640px){.lp-line .row3{transform:scale(.6);transform-origin:top center;margin-bottom:-168px}'
+           '@media (max-width:820px){.lp-line{height:270px}.lp-line .row6{transform:translateX(-50%) scale(.54)}}'
+           '@media (max-width:640px){.lp-line{height:170px;margin-top:36px}.lp-line .row6{transform:translateX(-50%) scale(.33)}'
            '.lp-h1{font-size:54px !important}}'
            '.lp-nav a{white-space:nowrap}'
            # featured STACVORE scene: fixed 560x640 drawing, scaled to the column on narrow screens
@@ -714,8 +712,7 @@ def build_landing():
         '<p style="margin:0;font-size:20px;color:%(md)s">기분을 따르고, 순간을 연주해. · '
         '<span style="%(pl)s;font-style:italic;color:%(iv)s">Every mood has its own song.</span> — 모든 기분에는 저마다의 노래가 있어.</p>'
         '<a href="#lineup" style="margin-top:8px;padding:18px 38px;border:1px solid %(br)s;color:%(br)s;font-size:14px;letter-spacing:.24em">라인업 보기</a></div>'
-        '<div class="lp-line"><div class="row6">%(lineup)s</div>'
-        '<div class="row3">%(rowa)s</div><div class="row3">%(rowb)s</div></div></div>'
+        '<div class="lp-line"><div class="row6">%(lineup)s</div></div></div>'
         '<div id="lineup" class="lp-pad" style="padding:110px 64px;display:flex;flex-direction:column;gap:50px">'
         '<div style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">'
         '<span style="font-size:13px;letter-spacing:.36em;color:%(br)s">LINE-UP<span style="letter-spacing:.04em"> · 라인업</span></span>'
@@ -744,7 +741,7 @@ def build_landing():
         '<p style="margin:0;font-size:13px;color:%(md)s;line-height:1.7">%(notice)s</p></div>'
         '</div>') % dict(
         iv=IVORY, md=MUTE_D, br=BRASS, ks=KSANS, ksr=KSERIF, pl=PLAY, wm=wordmark(26), wm2=wordmark(34),
-        lineup=lineup(1200, 440, .78, 41), rowa=lineup(600, 380, .78, 42, brands=SIDE_A), rowb=lineup(600, 380, .78, 43, brands=SIDE_B), tiles=tiles, msmoke=smoke(1000, 380, '#C7783A', 44, .5, 9),
+        lineup=lineup(1200, 440, .78, 41, pos='50% 18%'), tiles=tiles, msmoke=smoke(1000, 380, '#C7783A', 44, .5, 9),
         gt=gold_text(PLAY + ';font-weight:400;font-size:92px;line-height:1.05'),
         sstage=stage(s, 560, 640, 1.0, seed=29), sgt=gold_text("font-family:'Cinzel',serif;font-weight:400;font-size:84px;letter-spacing:.1em;line-height:1"),
         ssub=s['sub'], notice=NOTICE)
