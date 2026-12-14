@@ -24,7 +24,7 @@
 | 세션 | ID | 맡은 일 | 상태 (12-14) |
 |---|---|---|---|
 | 관리 (부모) | `session_0113BLebGkv6FdHmQ8rnn7eH` | 우선순위·배분, GPT 창구, 검토·통합, 최종 점검, 이 문서 관리 | 운영 중 |
-| 작업 A "Claude↔GPT 자동 협업 이어가기" | `session_0113BLedcufcKRy9VyW4FxxR` | 주 작업자: GPT PR 통합, 웹·배너, 광고영상 렌더 | 광고영상 렌더 중 |
+| 작업 A "Claude↔GPT 자동 협업 이어가기" | `session_0113BLedcufcKRy9VyW4FxxR` | 주 작업자: GPT PR 통합, 웹·배너, 광고영상 렌더 | 광고영상 6편 완성(12-14, Flow 없이 실사 기반). 다음: 작업 B 미반영 6건 |
 | 작업 B "28장 디자인 검토 (GPT 인계)" | `session_0113BLedYUWtACXqEq9ysy6X` | 28장 검토 수정 (`claude/photoreal`) | 검토 결과 회신 완료(12-14). 대기. 커밋 c754302는 로컬에만 있고 남은 수정은 작업 A가 옮김 |
 | Claude Code Project | `chan_012Y5NB43yXrbeHisinvqd9b` | (관리 세션에서 메시지 불가) | 확인만 |
 | GPT (ChatGPT·Codex) | - | 사진 생성, 비교안 | PR #12로만 연락 |
@@ -51,7 +51,7 @@
 ## 6. 남은 일 · 소유자 결정 대기
 - [ ] 소유자 결정 (GPT 작업이 끝난 뒤): 레이아웃 방향, SNOW RIOT 흰 병, 사이트 소개 문구 후보 (PR #13 본문)
 - [ ] GPT 자동 호출 (`tools/relay/gpt-relay.ps1`): 소유자 Windows PC가 있어야 가능 (PR #14 / `docs/AUTOMATION.md`)
-- [ ] 광고영상 최종본 `exports/video/final/` (작업 A)
+- [x] 광고영상 최종본 `exports/video/final/` (작업 A, 12-14): 60초 16:9 ×3 + 15초 9:16 ×3. Flow 크레딧 소진으로 17컷은 사진 기반 임시 컷, 크레딧이 생기면 `docs/video/FLOW_17.txt`로 교체. 음악은 Flow Music 생성 대기(없이 환경음만)
 - [x] 작업 B 대기 질문: 회신함. 푸시·PR #13 댓글은 하지 않음
 - [ ] 작업 B 검토 수정 중 미반영 6건 → 작업 A가 영상 렌더 뒤 옮김 (NOCTURNE 랜딩 라인업 크롭·390px 라인업, 상세 고지문 줄바꿈, RANOK 지도 라벨·640px 화살표, export_b.js 경로)
 - [ ] 소유자 확인 (작업 B 보고, 카피·사진이라 손대지 않음):
