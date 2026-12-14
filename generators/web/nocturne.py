@@ -131,7 +131,7 @@ def header(home=True):
 
 def footer():
     return ('<footer class="ft-site g"><div class="in"><div><a class="logo" href="index.html">NOCTURNE &amp; CO.</a>'
-            '<p style="margin-top:10px">Pour the mood. Play the moment. — 기분을 따르고, 순간을 연주해.</p></div>'
+            '<p style="margin-top:10px">Pour the mood. Play the moment. — 기분을 따르고, 순간을 연주하세요.</p></div>'
             '<nav aria-label="바닥 메뉴"><a href="index.html#lineup">라인업</a><a href="index.html#manifesto">선언문</a><a href="stacvore.html">STACVORE</a><a href="../index.html">포트폴리오 홈</a></nav>'
             '<p class="warn">%s</p></div></footer>') % NOTICE_LIQ
 
@@ -163,8 +163,8 @@ def home():
             '<section class="hero">%s<div class="in g"><div class="in" style="padding:0">'
             '<p class="eyebrow">SIX MOODS · ONE HOUSE · 여섯 기분, 하나의 집</p>'
             '<h1>Pour the mood. <i>Play the moment.</i></h1>'
-            '<p class="ko">기분을 따르고, 순간을 연주해.</p>'
-            '<p class="sub">Every mood has its own song. — 모든 기분에는 저마다의 노래가 있어.</p>'
+            '<p class="ko">기분을 따르고, 순간을 연주하세요.</p>'
+            '<p class="sub">Every mood has its own song. — 모든 기분에는 저마다의 노래가 있어요.</p>'
             '<div class="cta"><a class="btn fill" href="#lineup">라인업 보기 →</a><a class="btn" href="stacvore.html">STACVORE 한정 출시</a></div></div></div></section>'
             '<section class="sec g" id="lineup"><div class="in"><div class="sh"><div><p class="eyebrow">LINE-UP · 라인업</p><h2>여섯 개의 술, 여섯 개의 곡</h2></div>'
             '<p>앨범처럼 두 면으로 나눴어요. A면은 짜릿하고 대담한 기분, B면은 고요하고 따뜻한 기분이에요.</p></div>'
@@ -175,7 +175,7 @@ def home():
             '<p>NOCTURNE(야상곡)은 밤의 곡이지만, 서정적인 음악 그 자체를 뜻하기도 합니다. 우리는 기분마다 다른 곡을 한 잔에 담습니다.</p></div>'
             '<div class="ph">%s</div></div></section>'
             '<section class="sec g" id="stacvore"><div class="in"><p class="eyebrow" style="margin-bottom:14px">FEATURED · SIDE B · TRACK B3 · 추천 · B면 3번 트랙</p>'
-            '<div class="feat"><div class="ph">%s</div><div class="tx"><h3>STACVORE</h3><p class="q">Pick a night. Any night.</p><p>아무 밤이나 골라봐.</p>'
+            '<div class="feat"><div class="ph">%s</div><div class="tx"><h3>STACVORE</h3><p class="q">Pick a night. Any night.</p><p>아무 밤이나 골라 보세요.</p>'
             '<p class="d">게일어로 \'거대한 바위 기둥\'. 피트 연기, 바다 소금기, 다크 초콜릿. 따뜻하고, 느리고, 깊게 스모키하게.</p>'
             '<p><span style="font-size:22px;font-weight:700">%s</span> <span style="color:var(--mute)">· %s · %s · 10년 숙성</span></p>'
             '<div><a class="btn fill" href="stacvore.html">STACVORE 자세히 보기 →</a></div></div></div></div></section>'
@@ -268,7 +268,7 @@ def stacvore():
             '<main id="top"><section class="ph-hero"><div class="ph">%s</div><div class="tx">'
             '<p class="eyebrow">NOCTURNE &amp; CO. · SIDE B · TRACK B3 · B면 3번</p><h1>STACVORE</h1>'
             '<p>Single Malt Scotch Whisky · Aged 10 Years<br><span style="color:var(--mute)">싱글몰트 스카치 위스키 · 10년 숙성 · %s ABV · %s</span></p>'
-            '<p class="q">Pick a night. Any night.</p><p style="margin-top:-8px">아무 밤이나 골라봐.</p>'
+            '<p class="q">Pick a night. Any night.</p><p style="margin-top:-8px">아무 밤이나 골라 보세요.</p>'
             '<dl class="info"><dt>도수 · 용량</dt><dd>%s · %s</dd><dt>숙성</dt><dd>10년 · 버번 캐스크</dd><dt>원재료</dt><dd>%s</dd><dt>추천 음용</dt><dd>%s</dd></dl>'
             '<div class="buy"><div><span class="pr">%s</span> <small>700ml 1병 · LIMITED RELEASE 한정 출시</small></div>'
             '<div class="qty" role="group" aria-label="수량"><button type="button" id="q-" aria-label="수량 줄이기">−</button><output id="qv">1</output><button type="button" id="q+" aria-label="수량 늘리기">+</button></div>'

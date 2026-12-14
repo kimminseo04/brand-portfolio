@@ -92,7 +92,7 @@ def banner():
   <div style="position: absolute; left: 0; right: 0; top: 724px; display: flex; justify-content: center; gap: 10px">%(dots)s</div>
   <div style="position: absolute; left: 96px; right: 96px; top: 770px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
     <h1 style="margin: 0; %(mar)s; font-weight: 400; font-size: 46px; line-height: 1.32; letter-spacing: 0.01em">Sea air. Open horizon.<br>Rolling waves. Nowhere to be.</h1>
-    <p style="margin: 0; %(ks)s; font-weight: 300; font-size: 19px; color: %(mute)s">바다향. 탁 트인 수평선. 일렁이는 파도. 서둘러 갈 곳은 없어.</p>
+    <p style="margin: 0; %(ks)s; font-weight: 300; font-size: 19px; color: %(mute)s">바다향. 탁 트인 수평선. 일렁이는 파도. 서둘러 갈 곳은 없어요.</p>
   </div>
   <div style="position: absolute; left: 0; right: 0; top: 1000px; text-align: center; %(mar)s; font-size: 13px; letter-spacing: 0.34em; color: %(amb)s">06:00 — 22:00</div>
 </div>''' % dict(bg=BG, txt=TXT, mute=MUTE, amb=AMB, mar=MAR, ks=KS, top=topbar('OCEAN VIEW STAY'),
@@ -151,7 +151,7 @@ def card_3():
   %(top)s
   <div style="position: absolute; left: 96px; right: 96px; top: 196px; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center">
     <h2 style="margin: 0; %(mar)s; font-weight: 400; font-size: 76px; line-height: 1.2">Let your days<br>flow with the sea.</h2>
-    <p style="margin: 0; %(ks)s; font-weight: 300; font-size: 22px; color: #C9D0D3">너의 하루가 바다와 함께 흐르게.</p>
+    <p style="margin: 0; %(ks)s; font-weight: 300; font-size: 22px; color: #C9D0D3">당신의 하루가 바다와 함께 흐르도록.</p>
   </div>
   <span style="position: absolute; left: 0; right: 0; top: 1252px; text-align: center; %(mar)s; font-size: 13px; letter-spacing: 0.34em; color: %(mute)s">RANOK · 아침이라는 뜻</span>
 </div>''' % dict(bg=BG, txt=TXT, mute=MUTE, mar=MAR, ks=KS, top=topbar('03 / 03'),
@@ -223,7 +223,7 @@ def detail():
   <div style="padding: 60px 60px 0">%(hero)s</div>
   <div style="padding: 70px 60px 0; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
     <h1 style="margin: 0; %(mar)s; font-weight: 400; font-size: 36px; line-height: 1.45">Sea air. Open horizon.<br>Rolling waves. Nowhere to be.</h1>
-    <p style="margin: 0; font-weight: 300; font-size: 17px; line-height: 1.9; color: %(mute)s">바다향. 탁 트인 수평선. 일렁이는 파도. 서둘러 갈 곳은 없어.</p>
+    <p style="margin: 0; font-weight: 300; font-size: 17px; line-height: 1.9; color: %(mute)s">바다향. 탁 트인 수평선. 일렁이는 파도. 서둘러 갈 곳은 없어요.</p>
   </div>
 
   <div style="padding: 130px 60px 0; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center">
@@ -264,7 +264,7 @@ def detail():
     %(closing)s
     <div style="position: absolute; left: 60px; right: 60px; top: 110px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
       <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 60px; line-height: 1.12; letter-spacing: 0.01em">Let your days<br>flow with the sea.</h2>
-      <p style="margin: 0; %(ks)s; font-weight: 300; font-size: 19px; color: #DDE2E3">너의 하루가 바다와 함께 흐르게.</p>
+      <p style="margin: 0; %(ks)s; font-weight: 300; font-size: 19px; color: #DDE2E3">당신의 하루가 바다와 함께 흐르도록.</p>
     </div>
   </div>
 </div>''' % dict(bg=BG, txt=TXT, mute=MUTE, hair=HAIR, amb=AMB, cream=CREAM, cink=CINK, cmute=CMUTE, chair=CHAIR,
@@ -629,7 +629,7 @@ def landing():
   </div>
 </div>""" % dict(bg=BG, txt=TXT, mute=MUTE, amb=AMB, cream=CREAM, cink=CINK, cmute=CMUTE, chair=CHAIR, hair=HAIR, mar=MAR, ks=KS,
                 logo=logo(22), hero=hero_url, about=about_url,
-                h_about=sec_head % ('ABOUT', '돌담 안의 세 채,<br>창은 모두 수평선을 향해.'),
+                h_about=sec_head % ('ABOUT', '돌담 안의 세 채,<br>창은 모두 수평선을 향해 있어요.'),
                 h_space=sec_head % ('SPACE', '공간 둘러보기'),
                 h_villas=sec_head % ('VILLAS', '독채 세 동'),
                 h_amen=sec_head % ('AMENITY', '머무는 동안<br>쓸 수 있는 것들'),

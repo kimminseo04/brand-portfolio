@@ -71,9 +71,9 @@ FONTS = ('family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@300
 NB, NI, NG = '#0B0B0C', '#EDE6DA', '#B08D57'
 NPROD = {
     'gin': ('A1 · 레드 크래프트 진', 'RED NOEL GIN', "font-family:Anton,sans-serif;color:#FF1F3D;letter-spacing:.02em", 'NEW RELEASE · 신제품 출시', '#FF1F3D', '#fff',
-            'Not every gin plays it safe.', '모든 진이 무난할 필요는 없지.', 'n_pack_gin'),
+            'Not every gin plays it safe.', '모든 진이 무난할 필요는 없죠.', 'n_pack_gin'),
     'fizz': ('A2 · 위스키 하이볼 캔', 'MIDNIGHT FIZZ', "font-family:'Bebas Neue',sans-serif;color:#E3C27A;letter-spacing:.03em", 'OPEN AT MIDNIGHT · 자정에 따는 캔', '#E3C27A', '#1a1206',
-             'Crack it open. The night just started.', '캔을 따. 밤은 이제 시작이야.', 'n_pack_fizz'),
+             'Crack it open. The night just started.', '캔을 따세요. 밤은 이제 시작이에요.', 'n_pack_fizz'),
     'feliz': ('A3 · 히비스커스 데킬라', 'Feliz Noche', "font-family:'Abril Fatface',serif;color:#FF3E8A;font-style:italic", 'PARTY WEEK · 파티 위크', '#E1062C', '#fff',
               "Made for nights that don't end early.", '일찍 끝나지 않는 밤을 위해.', 'n_pack_feliz'),
     'snow': ('B1 · 스파클링 막걸리', 'SNOW RIOT', "font-family:'Noto Serif KR',serif;font-weight:300;color:#fff;letter-spacing:.18em", 'LIMITED EDITION · 한정판', '#C8102E', '#fff',
@@ -81,7 +81,7 @@ NPROD = {
     'glow': ('B2 · 뱅쇼', 'GLOW WINE', "font-family:'Archivo Black',sans-serif;color:#E8743B", 'HOT WINE NIGHTS · 따뜻한 와인의 밤', '#E8743B', '#2a0a10',
              'Hot wine for cold cities.', '차가운 도시를 위한 따뜻한 와인.', 'n_pack_glow'),
     'stac': ('B3 · 피티드 싱글몰트', 'STACVORE', "font-family:Cinzel,serif;color:#C9A46A;letter-spacing:.08em", 'LIMITED RELEASE · 한정 출시', '#8C4A1C', '#fff',
-             'Pick a night. Any night. Warm, slow, and deeply smoky.', '아무 밤이나 골라봐. 따뜻하고, 느리고, 깊게 스모키하게.', 'n_pack_stac'),
+             'Pick a night. Any night. Warm, slow, and deeply smoky.', '아무 밤이나 골라 보세요. 따뜻하고, 느리고, 깊게 스모키하게.', 'n_pack_stac'),
 }
 NCSS = """
 .nb{--cb:%s;--cf:%s}
@@ -143,13 +143,13 @@ def n_prow(k):
 
 
 def n_cards():
-    top = lambda n: '<div class="top"><span>NOCTURNE &amp; CO.</span><span class="land-hide">POUR THE MOOD · 기분을 따라</span><span>%02d / 04</span></div>' % n
+    top = lambda n: '<div class="top"><span>NOCTURNE &amp; CO.</span><span class="land-hide">POUR THE MOOD · 기분을 따르세요</span><span>%02d / 04</span></div>' % n
     note = '<p class="note">%s</p>' % NOTICE_LIQ
     c1 = ('<div class="bgph">%s</div><div class="c">%s'
           '<div><span class="chipn">SIX MOODS · 여섯 가지 기분</span></div>'
-          '<p class="big">Pour<br><span class="gd">the mood.</span></p><p style="font-size:calc(var(--u)*2)">기분을 따라.</p>'
+          '<p class="big">Pour<br><span class="gd">the mood.</span></p><p style="font-size:calc(var(--u)*2)">기분을 따르세요.</p>'
           '<div class="grow"></div>'
-          '<div class="cap"><h2>6가지 기분, 6곡의 노래</h2><p>오늘 기분엔 어떤 한 잔이 어울릴까?</p></div>'
+          '<div class="cap"><h2>6가지 기분, 6곡의 노래</h2><p>오늘 기분엔 어떤 한 잔이 어울릴까요?</p></div>'
           '<div class="foot"><span>NOCTURNE &amp; CO. · EST. 2026</span><span>옆으로 넘겨서 확인하기 →</span></div>%s</div>'
           '<div class="stk">SIDE A<br>+<br>SIDE B<small>여섯 가지 기분</small></div>') % (
         img('nocturne', 'n09_stac_glass', '얼음 위로 위스키가 담긴 잔', eager=True), top(1), note)
@@ -162,11 +162,11 @@ def n_cards():
     tl = ''.join('<li>%s<span>%s · %s</span></li>' % (NPROD[k][1].upper(), LIQUOR[k]['abv'], LIQUOR[k]['vol'])
                  for k in ['gin', 'fizz', 'feliz', 'snow', 'glow', 'stac'])
     c4 = ('<div class="c">%s<p class="slog" style="font-family:\'Playfair Display\',serif;font-style:italic;font-size:calc(var(--u)*2.4)">Every mood has its own song.<br>'
-          '<span style="font-family:\'Noto Sans KR\';font-style:normal;font-size:.7em;opacity:.8">모든 기분에는 저마다의 노래가 있어.</span></p>'
+          '<span style="font-family:\'Noto Sans KR\';font-style:normal;font-size:.7em;opacity:.8">모든 기분에는 저마다의 노래가 있어요.</span></p>'
           '<p class="sixm">SIX MOODS</p><p class="sixs">여섯 가지 기분 · 6 SONGS · 여섯 곡</p>'
           '<div class="split grow"><div class="ph grow" style="min-height:calc(var(--u)*18)">%s</div>'
           '<div class="tl" style="align-self:center;width:100%%"><h4>TRACK LIST · 도수 · 용량</h4><ul>%s</ul></div></div>'
-          '<p class="slog">Pour the mood. Play the moment. — 기분을 따르고, 순간을 연주해.</p>%s</div>') % (
+          '<p class="slog">Pour the mood. Play the moment. — 기분을 따르고, 순간을 연주하세요.</p>%s</div>') % (
         top(4), img('nocturne', 'n01_lineup', '여섯 병이 나란히 선 라인업 사진', sizes='(min-width:800px) 760px, 86vw'), tl, note)
     return [('n1', '표지', c1), ('n2', 'Side A · 대담한 기분', c2), ('n3', 'Side B · 고요한 기분', c3), ('n4', '마무리 · 트랙 리스트', c4)]
 
@@ -311,7 +311,7 @@ def r_cards():
         img('ranok', pics[r['name']], r['name'] + ' 객실', sizes='300px'), r['name'], tags[r['name']], r['cap'], r['price'])
         for r in RF['rooms'])
     c3 = ('<div class="c">%s<p class="rh" style="font-family:Marcellus,serif;font-size:calc(var(--u)*5)">Let your days<br>flow with the sea.</p>'
-          '<p style="text-align:center;font-size:calc(var(--u)*1.6);color:%s">너의 하루가 바다와 함께 흐르게.</p>'
+          '<p style="text-align:center;font-size:calc(var(--u)*1.6);color:%s">당신의 하루가 바다와 함께 흐르도록.</p>'
           '<p class="rpill"><b>PRIVATE POOL VILLA</b>프라이빗 풀빌라 · 오션뷰 독채 3동</p>'
           '<div class="rows h grow">%s</div>'
           '<div class="foot" style="font-family:\'Noto Sans KR\'"><span>RANOK · 아침이라는 뜻</span><span class="rbtn">예약하기 →</span></div>%s</div>') % (

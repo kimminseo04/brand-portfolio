@@ -57,7 +57,7 @@
  - 라벨: 유리에 붓글씨체 "Feliz Noche"(Kaushan Script 느낌의 굵은 브러시 스크립트, 흰색과 빨강 #E1062C)를 비스듬히 크게 인쇄. 아래 작은 대문자 "HIBISCUS TEQUILA BLANCO", "35% · 750ml". 병 뒷면에 아가베 잎 문양이 비침.
  - 소품: 굵은 소금 테두리 샷잔, 라임 웨지, 히비스커스 꽃, 분홍빛 조명. 파티 후반의 분위기(색종이는 조금만).
 
-6) STACVORE — 아일라 스타일 피티드 싱글몰트 / "Pick a night. Any night. Warm, slow, and deeply smoky." (아무 밤이나 골라봐. 따뜻하고, 느리고, 깊게 스모키하게)
+6) STACVORE — 아일라 스타일 피티드 싱글몰트 / "Pick a night. Any night. Warm, slow, and deeply smoky." (아무 밤이나 골라 보세요. 따뜻하고, 느리고, 깊게 스모키하게)
  - 병: 거의 검정에 가까운 짙은 녹갈색 두꺼운 유리(빛이 비칠 때만 호박색). 넓은 어깨, 짧은 목, 천연 코르크와 나무 상단 마개. 숯회색 원통 케이스.
  - 라벨: 크림색 질감 종이. 금박 Cinzel 느낌 대문자 "STACVORE", 아래 이탤릭 "Single Malt Scotch Whisky", "AGED 10 YEARS", "46% · 700ml", 맨 아래 "NOCTURNE & CO.". 중앙에 바다에 홀로 선 거대한 바위 기둥 판화.
  - 소품: 젖은 검은 바위, 피트 덩어리, 숯, 낮게 깔리는 연기, 큰 얼음 하나 또는 니트 잔.

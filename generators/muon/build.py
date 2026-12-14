@@ -148,7 +148,7 @@ def banner_supper():
     root = '''<div style="position: relative; width: 1080px; height: 1080px; overflow: hidden; color: %(ink)s; font-family: 'Noto Sans KR', sans-serif">
   %(svg)s
   <div style="position: absolute; left: 120px; top: 110px; writing-mode: vertical-rl; %(kserif)s; font-weight: 400; font-size: 60px; line-height: 1; letter-spacing: 0.06em">모든 식사는 따뜻한 환대</div>
-  <div style="position: absolute; left: 204px; top: 150px; writing-mode: vertical-rl; %(kserif)s; font-weight: 400; font-size: 22px; line-height: 1; letter-spacing: 0.14em">그 이상은 필요 없어.</div>
+  <div style="position: absolute; left: 204px; top: 150px; writing-mode: vertical-rl; %(kserif)s; font-weight: 400; font-size: 22px; line-height: 1; letter-spacing: 0.14em">그 이상은 필요 없어요.</div>
   <div style="position: absolute; right: 96px; top: 96px; display: flex; gap: 20px">%(icons)s</div>
   <div style="position: absolute; left: 640px; top: 150px; width: 344px; display: flex; flex-direction: column">
     <span style="%(serif)s; font-weight: 300; font-size: 64px; line-height: 1">N°02</span>
@@ -370,7 +370,7 @@ def detail():
   <div style="padding: 72px 60px 0">
     <h1 style="margin: 0; %(serif)s; font-weight: 300; font-size: 104px; line-height: 0.95; letter-spacing: -0.005em">SLOW SUPPER</h1>
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 36px">
-      <p style="margin: 0; max-width: 400px; font-size: 14px; line-height: 1.8; font-weight: 300; color: %(mute)s">Every meal is a warm welcome. Nothing more.<br>모든 식사는 따뜻한 환대야. 그 이상은 필요 없어.</p>
+      <p style="margin: 0; max-width: 400px; font-size: 14px; line-height: 1.8; font-weight: 300; color: %(mute)s">Every meal is a warm welcome. Nothing more.<br>모든 식사는 따뜻한 환대예요. 그 이상은 필요 없어요.</p>
       <a href="#set" style="display: inline-flex; align-items: center; gap: 12px; height: 44px; padding: 0 26px; box-sizing: border-box; border: 1px solid %(ink)s; border-radius: 999px; font-size: 14px; letter-spacing: 0.08em; white-space: nowrap">catalog →</a>
     </div>
   </div>
@@ -486,7 +486,7 @@ def landing():
       </a>''' % dict(svg=sc.svg('display:block;width:100%;height:auto'), hair=HAIR, serif=SERIF, n=name, m=MUTE, k=kind, s=sub)
 
     tiles = (tile(t1, 'CANDLE · 캔들', 'STILL', 'Stillness, scented. — 향이 있는 고요함.') +
-             tile(t2, 'TABLEWARE · 테이블웨어', 'Slow Supper', 'Every meal is a warm welcome. Nothing more. — 모든 식사는 따뜻한 환대야. 그 이상은 필요 없어.') +
+             tile(t2, 'TABLEWARE · 테이블웨어', 'Slow Supper', 'Every meal is a warm welcome. Nothing more. — 모든 식사는 따뜻한 환대예요. 그 이상은 필요 없어요.') +
              tile(t3, 'LIGHT · 조명', 'Afterglow', 'Just enough light to change everything. — 모든 걸 바꾸기에 딱 충분한 빛.'))
 
     root = '''<div style="width: 100%%; box-sizing: border-box; background: %(stone)s; color: %(ink)s; font-family: 'Noto Sans KR', sans-serif">

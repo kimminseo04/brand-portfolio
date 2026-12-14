@@ -33,14 +33,14 @@ BRANDS = [
     dict(key='gin', track='A1', name='RED NOEL GIN', html='<span style="color:#FF1F3D">RED</span><br>NOEL<br>GIN',
          font="font-family: 'Cinzel', serif; font-weight: 600", upper=True, kind='gin', type='CRAFT RED GIN', type_ko='레드 크래프트 진',
          bg='#0A0A0A', fg='#F4F4F4', sub='#9A9EA4', accent='#FF1F3D', label='#FF1F3D', label_fg='#0A0A0A',
-         copy='Not every gin plays it safe.', ko='모든 진이 무난할 필요는 없지.',
+         copy='Not every gin plays it safe.', ko='모든 진이 무난할 필요는 없죠.',
          mark='Allegro con fuoco', mark_ko='빠르게, 불꽃처럼', notes=['CRANBERRY', 'HIBISCUS', 'PINK PEPPER'], notes_ko='크랜베리 · 히비스커스 · 핑크페퍼',
          size=168, lh=0.88),
     dict(key='fizz', track='A2', name='MIDNIGHT FIZZ', html='MID<span style="color:#E0123F">N</span>IGHT<br>FIZZ',
          font="font-family: 'Bebas Neue', sans-serif", upper=True, kind='can', type='WHISKY HIGHBALL · BLACK CHERRY',
          type_ko='위스키 하이볼 캔', bg='#0B0A10', fg='#F2EEE6', sub='#9C97A6', accent='#E3C27A',
          label='#E0123F', label_fg='#F2EEE6', can=('#17151C', '#2C2933', '#E0123F', '#E3C27A'),
-         copy='Crack it open. The night just started.', ko='캔을 따. 밤은 이제 시작이야.',
+         copy='Crack it open. The night just started.', ko='캔을 따세요. 밤은 이제 시작이에요.',
          mark='Vivace', mark_ko='생기 있게, 빠르게', notes=['12:00 AM', 'FIZZ FIRST. PLANS LATER.'], notes_ko='자정 12시 · 탄산 먼저, 계획은 나중에.',
          size=190, lh=0.86),
     dict(key='feliz', track='A3', name='FELIZ NOCHE', html='Feliz<br><span style="color:#E1062C">Noche</span>',
@@ -48,7 +48,7 @@ BRANDS = [
          type_ko='히비스커스 데킬라', bg='#FF3E8A', fg='#14070C', sub='#5A1630', accent='#E1062C',
          label='#E1062C', label_fg='#FFE3EE',
          copy="Made for nights that don't end early.", ko='일찍 끝나지 않는 밤을 위해.',
-         mark='Presto festoso', mark_ko='아주 빠르게, 축제처럼', notes=['SIP SLOW. PARTY FAST.'], notes_ko='천천히 마시고, 신나게 놀자.',
+         mark='Presto festoso', mark_ko='아주 빠르게, 축제처럼', notes=['SIP SLOW. PARTY FAST.'], notes_ko='천천히 마시고, 신나게 놀아요.',
          size=150, lh=0.92, disc='#14070C'),
     dict(key='snow', track='B1', name='SNOW RIOT', html='SNOW<br>RIOT',
          font="font-family: 'Noto Serif KR', serif; font-weight: 300; letter-spacing: 0.24em", upper=True,
@@ -67,7 +67,7 @@ BRANDS = [
          type='ISLAY STYLE SINGLE MALT · HEAVILY PEATED', type_ko='피티드 싱글몰트', bg='#0D0B0A',
          fg='#EDE3D2', sub='#9C8E7A', accent='#B08D57', label='#8C4A1C', label_fg='#EDE3D2',
          copy='Pick a night. Any night.', copy2='Warm, slow, and deeply smoky.',
-         ko='아무 밤이나 골라봐. 따뜻하고, 느리고, 깊게 스모키하게.',
+         ko='아무 밤이나 골라 보세요. 따뜻하고, 느리고, 깊게 스모키하게.',
          mark='Lento e profondo', mark_ko='느리게, 그리고 깊게', notes=['PEAT', 'SEA SALT', 'DARK CHOCOLATE'], notes_ko='피트 · 바다 소금 · 다크 초콜릿',
          size=104, lh=1.0),
 ]
@@ -392,10 +392,10 @@ def build_cards():
         '<span style="font-size:15px;letter-spacing:.3em;color:%s">SIDE A · SIDE B — 6 TRACKS<span style="letter-spacing:.04em;opacity:.8"> · A면·B면, 여섯 트랙</span></span>'
         '<h1 style="margin:0;%s;font-weight:400;font-size:64px;line-height:1.2">6가지 기분, 6곡의 노래</h1>'
         '<p style="margin:0;%s;font-style:italic;font-size:40px;color:%s">Pour the mood. '
-        '<span style="%s;font-style:normal;font-size:20px;color:%s">— 기분을 따라.</span></p>'
+        '<span style="%s;font-style:normal;font-size:20px;color:%s">— 기분을 따르세요.</span></p>'
         '</div>'
         '<div style="position:absolute;left:80px;right:80px;bottom:64px;display:flex;justify-content:space-between;font-size:18px;color:%s">'
-        '<span>오늘 기분엔 어떤 한 잔이 어울릴까?</span><span>옆으로 넘겨서 확인하기 →</span></div>'
+        '<span>오늘 기분엔 어떤 한 잔이 어울릴까요?</span><span>옆으로 넘겨서 확인하기 →</span></div>'
     ) % (disc(780, wedges=WEDGES), BRASS, KSERIF, PLAY, BRASS, KSANS, MUTE_D, MUTE_D))
 
     def side(n, label, title, brands, dark):
@@ -420,11 +420,11 @@ def build_cards():
     c4 = card(4, (
         '<div style="position:absolute;left:80px;right:80px;top:190px;display:flex;flex-direction:column;gap:26px">'
         '<p style="margin:0;%s;font-style:italic;font-size:40px;color:%s">Every mood has its own song.</p>'
-        '<p style="margin:0;font-size:20px;color:%s">모든 기분에는 저마다의 노래가 있어.</p>'
+        '<p style="margin:0;font-size:20px;color:%s">모든 기분에는 저마다의 노래가 있어요.</p>'
         '%s'
         '<h1 style="margin:16px 0 0;%s;font-weight:400;font-size:112px;line-height:1.02">Pour the mood.<br>'
         '<span style="font-style:italic;color:%s">Play the moment.</span></h1>'
-        '<p style="margin:0;font-size:24px;color:%s">기분을 따르고, 순간을 연주해.</p></div>'
+        '<p style="margin:0;font-size:24px;color:%s">기분을 따르고, 순간을 연주하세요.</p></div>'
         '<div style="position:absolute;left:140px;top:860px">%s</div>'
         '<div style="position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(180deg,rgba(11,11,12,0),%s 70%%)"></div>'
         '<div style="position:absolute;left:80px;right:80px;bottom:64px;display:flex;flex-direction:column;gap:14px;align-items:center">'
@@ -454,9 +454,9 @@ def build_main():
         '<span style="font-style:italic;color:%s">&amp;</span> CO.</h1></div>'
         '<div style="position:absolute;left:72px;top:440px;width:420px;display:flex;flex-direction:column;gap:14px">'
         '<p style="margin:0;%s;font-size:34px;line-height:1.25">Pour the mood.<br><span style="font-style:italic;color:%s">Play the moment.</span></p>'
-        '<p style="margin:0;font-size:17px;color:%s">기분을 따르고, 순간을 연주해.</p>'
+        '<p style="margin:0;font-size:17px;color:%s">기분을 따르고, 순간을 연주하세요.</p>'
         '<p style="margin:10px 0 0;%s;font-style:italic;font-size:19px;color:%s">Every mood has its own song.</p>'
-        '<p style="margin:0;font-size:15px;color:%s">모든 기분에는 저마다의 노래가 있어.</p></div>'
+        '<p style="margin:0;font-size:15px;color:%s">모든 기분에는 저마다의 노래가 있어요.</p></div>'
         '<div style="position:absolute;left:72px;bottom:64px;width:400px;font-size:13px;color:%s">%s</div>'
         '</div>') % (BLACK, IVORY, KSANS, disc(820, wedges=WEDGES, spin=-20), MUTE_D, PLAY, BRASS,
                      PLAY, BRASS, MUTE_D, PLAY, IVORY, MUTE_D, IVORY, rows)
@@ -513,7 +513,7 @@ def build_detail():
         '<div style="width:60px;height:1px;background:%(acc)s;margin:10px 0"></div>'
         '<p style="margin:0;%(cor)s;font-style:italic;font-size:46px;line-height:1.2">Pick a night. Any night.<br>'
         '<span style="color:%(acc)s">Warm, slow, and deeply smoky.</span></p>'
-        '<p style="margin:0;font-size:18px;color:%(sub)s">아무 밤이나 골라봐. 따뜻하고, 느리고, 깊게 스모키하게.</p></div>'
+        '<p style="margin:0;font-size:18px;color:%(sub)s">아무 밤이나 골라 보세요. 따뜻하고, 느리고, 깊게 스모키하게.</p></div>'
         '%(s1)s%(s2)s%(s3)s%(s4)s'
         '<div style="padding:110px 72px 70px;display:flex;flex-direction:column;align-items:center;gap:22px;border-top:1px solid #241d17;text-align:center">'
         '<p style="margin:0;%(cor)s;font-style:italic;font-size:40px">Warm, slow, and deeply smoky.</p>'
@@ -570,8 +570,8 @@ def build_landing():
         '<span style="font-size:14px;letter-spacing:.34em;color:%(br)s">SIX MOODS · ONE HOUSE · THE ALBUM<span style="letter-spacing:.04em;opacity:.8"> · 여섯 기분, 하나의 집, 한 장의 앨범</span></span>'
         '<h1 style="margin:0;%(pl)s;font-weight:400;font-size:100px;line-height:.98;letter-spacing:-.02em">Pour the mood.<br>'
         '<span style="font-style:italic;color:%(br)s">Play the moment.</span></h1>'
-        '<p style="margin:0;font-size:21px;color:%(md)s;line-height:1.7">기분을 따르고, 순간을 연주해.<br>'
-        '<span style="%(pl)s;font-style:italic;color:%(iv)s">Every mood has its own song.</span> — 모든 기분에는 저마다의 노래가 있어.</p>'
+        '<p style="margin:0;font-size:21px;color:%(md)s;line-height:1.7">기분을 따르고, 순간을 연주하세요.<br>'
+        '<span style="%(pl)s;font-style:italic;color:%(iv)s">Every mood has its own song.</span> — 모든 기분에는 저마다의 노래가 있어요.</p>'
         '<div style="display:flex;gap:16px;flex-wrap:wrap"><a href="#album" style="padding:20px 40px;border:1px solid %(br)s;color:%(br)s;'
         'font-size:15px;letter-spacing:.2em">트랙리스트 보기</a></div></div>'
         '<div style="flex:0 1 520px;min-width:0;display:flex;justify-content:center"><div style="width:520px;max-width:100%%">%(disc)s</div></div>'
@@ -604,14 +604,14 @@ def build_landing():
         '<span style="font-size:13px;letter-spacing:.34em;color:%(br)s">FEATURED · SIDE B · TRACK B3<span style="letter-spacing:.04em;opacity:.8"> · 추천 · B면 3번 트랙</span></span>'
         '<h2 style="margin:0;font-family:\'Cinzel\',serif;font-weight:400;font-size:84px;letter-spacing:.08em;color:%(sfg)s">STACVORE</h2>'
         '<p style="margin:0;font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:44px;line-height:1.2;color:%(sfg)s">Pick a night. Any night.</p>'
-        '<p style="margin:0;font-size:18px;color:%(ssub)s;line-height:1.8">아무 밤이나 골라봐. 게일어로 \'거대한 바위 기둥\'. 피트 연기, 바다 소금기, '
+        '<p style="margin:0;font-size:18px;color:%(ssub)s;line-height:1.8">아무 밤이나 골라 보세요. 게일어로 \'거대한 바위 기둥\'. 피트 연기, 바다 소금기, '
         '다크 초콜릿. 따뜻하고, 느리고, 깊게 스모키하게.</p>'
         '<span style="%(pl)s;font-style:italic;font-size:20px;color:%(br)s">Lento e profondo <span style="%(ks)s;font-style:normal;font-size:14px;color:%(ssub)s">— 느리게, 그리고 깊게</span></span>'
         '</div></div>'
         # footer
         '<div style="padding:80px 64px 60px;display:flex;flex-direction:column;gap:24px;border-top:1px solid #1E1E21">'
         '<div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:baseline">%(wm2)s'
-        '<span style="%(pl)s;font-style:italic;font-size:22px;color:%(br)s">Pour the mood. Play the moment. <span style="%(ks)s;font-style:normal;font-size:15px;color:%(md)s">— 기분을 따르고, 순간을 연주해.</span></span></div>'
+        '<span style="%(pl)s;font-style:italic;font-size:22px;color:%(br)s">Pour the mood. Play the moment. <span style="%(ks)s;font-style:normal;font-size:15px;color:%(md)s">— 기분을 따르고, 순간을 연주하세요.</span></span></div>'
         '<p style="margin:0;font-size:13px;color:%(md)s;line-height:1.7">%(notice)s</p></div>'
         '</div>') % dict(
         bk=BLACK, iv=IVORY, br=BRASS, md=MUTE_D, ks=KSANS, ksr=KSERIF, pl=PLAY,

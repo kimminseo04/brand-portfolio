@@ -94,7 +94,7 @@ def footer():
 
 
 LINES = [('STILL', '캔들', 'Stillness, scented.', '향이 있는 고요함.', 'WARM WEEK · 웜 위크', MF['still']['spec'], MF['still']['price'], 'm02_still_candle', '#collection'),
-         ('SLOW SUPPER', '테이블웨어', 'Every meal is a warm welcome. Nothing more.', '모든 식사는 따뜻한 환대야. 그 이상은 필요 없어.',
+         ('SLOW SUPPER', '테이블웨어', 'Every meal is a warm welcome. Nothing more.', '모든 식사는 따뜻한 환대예요. 그 이상은 필요 없어요.',
           'TABLE FOR ONE · 나를 위한 식탁', 'STONEWARE · 4 PIECES', MF['supper']['set_price'], 'm11_supper_bright', 'slow-supper.html'),
          ('AFTERGLOW', '조명', 'Just enough light to change everything.', '모든 걸 바꾸기에 딱 충분한 빛.', 'NEW LIGHT · 새 조명 출시',
           MF['glowlamp']['spec'], MF['glowlamp']['price'], 'm05_afterglow_lamp', '#collection')]
@@ -197,7 +197,7 @@ def slow_supper():
     body = (header(False) + '<main>'
             '<section class="g"><div class="in ptop"><div class="ph">%s</div><div>'
             '<p class="lab">SLOW SUPPER · N°02</p><h1 style="margin-top:12px">SLOW<br>SUPPER</h1>'
-            '<p class="en">Every meal is a warm welcome. Nothing more.</p><p class="ko">모든 식사는 따뜻한 환대야. 그 이상은 필요 없어.</p>'
+            '<p class="en">Every meal is a warm welcome. Nothing more.</p><p class="ko">모든 식사는 따뜻한 환대예요. 그 이상은 필요 없어요.</p>'
             '<span class="chip">TABLE FOR ONE · 나를 위한 식탁</span>'
             '<div class="build" role="group" aria-label="세트 구성">%s%s</div>'
             '<div class="tot"><div><small>4P 세트 + 선택한 단품</small><b id="tot">%s</b></div><button class="btn fill" type="button" id="buy">구매하기 →</button></div>'

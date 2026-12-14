@@ -70,7 +70,7 @@ def gin():
                '<div><span class="chip" style="background:#FF1F3D;font:calc(var(--u)*1.3) \'Archivo Black\',sans-serif">NEW RELEASE <span style="font-family:\'Noto Sans KR\'">신제품 출시</span></span></div>'
                '<p style="font:calc(var(--u)*13)/.9 Anton,sans-serif;text-transform:uppercase">Red<br>Noel<br><span style="color:#FF1F3D">Gin</span></p>'
                '<div class="grow tall-gap"></div>'
-               '<div><p style="font:calc(var(--u)*3) Anton,sans-serif">NOT EVERY GIN PLAYS IT SAFE.</p><p class="sm" style="font-family:\'Noto Sans KR\'">모든 진이 무난할 필요는 없지.</p></div>'
+               '<div><p style="font:calc(var(--u)*3) Anton,sans-serif">NOT EVERY GIN PLAYS IT SAFE.</p><p class="sm" style="font-family:\'Noto Sans KR\'">모든 진이 무난할 필요는 없죠.</p></div>'
                '<div class="ft"><span>CRAFT RED GIN</span><span>CRANBERRY · HIBISCUS · PINK PEPPER</span><span>40%% ABV · 700ML</span></div><p class="nt">%s</p></div>' % NOTICE_LIQ)
 
 
@@ -94,7 +94,7 @@ def fizz():
                '<div class="grow wide-full" style="position:relative;min-height:calc(var(--u)*20)"><div style="position:absolute;inset:4%% 6%% 8%% auto;aspect-ratio:4/5;max-width:100%%;background:#fff;padding:calc(var(--u)*1.2) calc(var(--u)*1.2) calc(var(--u)*4);transform:rotate(4deg);box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.5)">'
                '<div style="position:relative;width:100%%;height:100%%;overflow:hidden">%s</div></div></div>'
                '<div style="margin-inline:calc(var(--u)*-6);background:#E3C27A;color:#111;transform:rotate(-3deg);white-space:nowrap;overflow:hidden;font:calc(var(--u)*1.5) \'Archivo Black\',sans-serif;padding:.4em 0">%s</div>'
-               '<div><p style="font:calc(var(--u)*3) Anton,sans-serif">THE NIGHT JUST STARTED.</p><p class="sm" style="font-family:\'Noto Sans KR\'">캔을 따. 밤은 이제 시작이야.</p></div>'
+               '<div><p style="font:calc(var(--u)*3) Anton,sans-serif">THE NIGHT JUST STARTED.</p><p class="sm" style="font-family:\'Noto Sans KR\'">캔을 따세요. 밤은 이제 시작이에요.</p></div>'
                '<div class="ft"><span>12:00 AM</span><span>SCOTCH WHISKY · BLACK CHERRY · 블랙체리</span><span>9.5%% ABV · 500ML</span></div><p class="nt">%s</p></div>' % (
                    letters, letters2, img('nocturne', 'n03_fizz', '블랙체리 하이볼 캔', eager=True, sizes='400px').replace('<img ', '<img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" '),
                    tick, NOTICE_LIQ))
@@ -116,7 +116,7 @@ def feliz():
                '<p style="font:calc(var(--u)*2.6) \'Abril Fatface\',serif">Party Week</p><p style="font-weight:700;font-size:calc(var(--u)*1.1);color:#E1062C">파티 위크 · LATE NIGHT · 늦게까지</p></div>'
                '<div style="background:#E1062C;color:#fff;padding:calc(var(--u)*1.2) calc(var(--u)*2);display:grid;place-content:center;text-align:center;border-left:calc(var(--u)*.3) dashed #fff">'
                '<b style="font:calc(var(--u)*4) Anton,sans-serif;font-weight:400">35%%</b><span style="font:calc(var(--u)*1.2) \'Archivo Black\'">BLANCO</span><small style="font-size:calc(var(--u)*.95)">히비스커스 데킬라</small></div></div>'
-               '<div class="ft"><span>SIP SLOW. PARTY FAST. · 천천히 마시고, 신나게 놀자.</span><span>35%% ABV · 750ML</span></div><p class="nt">%s</p></div>' % NOTICE_LIQ)
+               '<div class="ft"><span>SIP SLOW. PARTY FAST. · 천천히 마시고, 신나게 놀아요.</span><span>35%% ABV · 750ML</span></div><p class="nt">%s</p></div>' % NOTICE_LIQ)
 
 
 def snow():
@@ -164,7 +164,7 @@ def stac():
                '<p style="font:600 calc(var(--u)*9.4)/1 Cinzel,serif;letter-spacing:.04em;background:linear-gradient(180deg,#E8CF9A,#B08D57);-webkit-background-clip:text;background-clip:text;color:transparent">STACVORE</p>'
                '<div><span class="chip" style="background:#8C4A1C;font:calc(var(--u)*1.2) Cinzel,serif;letter-spacing:.14em">LIMITED RELEASE</span><p style="font:600 calc(var(--u)*2.6) \'Noto Sans KR\';margin-top:.4em">한정 출시</p></div>'
                '<div><p style="font:italic calc(var(--u)*2.6)/1.3 \'Playfair Display\',serif">Pick a night. Any night.<br><span style="color:#B08D57">Warm, slow, and deeply smoky.</span></p>'
-               '<p class="sm" style="font-family:\'Noto Sans KR\';margin-top:.4em">아무 밤이나 골라봐. 따뜻하고, 느리고, 깊게 스모키하게.</p></div>'
+               '<p class="sm" style="font-family:\'Noto Sans KR\';margin-top:.4em">아무 밤이나 골라 보세요. 따뜻하고, 느리고, 깊게 스모키하게.</p></div>'
                '<p style="font:calc(var(--u)*1.2)/1.6 \'Noto Sans KR\';letter-spacing:.1em;opacity:.8">ISLAY STYLE · HEAVILY PEATED<br>PEAT · SEA SALT · DARK CHOCOLATE<br>피트 · 바다 소금 · 다크 초콜릿</p>'
                '<div class="grow"></div><div style="height:calc(var(--u)*4)">%s</div>'
                '<div class="ft"><span>BOURBON CASK · 버번 캐스크</span><span>46%% ABV · 700ML</span></div><p class="nt">%s</p></div>' % (bars, NOTICE_LIQ))
@@ -204,7 +204,7 @@ def supper():
                '<div class="c" style="font-family:\'Noto Serif KR\',serif"><div class="top"><span>MUON — N°02 SLOW SUPPER</span><span>TABLEWARE · 테이블웨어</span></div>'
                '<p style="font:300 calc(var(--u)*11)/.9 \'Cormorant Garamond\',serif">Slow<br><i style="color:#8C4F2C">Supper</i></p>'
                '<div><span style="display:inline-block;border:1px solid #8C4F2C;color:#8C4F2C;padding:.35em .8em;font:500 calc(var(--u)*1.15) \'Noto Sans KR\';letter-spacing:.1em">TABLE FOR ONE · 나를 위한 식탁</span></div>'
-               '<div><p style="font:italic calc(var(--u)*2.2)/1.3 \'Cormorant Garamond\',serif">Every meal is a warm welcome. Nothing more.</p><p class="sm">모든 식사는 따뜻한 환대야.<br>그 이상은 필요 없어.</p></div>'
+               '<div><p style="font:italic calc(var(--u)*2.2)/1.3 \'Cormorant Garamond\',serif">Every meal is a warm welcome. Nothing more.</p><p class="sm">모든 식사는 따뜻한 환대예요.<br>그 이상은 필요 없어요.</p></div>'
                '<div class="grow"></div>'
                '<div style="background:rgba(241,238,232,.92);padding:calc(var(--u)*1.6) calc(var(--u)*2);font:calc(var(--u)*1.3) \'Noto Sans KR\';max-width:calc(var(--u)*42)">'
                '<p style="font-size:.85em;letter-spacing:.14em;opacity:.7;margin-bottom:.4em">4 PIECES · 네 가지 그릇</p>%s</div><p class="nt">%s</p></div>' % (rows, NOTICE_MUON))
@@ -239,7 +239,7 @@ def ranok():
                '<p style="background:#E7B070;color:#0A0F12;border-radius:999px;padding:.5em 1.2em;font-size:calc(var(--u)*1.35)"><b style="font-family:Marcellus,serif;font-weight:400;margin-right:.5em">Private Pool</b>사계절 온수풀 · 오션뷰 자쿠지 · 통창 욕조</p>'
                '<div class="grow"></div>'
                '<p style="font:calc(var(--u)*2.8)/1.25 Marcellus,serif">Sea air. Open horizon.<br>Rolling waves. Nowhere to be.</p>'
-               '<p class="sm" style="color:#C9D0D3">바다향. 탁 트인 수평선. 일렁이는 파도. 서둘러 갈 곳은 없어.</p>'
+               '<p class="sm" style="color:#C9D0D3">바다향. 탁 트인 수평선. 일렁이는 파도. 서둘러 갈 곳은 없어요.</p>'
                '<p style="display:flex;gap:1.4em;align-items:center;flex-wrap:wrap;justify-content:center;font:calc(var(--u)*1.3) \'Noto Sans KR\'"><span style="letter-spacing:.12em">JEJU · SEOGWIPO · 독채 3동</span>'
                '<span style="border:1px solid #ECE8DF;padding:.5em 1.2em">예약하기 →</span></p>'
                '<div class="ft" style="width:100%%"><span>체크인 16:00 · 체크아웃 11:00</span><span>HORIZON · TIDE · SALT</span></div><p class="nt">%s</p></div>' % NOTICE_R)

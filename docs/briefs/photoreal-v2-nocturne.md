@@ -56,7 +56,7 @@
  - 디자인: 술은 히비스커스를 우린 분홍(#FF3E8A). 라벨에 굵은 디도네 세리프 "Feliz Noche"(Abril Fatface 느낌, 분홍·빨강 #E1062C), 아가베 잎 문양.
  - 포인트: 밤이 길어지는 파티 후반. 굵은 소금 테두리 샷잔, 라임 웨지, 히비스커스 꽃, 분홍빛 조명.
 
-6) STACVORE — 아일라 스타일 피티드 싱글몰트 / "Pick a night. Any night. Warm, slow, and deeply smoky." (아무 밤이나 골라봐. 따뜻하고, 느리고, 깊게 스모키하게)
+6) STACVORE — 아일라 스타일 피티드 싱글몰트 / "Pick a night. Any night. Warm, slow, and deeply smoky." (아무 밤이나 골라 보세요. 따뜻하고, 느리고, 깊게 스모키하게)
  - 이름: 게일어 Stac(바위 기둥) + Mhòr(거대한).
  - 관례: 피트 위스키의 짙은 녹갈색, 거의 검정에 가까운 두꺼운 유리(빛이 비칠 때만 호박색). 넓은 어깨, 짧은 목, 천연 코르크 + 나무 상단 마개, 숯회색 원통 케이스.
  - 디자인: 크림색 질감 종이 라벨. 금박 Cinzel 느낌 대문자 "STACVORE", 아래 Cormorant 이탤릭 느낌 "Single Malt Scotch Whisky", 맨 아래 작게 "NOCTURNE & CO.". 라벨 중앙에 바다에 홀로 선 거대한 바위 기둥 판화 일러스트. 숫자 칸 없음.

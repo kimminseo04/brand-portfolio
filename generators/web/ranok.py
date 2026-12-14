@@ -212,9 +212,9 @@ def home():
     body = (header() + '<main id="top">'
             '<section class="hero">%s<div class="tx"><p class="mar" style="font-size:13px;color:#D5DADC">JEJU · OCEANFRONT PRIVATE POOL VILLA</p>'
             '<h1>RANOK</h1><p class="k">바다 바로 앞, 돌담 안의 독채 세 동.</p><p class="e">Sea air. Open horizon. Nowhere to be.</p>'
-            '<p class="e" style="font-family:\'Noto Serif KR\';font-size:15px;color:#C9D0D3">바다향. 탁 트인 수평선. 서둘러 갈 곳은 없어.</p>'
+            '<p class="e" style="font-family:\'Noto Serif KR\';font-size:15px;color:#C9D0D3">바다향. 탁 트인 수평선. 서둘러 갈 곳은 없어요.</p>'
             '<div style="margin-top:30px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn amb" href="#reserve">객실 예약 →</a><a class="btn" href="#space">공간 둘러보기</a></div></div></section>'
-            '<section class="sec g" id="about"><div class="in two"><div><p class="lab">ABOUT</p><h2 class="h2">돌담 안의 세 채,<br>창은 모두 수평선을 향해.</h2>'
+            '<section class="sec g" id="about"><div class="in two"><div><p class="lab">ABOUT</p><h2 class="h2">돌담 안의 세 채,<br>창은 모두 수평선을 향해 있어요.</h2>'
             '<p class="muted" style="margin-top:20px;max-width:50ch">라녹(RANOK)은 \'아침\'이라는 뜻입니다. 서귀포 남원 바닷가, 현무암 돌담으로 둘러싼 대지에 독채 세 동을 낮게 앉혔습니다. '
             '노출 콘크리트와 삼나무, 석회 미장으로 꾸밈을 덜어내고, 모든 방의 창을 수평선에 맞췄습니다.</p>'
             '<div class="stats"><p><b>3</b><span>독채 · 동</span></p><p><b>12</b><span>공간 · 사진 갤러리</span></p><p><b>%s</b><span>체크인 · %s 체크아웃</span></p></div></div>'
@@ -341,7 +341,7 @@ def villa():
     body = (header(False) + '<main id="top">' + ''.join(secs) +
             '<section class="sec g cream"><div class="in"><p class="lab">INFORMATION</p><h2 class="h2">숙소 정보</h2><div class="info">%s</div>'
             '<p class="muted" style="font:13px \'Noto Sans KR\',sans-serif;margin-top:16px">%s</p></div></section>'
-            '<section class="closing">%s<div><p class="b">Let your days<br>flow with the sea.</p><p style="margin-top:12px">너의 하루가 바다와 함께 흐르게.</p>'
+            '<section class="closing">%s<div><p class="b">Let your days<br>flow with the sea.</p><p style="margin-top:12px">당신의 하루가 바다와 함께 흐르도록.</p>'
             '<p style="margin-top:26px"><a class="btn amb" href="index.html#reserve">예약하기 →</a></p></div></section></main>' + footer()) % (
         ''.join('<div>%s<p><b>%s</b><span>%s</span></p></div>' % (icon(k), a, b) for k, a, b in infos), NOTICE_RANOK,
         img('ranok', 'r03_1700_bluehour', '블루아워의 바다'))
