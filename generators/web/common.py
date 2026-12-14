@@ -1,5 +1,6 @@
 """Shared helpers for the responsive web build (web/): image copies, page wrapper, notices."""
 import os
+import re
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -47,11 +48,48 @@ h2,h3,h4,blockquote,p,li,dd,td,th,figcaption{text-wrap:pretty}
 img{display:block;max-width:100%}
 a{color:inherit}
 .g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.in{max-width:1240px;margin-inline:auto}
+.in{max-width:clamp(1240px,86.111vw,1680px);margin-inline:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 """
+
+
+def _fluid_attrs(body):
+    return re.sub(r'style="([^"]*)"', lambda m: 'style="%s"' % fluid(m.group(1)), body)
+
+
+# ---- proportional scaling (owner 12-14): layouts are drawn for 1440; from 1440 up to 1920 the
+# type, spacing and content width grow with the window. Below 1440 nothing changes (mobile = 390 layout).
+_BASE = 1440.0
+_PROP = re.compile(r'(?<![-\w])(font-size|gap|row-gap|column-gap|padding(?:-(?:top|right|bottom|left|block|inline))?|margin(?:-(?:top|right|bottom|left|block|inline))?)\s*:\s*([^;}"\']+)')
+_PX = re.compile(r'(?<![\w.(*/+-])(\d+(?:\.\d+)?)px')
+_CLAMP = re.compile(r'clamp\(([^,()]+),([^,()]+),\s*(\d+(?:\.\d+)?)px\)')
+
+
+def _grow(prop, n):
+    if prop == 'font-size':
+        return 1.15 if n <= 18 else 4 / 3
+    return 4 / 3
+
+
+def _fluid_value(prop, val):
+    if 'var(' in val or 'calc(' in val:
+        return val
+    if 'clamp(' in val:
+        return _CLAMP.sub(lambda m: 'clamp(%s,%s,clamp(%spx,%gvw,%gpx))' % (m.group(1), m.group(2), m.group(3), round(float(m.group(3)) / _BASE * 100, 3), round(float(m.group(3)) * 4 / 3, 1)), val)
+
+    def one(m):
+        n = float(m.group(1))
+        if n < 8:
+            return m.group(0)
+        hi = round(n * _grow(prop, n), 1)
+        return 'clamp(%gpx,%gvw,%gpx)' % (n, round(n / _BASE * 100, 3), hi)
+    return _PX.sub(one, val)
+
+
+def fluid(text):
+    return _PROP.sub(lambda m: '%s:%s' % (m.group(1), _fluid_value(m.group(1), m.group(2))), text)
 
 
 def doc(path, title, desc, fonts, css, body, js='', scheme='light', theme='#000', icon=''):
@@ -65,7 +103,7 @@ def doc(path, title, desc, fonts, css, body, js='', scheme='light', theme='#000'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?%s&display=swap">\n'
             '<style>%s%s</style>\n</head>\n<body>\n%s\n%s</body>\n</html>\n') % (
         title, desc, theme, scheme, title, desc,
-        ('<link rel="icon" href="%s">\n' % icon) if icon else '', fonts, BASE_CSS, css, body,
+        ('<link rel="icon" href="%s">\n' % icon) if icon else '', fonts, BASE_CSS, fluid(css), _fluid_attrs(body),
         ('<script>\n{\n%s\n}\n</script>\n' % js) if js else '')
     full = os.path.join(WEB, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)

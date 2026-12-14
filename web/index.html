@@ -22,7 +22,7 @@ h2,h3,h4,blockquote,p,li,dd,td,th,figcaption{text-wrap:pretty}
 img{display:block;max-width:100%}
 a{color:inherit}
 .g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.in{max-width:1240px;margin-inline:auto}
+.in{max-width:clamp(1240px,86.111vw,1680px);margin-inline:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
@@ -35,22 +35,22 @@ a{color:inherit}
    LAYOUT laptop: rows of photo + links; phone: stacked */
 :root{color-scheme:light}
 body{background:#fff;color:#141414;font:16px/1.6 'Noto Sans KR',system-ui,sans-serif}
-header{padding-block:40px 20px}
-h1{font-size:clamp(30px,4vw,44px);margin:0;letter-spacing:-.02em}
-header p{color:#555;margin:8px 0 0;max-width:64ch}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;margin-bottom:22px;border:1px solid #e3e3e3}
+header{padding-block:clamp(40px,2.778vw,53.3px) clamp(20px,1.389vw,26.7px)}
+h1{font-size:clamp(30px,4vw,clamp(44px,3.056vw,58.7px));margin:0;letter-spacing:-.02em}
+header p{color:#555;margin:clamp(8px,0.556vw,10.7px) 0 0;max-width:64ch}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;margin-bottom:clamp(22px,1.528vw,29.3px);border:1px solid #e3e3e3}
 .row .ph{min-height:300px;position:relative}
 .row .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.row .tx{padding:28px;display:flex;flex-direction:column;gap:14px;background:var(--t);color:var(--f)}
-.row h2{margin:0;font-size:26px}
-.row h2 small{font-weight:400;opacity:.75;font-size:16px;margin-left:8px}
+.row .tx{padding:clamp(28px,1.944vw,37.3px);display:flex;flex-direction:column;gap:clamp(14px,0.972vw,18.7px);background:var(--t);color:var(--f)}
+.row h2{margin:0;font-size:clamp(26px,1.806vw,34.7px)}
+.row h2 small{font-weight:400;opacity:.75;font-size:clamp(16px,1.111vw,18.4px);margin-left:clamp(8px,0.556vw,10.7px)}
 .row p{margin:0;opacity:.85}
-.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto}
-.links a{display:flex;flex-direction:column;gap:2px;border:1px solid color-mix(in srgb,var(--f) 35%,transparent);padding:12px 14px;text-decoration:none;color:var(--f)}
-.links a b{font-size:16px}
-.links a span{font-size:13px;opacity:.75}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,0.694vw,13.3px);margin-top:auto}
+.links a{display:flex;flex-direction:column;gap:2px;border:1px solid color-mix(in srgb,var(--f) 35%,transparent);padding:clamp(12px,0.833vw,16px) clamp(14px,0.972vw,18.7px);text-decoration:none;color:var(--f)}
+.links a b{font-size:clamp(16px,1.111vw,18.4px)}
+.links a span{font-size:clamp(13px,0.903vw,14.9px);opacity:.75}
 .links a:hover{background:var(--f);color:var(--t)}
-footer{color:#666;font-size:13px;padding-block:10px 40px}
+footer{color:#666;font-size:clamp(13px,0.903vw,14.9px);padding-block:clamp(10px,0.694vw,13.3px) clamp(40px,2.778vw,53.3px)}
 @media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}.row .ph{min-height:220px}.links{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
