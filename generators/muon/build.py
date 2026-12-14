@@ -414,7 +414,7 @@ def detail():
 
   <div style="padding: 130px 60px 80px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
     <h2 style="margin: 0; %(serif)s; font-weight: 300; font-size: 64px; line-height: 1.05">Make room <span style="font-style: italic; color: %(cu)s">for warmth.</span></h2>
-    <span style="%(kserif)s; font-size: 18px; color: %(mute)s">온기가 머물 자리를 만들어.</span>
+    <span style="%(kserif)s; font-size: 18px; color: %(mute)s">온기가 머물 자리를 만들어요.</span>
     <span style="font-size: 13px; letter-spacing: 0.4em; color: %(mute)s">MUON · 無溫</span>
   </div>
 </div>''' % dict(stone=STONE, ink=INK, hair=HAIR, mute=MUTE, cu=COPPER_T, serif=SERIF, kserif=KSERIF,
@@ -481,7 +481,7 @@ def landing():
         m = '#A8A092' if dark else MUTE
         return '''<a href="#" style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px; color: inherit">
         %(svg)s
-        <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: baseline; border-top: 1px solid %(hair)s; padding-top: 14px"><span style="%(serif)s; font-size: 40px; font-weight: 300; line-height: 1; white-space: nowrap">%(n)s</span><span style="font-size: 13px; letter-spacing: 0.16em; color: %(m)s; white-space: nowrap">%(k)s →</span></div>
+        <div style="display: flex; gap: 12px; justify-content: space-between; align-items: baseline; border-top: 1px solid %(hair)s; padding-top: 14px"><span style="%(serif)s; font-size: 40px; font-weight: 300; line-height: 1; white-space: nowrap">%(n)s</span><span style="font-size: 12px; letter-spacing: 0.08em; color: %(m)s; white-space: nowrap">%(k)s →</span></div>
         <span style="font-size: 15px; font-weight: 300; color: %(m)s">%(s)s</span>
       </a>''' % dict(svg=sc.svg('display:block;width:100%;height:auto'), hair=HAIR, serif=SERIF, n=name, m=MUTE, k=kind, s=sub)
 

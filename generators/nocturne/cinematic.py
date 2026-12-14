@@ -638,7 +638,6 @@ def build_detail():
         '<div style="width:860px;box-sizing:border-box;background:#060504;color:%(fg)s;%(ks)s">'
         '<div style="position:relative;height:1180px;overflow:hidden;background:radial-gradient(90%% 70%% at 50%% 60%%,#21160E 0%%,#060504 75%%)">'
         '<div style="position:absolute;left:0;top:340px;width:860px;height:760px">%(stage)s</div>'
-        '<div style="position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(0deg,#060504,rgba(6,5,4,0))"></div>'
         '<div style="position:absolute;left:0;right:0;top:60px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">'
         '<span style="font-size:13px;letter-spacing:.34em;color:%(sub)s">NOCTURNE &amp; CO. · SIDE B · TRACK B3<span style="letter-spacing:.04em"> · B면 3번</span></span>'
         '<h1 style="margin:0;%(gt)s">STACVORE</h1>'

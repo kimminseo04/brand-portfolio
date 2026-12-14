@@ -170,7 +170,7 @@ const boards = {
       "Landing.html",
       "랜딩페이지 · MUON",
       1440,
-      4360
+      4334
     ]
   ]
 };
