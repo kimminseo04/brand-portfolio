@@ -1,0 +1,39 @@
+{
+  "brand": "ranok",
+  "clipsDir": "exports/video/clips/ranok",
+  "endCard": "exports/video/cards/ranok_end_16x9.png",
+  "endDuration": 4.0,
+  "final": "exports/video/final/ranok_30s_16x9.mp4",
+  "draft": "exports/video/review/ranok_30s_16x9_draft.mp4",
+  "sheet": "exports/video/review/ranok_30s_sheet.png",
+  "music": "",
+  "musicVolume": 0.6,
+  "bedVolume": 0.5,
+  "style": { "fg": "ECE8DF", "accent": "E7B070", "sheetBg": "0A0F12" },
+  "segments": [
+    {
+      "clip": "clip1.mp4", "in": 0.8, "dur": 6.5, "fadeIn": 1.0, "fadeOut": 0,
+      "photo": "assets/ranok/r01_0600_sunrise.jpg", "move": "in",
+      "labels": [ { "text": "06:00", "start": 1.2, "end": 6.0 } ],
+      "en": "Sea air.", "ko": "바다향.", "capStart": 1.2, "capEnd": 6.0
+    },
+    {
+      "clip": "clip2.mp4", "in": 0.8, "dur": 6.5, "fadeIn": 0, "fadeOut": 0,
+      "photo": "assets/ranok/r13_bedroom.jpg", "move": "in",
+      "labels": [ { "text": "10:00", "start": 0.6, "end": 6.0 } ],
+      "en": "Open horizon.", "ko": "탁 트인 수평선.", "capStart": 0.6, "capEnd": 6.0
+    },
+    {
+      "clip": "clip3.mp4", "in": 0.8, "dur": 6.5, "fadeIn": 0, "fadeOut": 0,
+      "photo": "assets/ranok/r16_living_poolview.jpg", "move": "pan",
+      "labels": [],
+      "en": "Rolling waves.", "ko": "일렁이는 파도.", "capStart": 0.6, "capEnd": 6.0
+    },
+    {
+      "clip": "clip4.mp4", "in": 0.8, "dur": 6.5, "fadeIn": 0, "fadeOut": 0.5,
+      "photo": "assets/ranok/r03_1700_bluehour.jpg", "photo2": "assets/ranok/r04_2200_night.jpg", "xfadeAt": 1.6, "move": "still",
+      "labels": [ { "text": "17:00", "start": 0.3, "end": 2.2 }, { "text": "22:00", "start": 2.5, "end": 5.9 } ],
+      "en": "Nowhere to be.", "ko": "서둘러 갈 곳은 없어요.", "capStart": 2.5, "capEnd": 5.9
+    }
+  ]
+}

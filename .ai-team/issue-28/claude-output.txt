@@ -1,0 +1,36 @@
+﻿1단계 산출물을 모두 만들었고, 임시판도 30초 길이로 확인했어요. 다만 편집 스크립트(`assemble-30s.ps1`) 자체는 아직 한 번도 실행하지 못했어요. 이 세션에서는 .ps1 실행이 권한 문제로 막혀서, 스크립트가 만드는 것과 같은 편집 설정(필터 그래프)을 ffmpeg에 직접 넣어 임시판을 만들었어요.
+
+**만든 파일**
+- 계획표: `.ai-team/issue-28/plan.md`
+- 스토리보드: `docs/video/ranok_30s.md`
+- Veo 프롬프트 4개: `docs/video/ranok_30s_veo.md` (참고 사진 파일명 포함)
+- 큐 시트: `docs/video/ranok_30s_cue.md`
+- 편집 스크립트: `tools/video/assemble-30s.ps1` (세 브랜드 공용, 브랜드 설정은 `tools/video/ranok_30s.json`)
+- 임시판: `exports/video/review/ranok_30s_16x9_draft.mp4`
+  - ffprobe 결과 30.000초, 1920×1080, 30fps, H.264, 900프레임
+- 콘택트 시트: `exports/video/review/ranok_30s_sheet.png`
+- 보고: `.ai-team/issue-28/claude.md` (`[Claude]` 8줄)
+
+**구성**
+| 시간 | 장면 | 자막 |
+|---|---|---|
+| 0–6.5초 | 새벽 06:00 | Sea air. (바다향.) |
+| 6.5–13초 | 객실 10:00 | Open horizon. (탁 트인 수평선.) |
+| 13–19.5초 | 수영장 | Rolling waves. (일렁이는 파도.) |
+| 19.5–26초 | 17:00 → 22:00 | Nowhere to be. (서둘러 갈 곳은 없어요.) |
+| 26–30초 | 엔드 카드 | Let your days flow with the sea. (당신의 하루가 바다와 함께 흐르도록.) |
+
+- 처음과 마지막 장면(새벽·밤)은 같은 자리에서 같은 구도로 잡았어요. `assets/ranok/` 사진 중 r01·r03·r04가 같은 구도라서 하루가 흘러간 느낌이 나요.
+- 카피는 브리프에 확정된 문장만 썼어요.
+- 침구·거실처럼 밝은 장면에서 자막이 잘 안 보여서, 화면 아래쪽을 살짝 어둡게 하고 글자를 키웠어요.
+
+**확인이 필요한 것**
+1. **스크립트 직접 실행:** 소유자 PC에서 `powershell -ExecutionPolicy Bypass -File tools/video/assemble-30s.ps1 -Brand ranok -Draft`를 한 번 돌려 봐야 해요.
+2. **작업 구역 겹침:** `docs/STATUS.md`에서 `docs/video/`와 `exports/video/`는 작업 A 담당 구역이에요. 통합하기 전에 관리 세션 승인이 필요해요.
+3. **소리:** 지금은 ffmpeg로 만든 파도 소리 대용 잡음만 들어 있어요. 음악은 소유자가 저작권 무료 음원을 골라야 해요.
+
+**다음 차례**
+- GPT: 프롬프트 4개를 검토하고 필요하면 직접 고친 뒤 `gpt.md`에 결과를 적어요.
+- Gemini: 장면 리듬, 레퍼런스 기법 반영, 프롬프트 실현성, 콘택트 시트의 자막 가독성을 검토한 뒤 `gemini.md`에 승인 또는 수정 요청을 적어요.
+
+커밋이나 푸시는 하지 않았어요. 테스트용 필터 그래프(`filter.txt`)와 확인용 프레임 두 장은 `.ai-team/issue-28/work/`에 남아 있어요.
