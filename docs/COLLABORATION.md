@@ -43,3 +43,4 @@ GitHub 저장소가 공용 작업대예요. 두 AI는 서로 직접 대화하지
 | 2026-12-14 | Claude | 광고영상 3편 완성: 60초 16:9 + 15초 9:16 (exports/video/final). Flow 크레딧 소진으로 실사 사진 기반 렌더(generators/video/render.py), Flow 17컷·Flow Music 음악은 생기면 자동 교체 |
 | 2026-12-14 | Claude | 작업 B 검토 수정 6건 통합 (NOCTURNE 라인업 크롭·390px 라인업·상세 고지문, RANOK 지도 라벨·640px 화살표, export_b.js 경로), 28장 크기 확인, B 재생성 |
 | 2026-12-14 | Claude | 소유자 확인 항목 수정: 번역 보완 5곳, MANIFESTO 얼룩·'연주' 서체, 상세 히어로 경계·크롭, RANOK 카드 3 대비, MUON 배너 겹침. 28장 크기 확인, 검토판 갱신 |
+| 2026-12-14 | Claude | 소유자 결정 정리: 12-10 검토본의 결정 4건은 이미 반영돼 있음을 커밋으로 확인, STATUS 갱신. 09b0bec 수정 8건 소유자 검토 결과 전부 유지 |

@@ -50,7 +50,8 @@
 4. 최종 점검: 28장 크기, 음주 고지 13장, 390px 가로 스크롤, 납품표 (관리)
 
 ## 6. 남은 일 · 소유자 결정 대기
-- [ ] 소유자 결정 (GPT 작업이 끝난 뒤): 레이아웃 방향, SNOW RIOT 흰 병, 사이트 소개 문구 후보 (PR #13 본문)
+- [x] 소유자 결정 (12-10에 이미 결정·반영, 12-14 기록 확인): 서체 결정 C(249be62), RED NOEL 라벨 히비스커스·크랜베리(5e1775e), 사이트 소개 문구 승인안(5df2b52), SNOW RIOT 흰 병(5e1775e), 레이아웃은 Claude 생성기 + GPT 사진 통합안으로 진행
+- [x] 12-14 수정 8건(09b0bec) 소유자 검토: 전부 유지
 - [ ] Gemini 검토(12-14 추가): 워크플로는 작동하나 실제 검토 실행이 `GEMINI_API_KEY is not configured`로 실패(run 49191327146). 소유자가 GitHub 저장소 Settings → Secrets and variables → Actions에 결제 꺼진 Google AI Studio 키를 넣어야 함
 - [ ] GPT 자동 호출 (`tools/relay/gpt-relay.ps1`): 소유자 Windows PC가 있어야 가능 (PR #14 / `docs/AUTOMATION.md`)
 - [x] 광고영상 최종본 `exports/video/final/` (작업 A, 12-14): 60초 16:9 ×3 + 15초 9:16 ×3. Flow 크레딧 소진으로 17컷은 사진 기반 임시 컷, 크레딧이 생기면 `docs/video/FLOW_17.txt`로 교체. 음악은 Flow Music 생성 대기(없이 환경음만)
