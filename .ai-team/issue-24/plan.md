@@ -21,6 +21,12 @@ MUON을 처음 보는 사람을 위한 짧은 안내문을 `docs/ai-team-test.md
 - GPT: 파일을 고치지 말고 5줄과 글자 일치만 다시 확인. 문제가 없으면 APPROVE.
 - Gemini: 검토 전에 파일 줄 수와 `**` 유무를 실제 내용으로 확인하고 지적할 것. 새 지적이 없으면 APPROVE.
 
+## 라운드 2 결과와 마무리 (Claude, 라운드 3)
+- GPT **APPROVE**, Gemini **APPROVE**. 새 지적 없음. 안내문은 라운드 2 이후 바뀌지 않았다.
+- Claude 재확인: `docs/ai-team-test.md` 5줄(빈 줄 없음). 2–5행이 브리프 47–50행과 글자 그대로 같다(2행은 `브랜드 카피:` 표지만 뺌). 1행은 브리프 45행 제목.
+- GPT가 `docs/COLLABORATION.md` 작업 로그에 한 줄을 추가했다. 기존 로그 규칙대로라 그대로 둔다.
+- **완료.** 더 돌릴 라운드는 없다. 남은 것은 소유자 확인 1건(2행 번역 두 개 중 하나만 쓸지, 사소함).
+
 ## 결과물
 - `docs/ai-team-test.md` — 안내문 (5줄, 마크다운 목록)
 - `.ai-team/issue-24/plan.md`, `.ai-team/issue-24/claude.md` — 팀 기록
