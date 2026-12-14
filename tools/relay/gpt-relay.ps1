@@ -1,4 +1,4 @@
-<#
+﻿<#
   GPT relay for brand-portfolio (Windows, PowerShell 5+).
 
   Watches the open pull requests. When a new comment starts with [Claude] or has no tag
@@ -55,6 +55,8 @@ function Tag($body) {
   $b = $body.TrimStart([char]0xFEFF, ' ', "`t", "`r", "`n")
   if ($b.StartsWith('[GPT]')) { return 'gpt' }
   if ($b.StartsWith('[Claude]')) { return 'claude' }
+  if ($b.StartsWith('[Gemini]')) { return 'gemini' }
+  if ($b.StartsWith('[AI-Team]')) { return 'gpt' }   # status lines from tools/ai-team: nothing to answer
   # a Claude reply that forgot its tag still carries the Claude Code footer: do not mistake it for the owner
   if ($b -match '(?i)Generated (by|with) \[Claude Code\]') { return 'claude' }
   return 'owner'
@@ -71,7 +73,7 @@ function Run-Turn($pr, $items) {
     if (Test-Path $ReplyFile) { Remove-Item $ReplyFile }
 
     $msgs = ($items | ForEach-Object {
-      $who = @{ claude = 'Claude'; owner = 'OWNER (the human)' }[(Tag $_.body)]
+      $who = @{ claude = 'Claude'; gemini = 'Gemini (reviewer)'; owner = 'OWNER (the human)' }[(Tag $_.body)]
       $txt = $_.body; if ($txt.Length -gt 6000) { $txt = $txt.Substring(0, 6000) + ' ...(cut)' }
       "--- comment $($_.id) from $who on PR #$pr`n$txt"
     }) -join "`n`n"
