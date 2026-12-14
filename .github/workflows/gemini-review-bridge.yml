@@ -29,15 +29,24 @@ jobs:
               event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text(encoding='utf-8'))
               name = '.github/gemini-review-request.json'
               mode, sha = 'dry-run', ''
-              if any(name in (c.get('added', []) + c.get('modified', [])) for c in event.get('commits', [])):
-                  commit = os.environ['GITHUB_SHA']
-                  if not re.fullmatch(r'[0-9a-f]{40}', commit):
-                      raise SystemExit('Invalid request commit SHA.')
-                  with urllib.request.urlopen(f'https://raw.githubusercontent.com/kimminseo04/brand-portfolio/{commit}/{name}', timeout=15) as response:
-                      request_bytes = response.read(2049)
-                  if len(request_bytes) > 2048:
+              def load_request(commit):
+                  if not re.fullmatch(r'[0-9a-f]{40}', commit) or commit == '0' * 40:
+                      return None
+                  try:
+                      with urllib.request.urlopen(
+                          f'https://raw.githubusercontent.com/kimminseo04/brand-portfolio/{commit}/{name}', timeout=15
+                      ) as response:
+                          data = response.read(2049)
+                  except urllib.error.HTTPError as e:
+                      if e.code == 404:
+                          return None
+                      raise
+                  if len(data) > 2048:
                       raise SystemExit('Request exceeds 2 KB.')
-                  spec = json.loads(request_bytes)
+                  return data
+              current = load_request(os.environ['GITHUB_SHA'])
+              if current is not None and current != load_request(event.get('before', '')):
+                  spec = json.loads(current)
                   mode, sha = spec.get('mode', ''), spec.get('source_sha', '')
           else:
               raise SystemExit('Unsupported branch.')
@@ -94,9 +103,10 @@ jobs:
               result = {'status': 'reviewed', 'source_sha': sha, 'files': files, 'focus': focus, 'model': model, 'review': answer}
           else:
               raise SystemExit('Unsupported review mode.')
+          print('Gemini review status: ' + result['status'])
           Path('gemini-review.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
-              summary.write('Gemini review result: download the `gemini-review` artifact.\n')
+              summary.write('Gemini status: ' + result['status'] + '. Download the `gemini-review` artifact.\n')
           PY
       - name: Upload the review result
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
