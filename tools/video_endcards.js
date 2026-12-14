@@ -15,7 +15,7 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;
     for (const [tag, w, h] of [['16x9', 1920, 1080], ['9x16', 1080, 1920]]) {
       const u = Math.min(w, h) / 100;
       const html = `<!doctype html><meta charset=utf-8><link href="${FONTS}" rel=stylesheet><style>
-      body{margin:0;width:${w}px;height:${h}px;background:${s.bg};color:${s.fg};display:grid;place-content:center;text-align:center;font-family:'Noto Sans KR',sans-serif;word-break:keep-all}
+      body{margin:0;width:${w}px;height:${h}px;text-wrap:balance;background:${s.bg};color:${s.fg};display:grid;place-content:center;text-align:center;font-family:'Noto Sans KR',sans-serif;word-break:keep-all}
       .n{font:${u*2.2}px/1 ${s.head};letter-spacing:.3em;color:${s.ac};margin-bottom:${u*4}px}
       .e{font:italic ${u*(tag==='16x9'?6.4:7.4)}px/1.15 ${s.head};max-width:${w*0.84}px;margin:0 auto}
       .k{font-size:${u*2.6}px;margin-top:${u*2.4}px;opacity:.9}
