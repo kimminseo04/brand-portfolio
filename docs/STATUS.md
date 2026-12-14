@@ -2,7 +2,7 @@
 
 > 관리 세션(부모): **"GitHub와 GPT 협업 설정"** `session_0113BLebGkv6FdHmQ8rnn7eH`.
 > 소유자는 이 세션에만 지시해요. 다른 세션은 소유자에게 직접 묻지 말고, 이 문서와 부모 세션을 통해 주고받아요.
-> 마지막 갱신: 2026-12-14 (관리 세션)
+> 마지막 갱신: 2026-12-14 01:25 UTC (관리 세션)
 
 ## 1. 읽는 순서 (새 세션·이어받는 세션 공통)
 1. 이 문서 `docs/STATUS.md`: 누가 무엇을 하는지, 브랜치 잠금, 우선순위, 남은 일
@@ -25,7 +25,7 @@
 |---|---|---|---|
 | 관리 (부모) | `session_0113BLebGkv6FdHmQ8rnn7eH` | 우선순위·배분, GPT 창구, 검토·통합, 최종 점검, 이 문서 관리 | 운영 중 |
 | 작업 A "Claude↔GPT 자동 협업 이어가기" | `session_0113BLedcufcKRy9VyW4FxxR` | 주 작업자: GPT PR 통합, 웹·배너, 광고영상 렌더 | 광고영상 렌더 중 |
-| 작업 B "28장 디자인 검토 (GPT 인계)" | `session_0113BLedYUWtACXqEq9ysy6X` | 28장 검토 수정 (`claude/photoreal`) | 12-10부터 대기, 미푸시 커밋 있음 |
+| 작업 B "28장 디자인 검토 (GPT 인계)" | `session_0113BLedYUWtACXqEq9ysy6X` | 28장 검토 수정 (`claude/photoreal`) | 검토 결과 회신 완료(12-14). 대기. 커밋 c754302는 로컬에만 있고 남은 수정은 작업 A가 옮김 |
 | Claude Code Project | `chan_012Y5NB43yXrbeHisinvqd9b` | (관리 세션에서 메시지 불가) | 확인만 |
 | GPT (ChatGPT·Codex) | - | 사진 생성, 비교안 | PR #12로만 연락 |
 
@@ -52,7 +52,12 @@
 - [ ] 소유자 결정 (GPT 작업이 끝난 뒤): 레이아웃 방향, SNOW RIOT 흰 병, 사이트 소개 문구 후보 (PR #13 본문)
 - [ ] GPT 자동 호출 (`tools/relay/gpt-relay.ps1`): 소유자 Windows PC가 있어야 가능 (PR #14 / `docs/AUTOMATION.md`)
 - [ ] 광고영상 최종본 `exports/video/final/` (작업 A)
-- [ ] 작업 B 대기 질문: `claude/photoreal`·`review/all` 푸시와 PR #13 댓글. 관리 세션이 판단해 회신
+- [x] 작업 B 대기 질문: 회신함. 푸시·PR #13 댓글은 하지 않음
+- [ ] 작업 B 검토 수정 중 미반영 6건 → 작업 A가 영상 렌더 뒤 옮김 (NOCTURNE 랜딩 라인업 크롭·390px 라인업, 상세 고지문 줄바꿈, RANOK 지도 라벨·640px 화살표, export_b.js 경로)
+- [ ] 소유자 확인 (작업 B 보고, 카피·사진이라 손대지 않음):
+  - 번역 누락: MUON COLLECTION Slow Supper·Afterglow, MUON 상세 "Make room for warmth.", RANOK 상세 "Let your days flow with the sea.", RANOK 카드 1 "FIVE WAYS"
+  - STACVORE 영어와 한국어 길이 불일치 (카드 3, 랜딩 타일)
+  - 사진: NOCTURNE 상세 라벨 빈 병, 히어로 아래 경계선, MANIFESTO 연기 얼룩, RANOK 상세 히어로 크롭, RANOK 카드 3 하단 대비, MUON SLOW SUPPER "환대" 겹침
 
 ## 7. 보고 방식 (하위 세션)
 - 일 하나가 끝나면: 커밋·푸시 → 이 문서 3절 자기 상태와 6절 체크를 한 줄 갱신 → 부모 세션에 send_message로 한 줄 보고 (`[완료] 무엇 / 커밋 / 다음`).
