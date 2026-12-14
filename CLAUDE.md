@@ -1,12 +1,12 @@
 # Brand portfolio — notes for Claude
 
 Portfolio of three **fictional** brand groups (NOCTURNE & CO. liquor, MUON home living, RANOK seaside stay).
-Read `docs/PROJECT_BRIEF.md` first: confirmed copy, colours, fonts, what was rejected, and what is left to do.
+**Read `docs/STATUS.md` first** (sessions, branch locks, priorities, open items, how to report to the managing session). Then `docs/PROJECT_BRIEF.md`: confirmed copy, colours, fonts, what was rejected, and what is left to do.
 
 ## Working rules from the owner
 - Reply in Korean. Every English copy line gets a Korean translation next to it.
 - No Christmas versions.
-- Never invent product facts (price, size, check-in time…): use `[YOUR PRICE]`, `[00]cm`-style placeholders.
+- Product facts (price, ABV, size, stay info) come from `docs/FACTS.md` / `generators/common/facts.py` (owner decision 2026-12-10); anything not listed there stays a `[00]`-style placeholder.
 - Liquor pages keep the fictional-brand note and the alcohol warning.
 - Copy is the owner's call: offer several candidates with translations and let them pick; don't silently rewrite confirmed copy.
 - Don't use third-party photos (e.g. from the youonejae.com reference) in the work itself; references are for mood only.

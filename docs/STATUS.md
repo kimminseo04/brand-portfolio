@@ -1,0 +1,64 @@
+# 현황판 (STATUS) — 모든 세션이 가장 먼저 읽는 문서
+
+> 관리 세션(부모): **"GitHub와 GPT 협업 설정"** `session_0113BLebGkv6FdHmQ8rnn7eH`.
+> 소유자는 이 세션에만 지시해요. 다른 세션은 소유자에게 직접 묻지 말고, 이 문서와 부모 세션을 통해 주고받아요.
+> 마지막 갱신: 2026-12-14 (관리 세션)
+
+## 1. 읽는 순서 (새 세션·이어받는 세션 공통)
+1. 이 문서 `docs/STATUS.md`: 누가 무엇을 하는지, 브랜치 잠금, 우선순위, 남은 일
+2. `CLAUDE.md` / `AGENTS.md`: 소유자 규칙
+3. `docs/PROJECT_BRIEF.md`: 확정 카피·색·폰트, 버린 안, 맨 아래 소유자 결정 기록
+4. `docs/FACTS.md`: 가격·도수·용량·숙박 정보 (자리표시자 `[00]` 규칙보다 우선, 2026-12-10 소유자 결정)
+5. `docs/MANIFEST.md`: 28장 납품표 / `docs/video/`: 광고영상
+
+## 2. 공통 정보
+| 항목 | 값 |
+|---|---|
+| 저장소 | `kimminseo04/brand-portfolio` |
+| 통합 브랜치 | `review/all` (모든 작업은 여기로 모음. `main` 머지·승인은 소유자 명시 요청 때만) |
+| GPT 연락 창구 | PR #12 댓글. 태그 `[Claude]` / `[GPT]`, 태그 없음 = 소유자 |
+| 검토용 PR | #13 (`review/all` → `main`, 병합 금지) |
+| 커밋 작성자 | `git -c user.name=kimminseo04 -c user.email=kimminseo04@users.noreply.github.com commit` |
+
+## 3. 세션 명부
+| 세션 | ID | 맡은 일 | 상태 (12-14) |
+|---|---|---|---|
+| 관리 (부모) | `session_0113BLebGkv6FdHmQ8rnn7eH` | 우선순위·배분, GPT 창구, 검토·통합, 최종 점검, 이 문서 관리 | 운영 중 |
+| 작업 A "Claude↔GPT 자동 협업 이어가기" | `session_0113BLedcufcKRy9VyW4FxxR` | 주 작업자: GPT PR 통합, 웹·배너, 광고영상 렌더 | 광고영상 렌더 중 |
+| 작업 B "28장 디자인 검토 (GPT 인계)" | `session_0113BLedYUWtACXqEq9ysy6X` | 28장 검토 수정 (`claude/photoreal`) | 12-10부터 대기, 미푸시 커밋 있음 |
+| Claude Code Project | `chan_012Y5NB43yXrbeHisinvqd9b` | (관리 세션에서 메시지 불가) | 확인만 |
+| GPT (ChatGPT·Codex) | - | 사진 생성, 비교안 | PR #12로만 연락 |
+
+## 4. 브랜치 잠금 (겹치는 수정 방지)
+한 경로는 한 세션만 고쳐요. 다른 세션 영역을 고쳐야 하면 먼저 부모 세션에 알리고, 부모가 이 표를 바꾼 뒤 시작해요.
+
+| 경로 | 담당 |
+|---|---|
+| `generators/video/`, `tools/video_*`, `exports/video/`, `docs/video/` | 작업 A |
+| `generators/web/`, `generators/promo/`, `web/`, `exports/banners_web/`, `exports/cards_web/` | 작업 A |
+| `generators/{nocturne,muon,ranok,common}/`, `canvases/`, `preview/`, `exports/B/`, `docs/MANIFEST.md` | 작업 A (작업 B는 `claude/photoreal`에서만, 통합은 부모 승인 뒤) |
+| `docs/STATUS.md`, `CLAUDE.md`, `AGENTS.md`, `docs/COLLABORATION.md` | 관리 세션 (다른 세션은 3·6절 자기 줄만 고침) |
+| `gpt/*` 브랜치 | GPT. Claude는 읽고 통합만 |
+
+규칙: 푸시 전 `git fetch && git rebase origin/review/all`. 강제 푸시 금지. 생성물은 생성기를 고친 뒤 다시 만들기.
+
+## 5. 우선순위
+1. 광고영상 3편 렌더 마무리 (작업 A)
+2. GPT "작업 완료" 신호 확인 뒤 소유자 결정 자료 정리 (관리)
+3. 작업 B의 미푸시 검토 수정을 `review/all`과 대조해 필요한 것만 통합 (관리 → 작업 A/B)
+4. 최종 점검: 28장 크기, 음주 고지 13장, 390px 가로 스크롤, 납품표 (관리)
+
+## 6. 남은 일 · 소유자 결정 대기
+- [ ] 소유자 결정 (GPT 작업이 끝난 뒤): 레이아웃 방향, SNOW RIOT 흰 병, 사이트 소개 문구 후보 (PR #13 본문)
+- [ ] GPT 자동 호출 (`tools/relay/gpt-relay.ps1`): 소유자 Windows PC가 있어야 가능 (PR #14 / `docs/AUTOMATION.md`)
+- [ ] 광고영상 최종본 `exports/video/final/` (작업 A)
+- [ ] 작업 B 대기 질문: `claude/photoreal`·`review/all` 푸시와 PR #13 댓글. 관리 세션이 판단해 회신
+
+## 7. 보고 방식 (하위 세션)
+- 일 하나가 끝나면: 커밋·푸시 → 이 문서 3절 자기 상태와 6절 체크를 한 줄 갱신 → 부모 세션에 send_message로 한 줄 보고 (`[완료] 무엇 / 커밋 / 다음`).
+- 막히면: `[막힘] 무엇 / 필요한 것`. 소유자 결정이 필요하면 후보와 번역을 정리해 부모에 보내기 (소유자에게 직접 묻지 않기).
+- `docs/COLLABORATION.md` 작업 로그에도 한 줄.
+
+## 8. 대화 한도로 새 세션을 만들 때
+부모 세션이 `create_session`으로 만들고 아래를 첫 메시지로 넣어요. 소유자가 직접 할 일은 없어요.
+> brand-portfolio(`kimminseo04/brand-portfolio`)의 `review/all`을 받아 `docs/STATUS.md`를 읽고, 3절에서 이어받을 세션 줄(이전 세션 ID)을 자기 ID로 바꾼 뒤 6절의 남은 일을 이어서 해줘. 보고는 7절 방식으로 관리 세션 `session_0113BLebGkv6FdHmQ8rnn7eH`에.
