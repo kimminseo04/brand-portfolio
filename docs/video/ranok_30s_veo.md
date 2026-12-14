@@ -11,34 +11,34 @@
 
 ## C1 · 새벽 바다 (0:00–0:06.5)
 참고 사진: `assets/ranok/r01_0600_sunrise.jpg`
-한국어 설명: 일출 직전 현무암 해안, 왼쪽 콘크리트 독채, 수평선 높이에서 아주 느리게 다가가는 롱테이크.
+한국어 설명: 일출 무렵 왼쪽 독채와 오른쪽 해를 유지하며 현무암 해안을 따라 천천히 전진한다.
 
 ```
-Slow cinematic push-in at horizon height along a black volcanic rocky coastline at dawn, the sun just touching the sea horizon, soft pink and lavender sky, gentle waves rolling onto the basalt rocks, silver pampas grass moving in a light breeze. On the left edge, a low board-formed concrete villa with a flat cantilevered roof and floor-to-ceiling glass, one warm amber lamp glowing inside. Camera: 35mm lens, eye-level, extremely slow steady dolly forward, no cuts, no shake. Lighting: natural first light, sun reflection path on the water, soft haze over the sea. Materials: raw concrete, basalt stone, wet rock, dry grass. Mood: still, quiet, contemplative, the motion comes only from water, grass and light. Match the colours and architecture of the attached reference photo. No people. No on-screen text, no subtitles, no logos, no signage. Audio: natural ambience only, soft waves and wind, no music, no voices.
+One continuous 8-second 16:9 shot, 35mm lens. Match the attached fictional coastal villa photo, preserving its geometry, materials and muted palette. At sunrise, creep straight forward at eye level along the basalt shore. Keep the two-storey board-formed concrete villa at the left edge, its flat projecting roof and amber-lit glazing silhouetted against the pink and lavender sky. Keep the sun low on the right, reflected on gentle swells. Soft surf and light wind. No people. No visible faces, text, subtitles, signs, logos or recognizable real resorts. No cuts, zoom or shake. Natural sound only, no music or speech.
 ```
 
 ## C2 · 객실 아침 (0:06.5–0:13.0)
 참고 사진: `assets/ranok/r13_bedroom.jpg`
-한국어 설명: 흐트러진 리넨 침대 너머 큰 통창과 바다, 얇은 커튼이 흔들리고 카메라는 창 쪽으로 천천히.
+한국어 설명: 크림색 리넨 침대 너머 통창으로 천천히 다가가며 화면 가장자리의 얇은 커튼만 살짝 흔들린다.
 
 ```
-Slow dolly-in across a minimal bedroom toward a large oak-framed picture window facing the sea in the morning. In the foreground, a low oak platform bed with rumpled cream linen bedding; beyond the glass, black basalt stone walls, silver pampas grass and a calm blue sea with small white waves. A sheer white curtain at the side of the window drifts gently in the breeze. A small ceramic cup sits on the wooden window ledge. Camera: 35mm lens, chest height, very slow smooth forward movement, no cuts. Lighting: soft morning side light from the window, long window-frame shadows on the concrete wall, warm and airy. Materials: board-formed concrete walls and ceiling, oak, linen, basalt. Mood: calm, unhurried, the room just woke up. Match the colours and architecture of the attached reference photo. No people. No on-screen text, no subtitles, no logos. Audio: quiet room tone, distant waves, faint rustle of the curtain, no music, no voices.
+One continuous 8-second 16:9 shot, 35mm lens. Match the attached fictional coastal villa photo, preserving its geometry, materials and muted palette. Glide straight toward the oak-framed bedroom window at chest height. Keep the rumpled cream linen bed low on the left and the basalt pier on the right. Warm morning side light grazes the board-formed concrete. A sheer curtain barely stirs at the far edge, leaving the sea unobstructed. Distant waves and faint fabric rustle. No people. No visible faces, text, subtitles, signs, logos or recognizable real resorts. No cuts, zoom or shake. Natural sound only, no music or speech.
 ```
 
 ## C3 · 수영장, 낮 (0:13.0–0:19.5)
 참고 사진: `assets/ranok/r16_living_poolview.jpg` (보조: `assets/ranok/r10_private_pool.jpg`)
-한국어 설명: 거실 통창 너머 인피니티 풀과 바다, 멀리 한 사람이 천천히 헤엄치고 카메라는 옆으로 느리게.
+한국어 설명: 오후 역광을 받는 거실에서 오른쪽으로 천천히 이동하며 수영장 멀리 한 사람의 뒷모습과 잔물결을 작게 담는다.
 
 ```
-Slow lateral tracking shot from left to right inside a sunken concrete living room, looking through tall glass panels at an infinity pool that merges with the open sea. Far away in the pool, one small swimmer seen from behind glides slowly toward the sea edge, leaving soft ripples that spread across the water; the person stays tiny in the frame and their face is never visible. Black basalt stone wall on the right, a Jeju-style pine tree beyond the glass, cream linen sofa and an oak table in the foreground. Camera: 35mm lens, steady slider move, very slow, no cuts. Lighting: late afternoon sun low over the sea, golden backlight, sparkling reflections on the turquoise water. Materials: board-formed concrete, oak, basalt, linen. Mood: weightless, quiet, time slowing down. Match the colours and architecture of the attached reference photo. No on-screen text, no subtitles, no logos. Audio: gentle water lapping, soft waves beyond, no music, no voices.
+One continuous 8-second 16:9 shot, 35mm lens. Match the attached fictional coastal villa photo, preserving its geometry, materials and muted palette. Track very slowly to the right past the cream sofa and low oak table in the sunken lounge. Keep the basalt pier on the right and the infinity edge level against the sea. Warm afternoon backlight glints on the pool. One distant adult glides away in the middle of the pool, only a tiny back of the head and a narrow wake visible throughout. Gentle lapping water and distant surf. No other people. No visible faces, text, subtitles, signs, logos or recognizable real resorts. No cuts, zoom or shake. Natural sound only, no music or speech.
 ```
 
 ## C4 · 해 질 녘 → 밤 (0:19.5–0:26.0)
 참고 사진: `assets/ranok/r03_1700_bluehour.jpg` (끝 색감은 같은 구도의 `assets/ranok/r04_2200_night.jpg`)
-한국어 설명: C1과 같은 자리·같은 구도의 고정 카메라. 블루아워에서 밤으로 바뀌며 창에 불이 켜지고 달이 바다에 비침(처음과 끝을 같은 화면으로 묶음).
+한국어 설명: 새벽과 같은 구도로 고정하고 창의 불빛을 유지한 채 원본 2~3초에 블루아워에서 달빛 비치는 밤으로 전환한다.
 
 ```
-Locked-off wide shot of a low board-formed concrete villa with a flat cantilevered roof and floor-to-ceiling glass on a grassy clifftop above a rocky shore, a gravel path and wooden deck in the foreground, the open sea filling the right side of the frame. Time-lapse feeling: the sky shifts from deep blue hour with a thin orange band on the horizon into a dark navy night, warm amber lights glow one by one behind the sheer curtains, a small full moon appears and lays a silver path on the water. Waves keep rolling slowly onto the rocks, grass sways slightly. Camera: 35mm lens, tripod, completely still, same eye-level framing as the reference, no cuts. Lighting: cool blue dusk turning to moonlight, warm amber interior lamps. Materials: raw concrete, glass, wood deck, wet rock, dry grass. Mood: peaceful, nowhere to be. Keep the same architecture, framing and colours as the attached reference photo. No people. No on-screen text, no subtitles, no logos, no signage. Audio: evening waves becoming slower night waves, faint wind, no music, no voices.
+One continuous 8-second 16:9 shot, 35mm lens. Match the attached fictional coastal villa photo, preserving its geometry, materials and muted palette. Lock the tripod at eye level. Keep the two-storey board-formed concrete villa and projecting flat roof on the left, basalt shore below and open sea on the right. Hold blue hour for the first two seconds. Between seconds two and three, smoothly dim the orange horizon to navy, revealing a faint moon and silver reflection. Hold night for the rest of the shot. Amber window lights stay steady as the sky darkens. Soft waves continue at normal speed. No people. No visible faces, text, subtitles, signs, logos or recognizable real resorts. No cuts, zoom or shake. Natural sound only, no music or speech.
 ```
 
 ---
