@@ -28,6 +28,7 @@
 | 작업 B "28장 디자인 검토 (GPT 인계)" | `session_0113BLedYUWtACXqEq9ysy6X` | 28장 검토 수정 (`claude/photoreal`) | 검토 결과 회신 완료(12-14). 대기. 커밋 c754302는 로컬에만 있고 남은 수정은 작업 A가 옮김 |
 | Claude Code Project | `chan_012Y5NB43yXrbeHisinvqd9b` | (관리 세션에서 메시지 불가) | 확인만 |
 | GPT (ChatGPT·Codex) | - | 사진 생성, 비교안 | PR #12로만 연락 |
+| AI팀 (소유자 PC의 Claude·GPT·Gemini, `docs/AI_TEAM.md` on `claude/automation`) | - | `ai-team` 라벨 이슈를 `ai/issue-<번호>` 브랜치에서 처리 → `review/all` PR | 12-14 시작. #25(시험, PR 열림), #26~#28 30초 홍보 영상 진행 중. 소유자 PC가 켜져 있을 때만 |
 
 ## 4. 브랜치 잠금 (겹치는 수정 방지)
 한 경로는 한 세션만 고쳐요. 다른 세션 영역을 고쳐야 하면 먼저 부모 세션에 알리고, 부모가 이 표를 바꾼 뒤 시작해요.
@@ -39,6 +40,7 @@
 | `generators/{nocturne,muon,ranok,common}/`, `canvases/`, `preview/`, `exports/B/`, `docs/MANIFEST.md` | 작업 A (작업 B는 `claude/photoreal`에서만, 통합은 부모 승인 뒤) |
 | `docs/STATUS.md`, `CLAUDE.md`, `AGENTS.md`, `docs/COLLABORATION.md` | 관리 세션 (다른 세션은 3·6절 자기 줄만 고침) |
 | `gpt/*` 브랜치 | GPT. Claude는 읽고 통합만 |
+| `ai/issue-*` 브랜치, `.ai-team/` | AI팀. 30초 영상 파일(`docs/video/*_30s*`, `tools/video/assemble-30s.ps1`, `exports/video/*30s*`)도 AI팀 몫이라 작업 A는 이 이름의 파일을 만들지 않음 |
 | `.github/` (Gemini 검토 워크플로·요청 파일) | 소유자·GPT(12-14 추가). 요청 파일 갱신은 관리 세션만, CLAUDE.md 'Gemini visual review handoff' 절차대로 |
 
 규칙: 푸시 전 `git fetch && git rebase origin/review/all`. 강제 푸시 금지. 생성물은 생성기를 고친 뒤 다시 만들기.
@@ -59,6 +61,8 @@
 - [x] 작업 B 검토 수정 중 미반영 6건 → 작업 A가 옮김 (af8be3a) (NOCTURNE 랜딩 라인업 크롭·390px 라인업, 상세 고지문 줄바꿈, RANOK 지도 라벨·640px 화살표, export_b.js 경로)
 - [x] 소유자 확인 항목 중 카피 변경 없는 것 (작업 A, 12-14): 번역 보완 5곳, MANIFESTO 연기 얼룩·'연주' 서체, NOCTURNE 상세 히어로 경계선, RANOK 상세 히어로 크롭, RANOK 카드 3 대비, MUON SLOW SUPPER '환대' 겹침
   - 확인 결과 이미 해결돼 있던 것: RANOK 카드 1 "FIVE WAYS · 다섯 가지", STACVORE 영어·한국어 길이(카드 3·랜딩 모두 전체 문장 병기), NOCTURNE 상세 라벨 빈 병(현재 n08 컷은 라벨 있음)
+
+- [ ] AI팀 #26~#28 (30초 홍보 영상 3편): 결과 PR이 열리면 관리 세션이 검토. #28은 제목이 깨진 상태로 시작돼 PR 제목 확인 필요. 2단계는 소유자가 Gemini 앱(Veo)에서 클립을 만들어 넣은 뒤
 
 ## 7. 보고 방식 (하위 세션)
 - 일 하나가 끝나면: 커밋·푸시 → 이 문서 3절 자기 상태와 6절 체크를 한 줄 갱신 → 부모 세션에 send_message로 한 줄 보고 (`[완료] 무엇 / 커밋 / 다음`).
