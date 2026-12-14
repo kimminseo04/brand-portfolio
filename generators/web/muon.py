@@ -88,7 +88,7 @@ def header(home=True):
 
 def footer():
     return ('<footer class="ft-site g"><div class="in"><div><a class="logo" href="index.html">MUON · 無溫</a>'
-            '<p style="margin-top:10px">Make room for warmth. — 온기가 머물 자리를 만들어.</p></div>'
+            '<p style="margin-top:10px">Make room for warmth. — 온기가 머물 자리를 만들어요.</p></div>'
             '<nav aria-label="바닥 메뉴"><a href="index.html#collection">컬렉션</a><a href="slow-supper.html">SLOW SUPPER</a><a href="index.html#story">이야기</a><a href="../index.html">포트폴리오 홈</a></nav>'
             '<p class="n">%s</p></div></footer>') % NOTICE_MUON
 
@@ -109,7 +109,7 @@ def home():
         for a, b, en, ko, tag, sp, pr, ph, href in LINES)
     body = (header() + '<main>'
             '<section class="g"><div class="in"><h1 class="word">MUON</h1>'
-            '<div class="tagrow"><span>無溫 · HOME LIVING</span><i>Make room for warmth.</i><span>온기가 머물 자리를 만들어.</span></div>'
+            '<div class="tagrow"><span>無溫 · HOME LIVING</span><i>Make room for warmth.</i><span>온기가 머물 자리를 만들어요.</span></div>'
             '<div class="heroph">%s</div></div></section>'
             '<section class="sec g" id="collection"><div class="in center"><p class="lab">/02 COLLECTION · 컬렉션</p><h2 class="h2">WARM WEEK</h2>'
             '<p style="margin-top:12px">웜 위크 · 세 가지 라인</p><div class="lines" style="text-align:left">%s</div>'

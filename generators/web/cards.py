@@ -245,7 +245,7 @@ def m_cards():
     prods = ''.join('<div class="prod grow"><div class="ph">%s</div><h4>%s<small>%s</small></h4><span class="t">%s</span><span class="pr">%s</span></div>' % (
         img('muon', f, a + ' ' + b, sizes='260px'), a, b, t, p) for a, b, t, p, f in pr)
     c3 = ('<div class="c">%s<p class="mk">Make room<br>for <i>warmth.</i></p>'
-          '<p style="font-size:calc(var(--u)*1.7);opacity:.85">온기가 머물 자리를 만들어.<br>아무것도 없지만, 따뜻한.</p>'
+          '<p style="font-size:calc(var(--u)*1.7);opacity:.85">온기가 머물 자리를 만들어요.<br>아무것도 없지만, 따뜻한.</p>'
           '<p style="font-family:\'Noto Sans KR\';font-size:calc(var(--u)*1.15);letter-spacing:.16em;opacity:.7">WARM WEEK · 웜 위크 — THREE LINES</p>'
           '<div class="rows h grow" style="flex-direction:row">%s</div>'
           '<div class="foot" style="font-family:\'Noto Sans KR\'"><span>MAKE ROOM FOR WARMTH</span><span class="btn">컬렉션 보러 가기 →</span></div>%s</div>%s') % (

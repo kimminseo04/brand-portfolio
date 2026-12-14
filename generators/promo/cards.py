@@ -232,7 +232,7 @@ def m_main():
            % (SER, INK, en.replace(' ', '<br><span style="font-style:italic;color:%s">' % COPPER) + '</span>'))
         + '<div style="position:absolute;left:522px;top:372px;%s;font-weight:600;font-size:26px;color:%s">%s · 세 가지 라인 기획전</div>' % (KSER, INK, ko)
         + ('<div style="position:absolute;left:522px;top:430px;%s;font-style:italic;font-size:30px;color:%s">Make room for warmth.</div>'
-           '<div style="position:absolute;left:522px;top:472px;font-size:16px;line-height:1.7;color:%s">온기가 머물 자리를 만들어.<br>아무것도 없지만, 따뜻한.</div>' % (SER, INK, MUTE))
+           '<div style="position:absolute;left:522px;top:472px;font-size:16px;line-height:1.7;color:%s">온기가 머물 자리를 만들어요.<br>아무것도 없지만, 따뜻한.</div>' % (SER, INK, MUTE))
         + '<div style="position:absolute;left:522px;right:64px;top:560px">%s<div style="border-top:1px solid %s"></div></div>' % (rows, HAIR)
         + m_badge(820, 760, 180)
         + '<div style="position:absolute;left:522px;top:770px;font-size:15px;letter-spacing:.14em;color:%s">%s</div>' % (MUTE, 'CANDLE · TABLEWARE · LIGHT')
@@ -299,7 +299,7 @@ def m_card3():
     inner = (
         topbar('MUON — 나를 위한 한 끼', '', '03 / 03', '#B5A994')
         + ('<div style="position:absolute;left:64px;top:120px;%s;font-weight:300;font-size:112px;line-height:.92;color:#F1E6D3">Make room<br>for <i style="color:#E7B98A">warmth.</i></div>'
-           '<div style="position:absolute;left:66px;top:350px;font-size:19px;line-height:1.7;color:#C9BDA8">온기가 머물 자리를 만들어.<br>아무것도 없지만, 따뜻한.</div>' % SER)
+           '<div style="position:absolute;left:66px;top:350px;font-size:19px;line-height:1.7;color:#C9BDA8">온기가 머물 자리를 만들어요.<br>아무것도 없지만, 따뜻한.</div>' % SER)
         + m_badge(820, 130, 190)
         + '<div style="position:absolute;left:64px;top:480px;font-size:14px;letter-spacing:.24em;color:#B5A994">%s · %s — THREE LINES</div>' % (en, ko)
         + tiles

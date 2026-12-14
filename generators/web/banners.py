@@ -188,7 +188,7 @@ def still():
                '<div class="grow"></div>'
                '<div><p style="font:calc(var(--u)*5) \'Cormorant Garamond\',serif;letter-spacing:.06em">STILL</p><p class="sm"><i style="font-family:\'Cormorant Garamond\'">Stillness, scented.</i> — 향이 있는 고요함.</p>'
                '<p style="font:calc(var(--u)*1.1)/1.6 \'Noto Sans KR\';letter-spacing:.12em;margin-top:.6em;opacity:.8">SOY WAX · COTTON WICK<br>COPPER VESSEL · 구리빛 용기</p></div>'
-               '<div class="ft"><span>CANDLE · 캔들</span><span>MAKE ROOM FOR WARMTH · 온기가 머물 자리를 만들어</span></div><p class="nt">%s</p></div>' % NOTICE_MUON)
+               '<div class="ft"><span>CANDLE · 캔들</span><span>MAKE ROOM FOR WARMTH · 온기가 머물 자리를 만들어요</span></div><p class="nt">%s</p></div>' % NOTICE_MUON)
 
 
 def supper():

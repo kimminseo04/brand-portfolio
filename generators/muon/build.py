@@ -99,7 +99,7 @@ def banner_main():
   <div style="position: absolute; left: 560px; top: 196px; width: 424px; display: flex; flex-direction: column">
     <h1 style="margin: 0; %(serif)s; font-weight: 300; font-size: 84px; line-height: 0.98; letter-spacing: -0.01em">Make room<br>for <span style="font-style: italic; color: %(cu)s">warmth.</span></h1>
     <div style="width: 56px; height: 1px; background: %(ink)s; margin: 36px 0 22px"></div>
-    <p style="margin: 0; font-size: 18px; font-weight: 300; line-height: 1.8; color: #3B3833">온기가 머물 자리를 만들어.<br>아무것도 없지만, 따뜻한.</p>
+    <p style="margin: 0; font-size: 18px; font-weight: 300; line-height: 1.8; color: #3B3833">온기가 머물 자리를 만들어요.<br>아무것도 없지만, 따뜻한.</p>
     <div style="display: flex; flex-direction: column; margin-top: 34px; font-size: 13px; letter-spacing: 0.22em; color: %(mute)s">
       <div style="display: flex; justify-content: space-between; padding: 11px 0; border-top: 1px solid %(hair)s"><span>01 STILL</span><span>CANDLE</span></div>
       <div style="display: flex; justify-content: space-between; padding: 11px 0; border-top: 1px solid %(hair)s"><span>02 SLOW SUPPER</span><span>TABLEWARE</span></div>
@@ -266,7 +266,7 @@ def card_3():
   %(svg)s
   %(meta)s
   <h2 style="position: absolute; left: 96px; top: 168px; margin: 0; %(serif)s; font-weight: 300; font-size: 120px; line-height: 0.98; letter-spacing: -0.01em">Make room<br>for <span style="font-style: italic; color: #E3B27E">warmth.</span></h2>
-  <p style="position: absolute; left: 96px; top: 440px; margin: 0; font-size: 24px; font-weight: 300; line-height: 1.7; color: #D5CAB6">온기가 머물 자리를 만들어.<br>아무것도 없지만, 따뜻한.</p>
+  <p style="position: absolute; left: 96px; top: 440px; margin: 0; font-size: 24px; font-weight: 300; line-height: 1.7; color: #D5CAB6">온기가 머물 자리를 만들어요.<br>아무것도 없지만, 따뜻한.</p>
   <div style="position: absolute; left: 96px; right: 96px; top: 1140px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; font-size: 14px; letter-spacing: 0.18em; color: #BDB19B">
     <span>01 STILL · 캔들</span><span>02 SLOW SUPPER · 테이블웨어</span><span>03 AFTERGLOW · 조명</span>
   </div>
@@ -499,7 +499,7 @@ def landing():
   <div style="padding: 48px 64px 0; display: flex; flex-direction: column; align-items: center">
     <h1 style="margin: 0; %(serif)s; font-weight: 300; font-size: clamp(120px, 27vw, 400px); line-height: 0.86; letter-spacing: 0.04em; padding-left: 0.04em">MUON</h1>
     <div style="width: 100%%; max-width: 1312px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-top: 40px; padding: 18px 0; border-top: 1px solid %(hair)s; border-bottom: 1px solid %(hair)s; font-size: 13px; letter-spacing: 0.2em; color: %(mute)s">
-      <span>無溫 · HOME LIVING</span><span style="%(serif)s; font-size: 22px; font-style: italic; letter-spacing: 0.02em; color: %(ink)s">Make room for warmth.</span><span>온기가 머물 자리를 만들어.</span>
+      <span>無溫 · HOME LIVING</span><span style="%(serif)s; font-size: 22px; font-style: italic; letter-spacing: 0.02em; color: %(ink)s">Make room for warmth.</span><span>온기가 머물 자리를 만들어요.</span>
     </div>
   </div>
   <div style="padding: 40px 64px 0; max-width: 1440px; margin: 0 auto; box-sizing: border-box">%(hero)s</div>

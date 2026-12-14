@@ -51,7 +51,7 @@
 
 ## 6. 남은 일 · 소유자 결정 대기
 - [x] 소유자 결정 (12-10에 이미 결정·반영, 12-14 기록 확인): 서체 결정 C(249be62), RED NOEL 라벨 히비스커스·크랜베리(5e1775e), 사이트 소개 문구 승인안(5df2b52), SNOW RIOT 흰 병(5e1775e), 레이아웃은 Claude 생성기 + GPT 사진 통합안으로 진행
-- [x] 12-14 수정 8건(09b0bec) 소유자 검토: 1·5·6·7·8 유지, 2 NOCTURNE 상세 히어로 페이드 되돌림, 3 MUON 랜딩 라벨 번역 유지+한 줄 고정, 4 MUON 상세 마무리 번역 존댓말 '온기가 머물 자리를 만들어요.'(상세·웹 상세만)
+- [x] 12-14 수정 8건(09b0bec) 소유자 검토: 1·5·6·7·8 유지, 2 NOCTURNE 상세 히어로 페이드 되돌림, 3 MUON 랜딩 라벨 번역 유지+한 줄 고정, 4 MUON 번역 존댓말 '온기가 머물 자리를 만들어요.' — 이후 소유자 요청으로 전체(메인·배너·카드·랜딩·웹·사이트·광고영상 엔드카드·브리프) 통일
 - [ ] Gemini 검토(12-14 추가): 워크플로는 작동하나 실제 검토 실행이 `GEMINI_API_KEY is not configured`로 실패(run 49191327146). 소유자가 GitHub 저장소 Settings → Secrets and variables → Actions에 결제 꺼진 Google AI Studio 키를 넣어야 함
 - [ ] GPT 자동 호출 (`tools/relay/gpt-relay.ps1`): 소유자 Windows PC가 있어야 가능 (PR #14 / `docs/AUTOMATION.md`)
 - [x] 광고영상 최종본 `exports/video/final/` (작업 A, 12-14): 60초 16:9 ×3 + 15초 9:16 ×3. Flow 크레딧 소진으로 17컷은 사진 기반 임시 컷, 크레딧이 생기면 `docs/video/FLOW_17.txt`로 교체. 음악은 Flow Music 생성 대기(없이 환경음만)

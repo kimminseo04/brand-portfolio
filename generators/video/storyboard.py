@@ -98,7 +98,7 @@ FILMS = [
    'Top-down static shot of a simple table set for one with pale celadon and ivory stoneware, steam rising from a rice bowl, a hand folds a linen napkin beside the plate, candle and lamp glow.'),
   ('S10', 50, 55, 'muon/m00_main_still_life', .5, '뒷모습이 식탁에 앉고, 램프와 촛불 속에서 카메라가 그대로 머묾 · 초가 조금 녹음', 'WS · 고정 · 타임랩스 살짝', '', '', '촛불, 고요', '3막', '디졸브', True,
    'Static wide shot as a person, seen from behind, sits down at the small candlelit table, a gentle timelapse as the candle burns slightly lower and the room deepens into warm evening.'),
-  ('S11', 55, 60, 'END', .5, '엔드 카드 · 여기서 처음 로고와 카피 (Claude 제작)', '—', 'Make room for warmth.', '온기가 머물 자리를 만들어.', '정적', '3막', '페이드 아웃', False, ''),
+  ('S11', 55, 60, 'END', .5, '엔드 카드 · 여기서 처음 로고와 카피 (Claude 제작)', '—', 'Make room for warmth.', '온기가 머물 자리를 만들어요.', '정적', '3막', '페이드 아웃', False, ''),
  ], short=[('S04', 3), ('S05', 2.5), ('S06', 3), ('S08', 3), ('S11', 3.5)]),
  dict(key='ranok', name='RANOK 라녹', title='Nowhere to be.',
       logline='새벽, 한 사람이 돌담 문을 열고 바다 앞 독채에 들어선다. 06:00 일출부터 22:00 파도 소리까지, 아무 일정 없이 하루가 바다와 함께 흘러간다.',

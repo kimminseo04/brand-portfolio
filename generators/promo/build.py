@@ -334,7 +334,7 @@ def still():
            % (SERIF, INK, SERIF, INK, KS))
         + ('<div style="position:absolute;right:74px;bottom:112px;text-align:right;font-size:15px;line-height:1.9;letter-spacing:.08em;color:#6E675E">'
            'SOY WAX · COTTON WICK<br>COPPER VESSEL · 구리빛 용기</div>')
-        + '<div style="position:absolute;left:74px;right:74px;bottom:58px;border-top:1px solid #B9B0A2;padding-top:12px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.16em;color:#6E675E"><span>CANDLE · 캔들</span><span>MAKE ROOM FOR WARMTH · 온기가 머물 자리를 만들어</span></div>'
+        + '<div style="position:absolute;left:74px;right:74px;bottom:58px;border-top:1px solid #B9B0A2;padding-top:12px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.16em;color:#6E675E"><span>CANDLE · 캔들</span><span>MAKE ROOM FOR WARMTH · 온기가 머물 자리를 만들어요</span></div>'
         + notice(NOTICE_OTHER, '#8C857A', 18))
     return board(inner, STONE, INK)
 

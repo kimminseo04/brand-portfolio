@@ -44,7 +44,7 @@ STACVORE 이름: 게일어 *Stac*(바위 기둥) + *Mhòr*(거대한). 아드벡
 
 ## 2. MUON (무온 · 無溫) — 홈리빙 (3개 라인)
 
-- 브랜드 카피: **Make room for warmth.** — 온기가 머물 자리를 만들어. / 아무것도 없지만, 따뜻한.
+- 브랜드 카피: **Make room for warmth.** — 온기가 머물 자리를 만들어요. / 아무것도 없지만, 따뜻한.
 - STILL (캔들): **Stillness, scented.** — 향이 있는 고요함.
 - SLOW SUPPER (테이블웨어): **Every meal is a warm welcome. Nothing more.** — 모든 식사는 따뜻한 환대야. 그 이상은 필요 없어.
 - AFTERGLOW (조명): **Just enough light to change everything.** — 모든 걸 바꾸기에 딱 충분한 빛.
