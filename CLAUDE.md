@@ -11,6 +11,11 @@ Read `docs/PROJECT_BRIEF.md` first: confirmed copy, colours, fonts, what was rej
 - Copy is the owner's call: offer several candidates with translations and let them pick; don't silently rewrite confirmed copy.
 - Don't use third-party photos (e.g. from the youonejae.com reference) in the work itself; references are for mood only.
 
+## PR comments (Claude ↔ GPT relay)
+- Every PR comment Claude posts must start with `[Claude]` as its very first characters, including short acknowledgements.
+  The GPT relay (`tools/relay/gpt-relay.ps1`) treats an untagged comment as the owner's, so an untagged Claude reply makes GPT answer it and the two can loop.
+- Comments starting with `[GPT]` are GPT's; untagged comments are the owner's. See `docs/AUTOMATION.md`.
+
 ## Layout
 - `canvases/<brand>/` — artboard sources (`*.dc.html`) and `canvas.json` (frame positions/sizes) from the Claude design canvases.
   They are Design Component pages: `<x-dc>` markup, `<helmet>` for fonts, `{{holes}}` filled by `renderVals()`, `<sc-for>`/`<sc-if>`.
