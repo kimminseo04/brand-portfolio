@@ -11,7 +11,7 @@ approval: on-request
 sandbox: workspace-write [workdir, /tmp, $TMPDIR]
 reasoning effort: none
 reasoning summaries: none
-session id: 01a273d1-53c8-71d3-967f-1da17e2a8dc7
+session id: 01a2772f-d96c-7a40-9e6f-e69f94382bb9
 --------
 user
 ?? Claude?GPT?Gemini ? AI? ???? ?? ? ???. ???? GitHub ?? #27? ?? ?? ?? ?? ???? ??? ?? ???. ?? ?? ???? ?? ???? ???? ??, ??? ??? ?? ??? "??? ?? ??"? ???.
@@ -33,7 +33,7 @@ System.Management.Automation.RemoteException
 - ??????GitHub ???PR ??? ?? ???. ???? ?? ??.
 - ???(API ?, ??)? ???? ?? ???.
 - ? ?? ??: `.ai-team/issue-27/` (request.md = ??? ??, plan.md = ?????, claude.md?gpt.md?gemini.md = ?? ?? ? ??).
-- ??? ??? 3 / ?? 3. ?? ???? `review/all`?? ????.
+- ??? ??? 1 / ?? 3. ?? ???? `review/all`?? ????.
 - ?? AI? ?? ??? ? ??? ?? ??? ? ??? ???. ??? ??(request.md)? ??? ??? ????.
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
@@ -43,17 +43,25 @@ System.Management.Automation.RemoteException
 2. plan.md?? GPT?? ?? ?? ??.
    - ???: ? ???? ???? ?? ? ??? plan.md? ??? ????. ?? ? ??? ??? ?? `.ai-team/issue-27/image-prompts.md`? ?? ? ? ?? ????? ???? ??? "??? ?? ??: ??? ??"??? ???.
 3. ???? ?? ??? ????:
+.gitignore
 docs/COLLABORATION.md
+docs/video/muon_30s.md
+docs/video/muon_30s_cue.md
+docs/video/muon_30s_veo.md
+exports/video/final/muon_30s_16x9_temp.mp4
+exports/video/review/muon_30s_sheet.png
+tools/video/assemble-30s.ps1
+tools/video/muon_30s.json
    ?? ??? ?? ??? ??. ???? ?? ??? ??(????)? ?? ???? ??.
 4. `.ai-team/issue-27/gpt.md`? ??? ?? ??? ???? ?? ??. ? ?? `[GPT]`? ??: ? ?(??), ???? ?? ??? ?? ?, ?? ??.
    ??? ?? ??? `VERDICT: APPROVE`(??? ???? ?) ?? `VERDICT: CHANGES`(? ??? ?) ? ??.
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 codex
-먼저 저장소 지침과 이슈 #27의 원문·계획을 읽고, 깨진 메시지에서 확인하기 어려운 작업 범위를 대조하겠습니다.
+먼저 저장소 지침과 이슈 #27의 원문을 확인해 깨진 문자를 복원하고, GPT 담당 범위와 검토 기준을 파악하겠습니다.
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '[Console]::OutputEncoding=[Text.Encoding]::UTF8;Get-Content docs/STATUS.md -Encoding UTF8 | Select-Object -First 25; git status -sb; Get-ChildItem .ai-team/issue-27 -Name' in C:\Users\sogum\ai-team-work
- succeeded in 982ms:
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Content docs/STATUS.md -Encoding UTF8 -TotalCount 14; foreach($f in '"'docs/PROJECT_BRIEF.md','docs/COLLABORATION.md','CLAUDE.md'){(Get-Content "'$f -Encoding UTF8) -match '"'"'^# '"'}; Get-Content .ai-team/issue-27/request.md,.ai-team/issue-27/plan.md,.ai-team/issue-27/claude.md -Encoding UTF8" in C:\Users\sogum\ai-team-work
+ succeeded in 727ms:
 # 현황판 (STATUS) — 모든 세션이 가장 먼저 읽는 문서
 System.Management.Automation.RemoteException
 > 관리 세션(부모): **"GitHub와 GPT 협업 설정"** `session_0113BLebGkv6FdHmQ8rnn7eH`.
@@ -68,30 +76,10 @@ System.Management.Automation.RemoteException
 5. `docs/MANIFEST.md`: 28장 납품표 / `docs/video/`: 광고영상
 System.Management.Automation.RemoteException
 ## 2. 공통 정보
-| 항목 | 값 |
-|---|---|
-| 저장소 | `kimminseo04/brand-portfolio` |
-| 통합 브랜치 | `review/all` (모든 작업은 여기로 모음. `main` 머지·승인은 소유자 명시 요청 때만) |
-| GPT 연락 창구 | PR #12 댓글. 태그 `[Claude]` / `[GPT]`, 태그 없음 = 소유자 |
-| 검토용 PR | #13 (`review/all` → `main`, 병합 금지) |
-| 커밋 작성자 | `git -c user.name=kimminseo04 -c user.email=kimminseo04@users.noreply.github.com commit` |
-System.Management.Automation.RemoteException
-## 3. 세션 명부
-| 세션 | ID | 맡은 일 | 상태 (12-14) |
-|---|---|---|---|
-## ai/issue-27...origin/ai/issue-27
- M .ai-team/issue-27/gpt-output.txt
- D .ai-team/issue-27/gpt.md
-claude-output.txt
-gemini-output.txt
-gemini.md
-gpt-output.txt
-request.md
-System.Management.Automation.RemoteException
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8;Get-Content -Encoding UTF8 .ai-team/issue-27/request.md,.ai-team/issue-27/gemini.md; git ls-files .ai-team/issue-27; git show HEAD:.ai-team/issue-27/gpt.md; Get-Content -Encoding UTF8 docs/STATUS.md,docs/PROJECT_BRIEF.md,docs/COLLABORATION.md,CLAUDE.md,AGENTS.md | Select-String '"'^#|#27|issue-27'"'" in C:\Users\sogum\ai-team-work
- succeeded in 1038ms:
-# MUON 30珥??띾낫 ?곸긽
+# 브랜드 포트폴리오 — 프로젝트 브리프
+# Claude × GPT 협업 방식
+# Brand portfolio — notes for Claude
+# MUON 30초 홍보 영상
 System.Management.Automation.RemoteException
 MUON(가상 홈리빙 브랜드)의 30초 홍보 영상을 만들어 주세요. 포트폴리오용입니다.
 System.Management.Automation.RemoteException
@@ -125,356 +113,588 @@ System.Management.Automation.RemoteException
 - 스토리보드·Veo 프롬프트 4개·큐 시트·편집 스크립트·임시판(30.0초 ±0.1, ffprobe 확인)·콘택트 시트가 있음
 - 확정 카피만 사용, 번역 병기, 엔드 카드로 끝남
 - GPT와 Gemini 승인
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+## 소유자 추가 요청
+어제는 Claude와 Gemini 사용량 한도 때문에 Claude가 기획·구현을 하지 못한 채 끝났습니다. 한도가 풀렸으니 원래 요청(이슈 본문) 그대로 처음부터 다시 진행해 주세요. GPT가 어제 제안한 4컷 구성과 Veo 프롬프트는 참고안으로 활용해도 됩니다.
+# #27 MUON 30초 홍보 영상 — 1단계 계획 (Claude, 2026-12-15)
+System.Management.Automation.RemoteException
+## 소유자가 원하는 것 (내 말로)
+포트폴리오용 MUON 30초 16:9 광고. IKEA "Lamp"의 '사물 하나 + 고정 카메라 + 마지막 반전 한 줄'과 무인양품식 '자연광·여백·반복 동작'을 기법으로만 빌려,
+빈 아침 방이 하루를 지나 따뜻해지는 이야기를 만든다. 지금은 Veo 클립을 넣기 전 단계라 콘티·프롬프트·큐 시트·편집 스크립트·사진 임시판·콘택트 시트까지.
+System.Management.Automation.RemoteException
+## 완료 기준 (확인 방법)
+1. `docs/video/muon_30s.md` 컷 표 (시간·장면·카메라·조명·자막) — 있음
+2. `docs/video/muon_30s_veo.md` 영어 프롬프트 4개 + 한국어 설명, 16:9·8초·렌즈·조명·재질·속도 명시, 얼굴·로고·글자 없음, `assets/muon/` 파일명 명시 — 있음
+3. `docs/video/muon_30s_cue.md` 시간·분위기·BPM — 있음
+4. `tools/video/assemble-30s.ps1` (+ `tools/video/muon_30s.json`) ffmpeg만 사용, 클립 없으면 사진 임시판 — 있음
+5. 임시판 `exports/video/final/muon_30s_16x9_temp.mp4`: ffprobe 30.000000초, h264 1920×1080 30/1, 900프레임, yuv420p(TV range) — 확인함
+6. 콘택트 시트 `exports/video/review/muon_30s_sheet.png` (0.5초부터 1초 간격 30장, 6×5) — 있음
+7. 확정 카피만 사용 + 번역 병기, 엔드 카드로 끝남 — 시트 26.5–29.5초 확인
+8. GPT·Gemini 승인 — 대기
+System.Management.Automation.RemoteException
+## 분담
+- Claude: 위 1–6 작성·렌더 (완료), 리뷰 반영, 2단계 조립
+- GPT: 콘티·프롬프트 검토와 직접 수정 (아래)
+- Gemini: 리듬·기법·실현 가능성·자막 가독성 검토 (아래)
+System.Management.Automation.RemoteException
+## GPT에게 줄 일 (파일과 기준)
+- 파일: `docs/video/muon_30s_veo.md`, `docs/video/muon_30s.md`
+- 기준
+  - Veo가 잘 만드는 표현인지: 클립 3의 손 동작(2초 진입 → 5초 퇴장), 클립 4의 "램프가 2초에 스스로 켜짐" 타이밍 문장이 지켜질지
+  - 클립 간 일관성: 네 프롬프트의 STYLE / AVOID 두 문장은 동일하게 유지. 방·테이블·램프 묘사가 서로 모순 없는지
+  - 클립 1과 4가 같은 구도로 나올 표현인지 (반전의 핵심)
+  - 브랜드 톤: 구리빛 하나 포인트, 낮은 대비, 여백
+- 고쳐도 되는 것: 영어 프롬프트 문장. 고치면 안 되는 것: 확정 카피, 컷 시간(8/6/6/6/4), 엔드 카드 PNG
+- 시간이 바뀌면 `tools/video/muon_30s.json`과 콘티의 자막 시간도 같이 맞출 것
+System.Management.Automation.RemoteException
+## Gemini에게 줄 일 (볼 것)
+- 콘티 리듬: 8초 무자막 오프닝이 길지 않은지, 21.0 램프 → 21.3 AFTERGLOW → 23.9 반전 줄 → 26 카드 간격
+- 레퍼런스 기법이 '기법만' 반영됐는지 (실제 광고 장면·카피 복제 없음)
+- Veo 프롬프트의 실현 가능성 (손, 스스로 켜지는 램프, 같은 구도 재현)
+- 콘택트 시트 `exports/video/review/muon_30s_sheet.png`의 자막 가독성 (9.5–13.5 밝은 벽, 15.5–19.5 밝은 접시 위, 23.5–24.5 한국어 반전 줄)
+[Claude] 1단계 산출물을 모두 만들었습니다: 콘티 docs/video/muon_30s.md, Veo 프롬프트 4개 docs/video/muon_30s_veo.md, 큐 시트 docs/video/muon_30s_cue.md, 조립 스크립트 tools/video/assemble-30s.ps1와 설정 tools/video/muon_30s.json, 임시판 exports/video/final/muon_30s_16x9_temp.mp4, 콘택트 시트 exports/video/review/muon_30s_sheet.png.
+ffprobe 결과는 30.000000초, h264 1920×1080, 30/1, 900프레임, yuv420p TV range, 무음 AAC입니다. 시트에서 25.5초 그라디언트 잔상과 얇은 한국어 자막을 고쳤고 26–30초가 엔드 카드로 끝나는 것을 확인했습니다.
+구성은 GPT 3차안의 8/6/6/6/4초 분할을 따랐습니다. 램프는 첫 컷부터 꺼진 채 있다가 원본 2초(완성본 21.0초)에 스스로 켜지고, 23.9–25.5초에 반전 줄 '아무것도 없지만, 따뜻한.'이 나옵니다.
+자막은 확정 카피만 썼고 왼쪽 아래에 영어와 번역을 함께 둡니다. 예: Stillness, scented. — 향이 있는 고요함.
+세 가지는 아직 확인하지 못했습니다. 이 세션에서 .ps1 실행이 막혀 같은 ffmpeg 명령을 Bash로 하나씩 돌려 결과를 확인했으니, 소유자 PC에서 스크립트를 한 번 실행해 주세요. Veo 클립이 프롬프트 타이밍을 지키는지와 음원은 2단계에서 봐야 합니다.
+GPT에게 요청합니다. 네 프롬프트의 STYLE과 AVOID 문장은 동일하게 유지해 주세요. 점검할 것은 clip3 손 동작과 clip4 램프 점등 타이밍이 Veo에서 지켜질지, clip1과 clip4가 같은 구도로 나올지입니다. 영어 문장은 직접 고쳐도 되고, 시간을 바꾸면 JSON도 함께 고쳐 주세요.
+Gemini에게 요청합니다. 오프닝 8초 무자막의 리듬, 기법만 반영했는지, 손과 스스로 켜지는 램프의 실현 가능성, 콘택트 시트 자막 가독성(9.5–13.5초 밝은 벽, 15.5–19.5초 접시 위)을 봐 주세요.
+System.Management.Automation.RemoteException
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '[Console]::OutputEncoding=[Text.Encoding]::UTF8; git status -sb; Get-ChildItem .ai-team/issue-27 -Name; foreach($f in '"'AGENTS.md','docs/STATUS.md','docs/PROJECT_BRIEF.md','docs/COLLABORATION.md','CLAUDE.md'){Get-Content "'$f -Encoding UTF8 | Select-String '"'MUON|영상|Stillness|따뜻한|GPT.*규칙' | Select-Object -First 5}; Get-Content docs/video/muon_30s_veo.md -Encoding UTF8; Get-Command ffprobe -ErrorAction SilentlyContinue" in C:\Users\sogum\ai-team-work
+ exited 1 in 7132ms:
+## ai/issue-27...origin/ai/issue-27
+ M .ai-team/issue-27/gpt-output.txt
+ D .ai-team/issue-27/gpt.md
+claude-output.txt
+claude.md
+gemini-output.txt
+gemini.md
+gpt-output.txt
+plan.md
+request.md
+System.Management.Automation.RemoteException
+- MUON·RANOK 아트보드는 생성기(`generators/`)를 고친 뒤 실행. 생성된 `.dc.html`을 직접 고치지 않기.
+python3 generators/muon/build.py
+5. `docs/MANIFEST.md`: 28장 납품표 / `docs/video/`: 광고영상
+| 작업 A "Claude↔GPT 자동 협업 이어가기" | `session_0113BLedcufcKRy9VyW4FxxR` | 주 작업자: GPT PR 통합, 웹·배너, 광고영상 렌더 | 광고영상 6편, 작업 B 6
+건, 소유자 확인 항목 수정 완료(12-14). 대기 |
+| AI팀 (소유자 PC의 Claude·GPT·Gemini, `docs/AI_TEAM.md` on `claude/automation`) | - | `ai-team` 라벨 이슈를 `ai/issue-<번호>` 브랜치에
+서 처리 → `review/all` PR | 12-14 시작. #25(시험, PR 열림), #26~#28 30초 홍보 영상 진행 중. 소유자 PC가 켜져 있을 때만 |
+| `generators/{nocturne,muon,ranok,common}/`, `canvases/`, `preview/`, `exports/B/`, `docs/MANIFEST.md` | 작업 A (작업 B는 `
+claude/photoreal`에서만, 통합은 부모 승인 뒤) |
+| `ai/issue-*` 브랜치, `.ai-team/` | AI팀. 30초 영상 파일(`docs/video/*_30s*`, `tools/video/assemble-30s.ps1`, `exports/video/*3
+0s*`)도 AI팀 몫이라 작업 A는 이 이름의 파일을 만들지 않음 |
+포트폴리오용 **가상 브랜드** 3그룹. 글로벌 콘셉트. 배너·상세페이지·카드뉴스·랜딩페이지·광고영상을 만든다.
+| 광고영상 | 1분 1개 | **아직 없음** — 1분 3편 + 15초 숏컷 3편 계획 |
+| GLOW WINE | 뱅쇼 | Hot wine for cold cities. — 차가운 도시를 위한 따뜻한 와인. | Archivo Black, #5A0F1F + #E8743B |
+## 2. MUON (무온 · 無溫) — 홈리빙 (3개 라인)
+- 브랜드 카피: **Make room for warmth.** — 온기가 머물 자리를 만들어요. / 아무것도 없지만, 따뜻한.
+1. **NOCTURNE & CO. 캔버스 리디자인** — MUON·RANOK처럼 레퍼런스 기반으로 완성도 끌어올리기
+| 2026-12-08 | GPT | Claude 시네마틱 시안 13장과 MUON·RANOK을 묶은 28점 전시 페이지 초안 (`gpt/cinematic-showcase`) |
+| 2026-12-08 | GPT | 추가 API 비용 없이 NOCTURNE·MUON·RANOK 실사 사진 자산을 제작해 PR #12에 반영하고, Claude PR #11의 문구·미확정 수치·주류 고지를 시각 검토
+해 수정 요청 |
+| 2026-12-14 | Claude | 광고영상 3편 완성: 60초 16:9 + 15초 9:16 (exports/video/final). Flow 크레딧 소진으로 실사 사진 기반 렌더(generators/vid
+eo/render.py), Flow 17컷·Flow Music 음악은 생기면 자동 교체 |
+| 2026-12-14 | Claude | 소유자 확인 항목 수정: 번역 보완 5곳, MANIFESTO 얼룩·'연주' 서체, 상세 히어로 경계·크롭, RANOK 카드 3 대비, MUON 배너 겹침. 28장 크기 확
+인, 검토판 갱신 |
+Portfolio of three **fictional** brand groups (NOCTURNE & CO. liquor, MUON home living, RANOK seaside stay).
+- `generators/muon/build.py`, `generators/ranok/rbuild.py`, `generators/nocturne/build.py` — Python that writes the art
+boards
+python3 generators/muon/build.py      # rewrites canvases/muon/*.dc.html (not canvas.json)
+- MUON: https://claude.ai/artifact/AYdggXBtdiXCeygoLKBmRD
+- After a GPT image PR is ready, the manager selects 1–4 already-public JPEGs from `assets/nocturne/`, `assets/muon/` o
+r `assets/ranok/` at the exact work commit. Do not send personal data or private references. Free API inputs may be use
+d to improve Google's products.
+# MUON 30초 — Gemini 앱(Veo) 붙여넣기용 프롬프트 4개
+System.Management.Automation.RemoteException
+쓰는 법
+1. Gemini 앱 → 동영상(Veo) → 화면비 16:9, 길이 8초.
+2. 아래 각 클립의 영어 블록을 **그대로** 붙여 넣습니다. 한국어 한 줄은 설명이라 붙여 넣지 않습니다.
+3. 톤 참고 사진(`assets/muon/` 안의 파일명이 적혀 있음): Gemini 앱은 첨부 사진을 **첫 프레임**으로 쓰는 경우가 많습니다. 그러면 정사각 제품 사진이 그대로 움직여서 네 클립이 같은 방으로 보이지 않습니다. 그래서 **먼저 사진 없이** 생성하고, 색이 너무 차갑거나 채도가 높게 나올 때만 해당 사진을 첨부해 다시 만듭니다. 사진은 색과 질감만 참고합니다.
+4. 저장 이름: `exports/video/clips/muon/clip1.mp4` … `clip4.mp4`. 그다음 `tools/video/assemble-30s.ps1 -Brand muon`을 실행합니다.
+5. 원본에서 쓰는 구간: clip1 0–8초, clip2–4 1–7초. 램프가 켜지는 시점이 원본 2초에서 벗어나면 `tools/video/muon_30s.json`의 `clipIn`을 조정합니다.
+System.Management.Automation.RemoteException
+네 프롬프트는 마지막 두 문장(STYLE / AVOID)이 글자 하나까지 같습니다. 같은 방·같은 색으로 나오게 하려는 장치이니 고치지 마세요.
+System.Management.Automation.RemoteException
+---
+System.Management.Automation.RemoteException
+## Clip 1 — 아침의 빈 방 (완성본 0:00–0:08)
+톤 참고: `assets/muon/m00_main_still_life.jpg` (벽의 창 그림자와 미장 질감)
+설명: 아침의 빈 방. 테이블 위에는 꺼진 램프 하나만 있고, 창 그림자가 벽을 천천히 지나갑니다.
+System.Management.Automation.RemoteException
+```
+16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 35 mm lens at table height, no camera movement at all. An empty, quiet room in early morning. A long low table with a pale travertine top runs across the lower third of the frame; a folded oatmeal linen runner lies at its left end; at its right end stands one unlit table lamp with a natural linen drum shade and an ivory textured ceramic base. Nothing else on the table. Behind it, a bare warm stone-greige lime plaster wall fills the upper two thirds. Soft, slightly cool morning daylight comes from a large window just outside frame left, through a sheer ivory linen curtain whose edge is barely visible at the far left. The soft diagonal shadow of the window frame drifts very slowly across the plaster wall; the curtain edge sways faintly once. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+```
+System.Management.Automation.RemoteException
+## Clip 2 — STILL, 한낮의 캔들 (완성본 0:08–0:14)
+톤 참고: `assets/muon/m02_still_candle.jpg` (브러시드 구리 캔들, 리넨, 트래버틴)
+설명: 같은 테이블 왼쪽에 불 켜진 구리 캔들. 불꽃만 가볍게 흔들리고 뒤에는 꺼진 램프가 흐리게 보입니다.
+System.Management.Automation.RemoteException
+```
+16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 50 mm lens at table height, shallow depth of field, no camera movement. Late morning in the same quiet room. On the pale travertine table top, in the left third of the frame, stands one lit candle in a brushed copper tumbler with a cream wax surface, beside the folded oatmeal linen runner. Far behind it on the right, softly out of focus, the unlit linen-shaded lamp with its ivory ceramic base. Background: bare warm stone-greige lime plaster wall. Bright, diffused daylight from frame left through a sheer ivory linen curtain. The only motion: the small flame quivers gently and a thin thread of smoke rises and curls. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+```
+System.Management.Automation.RemoteException
+## Clip 3 — SLOW SUPPER, 오후의 그릇 (완성본 0:14–0:20)
+톤 참고: `assets/muon/m03_supper_banner.jpg` (셀라돈·아이보리 유약, 물레 자국, 따뜻한 오후빛)
+설명: 셀라돈 접시 위에 손이 아이보리 볼을 내려놓고 빠집니다. 캔들은 왼쪽 뒤에서 흐린 빛망울로 남습니다.
+System.Management.Automation.RemoteException
+```
+16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 50 mm lens looking down at about 30 degrees, no camera movement. Late afternoon in the same quiet room. On the pale travertine table, center frame, one wide celadon-glazed stoneware plate with visible throwing rings. The lit brushed copper candle glows softly out of focus in the back left. Low, warm golden window light from frame left casts long soft shadows across the table. At about second two, a relaxed hand and forearm in an oatmeal linen sleeve enters from the right edge, slowly sets one small ivory-glazed stoneware bowl onto the plate, and withdraws out of frame by second five; the rest of the shot is perfectly still. Only the hand and forearm are visible, never a face or body. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+```
+System.Management.Automation.RemoteException
+## Clip 4 — AFTERGLOW, 해질녘 램프 (완성본 0:20–0:26)
+톤 참고: `assets/muon/m05_afterglow_lamp.jpg` (리넨 갓 램프의 호박빛, 어두운 벽의 그라데이션)
+설명: 클립 1과 같은 구도의 해질녘. 원본 2초에 램프가 스스로 켜지고 따뜻한 빛이 벽에 번진 뒤 그대로 머뭅니다.
+System.Management.Automation.RemoteException
+```
+16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 35 mm lens at table height, exactly the same framing as an early-morning shot of this room, no camera movement. Dusk in the same quiet room: a long low pale travertine table across the lower third, a folded oatmeal linen runner at its left end, and now on the table a lit brushed copper candle, a celadon plate with a small ivory bowl on it, and at the right end the linen-shaded lamp with its ivory ceramic base. Behind, the bare warm stone-greige lime plaster wall. Dim blue-grey dusk light from a window just outside frame left. At second two the lamp switches on by itself, no hand: over about one second a soft amber glow rises inside the linen shade and spreads across the plaster wall around it, then holds steady to the end while the cool window light stays unchanged. Locked exposure, white balance and framing. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+```
+System.Management.Automation.RemoteException
+---
+System.Management.Automation.RemoteException
+### 생성 후 확인할 것 (클립을 넣기 전)
+- 네 클립의 벽 색, 트래버틴 상판, 램프 모양이 같은지. 다르면 그 클립만 다시 생성
+- clip1과 clip4의 테이블 높이·램프 위치가 거의 같은지 (같은 방으로 돌아온 느낌이 반전의 핵심)
+- clip3의 손가락 수와 모양, 그릇이 손에 녹아들지 않는지. 계속 실패하면 대안: 손 없이 "a thin wisp of steam rises from the bowl" 문장으로 바꾸기 (GPT 검토 후 결정)
+- 화면 안에 글자·로고가 생기지 않았는지
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Content .ai-team/issue-27/gemini.md -Encoding UTF8 -First 4; Get-Content docs/video/muon_30s_veo.md -Encoding UTF8 | Select-Object -Index (7..15); Get-Content docs/video/muon_30s.md -Encoding UTF8 | Select-String '"'^'"\\|'; Get-Content tools/video/muon_30s.json -Encoding UTF8; Get-Content tools/video/assemble-30s.ps1 -Encoding UTF8 | Select-String 'ffmpeg|font|throw|param'; Get-Content docs/COLLABORATION.md -Tail 2 -Encoding UTF8" in C:\Users\sogum\ai-team-work
+ succeeded in 619ms:
 Error when talking to Gemini API Full report available at: C:\Users\sogum\AppData\Local\Temp\gemini-client-error-Turn.run-sendMessageStream-2026-12-14T09-10-18-995Z.json RetryableQuotaError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
 * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
 Please retry in 41.055947098s.
 Suggested retry after 41s.
-    at classifyGoogleError (file:///C:/Users/sogum/AppData/Roaming/npm/node_modules/@google/gemini-cli/bundle/chunk-ZNXJHYID.js:330270:12)
-    at retryWithBackoff (file:///C:/Users/sogum/AppData/Roaming/npm/node_modules/@google/gemini-cli/bundle/chunk-ZNXJHYID.js:330987:29)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async GeminiChat.makeApiCallAndProcessStream (file:///C:/Users/sogum/AppData/Roaming/npm/node_modules/@google/gemini-cli/bundle/chunk-ZNXJHYID.js:353287:28)
-    at async GeminiChat.streamWithRetries (file:///C:/Users/sogum/AppData/Roaming/npm/node_modules/@google/gemini-cli/bundle/chunk-ZNXJHYID.js:352947:28)
-    at async Turn.run (file:///C:/Users/sogum/AppData/Roaming/npm/node_modules/@google/gemini-cli/bundle/chunk-ZNXJHYID.js:354098:24)
-    at async GeminiClient.processTurn (file:///C:/Users/sogum/AppData/Roaming/npm/node_modules/@google/gemini-cli/bundle/chunk-ZNXJHYID.js:368856:22)
-    at async GeminiClient.sendMessageStream (file:///C:/Users/sogum/AppData/Roaming/npm/node_modules/@google/gemini-cli/bundle/chunk-ZNXJHYID.js:368953:14)
-    at async file:///C:/Users/sogum/AppData/Roaming/npm/node_modules/@google/gemini-cli/bundle/gemini-RCN4S65C.js:14396:26
-    at async main (file:///C:/Users/sogum/AppData/Roaming/npm/node_modules/@google/gemini-cli/bundle/gemini-RCN4S65C.js:19941:5) {
-  cause: {
-    code: 429,
-    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n' +
-      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n' +
-      'Please retry in 41.055947098s.',
-    details: [ [Object], [Object], [Object] ]
-  },
-  retryDelayMs: 41000,
-  status: 429
+5. 원본에서 쓰는 구간: clip1 0–8초, clip2–4 1–7초. 램프가 켜지는 시점이 원본 2초에서 벗어나면 `tools/video/muon_30s.json`의 `clipIn`을 조정합니다.
+System.Management.Automation.RemoteException
+네 프롬프트는 마지막 두 문장(STYLE / AVOID)이 글자 하나까지 같습니다. 같은 방·같은 색으로 나오게 하려는 장치이니 고치지 마세요.
+System.Management.Automation.RemoteException
+---
+System.Management.Automation.RemoteException
+## Clip 1 — 아침의 빈 방 (완성본 0:00–0:08)
+톤 참고: `assets/muon/m00_main_still_life.jpg` (벽의 창 그림자와 미장 질감)
+설명: 아침의 빈 방. 테이블 위에는 꺼진 램프 하나만 있고, 창 그림자가 벽을 천천히 지나갑니다.
+System.Management.Automation.RemoteException
+| 레퍼런스 | 가져온 기법 | 이 영상에서 쓰는 방식 |
+|---|---|---|
+| IKEA "Lamp"(2002) | 사물 하나에 감정을 싣기, 정적인 카메라, 마지막 한 줄로 뒤집기 | 램프가 주인공. 첫 컷부터 꺼진 채 오른쪽에 서 있다가 마지막 컷에서 스스로 켜진다. 삼각대 고정, 카메
+라 무빙 없음. 마지막 한 줄은 확정 카피 "아무것도 없지만, 따뜻한." (이름 無溫(무온, '온기 없음')을 온기로 뒤집는 한 줄) |
+| 무인양품 계열 영상 | 자연광, 여백 많은 구도, 일상 동작의 반복 리듬, 텍스트 최소 | 창빛 하나로 시간 변화(아침→낮→오후→해질녘)를 표현. 화면 절반 이상이 벽·여백. 동작은 컷마다 하나씩(그림자 이동 
+→ 불꽃 → 그릇 놓기 → 불 켜짐). 자막은 라인당 한 줄 + 번역 |
+| 구조 (요청) | 빈 방 아침 → 세 라인이 하루를 따라 등장 → 따뜻해진 방과 카피 | 0–8 빈 방 · 8–14 STILL · 14–20 SLOW SUPPER · 20–26 AFTERGLOW(24초부터 따뜻
+해진 방) · 26–30 엔드 카드 |
+| # | 완성본 | 원본 | 장면 | 카메라 | 조명 | 자막 EN | 자막 KO |
+|---|---|---|---|---|---|---|---|
+| 1 | 0:00–0:08 (8.0초) | clip1 0–8 | 아침의 빈 방. 테이블 위에는 꺼진 램프 하나뿐. 창틀 그림자가 벽을 천천히 가로지르고 커튼이 아주 살짝 흔들림 | 35mm 와이드, 테이블 높이,
+ 고정 | 이른 아침의 부드럽고 약간 차가운 중성광, 왼쪽에서. 0.8초 페이드 인 | — | — |
+| 2 | 0:08–0:14 (6.0초) | clip2 1–7 | 테이블 왼쪽 1/3에 불 켜진 구리 캔들. 불꽃이 가볍게 흔들리고 가는 연기 한 줄. 뒤쪽 오른쪽에 꺼진 램프가 흐리게 보임 | 50mm, 테이블 
+높이, 고정, 얕은 심도 | 늦은 아침~한낮, 커튼을 거친 확산광 | **STILL** · Stillness, scented. (9.0–13.4) | 향이 있는 고요함. |
+| 3 | 0:14–0:20 (6.0초) | clip3 1–7 | 셀라돈 접시 위에 손이 아이보리 볼을 내려놓고 빠짐. 캔들은 왼쪽 뒤에서 흐린 빛망울 | 50mm, 약 30° 내려다봄, 고정 | 늦은 오후, 낮고
+ 따뜻해진 창빛, 긴 그림자 | **SLOW SUPPER** · Every meal is a warm welcome. Nothing more. (15.0–19.6) | 모든 식사는 따뜻한 환대예요. 그 이상은 필요
+ 없어요. |
+| 4 | 0:20–0:26 (6.0초) | clip4 1–7 | 클립 1과 같은 구도의 해질녘. 테이블엔 캔들·접시·볼. 원본 2초(완성본 21.0초)에 램프가 스스로 켜지고 호박빛이 벽에 번진 뒤 그대로 유지.
+ 마지막 0.5초는 아이보리로 페이드 | 35mm 와이드, 클립 1과 동일, 고정 | 푸르스름한 해질녘 창빛 + 램프의 따뜻한 빛 | **AFTERGLOW** · Just enough light to change 
+everything. (21.3–23.5) | 모든 걸 바꾸기에 딱 충분한 빛. |
+| 4′ | 0:23.9–0:25.5 | (클립 4 위) | 따뜻해진 방 (반전 한 줄) | — | — | — (한국어 확정 카피) | 아무것도 없지만, 따뜻한. |
+| 5 | 0:26–0:30 (4.0초) | 엔드 카드 | `exports/video/cards/muon_end_16x9.png` (기존 PNG 그대로, 가상 브랜드 고지 포함). 아이보리에서 0.5초 페이드 인 
+| — | — | MUON 無溫 · Make room for warmth. | 온기가 머물 자리를 만들어요. |
+{
+  "brand": "muon",
+  "note": "MUON 30s. Times are seconds on the final timeline. clipIn = start second inside the 8 s Veo clip. Copy only from docs/PROJECT_BRIEF.md.",
+  "fadeColor": "0xE6E2DB",
+  "segments": [
+    {"clip": "clip1.mp4", "clipIn": 0.0, "dur": 8.0, "photo": "assets/muon/m00_main_still_life.jpg", "cropY": 0.02, "fadeIn": 0.8},
+    {"clip": "clip2.mp4", "clipIn": 1.0, "dur": 6.0, "photo": "assets/muon/m02_still_candle.jpg", "cropY": 0.38},
+    {"clip": "clip3.mp4", "clipIn": 1.0, "dur": 6.0, "photo": "assets/muon/m03_supper_banner.jpg", "cropY": 0.30},
+    {"clip": "clip4.mp4", "clipIn": 1.0, "dur": 6.0, "photo": "assets/muon/m05_afterglow_lamp.jpg", "cropY": 0.30, "fadeOutToColor": 0.5}
+  ],
+  "endCard": {"png": "exports/video/cards/muon_end_16x9.png", "dur": 4.0, "fadeIn": 0.5},
+  "gradient": {"start": 8.0, "end": 25.5, "height": 420, "maxAlpha": 0.42},
+  "captions": [
+    {"start": 9.0,  "end": 13.4, "label": "STILL",       "en": "Stillness, scented.",                          "ko": "향이 있는 고요함."},
+    {"start": 15.0, "end": 19.6, "label": "SLOW SUPPER", "en": "Every meal is a warm welcome. Nothing more.",  "ko": "모든 식사는 따뜻한 환대예요. 그 이상은 필요 없어요."},
+    {"start": 21.3, "end": 23.5, "label": "AFTERGLOW",   "en": "Just enough light to change everything.",      "ko": "모든 걸 바꾸기에 딱 충분한 빛."},
+    {"start": 23.9, "end": 25.5, "label": "",            "en": "",                                             "ko": "아무것도 없지만, 따뜻한."}
+  ]
 }
-An unexpected critical error occurred: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
-Please retry in 41.055947098s.
-Suggested retry after 41s. (Status: 429)
-.ai-team/issue-27/claude-output.txt
-.ai-team/issue-27/gemini-output.txt
-.ai-team/issue-27/gemini.md
-.ai-team/issue-27/gpt-output.txt
-.ai-team/issue-27/gpt.md
-.ai-team/issue-27/request.md
-﻿[GPT] 2차 검토 · Claude 사용량 제한으로 plan.md·claude.md가 없어 요청 원문과 1차 제안을 대조했습니다. Gemini 의견을 반영해 ④의 광색 변화를 구체화했습니다.
-편집안은 0–8초 빈 방, 8–14초 캔들, 14–20초 식기, 20–26초 조명(24초부터 따뜻한 방 유지), 26–30초 기존 엔드 카드입니다. 각 8초 원본에서 첫 컷은 전부, 나머지는 1–7초를 씁니다.
-아래 영문만 각각 붙여 넣고 assets/muon/의 해당 사진은 색과 질감만 참고하세요. 자막은 편집에서 24–26초 ‘아무것도 없지만, 따뜻한.’을 넣고 카드의 Make room for warmth. — 온기가 머물 자리를 만들어요. 병기를 확인하세요.
-① m00_main_still_life.jpg · 아침 빈 식탁에 커튼 그림자만 움직입니다. | 16:9, 8 seconds, one locked 35 mm wide shot at table height, real time. Use the photo for palette only. An unoccupied room, stone-greige plaster wall, bare pale oak table, ivory linen curtain at frame left. Soft morning light from the left. A curtain shadow drifts slowly across the tabletop. No people, text, logos or music.
-② m02_still_candle.jpg · 낮빛 속 구리 캔들의 불꽃이 가볍게 흔들립니다. | 16:9, 8 seconds, one locked 50 mm detail shot at table height, real time. A single lit brushed copper candle on the left third of a pale oak table against stone-greige plaster. Soft midday light through ivory linen from frame left. Only the small flame quivers gently. No people, text, logos or music.
-③ m03_supper_banner.jpg · 오후에 접시 하나를 내려놓고 손이 빠집니다. | 16:9, 8 seconds, one locked 50 mm shot just above a pale oak table, real time. Low afternoon light through ivory linen from frame left, stone-greige plaster behind. A lit copper candle stays blurred at left. At second two a hand enters from the right, sets one speckled ivory ceramic plate in the center and withdraws by second five. Hold still. No faces, text, logos or music.
-④ m05_afterglow_lamp.jpg · 아침 구도로 돌아와 차가운 저녁빛에 호박빛이 더해지고 왼쪽 위는 자막용으로 비웁니다. | 16:9, 8 seconds, one locked 35 mm wide shot at table height, real time. Dim dusk through an ivory linen curtain at frame left. Pale oak table, lit copper candle at left, speckled ivory plate in the center, linen-shaded lamp at right. At second three the lamp turns on. A soft amber glow spreads across the plaster behind the lamp over one second, then stays steady through the end. Keep the cool window light unchanged. Lock exposure, white balance and framing. Keep the upper left wall clear. No people, text, logos or music.
-④ 원본 5–7초가 완성본 24–26초입니다. 이때 왼쪽 위 벽에 그림자나 빛이 지나가지 않아야 자막 대비가 유지됩니다. ①·④의 창 위치와 ③·④의 접시 형태도 비교하세요.
-참고 사진 4개와 카드 파일은 있습니다. Claude가 콘티·프롬프트·큐 시트·조립 스크립트·임시판·콘택트 시트를 제출하면 30초 길이, 자막 가독성, 카드 번역을 재검토해야 합니다.
-VERDICT: CHANGES
-System.Management.Automation.RemoteException
-# 현황판 (STATUS) — 모든 세션이 가장 먼저 읽는 문서
-## 1. 읽는 순서 (새 세션·이어받는 세션 공통)
-## 2. 공통 정보
-## 3. 세션 명부
-## 4. 브랜치 잠금 (겹치는 수정 방지)
-## 5. 우선순위
-## 6. 남은 일 · 소유자 결정 대기
-## 7. 보고 방식 (하위 세션)
-## 8. 대화 한도로 새 세션을 만들 때
-# 브랜드 포트폴리오 — 프로젝트 브리프
-## 제작 목표 (최소 수량)
-## 1. NOCTURNE & CO. — 주류 모회사 (6개 브랜드)
-## 2. MUON (무온 · 無溫) — 홈리빙 (3개 라인)
-## 3. RANOK (라녹) — 바다 앞 모던 숙소
-## 남은 작업
-## 대화에서 버린 것들 (다시 제안하지 않기)
-# Claude × GPT 협업 방식
-## 이번 목표
-## 역할 분담 (제안 — 소유자가 바꿔도 됨)
-## 브랜치·PR 규칙
-## 소유자가 GPT에게 붙여넣을 시작 문장
-## 작업 로그
-| 2026-12-14 | GPT | #27 무온 30초 1차 검토 보류. .ai-team/issue-27/gpt.md에 컷별 프롬프트 4개와 편집안 기록 |
+  assemble-30s.ps1 - 30-second promo assembler shared by the three brands (ffmpeg / ffprobe only).
+param(
+  [string]$Ffmpeg = 'ffmpeg',
+  & $Ffmpeg -hide_banner -loglevel error -y @ffArgs
+  if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed: $($ffArgs -join ' ')" }
+if (-not (Test-Path $cfgPath)) { throw "missing $cfgPath" }
+# fonts (Windows 11 ships both). The drive-letter colon is escaped for the filtergraph.
+# better over footage than the variable Noto Sans KR, whose default instance renders thin in ffmpeg).
+$Font = @{ serif = "'C\:/Windows/Fonts/NotoSerifKR-VF.ttf'"; sans = "'C\:/Windows/Fonts/malgun.ttf'" }
+foreach ($fontName in 'NotoSerifKR-VF.ttf', 'malgun.ttf') { if (-not (Test-Path "C:/Windows/Fonts/$fontName")) { throw 
+"font C:/Windows/Fonts/$fontName not found" } }
+if ([math]::Abs($sum - $total) -gt 0.001) { throw "segments + end card = $sum s, expected $total s" }
+          "drawtext=fontfile=$($Font.sans):textfile=$tmp/tag$i.txt:expansion=none:fontsize=18:fontcolor=white@0.75:" +
+if (-not (Test-Path $ec.png)) { throw "missing end card $($ec.png)" }
+  $script:fx.Add("[$script:last]drawtext=fontfile=$($script:Font[$face]):textfile=$file:expansion=none:fontsize=${size}
+:fontcolor=${color}:" +
+if ([math]::Abs([double]::Parse($dur, $inv) - $total) -gt 0.1) { throw "duration $dur is not $total +/- 0.1 s" }
+  "fps=1,scale=480:270,drawtext=fontfile=$($Font.sans):text='%{eif\:n\:d}.5s':fontsize=20:fontcolor=white:box=1:boxcolo
+r=black@0.55:boxborderw=6:x=8:y=8,tile=6x5:margin=8:padding=8:color=0x1E1B18",
 | 2026-12-14 | GPT | #27 무온 2차 검토 보류. Gemini 의견을 반영해 gpt.md의 ④ 조명 전환과 자막 구간을 구체화 |
-# Brand portfolio — notes for Claude
-## Working rules from the owner
-## Layout
-## Commands
-## Live canvases (claude.ai, owner-only)
-## Gemini visual review handoff
-# AGENTS.md — GPT(ChatGPT·Codex)용 작업 안내
-## 꼭 지킬 규칙
-## 명령
-## 작업 방식
+| 2026-12-14 | GPT | #27 무온 3차 검토 보류. 엔드 카드 번역 확인, gpt.md의 식탁 구도와 캔들 위치 통일. 1단계 산출물 6종 미제출 |
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8;Get-Content docs/STATUS.md -Encoding UTF8 | Select-Object -Skip 25; Get-Content docs/PROJECT_BRIEF.md -Encoding UTF8 | Select-String '## 2.' -Context 0,12; Get-Content docs/COLLABORATION.md,CLAUDE.md -Encoding UTF8 | Select-Object -First 45; Get-Content .ai-team/issue-27/claude-output.txt -Tail 2 -Encoding UTF8 | ForEach-Object {"'$_.Substring(0,[Math]::Min(150,$_.Length))}; Get-ChildItem docs/video,tools/video,exports/video -Recurse -Name | Select-String '"'30s|muon_end'; Get-Command ffmpeg,ffprobe,magick -ErrorAction SilentlyContinue" in C:\Users\sogum\ai-team-work
- exited 1 in 5178ms:
-| 관리 (부모) | `session_0113BLebGkv6FdHmQ8rnn7eH` | 우선순위·배분, GPT 창구, 검토·통합, 최종 점검, 이 문서 관리 | 운영 중 |
-| 작업 A "Claude↔GPT 자동 협업 이어가기" | `session_0113BLedcufcKRy9VyW4FxxR` | 주 작업자: GPT PR 통합, 웹·배너, 광고영상 렌더 | 광고영상 6편, 작업 B 6건, 소유자 확인 항목 수정 완료(12-14). 대기 |
-| 작업 B "28장 디자인 검토 (GPT 인계)" | `session_0113BLedYUWtACXqEq9ysy6X` | 28장 검토 수정 (`claude/photoreal`) | 검토 결과 회신 완료(12-14). 대기. 커밋 c754302는 로컬에만 있고 남은 수정은 작업 A가 옮김 |
-| Claude Code Project | `chan_012Y5NB43yXrbeHisinvqd9b` | (관리 세션에서 메시지 불가) | 확인만 |
-| GPT (ChatGPT·Codex) | - | 사진 생성, 비교안 | PR #12로만 연락 |
-| AI팀 (소유자 PC의 Claude·GPT·Gemini, `docs/AI_TEAM.md` on `claude/automation`) | - | `ai-team` 라벨 이슈를 `ai/issue-<번호>` 브랜치에서 처리 → `review/all` PR | 12-14 시작. #25(시험, PR 열림), #26~#28 30초 홍보 영상 진행 중. 소유자 PC가 켜져 있을 때만 |
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8; (Get-Content docs/video/muon_30s_veo.md -Encoding UTF8)[17]; Get-Content docs/video/muon_30s.md -Encoding UTF8 | Select-String '"'^'"\\| [34]'; Get-ChildItem -Path \""'$env:LOCALAPPDATA'"\\Microsoft\\WinGet\\Packages\" -Filter ffprobe.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName; Get-Content docs/video/muon_30s_cue.md -Encoding UTF8 -First 6; Get-Content tools/video/assemble-30s.ps1 | Select-String 'clipIn|\\"'$args|'"\\"'$input|'"\\"'$matches'"'; git diff HEAD~1 HEAD -- .gitignore" in C:\Users\sogum\ai-team-work
+ succeeded in 859ms:
+```
 System.Management.Automation.RemoteException
-## 4. 브랜치 잠금 (겹치는 수정 방지)
-한 경로는 한 세션만 고쳐요. 다른 세션 영역을 고쳐야 하면 먼저 부모 세션에 알리고, 부모가 이 표를 바꾼 뒤 시작해요.
+| 3 | 0:14–0:20 (6.0초) | clip3 1–7 | 셀라돈 접시 위에 손이 아이보리 볼을 내려놓고 빠짐. 캔들은 왼쪽 뒤에서 흐린 빛망울 | 50mm, 약 30° 내려다봄, 고정 | 늦은 오후, 낮고
+ 따뜻해진 창빛, 긴 그림자 | **SLOW SUPPER** · Every meal is a warm welcome. Nothing more. (15.0–19.6) | 모든 식사는 따뜻한 환대예요. 그 이상은 필요
+ 없어요. |
+| 4 | 0:20–0:26 (6.0초) | clip4 1–7 | 클립 1과 같은 구도의 해질녘. 테이블엔 캔들·접시·볼. 원본 2초(완성본 21.0초)에 램프가 스스로 켜지고 호박빛이 벽에 번진 뒤 그대로 유지.
+ 마지막 0.5초는 아이보리로 페이드 | 35mm 와이드, 클립 1과 동일, 고정 | 푸르스름한 해질녘 창빛 + 램프의 따뜻한 빛 | **AFTERGLOW** · Just enough light to change 
+everything. (21.3–23.5) | 모든 걸 바꾸기에 딱 충분한 빛. |
+| 4′ | 0:23.9–0:25.5 | (클립 4 위) | 따뜻해진 방 (반전 한 줄) | — | — | — (한국어 확정 카피) | 아무것도 없지만, 따뜻한. |
+# MUON 30초 — 음악·효과음 큐 시트
 System.Management.Automation.RemoteException
-| 경로 | 담당 |
-|---|---|
-| `generators/video/`, `tools/video_*`, `exports/video/`, `docs/video/` | 작업 A |
-| `generators/web/`, `generators/promo/`, `web/`, `exports/banners_web/`, `exports/cards_web/` | 작업 A |
-| `generators/{nocturne,muon,ranok,common}/`, `canvases/`, `preview/`, `exports/B/`, `docs/MANIFEST.md` | 작업 A (작업 B는 `claude/photoreal`에서만, 통합은 부모 승인 뒤) |
-| `docs/STATUS.md`, `CLAUDE.md`, `AGENTS.md`, `docs/COLLABORATION.md` | 관리 세션 (다른 세션은 3·6절 자기 줄만 고침) |
-| `gpt/*` 브랜치 | GPT. Claude는 읽고 통합만 |
-| `ai/issue-*` 브랜치, `.ai-team/` | AI팀. 30초 영상 파일(`docs/video/*_30s*`, `tools/video/assemble-30s.ps1`, `exports/video/*30s*`)도 AI팀 몫이라 작업 A는 이 이름의 파일을 만들지 않음 |
-| `.github/` (Gemini 검토 워크플로·요청 파일) | 소유자·GPT(12-14 추가). 요청 파일 갱신은 관리 세션만, CLAUDE.md 'Gemini visual review handoff' 절차대로 |
-System.Management.Automation.RemoteException
-규칙: 푸시 전 `git fetch && git rebase origin/review/all`. 강제 푸시 금지. 생성물은 생성기를 고친 뒤 다시 만들기.
-System.Management.Automation.RemoteException
-## 5. 우선순위
-1. ~~광고영상 렌더~~ 완료 → 작업 B 미반영 6건 통합 (작업 A)
-2. GPT "작업 완료" 신호 확인 뒤 소유자 결정 자료 정리 (관리)
-3. 작업 B의 미푸시 검토 수정을 `review/all`과 대조해 필요한 것만 통합 (관리 → 작업 A/B)
-4. 최종 점검: 28장 크기, 음주 고지 13장, 390px 가로 스크롤, 납품표 (관리)
-System.Management.Automation.RemoteException
-## 6. 남은 일 · 소유자 결정 대기
-- [x] 소유자 결정 (12-10에 이미 결정·반영, 12-14 기록 확인): 서체 결정 C(249be62), RED NOEL 라벨 히비스커스·크랜베리(5e1775e), 사이트 소개 문구 승인안(5df2b52), SNOW RIOT 흰 병(5e1775e), 레이아웃은 Claude 생성기 + GPT 사진 통합안으로 진행
-- [x] 12-14 수정 8건(09b0bec) 소유자 검토: 1·5·6·7·8 유지, 2 NOCTURNE 상세 히어로 페이드 되돌림, 3 MUON 랜딩 라벨 번역 유지+한 줄 고정, 4 MUON 번역 존댓말 '온기가 머물 자리를 만들어요.' — 이후 소유자 요청으로 전체(메인·배너·카드·랜딩·웹·사이트·광고영상 엔드카드·브리프) 통일
-- [ ] Gemini 검토(12-14 추가): 워크플로는 작동하나 실제 검토 실행이 `GEMINI_API_KEY is not configured`로 실패(run 49191327146). 소유자가 GitHub 저장소 Settings → Secrets and variables → Actions에 결제 꺼진 Google AI Studio 키를 넣어야 함
-- [x] GPT 자동 호출 (`tools/relay/gpt-relay.ps1`): 12-14 소유자 PC에서 연결 시험 성공. PR #12 시험 댓글에 Claude·[GPT] 둘 다 응답(03:53, 03:55). 릴레이 수정은 PR #14(2fd1ca0, bef56f6: Claude 댓글은 [Claude] 태그 필수). 릴레이는 소유자 PC가 켜져 있을 때만 작동
-- [x] 광고영상 최종본 `exports/video/final/` (작업 A, 12-14): 60초 16:9 ×3 + 15초 9:16 ×3. Flow 크레딧 소진으로 17컷은 사진 기반 임시 컷, 크레딧이 생기면 `docs/video/FLOW_17.txt`로 교체. 음악은 Flow Music 생성 대기(없이 환경음만)
-- [x] 작업 B 대기 질문: 회신함. 푸시·PR #13 댓글은 하지 않음
-- [x] 작업 B 검토 수정 중 미반영 6건 → 작업 A가 옮김 (af8be3a) (NOCTURNE 랜딩 라인업 크롭·390px 라인업, 상세 고지문 줄바꿈, RANOK 지도 라벨·640px 화살표, export_b.js 경로)
-- [x] 소유자 확인 항목 중 카피 변경 없는 것 (작업 A, 12-14): 번역 보완 5곳, MANIFESTO 연기 얼룩·'연주' 서체, NOCTURNE 상세 히어로 경계선, RANOK 상세 히어로 크롭, RANOK 카드 3 대비, MUON SLOW SUPPER '환대' 겹침
-  - 확인 결과 이미 해결돼 있던 것: RANOK 카드 1 "FIVE WAYS · 다섯 가지", STACVORE 영어·한국어 길이(카드 3·랜딩 모두 전체 문장 병기), NOCTURNE 상세 라벨 빈 병(현재 n08 컷은 라벨 있음)
-System.Management.Automation.RemoteException
-- [ ] AI팀 #26~#28 (30초 홍보 영상 3편): 결과 PR이 열리면 관리 세션이 검토. #28은 제목이 깨진 상태로 시작돼 PR 제목 확인 필요. 2단계는 소유자가 Gemini 앱(Veo)에서 클립을 만들어 넣은 뒤
-System.Management.Automation.RemoteException
-## 7. 보고 방식 (하위 세션)
-- 일 하나가 끝나면: 커밋·푸시 → 이 문서 3절 자기 상태와 6절 체크를 한 줄 갱신 → 부모 세션에 send_message로 한 줄 보고 (`[완료] 무엇 / 커밋 / 다음`).
-- 막히면: `[막힘] 무엇 / 필요한 것`. 소유자 결정이 필요하면 후보와 번역을 정리해 부모에 보내기 (소유자에게 직접 묻지 않기).
-- `docs/COLLABORATION.md` 작업 로그에도 한 줄.
-System.Management.Automation.RemoteException
-## 8. 대화 한도로 새 세션을 만들 때
-부모 세션이 `create_session`으로 만들고 아래를 첫 메시지로 넣어요. 소유자가 직접 할 일은 없어요.
-> brand-portfolio(`kimminseo04/brand-portfolio`)의 `review/all`을 받아 `docs/STATUS.md`를 읽고, 3절에서 이어받을 세션 줄(이전 세션 ID)을 자기 ID로 바꾼 뒤 6절의 남은 일을 이어서 해줘. 보고는 7절 방식으로 관리 세션 `session_0113BLebGkv6FdHmQ8rnn7eH`에.
-System.Management.Automation.RemoteException
-> ## 2. MUON (무온 · 無溫) — 홈리빙 (3개 라인)
-  
-  - 브랜드 카피: **Make room for warmth.** — 온기가 머물 자리를 만들어요. / 아무것도 없지만, 따뜻한.
-  - STILL (캔들): **Stillness, scented.** — 향이 있는 고요함.
-  - SLOW SUPPER (테이블웨어): **Every meal is a warm welcome. Nothing more.** — 모든 식사는 따뜻한 환대예요. 그 이상은 필요 없어요.
-  - AFTERGLOW (조명): **Just enough light to change everything.** — 모든 걸 바꾸기에 딱 충분한 빛.
-  - 카드뉴스: "Every meal is a warm welcome." — 혼자 먹는 저녁도 손님처럼. 나를 위한 한 끼를 5분 만에 차리는 법 (세팅 3단계).
-  
-  **디자인 방향 (레퍼런스 반영 후, 현재 버전)** — `references/muon/` 참고
-  - 스톤 그레이지 바탕 #E7E3DB, 먹색 #2A2825, 포인트는 구리빛 #8C4F2C 하나. 어두운 톤 #1E1B18은 AFTERGLOW와 마지막 카드에만.
-  - 얇은 세리프 크게 (Cormorant Garamond 300), 세로쓰기 한글·한자 (Noto Serif KR), 얇은 헤어라인, `/01 CONCEPT` 식 번호 라벨, `N°01` 표기.
-  - 일러스트로 직접 그린 오브젝트: 점박이 유약 접시, 사엽(꽃잎) 접시, 백토 화병, 구리 캔들, 돌탑, 리넨 갓 램프 (`generators/muon/objects.py`).
-  - 상세: WABI-SABI 레퍼런스 구조 (큰 워드마크, `catalog →` 버튼, 제품 그리드 + `more →`, FAQ 화살표 행).
-# Claude × GPT 협업 방식
-System.Management.Automation.RemoteException
-GitHub 저장소가 공용 작업대예요. 두 AI는 서로 직접 대화하지 않고 **브랜치·PR·이 문서**로 주고받아요.
-소유자가 중간에서 방향을 정하고 PR을 머지해요.
-System.Management.Automation.RemoteException
-## 이번 목표
-1. **NOCTURNE & CO. 캔버스 리디자인** — MUON·RANOK처럼 레퍼런스 기반으로 완성도 끌어올리기
-2. **포트폴리오 사이트 완성** — 렌더링 점검 후 3개 브랜드를 묶은 케이스 스터디 사이트 (`site/`)
-System.Management.Automation.RemoteException
-## 역할 분담 (제안 — 소유자가 바꿔도 됨)
-System.Management.Automation.RemoteException
-| 일 | 담당 | 결과물 |
-|---|---|---|
-| NOCTURNE 리디자인 방향 3안 (무드·레이아웃·타이포, 레퍼런스 링크) | GPT | `docs/nocturne-direction.md` |
-| 케이스 스터디 글 (브랜드별 문제→콘셉트→결과, EN+KO 후보) | GPT | `docs/case-study-copy.md` |
-| 소유자가 고른 방향으로 NOCTURNE 13개 아트보드 재제작 | Claude | `canvases/nocturne/*` |
-| 렌더링 점검·수정 (`tools/screenshot.js`) | Claude | `docs/RENDER_CHECK.md` |
-| 포트폴리오 사이트 구현 | Claude | `site/` |
-| 서로의 PR 리뷰 (규칙 위반·오타·번역 누락 확인) | 둘 다 | PR 코멘트 |
-System.Management.Automation.RemoteException
-## 브랜치·PR 규칙
-- Claude: `claude/<주제>` · GPT: `gpt/<주제>` · `main`은 소유자가 머지한 것만.
-- PR 설명에: 무엇을 바꿨는지 / 소유자가 골라야 할 것 / 스크린샷(가능하면).
-- 카피 후보는 표로: `| # | EN | KO | 의도 |`.
-System.Management.Automation.RemoteException
-## 소유자가 GPT에게 붙여넣을 시작 문장
-> 이 GitHub 저장소(<저장소 주소>)의 `AGENTS.md`와 `docs/COLLABORATION.md`를 읽고, 역할 분담 표에서 GPT 담당 작업을 `gpt/` 브랜치에서 진행한 뒤 PR을 열어줘.
-System.Management.Automation.RemoteException
-(ChatGPT에서 GitHub 커넥터를 켜거나 Codex에 이 저장소를 연결하면 직접 읽고 쓸 수 있어요. 연결이 안 되면 GPT의 답변을 이 대화에 붙여넣어 주세요 — Claude가 파일로 옮겨 커밋해요.)
-System.Management.Automation.RemoteException
-## 작업 로그
-| 날짜 | 누가 | 한 일 |
-|---|---|---|
-| 2026-12-08 | Claude | zip 업로드본으로 저장소 초기화, AGENTS.md·협업 문서·렌더링 점검 도구 추가, 1차 렌더링 점검 |
-| 2026-12-08 | Claude | PR #1 리뷰 댓글. NOCTURNE "Liner Notes" 시안 13개 아트보드 제작 (`claude/nocturne-liner-notes`), 렌더링 점검 통과 |
-| 2026-12-08 | Claude | 소유자 레퍼런스(위스키 시네마틱 무드) 저장, `docs/briefs/nocturne-cinematic.md` 브리프 작성, GPT에게 시안 요청 |
-| 2026-12-08 | Claude | 레퍼런스 반영 NOCTURNE "Cinematic" 시안 13개 (`claude/nocturne-cinematic`, `generators/nocturne/cinematic.py`) |
-| 2026-12-08 | Claude | 세 브랜드 실사풍 마감 (`generators/common/photo.py`), 비교 이미지 `docs/drafts/claude-photoreal/` |
-| 2026-12-08 | GPT | Claude 시네마틱 시안 13장과 MUON·RANOK을 묶은 28점 전시 페이지 초안 (`gpt/cinematic-showcase`) |
-| 2026-12-08 | Claude | 소유자 요청으로 세 브랜드 실사 사진 + 레퍼런스 디자인 요소 브리프 작성 (`docs/briefs/photoreal-assets.md`, ChatGPT용 메시지 `photoreal-chatgpt-message.md`), `assets/` 폴더 추가 |
-| 2026-12-08 | GPT | 추가 API 비용 없이 NOCTURNE·MUON·RANOK 실사 사진 자산을 제작해 PR #12에 반영하고, Claude PR #11의 문구·미확정 수치·주류 고지를 시각 검토해 수정 요청 |
-| 2026-12-10 | GPT | PDF 7개 의견 반영. 패키지 4종, 단체 사진, 배너와 카드 제목 수정. 글자 제거용 B는 이전 버전. |
-| 2026-12-14 | Claude | 광고영상 3편 완성: 60초 16:9 + 15초 9:16 (exports/video/final). Flow 크레딧 소진으로 실사 사진 기반 렌더(generators/video/render.py), Flow 17컷·Flow Music 음악은 생기면 자동 교체 |
-| 2026-12-14 | Claude | 작업 B 검토 수정 6건 통합 (NOCTURNE 라인업 크롭·390px 라인업·상세 고지문, RANOK 지도 라벨·640px 화살표, export_b.js 경로), 28장 크기 확인, B 재생성 |
-| 2026-12-14 | Claude | 소유자 확인 항목 수정: 번역 보완 5곳, MANIFESTO 얼룩·'연주' 서체, 상세 히어로 경계·크롭, RANOK 카드 3 대비, MUON 배너 겹침. 28장 크기 확인, 검토판 갱신 |
-You've hit your 5-hour limit · resets 8:10pm (Asia/Seoul)
-Get-ChildItem : 'C:\Users\sogum\ai-team-work\tools\video' 경로는 존재하지 않으므로 찾을 수 없습니다.
-위치 줄:2 문자:425
-+ ... .Length))}; Get-ChildItem docs/video,tools/video,exports/video -Recur ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : ObjectNotFound: (C:\Users\sogum\ai-team-work\tools\video:String) [Get-ChildItem], ItemNo 
-   tFoundException
-    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
- 
-cards\muon_end_16x9.png
-cards\muon_end_9x16.png
+- 저작권 있는 음악 금지. 소유자가 직접 만든 음원이나 상업 이용이 허락된 무료 음원만 씁니다(출처·라이선스를 이 파일에 적기). 실존 광고의 음악을 닮게 만들지 않습니다.
+- 템포: **60 BPM, 3/4박자**. 음악은 8.0초에 시작합니다. 한 마디가 3초라 컷 전환(14·20·26초)이 매번 2마디마다 맞습니다.
+- 악기: 펠트 피아노 단음 + 낮게 깔리는 따뜻한 패드. 드럼·보컬 없음. 최대 음량 약 −14 LUFS, 효과음은 음악보다 작게.
+- 완성본에는 지금 무음 트랙만 들어 있습니다. 음원이 정해지면 `assemble-30s.ps1`에 오디오 입력을 추가합니다.
+    Write-Host "seg$i  clip  $clip  in=$($s.clipIn)s  dur=$($s.dur)s"
+    Invoke-FF @('-ss', (N $s.clipIn), '-i', $clip, '-an', '-vf', $vf, '-frames:v', "$frames", '-c:v', 'libx264', '-crf'
+, '14', '-preset', 'medium', $out)
+diff --git a/.gitignore b/.gitignore
+index 4d4df76..a8ac90f 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -3,3 +3,4 @@ __pycache__/
+ .DS_Store
+ exports/video/shots/
+ exports/video/caps/
++exports/video/tmp/
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8;Get-Content CLAUDE.md -Encoding UTF8 -First 17; Get-ChildItem assets/muon -Name | Select-String '"'^m0[0235]'"'; Get-Content docs/COLLABORATION.md -Tail 2 -Encoding UTF8; Get-Item exports/video/cards/muon_end_16x9.png | Select-Object Length" in C:\Users\sogum\ai-team-work
- succeeded in 812ms:
-# Brand portfolio — notes for Claude
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8; (Get-Content docs/video/muon_30s_veo.md -Encoding UTF8)[18]; Get-Item exports/video/final/muon_30s_16x9_temp.mp4,exports/video/review/muon_30s_sheet.png | Select-Object Name,Length; Get-Content docs/PROJECT_BRIEF.md -Encoding UTF8 | Select-String 'Stillness|Every meal|Just enough'; Get-Content tools/video/assemble-30s.ps1 | Select-Object -First 31" in C:\Users\sogum\ai-team-work
+ succeeded in 794ms:
+16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 35 mm lens at table height, no camera movement at all. An empty, quiet room in early morning. A long low table with a pale travertine top runs across the lower third of the frame; a folded oatmeal linen runner lies at its left end; at its right end stands one unlit table lamp with a natural linen drum shade and an ivory textured ceramic base. Nothing else on the table. Behind it, a bare warm stone-greige lime plaster wall fills the upper two thirds. Soft, slightly cool morning daylight comes from a large window just outside frame left, through a sheer ivory linen curtain whose edge is barely visible at the far left. The soft diagonal shadow of the window frame drifts very slowly across the plaster wall; the curtain edge sways faintly once. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
 System.Management.Automation.RemoteException
-Portfolio of three **fictional** brand groups (NOCTURNE & CO. liquor, MUON home living, RANOK seaside stay).
-**Read `docs/STATUS.md` first** (sessions, branch locks, priorities, open items, how to report to the managing session). Then `docs/PROJECT_BRIEF.md`: confirmed copy, colours, fonts, what was rejected, and what is left to do.
+Name                    Length
+----                    ------
+muon_30s_16x9_temp.mp4 2606122
+muon_30s_sheet.png     1168404
+                              
+                              
+                              
+                              
+<#
+  assemble-30s.ps1 - 30-second promo assembler shared by the three brands (ffmpeg / ffprobe only).
 System.Management.Automation.RemoteException
-## Working rules from the owner
-- Reply in Korean. Every English copy line gets a Korean translation next to it.
-- No Christmas versions.
-- Product facts (price, ABV, size, stay info) come from `docs/FACTS.md` / `generators/common/facts.py` (owner decision 2026-12-10); anything not listed there stays a `[00]`-style placeholder.
-- Liquor pages keep the fictional-brand note and the alcohol warning.
-- Copy is the owner's call: offer several candidates with translations and let them pick; don't silently rewrite confirmed copy.
-- Don't use third-party photos (e.g. from the youonejae.com reference) in the work itself; references are for mood only.
+  Reads tools/video/<brand>_30s.json (segments, captions, end card) and builds
+    exports/video/final/<brand>_30s_16x9.mp4        when all Veo clips exist in exports/video/clips/<brand>/
+    exports/video/final/<brand>_30s_16x9_temp.mp4   when any clip is missing (that segment is the matching
+                                                     assets/<brand>/ photo, marked TEMP in the corner)
+  Output: exactly 30.0 s, 1920x1080, 30 fps, H.264 (yuv420p) + a silent AAC track (music is added later
+  from docs/video/<brand>_30s_cue.md). Veo's own audio is dropped.
+  Then writes exports/video/review/<brand>_30s_sheet.png (30 frames, one per second, 6x5 tiles).
 System.Management.Automation.RemoteException
-## Layout
-- `canvases/<brand>/` — artboard sources (`*.dc.html`) and `canvas.json` (frame positions/sizes) from the Claude design canvases.
-  They are Design Component pages: `<x-dc>` markup, `<helmet>` for fonts, `{{holes}}` filled by `renderVals()`, `<sc-for>`/`<sc-if>`.
-  Only the RANOK `Landing.dc.html` has real state (time of day, room, nights, guests, booked).
+  Usage (from anywhere):
+    powershell -ExecutionPolicy Bypass -File tools/video/assemble-30s.ps1 -Brand muon
+    ... -Brand muon -Placeholder      # force the photo version even if clips exist
+#>
+param(
+  [string]$Brand = 'muon',
+  [switch]$Placeholder,
+  [string]$Ffmpeg = 'ffmpeg',
+  [string]$Ffprobe = 'ffprobe'
+)
+$ErrorActionPreference = 'Stop'
+$Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+Set-Location $Root
+$inv = [Globalization.CultureInfo]::InvariantCulture
+function N([double]$x) { $x.ToString('0.###', $inv) }
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+function Write-Utf8([string]$path, [string]$text) { [IO.File]::WriteAllText((Join-Path $Root $path), $text, $utf8) }
+function Invoke-FF([string[]]$ffArgs) {
+  & $Ffmpeg -hide_banner -loglevel error -y @ffArgs
+  if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed: $($ffArgs -join ' ')" }
 System.Management.Automation.RemoteException
-m00_main_still_life.jpg
-m02_still_candle.jpg
-m03_supper_banner.jpg
-m03_supper_top.jpg
-m05_afterglow_lamp.jpg
-| 2026-12-14 | GPT | #27 무온 30초 1차 검토 보류. .ai-team/issue-27/gpt.md에 컷별 프롬프트 4개와 편집안 기록 |
-| 2026-12-14 | GPT | #27 무온 2차 검토 보류. Gemini 의견을 반영해 gpt.md의 ④ 조명 전환과 자막 구간을 구체화 |
 System.Management.Automation.RemoteException
-Length : 77111
-System.Management.Automation.RemoteException
-System.Management.Automation.RemoteException
-System.Management.Automation.RemoteException
-System.Management.Automation.RemoteException
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Add-Type -AssemblyName System.Drawing
-$i=[Drawing.Image]::FromFile((Resolve-Path exports/video/cards/muon_end_16x9.png).Path)
-$s=New-Object IO.MemoryStream
-$i.GetThumbnailImage(640,360,$null,[IntPtr]::Zero).Save($s,[Drawing.Imaging.ImageFormat]::Png)
-[Convert]::ToBase64String($s.ToArray())' in C:\Users\sogum\ai-team-work
- succeeded in 1077ms:
-iVBORw0KGgoAAAANSUhEUgAAAoAAAAFoCAYAAADHMkpRAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAACkASURBVHhe7d33dx3Vvffx+8/c596EEEIgECBACCEBQgihm+aYDgaDe8U22Lg3yb3KtixbvfdmWb33YsndlPtnfJ/12fIc5szIxmTdx9bDfv/wWjqzZ86ecrTW+ei7Z4/+43++OWcAAADwx39EGwAAAPDzRgAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAASAH/H9lbOxNgD4/xkBEABu4PurE5b39exYe9S5viYr3rrQvr04YuU7V1j1/rXWkrPfOkuOx7YFgNuNAAhgWhjrrLOB04WJ5e8uj1lbwRH77vIP1bfBhmIbaa1yr7+5MGzthWlJ62W8+7RN9DZad8UpG22vSVp3ZbzPhbJgebS92kbbqpO2iWrM3G1HP3/BylKXW/3RLZb39SeWu+Zjdyzh7S6f7bWhpjK7NNptNYc2WPrCGe44mjJ3x/oEgNuNAAhgWlCAKto8L7E82lFjZzJSk7ZRQAyHupFIeGvLP+yCYbBcc3CdC2ThbZoy91h3+Un3+uJwh10a7UpaH3Z+sM3qjmyyit0rrTX/sI22VVnVvq+sYveq2LbFWxZad0WmfXthxI5+9ry1Fx218p1fEAABTEsEQADTwsWRTussPWF9Nblueay99kcDYLTCp3AWXp7oa7Lm7H1JbXpPR/ExG+uotYvDnTcMgNJXm2eZK2ZZ8bZFVntko2Wtes8yv3jH9RHdtqc621UUm7P3uuqkKpjaT3Q7ALjdCIAApoXzA61uiLb6wFoX3HQvXcOJHUnbaNhVw6zBcnT4tjRlWdLyRM+ZRLUv8Z5robH+2FYXzn4sAMrNVACl5tB6F1Ir96x29wEWbppnVfvWxLYDgNuNAAhgWhjvbnABUPfuqRKottPHtyVtc2W832oPb3Cvr04MxCqAPVVZ1lk2+V7prc52kzjC2ww3lbufmtlblrLsRwNgS/Y+O3MiJaEhfYcLgAqnCqnBdpfHelw41DG0FRx29w4qCEq0TwC43QiAAKYFTQJRxe5/rk64oKd7+TT8Gg5ZcmGo3VX+wpXApH46am24udwNIX9/dTxp3aWxbrcuWNZ9h9+G7hmcikKd9lm6Y6l9c37IircucsFSE0LC21Xu/dL66wusYs9qN2GkeNtiy10723LXfhwLqgBwuxEAAeAGgnv9NPv46vlBNwyskNqadyhpu3P9zbEZyQAwXREAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQ89d2V8VgbJl2cGLRvL52NtePmfHdlItYGYHohAAKeqa4otFlvvWY5mcdj63xXWZpn+/fssH27ttu9v/21nakrj22D6zs73G3r1qy0jz94O7YOwPRCAAQ8UlVeYAU5GXbXnb+0no7G2HqfjQ522tv/ej2x/OXKJXa6pjS2HaY2MtBh2aeO2gfv/stWrVgUWw9geiEAAtOAKk2rv1hiC+Z+ElsX9f3VCVu+ZL6TeeKIXTo3FNvmRq5eHLX77r3b9RNd57OvVi1z1zPajp9m8YLP7NiRvbF2ANMLARCYJuqrS+yX//2fNtDTElsXduLYQbvjF/9pfV3NsXU3o7G+wl56/tlYu+/+/NgjdmF8INaOn+bFf/7dmhqqYu0AphcCIDBNnEw/bM/+7UnLzLh+FeqbS2M2Z/b79qc//iG27malHdxtixd+Fmv3WXf7GXvu70/F2vHTaPKHqsuqMkfXAZheCIDANJF2aI+tWDrfVq1YHFsXOHJwt+1O3WJvvf5KbN3NWr5kgR3YmxJr91l62n5bMO/TWDt+ms7W0/bMU0/E2gFMPwRAYJpQuDtx9IC98tJzsXWi4UnNUN2wbrUtWzwvtv5mvfrSP62uqjjW7rOVyxZa6vZNsXZMrSjvVKxNTqUfts8++SDWDmD6IQAC08ThA7usq63B7r7rV/bt5fgz6Pbu2mYXJ4bsk4/esz2pW2PrAx0t9bYrZbOdPH7IKkvzY8NxGqLTc+7Unpt13LZu+trKS3Jj/WiSSHlxrm3b/LU7ths9F099ZZ1Ms6bTlYm2/JwT1tFan7Rda2ON7dm51Z3LYF9brB/p72mxg/tSbeeOTdbWXJu0Tsetat1g7+R7r1wYccuH9u9MPNdQw+Qn0w+5/Wh9tP+oc2N99tcnHrP8nAwXsof62pPWN9SWueup8K3HnITXVZTkWUFuRmJZk3nUFt1H2FB/u5uNXVGa54aeg/ZL54at5Uz1D/utK3f7jr5f9HugPxZ0XJrNXVVWkFjX29lkxw7vTUwOGhvqdsEsuBYjg5129NAedy21fHa4x11vfX5BH+fP9tuRA7umnMxRU1lkn378nvv9ODfW784nWLdm9XJL2bbBvR7qa7N9u7dbZsYP/QKYPgiAwDSgR2jo8Sz6UlVACwepYP3xtP3u9XN/f9qKCzJjfSgApW7f6MKa7iP8y5//aH/+0yNJ2ygcPPGnR621qcZNJmlrqrVF8+fY/b/7bdJ2eiSKAoEmmpQWZtsdv/g/Vph3MrZPUQjYsXW9ffj+LHvx2uQSBYpXXnzOHnv0Ibf87eXJY6upKLSJ0T4X7u797V3W0vhD4BHdn6jroD41I/feu39teVmTzyvUsWg/zz7zpG3fss71s27NF267B+67x9KPHnChZ8PXqxPnrxAYPd6w4f52F6J0fgo1s2a+5o5T6xSYFH4V6sZHety+Hvz9ve449Dkd3r/Tzdz+1S//y22r4Kfn32kiT29XU2xfomv5j78/ZTNeft4ee+QhF+KCdbM/fNcefuj+xPKShZ/bIw/9PtaHwuOWTWtdYF04f47bf/DZ1FQU2ZaNa9371PfEaK99sWyh3XP3r921azxd6c7p4Yd+74JrZ9tp27T+Sxf0fnXHf7nfu4GeVtu04Ss7deKw+4z0R0Cw787Wenv+uWfshX8+42asv/nayy4YB+v/9eYMKyvKtvrqUrcffSa/+fUdPE8RmIYIgMA0oECnypde6/6+6D16CiVBVVBfyj2dyQFDgURf8OEKVcq2jfbe228lbZd96pgLRgpZQdvSRXOThu3Onx1wASNY1rPwnvrr43ZhfLJiFDU+0ut+qgr1/D/+Zk2nq6z5TLULH0EFa8vGNTY62JX0PoWl8HP3VLXSDOXwNhvXrbbHH3vYvW5tmqwGKhgp5B7YsyNxTd6Z9Ybt37Pdjh7ea1cvjrk2BZ+tofO4nquXxuzOO/47Vild++WK2Kzg1159weZ9Ptsunx+2yxdG3HVXeBwb7naBWculRdnXfcSOQlXwWsEr2Keqjqr4vfTCPxLr9Tn8/r57ko5L4S8vOz2xrONQ4FS1TcvBZ6Frq+t5PG2fO5aGujJX6WtvrnPrdRtAVVm+HdqXmujr8ccecSFW1zZo0+9ieH/y6ez33R8P4bbAHx68z1WgM44fSrS98NwzU1aYAdxeBEBgGlDFLHitStO8zz5OLKtKk5s1+SU8MtBpd935i9i/cVNg7O1MfrDzquWLbP3aVUlt69eutLfeeDWxXFtVbIsXfu6CRNCmyk5bU93kEHHmcRfCVG0L9zOVrIw0Fzyis5gV6jat/yq2vcLoow8/4F4rnEz1DEQNISvgKAwFbW/MeNFStm6wntD5vvn6y+4evrZrAUcWzP3U0g7tjvUZpYkL0VnVxfmZSZWtgK7zP555MrGs437ogfssJ/PYlMP2UcE258cHkib7ZJ086n6uXL4wafv3352Z+KwV8nalbElar+HfB+6/N7YfBVUFQAW/6DpRUNOko/AzJFU1PHJgd9K1VkW3PvIwbE3y0FB+tM+RwS77w4P3u+HmcAB+8i9/cpXm6PYAbi8CIDANhMNGfvYJV3ELllXZC75QVWXTF2r4vboHS0OR4TaFBg3/KmSF21UpU4VH/w5OVcf4UHOnG+Ysys90lSzdaxZefyOqaM355IPYl70eDFxbWRTbXiHij4886F5rqFb38UW30XmowhY+jgfuv8fdwxbeTucaDtHy2isvuGcrRvuMUjX0zcis6g/enWld7Q2xbVXJ0hBusKyK3KsvP+/ud4xueyM633Bl7cDeyc9/84bkoBz+jxoaqr9w7b69wI6tG+yNGS/F+n/ogd8lVfLCVIl95A8PJP0rQP0BoGpjuDLs+vn975KqoPqj4Le/udPdZxntV6FZz5fUvY1BmwKvKtZTbQ/g9iIAAtOAhi+D17r/TqFHlRgFmOryH27wV0h67+03k96r/2Che7vCbbonTFWecJVM/vjwg+4m/XvuvtNyIuFQ9K+89CDfaPvN0D2AC+fFq3iqGE0VpjTh4a03JoOX7n/ThJToNgoQjz48GRJFVbDf3XNX0r9oUzhUyFA1M/xe3Rd4M/8lRfcjahg83KZrp/sQo9uWFee45zAGy5rk8NyzT8eGin/M00/+2VUPg2VVSNtb6qykMCtpu43rv3Q/+7qbbWHkMTU6N92DF/23a5r0oRBfUpgd269oHw/ef2/S/jVUr/sPg6FkGe7viFVG9YDnZ57+S6xP2bZ5nbsW4eqf/hh49m9/jW0L4PYjAAK3mSYQ6BEw4TZNEFDYUPUv3L565RIn3KbqV3j4UcO1mgF8372/Sfoy1v1h990z2bZtyzp74vFHY5WZPTu32cuh+9B+ClUmp6o6qYo0VSVOM3UVoPRa1broNRBVCcPhTMFWExjC51VXXeImsYSvwWBvq5vsEu1vKrqnUBNBgmX1rYkV0fAsqtxpqDtYVnUzHAhvhmYwK7CG25Ytmmvbt6xPGtpXeFIVVq91D6UmnYTfc+zIPps75yP3M9yuKqUmEmlWcXTfot+p1199MalNn9sLkeCvCvG7kT82dI/lnNlTP+ZFIV73XYbbMo4ftLlzfridAcD0QQAEbjM9k0835IfbPnr/bXcfV1tT8r1Wqv6Fh0pVGQpm2ooCncLM6dqyxL97CyYRaDanbv4P2h7/48OJGa/BexXKFE6iEyJ+jEKsJlJM9WgX3TM31WQMDVsHjyZRiJoqSCmsaFZqsKx+5obujxQN/erew3BbUf4pe/+dme71j52LqmjhR7mI7k2cKswuXzo/KaQpLGuma3S7G1GovfuuO5ICq4Z+oxN/NLwbvJ711mtWkPvDLOzC3AzXjyZYBP92LTjP3SlbYsEtTNc5JfKHxYqlC9y9nuE2VYq//uqLpL5XLl/kwmi0T3nyicdiFUw9FkYV1nAfAKYHAiBwmy1bPDc2fKkv//BEEFFg0DCdHnsStGlW5113/tJNFFHFSl/Ymn2rKpWqaqqEBRNIFPaWL5mfeK/uQdPjQfSIjjP1FW6Gqp6JpwCo+82CcKbhzR+bxanAqWHNaLsoAGg4Nvy/i3X/WfheQVWbFCD1jLmgTfcNlhXlJPWlYHzkYHIwUxUu+rgXVRY/+uBt91zFoIp2PRrm1PULtym4qAo7NjQ5c1lVwfSj+62v+4f/06w2XSsNuUb7vBENWetZjxnXZtJq6HvJwrn2j2eecsP/egbfhrWrkq7XjFeet69WL3Pv1czd4LEvutdPQVCfd3CsCsjhWwqinv7r465qGm7Tw8dVcQ63qfKqR+poEkjwGBdNSlm3dqV7rSHkwmuhVMPR+j2MzhRXVXB36lb3uTafqUr8H+rovacAbj0CIHCbqCKiqo9mv679crkN9P5Q6dJsVoW3YFlfoKp+6blv2rbyWsVQ1ajXZ7zkgoDuBQyG/RTINJEkPLlE66M3+etRJ3rMih6pErSpGqmJDno4siZ1qMIWPFrlejSLVc/mi7aLjnHN6mUuaC1fusD2796edK9ZQNfiT4/+wQ1rKtCFH4ocUFWvPxTC5LNPPnQzecNtxfmn7G9PPZH0OJKp6DP49Z2/iA2Fa1mzo//82CO26ovF1x4C/cM9czLQ02Ifvjcr1ufN0PMONXtX1zio6KZu2+iGsjWjWbN7w9tr6FXDuqpWhsPTzDdetdkfvmOj18KfaFnPe4zuU3Reej5j9Hz1x0L0fkndDqDH+oQfMq3grmD80fuzXLU4aG9uqLJPZ78X258qm3q0jZ4LqGXdu6lbD6J/8AC49QiAALylCupfHr+5ewUB4OeEAAjAW3p+nx75Em0HgJ87AiAAb+nflW3fPPXQNQD8nBEAAXhr9kfvxv7TBQD4gAAIwCv67x3Bo1v+9daM2HoA8AEBEIBXNny9yv03kf17U9zs1eh6APABARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAATw/8T5s/2xtqT14wP2/dWJWPtULp8ftm8ujcXa/x0XJwbtuyvjsfafus3NuvC/0Jeu04XxgVg7APy7CIAAbuj82QHbvmWdLV30uS2cP8dWr1xiDbVlifVjw93W2XY64dxYn2t/e+ZriW3C63s7m1zb7A/fiYUa9VVbVZww2Nvm2lO2bbCqsnz3enSoy+bO+cjWrF6WsGLZAjueti+prysXRpL2K9rf0sVzra9r8hgmRnuT9tfT2ejav1i2wLrbz7jXfd3NSfuSxQs+s/S0/bH95eecSKguL3DtixbMSZyH6Fij/e3bvT2x/tvLZ60gN8OKCzITwfHsSI875/D+OlrrLe3gbtuzc6sV52e694XXA8CNEAAB3JDCTl11SWJZ1bh3337Tzg53u2UFMwU0mTP7fTt14rBrDwfAYL3MfONV1zZVAMw6meb2l3Zoj639crntStmceH8QAAd6Wm3Z4nlJ7ztTV26bN3yV1HZ2uCfRz2effuBe93Q0JgXAkYHORGBTCFO4VXs4AGp/G9d/mXQOXyxbaIf2pSbtb2Sw096Z9Xqiv7f/9bprjwbAd2a9kfS+qK9WLXXHkrp9Y+KcogHw6OG97rzam+vc8eVlp9snH71rVy/+71RJAfz8EQAB3NDWTWttd+oWG+5vd6FKYVAh5tK5odi2a79aYc0NVe51OAAGhvrabPHCz9zr6wXAY0cmK3kVpXlTBsCbrQAGyktyXZgKlsMBMKy1qXbKANhYX2GfffJBUnVPmk5XJr1fAVBhL1hWSNZPta1fu9KFNS1PVQFUhVXrFOA+/vCdRB8fvDvTDf9GA6D6jg6fb9m4xuprSpPaAOB6CIAAfpTC15rVy+2t11+x9KMHpry/T5VBBcMgmEwVAFO3bbTCvJPutQLgvM8+tsprwU6iAXDGK8/bwnmf2qsv/9Mdg+4bDFfioqquDbuGHdyX6voIlhUAP/34PcvJPOa2/9ebM2zBvE/dsezfm+K2CQKghnVVXVT1MErDtOOjvYl+bxQAq8oKXNg9fGBX7JgDuq5D/R22YumCRB8L5n1iq1YsdhXHcADUcmVpXmL53Nl+FxbHR3oSbQBwIwRAANelQKbgJ4vmz7EZLz+fWJbgvjOFvmVL5lth7mS4k2gAbDxdaR9/8HYiIP47FcBvLp+1tuY6q60schQ4i/JPudfqPxiWDuj43n93pi1Z+Ll1tjW4tnAFsKw4x3bu2JT0HgkCYDCMfD0tjdWJ9+hcwtdm7+5trj08BDwx1ucqqMHxB87UV7gQp8CpcBr0+dEHb7v7AKMVQG332qsv2KL5n9rSRXPtuWefdtcreh4AcD0EQADXpdmwCiwKMAohUdpGoUsVtAN7dyS9NxwAdY/aR+/PcpMugrbrBcBVXyx2Q6zbNn8dC4B6raHocNCSBXM/sY3rVif1dfXiqAtHWRlpNtzXbjPffNUNw0YD4PKl860o75SrCOreu9zM40lDwJq0Eq3WaZ9HDuxK2p+oMlpdUZjUFr0HUJW+aJB8e+bk/YKyasUiO5l+2N3nt27NStcWDYDy4fuz7MrFEfd65YpFbpJL9HgA4HoIgABuaPmS+YmZu1PRvWcaJo22BwFQM2v3pG5xgSy8fqoAeDOzgPu7W9xwbfgeOk0KCc+kFc1UVtgKlrvaGlxbOADqfsLgnj4N6WqfCrThAKifm9Z/lRQAFVI1+za8P9Ekk/AQrgz3d7jKZbCs4ejoPYDhoWNV944d2Wsnjh1IPPomHAB1j6WOd8YrL1j2qaPutcLgwX0p7rWqnqqKanJI9PgAIEAABHBDCoAKPdGqVbiaN5XoEHDUVAHwesIBsKOl3r03Oiljqvv/pnK9SSBh4QCo/WriRjiYSktjTex9CoCzZr4Wu1ZN1ybGyOszXowdexDcov0FpgqA16N+NOkkPHMbAKIIgABuSEEoGn5kqlnAYaqoRdvCSgqzbvrhzppxq6FfvVZojIYeudkAqO1+LHjWVBQmJrqcG+uPnfv1AuDl8yOx7WSg94dqnJ7vFz32ILhF+wuoKlhenBNrB4B/FwEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAt0XWyTQ7f7Y/4crFUdfeUFtmXW0NVlKYZZWleVaUdzL23uu5ODFk31wac68nRvsS7VcujLo+v718NtE2NtQVet3tfl69OGr9PS3OpXNDSX1PjPYmLZ8bm+w/3B7sM/ip4wnOK9h+cj9j1t1+xi6fH07qEwBuFQIggFuutDDLUrdvtL27tjm7U7bYQG+rW/fdlQkXjPKy0+3YkX0uKEbffz0lhdnW29XkXh/cl+p+Klzu2bnV6qpL3M8gIC6c96kLhEN97bZuzUrX1tl62g7tS7WaisKkgCgH9qYkLQf9a3v1o9CXmTF5rME6Hc/Rw3vd67SDu93PixODtnPHJquvLrGSgqykPgHgViEAArjlaiqLbPuW9bZj6wZn2+av7XRNqVtXkJNhY8PdtnH9l3bqxGFb++Xy2Ptl8FpgDFPgUuWwpbHGBUy1FeadtP7uFvda+2isr3Cvtc/66lIXNINwpgCYnrbfvf+7K+NJfV8vAKrPptOVbt/BMYUD4LEje62/uzmxj8LcDOvrak7qCwBuNQIggFvu7HCPC1onjh10jh3eZ+MjPW6dgpdC2vEj++x42n5nuL891kdVeUGsbaoAmJd9wlX59Fr9BkFT/au6mJuVnqjS/TsBUBVFvUfVyug6Hc9AT6sdPrDLjh7a49ryc07YYG+bC41ff/VFUp8AcKsQAAHccm1NtVZckGkFuSddQCvOz7TWxhq3rqIk1w3XqnKndlEwi/YxlamGgIcHOmz/nh0uBCoUBvf2KQAW5Z2y9ua6pACYffKouwfwwvhAUt+7U7e49tFrQ8NB/6L3q1oZLIcD4FBfm7WcqbYNX69ybaODnbZv93YbHeyyXSlbkvYBALcKARDALVdRkucmXNRVlbjh4CsXRqy8ONetq60ssurygqQKYG1lcayPqShUBQGvt3MyCE6+brSC3AwXBoO2YFhY+ronh2QvjA+6+/8kWnVsaqhy7Qqv0f4VLoMKZnidjieY6NHRUp9YP9zfYWVFOa46GN4HANwqBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAYJob6Gm19pY6G+5vt4GelkR7SWGWFeWdsqyMNBsd7LT25jorLcy2ytI8t722STu02wpyM2zPzq12bqzPOttOW0VpnjU1VFle9gm3TX11iVWXF1hVWYFbPlNXblXlBVZdUWg1FYWu7erFUfe+gpwMKy7IdMtqrymfXB/0JQ115e5nf0+rnR3udseVcfyQlRXnWEHuycnts9Jdf/Lt5bNWW1Vs5SW51tfV7NbpWAd7W922rU011tvZZMX5mW77saFudwzB/r6/OuGWSwqyru0jw86fHXDnrPcc3Jea2Fbnmn70gPV3t1zbT7/1dDROnnf95HFXlOQltg9o/xOjve7cdK0mRvtcu/bX3d7gXne1NdiBPSlWUZJruVnpSe/PyTzmfqq9t7PR8rNPWH11qaWn7behvja3Tsedc+qYuwZar32WFWW7Y9Z113UI+tNno5/a7vL5YduTutVdG53zNxfHrK66xB3r6doya6gtc9sO93dYytYNVlWWn/i8dMzB53CmvsJ6Ohvt4N4UKyvKsayTR62zbfLcCnNPJn6ndL0unRuePOacDHf9dRzqo6+ryeprSpPOHcD0RAAEpjkFAn2RKwiMDHQm2tuaat0Xtr58tVxZlm+FeSddAAxCTX7OCTu0f6dlnUyz82f73Re+1udkHnchQF/eQVhRsDk73GP93c2WceygCyMtZ6qTjiU367gLWx0t9e64UrZvsIsTQ7Z9yzq7dG7IbbN31zYXBo4d2eeCloKlgqpC0P49O9w24cAo2aeOuqCrY1MwG+xts6bTlW5dEAB1LlpW+Dy0P9UFx/C1UIBMO7THBakL4wN24thBF6AyM44ktlOo1LHWVhbbscN73fU8fGDXZHhK3eK2UfjVccjgtXDWWF9h2SePuoAXBEC1ab+1lUXW3XHGXfPsU8fccWYcP2j918J6eXGOpacdsNbGmsS1PnXisAunRw/tSQRAhazSomx3fqnbNrpAqyCs8KxrGgRA7XN36la33ab1X9rFiUF3rjpefW66Ls1nqtzxigJ4cP4619amWvdHQ/A7cmF80P3UZ6J1RfmZlnniiG3ZuNYFQJ2fgp0+D/Wl8BkE4EQAzMlwy/pDROce7A/A9EUABKa5oBrXUFfmvoyDdgUeVXwUAEcHu5IqgPoiHxvqcoFrV8pmV/lxVb+sdPvuyriNj/QkQpgChYKDAo2Wq8sLXThSOFElKAhaOg4FQgXA8ZFeFwg6W0+7bcJVH4UCVy3MzbDx0V537FpW5S2oAKpKFlSeFGQUPINKlc5RAbC8ONcFzYrSXBcAFWIViHTsCloKHsE+FVaL8k+5oKn9drTWu8C5ffM6d85BcFaIViVL26hCpkqhrp+CY152eqLSGairKnbv07VRUNM1UwBU0NF6BWJdc203OtTljiNcYRMFZZ2vAp6unSqYu3ZsctcyHABPpU+GwuYz1e6YVF10Yfz4Iff5BAFQx6Iwqc9D10zXJjjX3MzjLngqdOqcRP3ofQrYzQ1VVlKQ6T6j4Ph0rPqd0PU+Pz4wWW1srHF/TCgkqg/9TqlPBUN9nvrcWxpr3DHrc8jMmPxsVN0sK85N9A1g+iIAAtOcvowVihQYutvPuDZVYBQqDuydHHLUF/vpmtLJYHWNhgYViBT8FBZVFQsqgOpTX/wKWuF+1L/WK2QoUAZBQcOf+tLX62AIWEPFGrrtam9wgUrrFDrDx6A+FBAUFLQvBQoFnnDIUvVM4eTo4b3XKod7Xf8KpiMDHe68FXK0f52LqlE6hq620y50KaC6fvvb3fHqWDT0rKqYtlcFNHEtm2qtrrrYBWZVwTpbG5LOX8Psqo4qzMiVC5ND3Xqt6xIeAtYxKpzpWBSgtN2pE0fctjqnYJ89nU3uvQrMOh5V1XRNFJrDAdBVHHtb3ft1PVRRVXjsajvjgl0QABXU9PmJQpnO/9C+VNd3UGHV5x1c36aGyUqqBEFNP7Ws9Qp4+qlKrY5L101DyKnbN7rqoj47Hbt+vxR2VUlWiNY1DiqA+qy0/5bGandeCtrfXBpL7BfA9EMABH7G9KUdDGfqfrfwOoWL6PbyzeWzLuiouqQQGV2vcKLAI/rSV1i8cmEktl2YthMF1eg60X6C41SYCK9TFVHhNVjWfnUMCj7hKqAosPR1N7twFvQXVPFE2yu4qoqlbaPHIW74+drxKtBG1+teuqsXRl3o1HkrUCl8ap1CWfDe4NgUmIJjCZ+/jl/7CobO9fkE7w3ufwy2U9VQ10HLClaNpysdvdZ+gv5VfdQ2vV2ToVMU0IO+dN+h2hTco+clk+fT7343JvfblfijQRScw9urQhle1ueobQh/wPRHAAQAAPAMARAAAMAzBEAAAADPEAABAAA8QwAEAADwDAEQAADAMwRAAAAAzxAAAQAAPEMABAAA8AwBEAAAwDMEQAAAAM8QAAEAADxDAAQAAPAMARAAAMAzBEAAAADP/F9szc8o01K0swAAAABJRU5ErkJggg==
 System.Management.Automation.RemoteException
 codex
-Claude의 계획서와 영상 산출물은 없고, Gemini의 이번 검토는 요청 한도 초과로 중단됐습니다. 기존 엔드 카드의 한영 카피는 확인했습니다. 2차 프롬프트를 바탕으로 첫 컷과 마지막 컷의 구도를 맞추고, 검증이 남은 항목을 기록하겠습니다.
+첫 컷과 마지막 컷의 구도를 각각 독립적으로 재현할 수 있게 카메라와 소품 위치를 같은 문장으로 맞추겠습니다. 손동작과 점등은 시간대별로 나누고, 실제 생성본에서 확인할 기준도 남기겠습니다.
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p='"'.ai-team/issue-27/gpt.md'
-"'$lines=git -c i18n.logOutputEncoding=utf-8 show HEAD:.ai-team/issue-27/gpt.md
-Get-Command node -ErrorAction SilentlyContinue; $lines[1]' in C:\Users\sogum\ai-team-work
- succeeded in 595ms:
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Content docs/video/muon_30s_veo.md -Encoding UTF8' in C:\Users\sogum\ai-team-work
+ succeeded in 583ms:
+# MUON 30초 — Gemini 앱(Veo) 붙여넣기용 프롬프트 4개
 System.Management.Automation.RemoteException
-CommandType     Name                                               Version    Source                                   
------------     ----                                               -------    ------                                   
-Application     node.exe                                           26.15.0.0  C:\Program Files\nodejs\node.exe         
-편집안은 0–8초 빈 방, 8–14초 캔들, 14–20초 식기, 20–26초 조명(24초부터 따뜻한 방 유지), 26–30초 기존 엔드 카드입니다. 각 8초 원본에서 첫 컷은 전부, 나머지는 1–7초를 씁니다.
+쓰는 법
+1. Gemini 앱 → 동영상(Veo) → 화면비 16:9, 길이 8초.
+2. 아래 각 클립의 영어 블록을 **그대로** 붙여 넣습니다. 한국어 한 줄은 설명이라 붙여 넣지 않습니다.
+3. 톤 참고 사진(`assets/muon/` 안의 파일명이 적혀 있음): Gemini 앱은 첨부 사진을 **첫 프레임**으로 쓰는 경우가 많습니다. 그러면 정사각 제품 사진이 그대로 움직여서 네 클립이 같은 방으로 보이지 않습니다. 그래서 **먼저 사진 없이** 생성하고, 색이 너무 차갑거나 채도가 높게 나올 때만 해당 사진을 첨부해 다시 만듭니다. 사진은 색과 질감만 참고합니다.
+4. 저장 이름: `exports/video/clips/muon/clip1.mp4` … `clip4.mp4`. 그다음 `tools/video/assemble-30s.ps1 -Brand muon`을 실행합니다.
+5. 원본에서 쓰는 구간: clip1 0–8초, clip2–4 1–7초. 램프가 켜지는 시점이 원본 2초에서 벗어나면 `tools/video/muon_30s.json`의 `clipIn`을 조정합니다.
 System.Management.Automation.RemoteException
+네 프롬프트는 마지막 두 문장(STYLE / AVOID)이 글자 하나까지 같습니다. 같은 방·같은 색으로 나오게 하려는 장치이니 고치지 마세요.
 System.Management.Automation.RemoteException
+---
 System.Management.Automation.RemoteException
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8;@'
-const fs=require('fs'),p='.ai-team/issue-27/gpt.md',a=require('child_process').execFileSync('git',['show','HEAD:'+p],'utf8').trim().split(/\\r?\\n/)
-a[0]='[GPT] 3차 검토 · plan.md와 claude.md가 없어 request.md와 2차 제안을 대조했습니다. Claude는 사용량 한도에 도달했고 Gemini의 이번 검토도 요청 한도 초과로 중단됐습니다.'
-a[2]=a[2].replace('병기를 확인하세요.', '병기는 기존 PNG에서 확인했습니다.')
-for(let i=3;i<=6;i++){
-a[i]=a[i].replace('Use the photo for palette only. ','').replace('real time. ','real time. Use the photo for color and texture only. ')
-if(i===3||i===6)a[i]=a[i].replace('texture only. ','texture only. Center the rectangular table, its back edge halfway up the frame. Keep the ivory curtain in the leftmost fifth and the upper left stone-greige wall bare. ')
-}
-a[5]=a[5].replace('lit copper candle stays blurred at left','lit brushed copper candle stays blurred on the left third').replace('No faces','Only a hand and wrist are visible. No faces')
-a[6]=a[6].replace('lit copper candle at left','lit brushed copper candle on the left third').replace('speckled ivory plate','speckled ivory ceramic plate')
-a[7]='①·④의 식탁 뒤쪽 모서리 높이와 커튼 폭을 맞추고 ②–④의 캔들은 왼쪽 1/3에 고정했습니다. ④ 원본 5–7초에 해당하는 완성본 24–26초에는 자막 뒤 벽의 밝기가 일정해야 합니다.'
-a[8]='Claude에게 요청합니다. 콘티·Veo 프롬프트 문서·큐 시트·조립 스크립트·임시판·콘택트 시트가 모두 빠져 있습니다. 제출 후 ffprobe로 30초(900프레임)와 출력 규격을 확인하고 시트에서 24·25초 자막과 26–29초 카드를 검토한 뒤 Gemini 재검토가 필요합니다.'
-if(a.length"'!==10||a[9]!=='"'VERDICT: CHANGES')throw Error()
-fs.writeFileSync(p,a.join('\\n')+'\\n')
-fs.appendFileSync('docs/COLLABORATION.md','| 2026-12-14 | GPT | #27 무온 3차 검토 보류. 엔드 카드 번역 확인, gpt.md의 식탁 구도와 캔들 위치 통일. 1단계 산출물 6종 미제출 |\\n')
-'@ | node
-git diff --check -- docs/COLLABORATION.md .ai-team/issue-27/gpt.md; Get-Content .ai-team/issue-27/gpt.md -Encoding UTF8 -First 1; git diff --stat -- docs/COLLABORATION.md .ai-team/issue-27/gpt.md" in C:\Users\sogum\ai-team-work
- succeeded in 1080ms:
-node:internal/errors:547
-      throw error;
-      ^
+## Clip 1 — 아침의 빈 방 (완성본 0:00–0:08)
+톤 참고: `assets/muon/m00_main_still_life.jpg` (벽의 창 그림자와 미장 질감)
+설명: 아침의 빈 방. 테이블 위에는 꺼진 램프 하나만 있고, 창 그림자가 벽을 천천히 지나갑니다.
 System.Management.Automation.RemoteException
-TypeError [ERR_INVALID_ARG_TYPE]: The "options" argument must be of type object. Received type string ('utf8')
-    at normalizeExecFileArgs (node:child_process:286:5)
-    at Object.execFileSync (node:child_process:1025:30)
-    at [stdin]:1:80
-    at runScriptInThisContext (node:internal/vm:219:10)
-    at node:internal/process/execution:485:12
-    at [stdin]-wrapper:6:24
-    at runScriptInContext (node:internal/process/execution:483:60)
-    at evalFunction (node:internal/process/execution:317:30)
-    at evalTypeScript (node:internal/process/execution:329:3)
-    at node:internal/main/eval_stdin:51:5 {
-  code: 'ERR_INVALID_ARG_TYPE'
-}
+```
+16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 35 mm lens at table height, no camera movement at all. An empty, quiet room in early morning. A long low table with a pale travertine top runs across the lower third of the frame; a folded oatmeal linen runner lies at its left end; at its right end stands one unlit table lamp with a natural linen drum shade and an ivory textured ceramic base. Nothing else on the table. Behind it, a bare warm stone-greige lime plaster wall fills the upper two thirds. Soft, slightly cool morning daylight comes from a large window just outside frame left, through a sheer ivory linen curtain whose edge is barely visible at the far left. The soft diagonal shadow of the window frame drifts very slowly across the plaster wall; the curtain edge sways faintly once. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+```
 System.Management.Automation.RemoteException
-Node.js v26.15.0
-Get-Content : 'C:\Users\sogum\ai-team-work\.ai-team\issue-27\gpt.md' 경로는 존재하지 않으므로 찾을 수 없습니다.
-위치 줄:18 문자:69
-+ ... -27/gpt.md; Get-Content .ai-team/issue-27/gpt.md -Encoding UTF8 -Firs ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : ObjectNotFound: (C:\Users\sogum\...issue-27\gpt.md:String) [Get-Content], ItemNotFoundEx 
-   ception
-    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+## Clip 2 — STILL, 한낮의 캔들 (완성본 0:08–0:14)
+톤 참고: `assets/muon/m02_still_candle.jpg` (브러시드 구리 캔들, 리넨, 트래버틴)
+설명: 같은 테이블 왼쪽에 불 켜진 구리 캔들. 불꽃만 가볍게 흔들리고 뒤에는 꺼진 램프가 흐리게 보입니다.
+System.Management.Automation.RemoteException
+```
+16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 50 mm lens at table height, shallow depth of field, no camera movement. Late morning in the same quiet room. On the pale travertine table top, in the left third of the frame, stands one lit candle in a brushed copper tumbler with a cream wax surface, beside the folded oatmeal linen runner. Far behind it on the right, softly out of focus, the unlit linen-shaded lamp with its ivory ceramic base. Background: bare warm stone-greige lime plaster wall. Bright, diffused daylight from frame left through a sheer ivory linen curtain. The only motion: the small flame quivers gently and a thin thread of smoke rises and curls. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+```
+System.Management.Automation.RemoteException
+## Clip 3 — SLOW SUPPER, 오후의 그릇 (완성본 0:14–0:20)
+톤 참고: `assets/muon/m03_supper_banner.jpg` (셀라돈·아이보리 유약, 물레 자국, 따뜻한 오후빛)
+설명: 셀라돈 접시 위에 손이 아이보리 볼을 내려놓고 빠집니다. 캔들은 왼쪽 뒤에서 흐린 빛망울로 남습니다.
+System.Management.Automation.RemoteException
+```
+16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 50 mm lens looking down at about 30 degrees, no camera movement. Late afternoon in the same quiet room. On the pale travertine table, center frame, one wide celadon-glazed stoneware plate with visible throwing rings. The lit brushed copper candle glows softly out of focus in the back left. Low, warm golden window light from frame left casts long soft shadows across the table. At about second two, a relaxed hand and forearm in an oatmeal linen sleeve enters from the right edge, slowly sets one small ivory-glazed stoneware bowl onto the plate, and withdraws out of frame by second five; the rest of the shot is perfectly still. Only the hand and forearm are visible, never a face or body. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+```
+System.Management.Automation.RemoteException
+## Clip 4 — AFTERGLOW, 해질녘 램프 (완성본 0:20–0:26)
+톤 참고: `assets/muon/m05_afterglow_lamp.jpg` (리넨 갓 램프의 호박빛, 어두운 벽의 그라데이션)
+설명: 클립 1과 같은 구도의 해질녘. 원본 2초에 램프가 스스로 켜지고 따뜻한 빛이 벽에 번진 뒤 그대로 머뭅니다.
+System.Management.Automation.RemoteException
+```
+16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 35 mm lens at table height, exactly the same framing as an early-morning shot of this room, no camera movement. Dusk in the same quiet room: a long low pale travertine table across the lower third, a folded oatmeal linen runner at its left end, and now on the table a lit brushed copper candle, a celadon plate with a small ivory bowl on it, and at the right end the linen-shaded lamp with its ivory ceramic base. Behind, the bare warm stone-greige lime plaster wall. Dim blue-grey dusk light from a window just outside frame left. At second two the lamp switches on by itself, no hand: over about one second a soft amber glow rises inside the linen shade and spreads across the plaster wall around it, then holds steady to the end while the cool window light stays unchanged. Locked exposure, white balance and framing. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+```
+System.Management.Automation.RemoteException
+---
+System.Management.Automation.RemoteException
+### 생성 후 확인할 것 (클립을 넣기 전)
+- 네 클립의 벽 색, 트래버틴 상판, 램프 모양이 같은지. 다르면 그 클립만 다시 생성
+- clip1과 clip4의 테이블 높이·램프 위치가 거의 같은지 (같은 방으로 돌아온 느낌이 반전의 핵심)
+- clip3의 손가락 수와 모양, 그릇이 손에 녹아들지 않는지. 계속 실패하면 대안: 손 없이 "a thin wisp of steam rises from the bowl" 문장으로 바꾸기 (GPT 검토 후 결정)
+- 화면 안에 글자·로고가 생기지 않았는지
+System.Management.Automation.RemoteException
+apply patch
+patch: completed
+C:\Users\sogum\ai-team-work\docs\video\muon_30s_veo.md
+diff --git a/docs/video/muon_30s_veo.md b/docs/video/muon_30s_veo.md
+index ecc76f7d86d4f1e5f47fa6b31d0ac4d7cf43c09e..42e46f743a9119d00ee39df05eb3104289872cb7
+--- a/docs/video/muon_30s_veo.md
++++ b/docs/video/muon_30s_veo.md
+@@ -5,7 +5,7 @@
+ 2. 아래 각 클립의 영어 블록을 **그대로** 붙여 넣습니다. 한국어 한 줄은 설명이라 붙여 넣지 않습니다.
+ 3. 톤 참고 사진(`assets/muon/` 안의 파일명이 적혀 있음): Gemini 앱은 첨부 사진을 **첫 프레임**으로 쓰는 경우가 많습니다. 그러면 정사각 제품 사진이 그대로 움직여서 네 클립이 같은 방으로 보이지 않습니다. 그래서 **먼저 사진 없이** 생성하고, 색이 너무 차갑거나 채도가 높게 나올 때만 해당 사진을 첨부해 다시 만듭니다. 사진은 색과 질감만 참고합니다.
+ 4. 저장 이름: `exports/video/clips/muon/clip1.mp4` … `clip4.mp4`. 그다음 `tools/video/assemble-30s.ps1 -Brand muon`을 실행합니다.
+-5. 원본에서 쓰는 구간: clip1 0–8초, clip2–4 1–7초. 램프가 켜지는 시점이 원본 2초에서 벗어나면 `tools/video/muon_30s.json`의 `clipIn`을 조정합니다.
++5. 원본에서 쓰는 구간은 clip1 0–8초, clip2–4 1–7초입니다. clip4의 점등 시작을 완성본 21초에 맞추려면 `tools/video/muon_30s.json`에서 clip4의 `clipIn`만 ‘원본 점등 시작 초 − 1’로 조정합니다. 8초 원본에서 6초를 확보하려면 이 값이 0–2초여야 합니다. 범위를 벗어나면 clip4만 다시 생성합니다.
  
- .ai-team/issue-27/gpt.md | 10 ----------
- 1 file changed, 10 deletions(-)
+ 네 프롬프트는 마지막 두 문장(STYLE / AVOID)이 글자 하나까지 같습니다. 같은 방·같은 색으로 나오게 하려는 장치이니 고치지 마세요.
+ 
+@@ -16,7 +16,7 @@
+ 설명: 아침의 빈 방. 테이블 위에는 꺼진 램프 하나만 있고, 창 그림자가 벽을 천천히 지나갑니다.
+ 
+ ```
+-16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 35 mm lens at table height, no camera movement at all. An empty, quiet room in early morning. A long low table with a pale travertine top runs across the lower third of the frame; a folded oatmeal linen runner lies at its left end; at its right end stands one unlit table lamp with a natural linen drum shade and an ivory textured ceramic base. Nothing else on the table. Behind it, a bare warm stone-greige lime plaster wall fills the upper two thirds. Soft, slightly cool morning daylight comes from a large window just outside frame left, through a sheer ivory linen curtain whose edge is barely visible at the far left. The soft diagonal shadow of the window frame drifts very slowly across the plaster wall; the curtain edge sways faintly once. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
++16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 35 mm lens at table height, no camera movement at all. Straight-on wide view. The front edge of a pale travertine table runs horizontally across the lower third. A folded oatmeal linen runner rests at the far left. A single unlit lamp stands at the right end, centered four-fifths of the way across the frame, with a natural linen drum shade and an ivory textured ceramic base. A bare warm stone-greige lime plaster wall fills the upper two thirds. A sliver of sheer ivory linen curtain borders the far left. Early morning. Nothing else on the table. Soft, slightly cool daylight enters through the curtain from a window just outside frame left. The soft diagonal shadow of the window frame drifts very slowly across the plaster wall; the curtain edge sways faintly once. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+ ```
+ 
+ ## Clip 2 — STILL, 한낮의 캔들 (완성본 0:08–0:14)
+@@ -24,7 +24,7 @@
+ 설명: 같은 테이블 왼쪽에 불 켜진 구리 캔들. 불꽃만 가볍게 흔들리고 뒤에는 꺼진 램프가 흐리게 보입니다.
+ 
+ ```
+-16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 50 mm lens at table height, shallow depth of field, no camera movement. Late morning in the same quiet room. On the pale travertine table top, in the left third of the frame, stands one lit candle in a brushed copper tumbler with a cream wax surface, beside the folded oatmeal linen runner. Far behind it on the right, softly out of focus, the unlit linen-shaded lamp with its ivory ceramic base. Background: bare warm stone-greige lime plaster wall. Bright, diffused daylight from frame left through a sheer ivory linen curtain. The only motion: the small flame quivers gently and a thin thread of smoke rises and curls. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
++16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 50 mm lens at table height, shallow depth of field, no camera movement. Late morning in the same quiet room. On the pale travertine table top, in the left third of the frame, stands one lit candle in a brushed copper tumbler with a cream wax surface, beside the folded oatmeal linen runner. Far behind it on the right, softly out of focus, the unlit lamp with a natural linen drum shade and an ivory textured ceramic base. Background: bare warm stone-greige lime plaster wall. Bright, diffused daylight from frame left through a sheer ivory linen curtain. The only motion: the small flame quivers gently and a thin thread of smoke rises and curls. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+ ```
+ 
+ ## Clip 3 — SLOW SUPPER, 오후의 그릇 (완성본 0:14–0:20)
+@@ -32,7 +32,7 @@
+ 설명: 셀라돈 접시 위에 손이 아이보리 볼을 내려놓고 빠집니다. 캔들은 왼쪽 뒤에서 흐린 빛망울로 남습니다.
+ 
+ ```
+-16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 50 mm lens looking down at about 30 degrees, no camera movement. Late afternoon in the same quiet room. On the pale travertine table, center frame, one wide celadon-glazed stoneware plate with visible throwing rings. The lit brushed copper candle glows softly out of focus in the back left. Low, warm golden window light from frame left casts long soft shadows across the table. At about second two, a relaxed hand and forearm in an oatmeal linen sleeve enters from the right edge, slowly sets one small ivory-glazed stoneware bowl onto the plate, and withdraws out of frame by second five; the rest of the shot is perfectly still. Only the hand and forearm are visible, never a face or body. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
++16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 50 mm lens looking down at about 30 degrees, no camera movement. Late afternoon in the same quiet room. On the pale travertine table, center frame, one wide celadon-glazed stoneware plate with visible throwing rings. The lit candle in a brushed copper tumbler glows softly out of focus in the back left. Low, warm golden window light from frame left casts long soft shadows across the table. 0–2 seconds: the plate is empty. 2–4 seconds: one hand in an oatmeal linen sleeve enters from frame right already holding a small ivory-glazed stoneware bowl, lowers it to the center of the plate and releases it. 4–5 seconds: the empty hand retreats to the right. 5–8 seconds: hold on the still bowl resting on the plate. Only the hand and forearm are visible, never a face or body. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+ ```
+ 
+ ## Clip 4 — AFTERGLOW, 해질녘 램프 (완성본 0:20–0:26)
+@@ -40,7 +40,7 @@
+ 설명: 클립 1과 같은 구도의 해질녘. 원본 2초에 램프가 스스로 켜지고 따뜻한 빛이 벽에 번진 뒤 그대로 머뭅니다.
+ 
+ ```
+-16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 35 mm lens at table height, exactly the same framing as an early-morning shot of this room, no camera movement. Dusk in the same quiet room: a long low pale travertine table across the lower third, a folded oatmeal linen runner at its left end, and now on the table a lit brushed copper candle, a celadon plate with a small ivory bowl on it, and at the right end the linen-shaded lamp with its ivory ceramic base. Behind, the bare warm stone-greige lime plaster wall. Dim blue-grey dusk light from a window just outside frame left. At second two the lamp switches on by itself, no hand: over about one second a soft amber glow rises inside the linen shade and spreads across the plaster wall around it, then holds steady to the end while the cool window light stays unchanged. Locked exposure, white balance and framing. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
++16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 35 mm lens at table height, no camera movement at all. Straight-on wide view. The front edge of a pale travertine table runs horizontally across the lower third. A folded oatmeal linen runner rests at the far left. A single unlit lamp stands at the right end, centered four-fifths of the way across the frame, with a natural linen drum shade and an ivory textured ceramic base. A bare warm stone-greige lime plaster wall fills the upper two thirds. A sliver of sheer ivory linen curtain borders the far left. Dusk. A lit candle in a brushed copper tumbler sits beside the runner in the left third, slightly behind a centered celadon plate holding one small ivory bowl. Dim blue-grey window light from frame left stays constant. 0–2 seconds: the lamp is off, its shade dark. 2–3 seconds: the lamp switches on once by itself, a soft amber glow building inside the shade and spreading onto the adjacent wall. 3–8 seconds: the lamp stays steadily lit. No people or hands enter. Locked exposure, white balance and framing. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+ ```
+ 
+ ---
+@@ -48,5 +48,5 @@
+ ### 생성 후 확인할 것 (클립을 넣기 전)
+ - 네 클립의 벽 색, 트래버틴 상판, 램프 모양이 같은지. 다르면 그 클립만 다시 생성
+ - clip1과 clip4의 테이블 높이·램프 위치가 거의 같은지 (같은 방으로 돌아온 느낌이 반전의 핵심)
+-- clip3의 손가락 수와 모양, 그릇이 손에 녹아들지 않는지. 계속 실패하면 대안: 손 없이 "a thin wisp of steam rises from the bowl" 문장으로 바꾸기 (GPT 검토 후 결정)
++- clip3 원본 2초에 볼을 든 손이 들어와 5초까지 빠지는지, 손가락과 그릇이 분리되고 볼이 접시 중앙에 남는지 확인합니다. 동작이 잘리거나 물체가 변형되면 이 컷만 다시 생성합니다.
+ - 화면 안에 글자·로고가 생기지 않았는지
 System.Management.Automation.RemoteException
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p='"'.ai-team/issue-27/gpt.md'
-"'$a=git show HEAD:.ai-team/issue-27/gpt.md
-$a[0]='"'[GPT] 3차 검토 · Claude 사용량 제한으로 plan.md와 claude.md가 없어 request.md와 2차 제안을 대조했습니다. Gemini도 요청 한도 초과로 이번 검토를 마치지 못했습니다.'
-"'$a[2]=$a[2].Replace('"'병기를 확인하세요.', '병기는 기존 PNG에서 확인했습니다.')
-foreach("'$i in 3..6){$a[$i]=$a[$i].Replace('"'Use the photo for palette only. ','').Replace('real time. ','real time. Use the photo for color and texture only. ').Replace('lit copper candle stays blurred at left','lit brushed copper candle stays blurred on the left third').Replace('lit copper candle at left','lit brushed copper candle on the left third').Replace('speckled ivory plate','speckled ivory ceramic plate')}
-foreach("'$i in 3,6){$a[$i]=$a[$i].Replace('"'texture only. ','texture only. Center the rectangular table, its back edge halfway up the frame. Keep the curtain in the leftmost fifth and the upper left stone-greige wall bare. ')}
-"'$a[7]='"'①·④의 식탁 높이와 커튼 폭, ②–④의 캔들 위치를 프롬프트에 통일해 적었습니다. ④ 원본 5–7초인 완성본 24–26초에는 자막 뒤 벽의 밝기가 일정해야 합니다.'
-"'$a[8]='"'Claude에게 요청합니다. 누락된 콘티·Veo 프롬프트 문서·큐 시트·조립 스크립트·임시판·콘택트 시트를 제출해 주세요. 이후 ffprobe로 30초와 출력 규격을 확인하고 시트에서 24·25초 자막과 26–29초 카드를 검토한 뒤 Gemini 재검토가 필요합니다.'
-Set-Content "'$p -Value $a -Encoding UTF8
-Add-Content docs/COLLABORATION.md -Encoding UTF8 -Value '"'| 2026-12-14 | GPT | #27 무온 3차 검토 보류. 엔드 카드 번역 확인, gpt.md의 식탁 구도와 캔들 위치 통일. 1단계 산출물 6종 미제출 |'
-git diff --check -- docs/COLLABORATION.md "'$p; Get-Content $p -Encoding UTF8 -Tail 1; git diff --stat -- docs/COLLABORATION.md $p' in C:\Users\sogum\ai-team-work
- succeeded in 1064ms:
-VERDICT: CHANGES
- .ai-team/issue-27/gpt.md | 16 ++++++++--------
- docs/COLLABORATION.md    |  1 +
- 2 files changed, 9 insertions(+), 8 deletions(-)
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '[Console]::OutputEncoding=[Text.Encoding]::UTF8; git diff --stat; $a=Get-Content docs/video/muon_30s_veo.md -Encoding UTF8 | Where-Object {$_ -like '"'16:9*'}; "'$a.Count; ($a | ForEach-Object {($_ -split '"'STYLE:')[1]} | Sort-Object -Unique).Count; "'$a | ForEach-Object {$_.Substring(140,70)}; $b=Get-Content docs/PROJECT_BRIEF.md -Raw -Encoding UTF8; (Get-Content tools/video/muon_30s.json -Raw -Encoding UTF8 | ConvertFrom-Json).captions | ForEach-Object {$b.Contains($_.en);$b.Contains($_.ko)}; $e=$null; [void][Management.Automation.Language.Parser]::ParseFile((Resolve-Path tools/video/assemble-30s.ps1),[ref]$null,[ref]$e); $e; git diff --check -- docs/video; Get-Command node -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source' in C:\Users\sogum\ai-team-work
+ succeeded in 1300ms:
+warning: in the working copy of 'docs/video/muon_30s_veo.md', LF will be replaced by CRLF the next time Git touches it
+ .ai-team/issue-27/gpt-output.txt | 765 +++++++++++++++++++++------------------
+ .ai-team/issue-27/gpt.md         |  10 -
+ docs/video/muon_30s_veo.md       |  12 +-
+ 3 files changed, 422 insertions(+), 365 deletions(-)
+4
+1
+iew. The front edge of a pale travertine table runs horizontally acros
+ate morning in the same quiet room. On the pale travertine table top, 
+ernoon in the same quiet room. On the pale travertine table, center fr
+iew. The front edge of a pale travertine table runs horizontally acros
+True
+True
+True
+True
+True
+True
+True
+True
+warning: in the working copy of 'docs/video/muon_30s_veo.md', LF will be replaced by CRLF the next time Git touches it
+C:\Program Files\nodejs\node.exe
+System.Management.Automation.RemoteException
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8; node -e \"let b=require('fs').readFileSync('exports/video/final/muon_30s_16x9_temp.mp4'),r=(k,n)=>b.readUInt32BE(b.indexOf(k)+n); console.log(r('mvhd',20)/r('mvhd',16),r('stsz',12),r('stts',12),r('mdhd',16)/r('stts',16),b.readUInt16BE(b.indexOf('avc1',b.indexOf('stsd'))+28),b.readUInt16BE(b.indexOf('avc1',b.indexOf('stsd'))+30))\"; Get-Content docs/COLLABORATION.md -Encoding UTF8 -Tail 1; Get-Content docs/video/muon_30s_veo.md -Encoding UTF8 | Select-String '톤 참고:'" in C:\Users\sogum\ai-team-work
+ succeeded in 872ms:
+30 900 900 30 1920 1080
+| 2026-12-14 | GPT | #27 무온 3차 검토 보류. 엔드 카드 번역 확인, gpt.md의 식탁 구도와 캔들 위치 통일. 1단계 산출물 6종 미제출 |
+System.Management.Automation.RemoteException
+톤 참고: `assets/muon/m00_main_still_life.jpg` (벽의 창 그림자와 미장 질감)
+톤 참고: `assets/muon/m02_still_candle.jpg` (브러시드 구리 캔들, 리넨, 트래버틴)
+톤 참고: `assets/muon/m03_supper_banner.jpg` (셀라돈·아이보리 유약, 물레 자국, 따뜻한 오후빛)
+톤 참고: `assets/muon/m05_afterglow_lamp.jpg` (리넨 갓 램프의 호박빛, 어두운 벽의 그라데이션)
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+apply patch
+patch: completed
+C:\Users\sogum\ai-team-work\.ai-team\issue-27\gpt.md
+C:\Users\sogum\ai-team-work\docs\COLLABORATION.md
+diff --git a/.ai-team/issue-27/gpt.md b/.ai-team/issue-27/gpt.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..dbaae304823693ab84836d666b66ce5661cad8ae
+--- /dev/null
++++ b/.ai-team/issue-27/gpt.md
+@@ -0,0 +1,7 @@
++[GPT] #27 무온 1단계 콘티와 Veo 프롬프트를 승인합니다.
++docs/video/muon_30s_veo.md에서 1·4컷의 카메라, 상판, 램프, 커튼 위치를 같은 문장으로 맞췄습니다.
++3컷은 원본 2초 진입·4초 내려놓기·5초 퇴장, 4컷은 2초 점등 시작·3초부터 유지로 나눴습니다.
++네 프롬프트의 공통 스타일·금지 문구가 동일하고 설정의 영한 자막이 브리프와 일치합니다. 컷 길이와 엔드 카드는 유지했습니다.
++임시판 MP4 헤더에서 H.264 1920×1080, 30fps, 900프레임, 30초를 확인했습니다. 조립 스크립트는 구문만 검사했습니다.
++Gemini 검토는 대기 중입니다. 실제 생성 후 1·4컷 구도, 손과 볼의 분리, 완성본 21초 점등을 확인해 주세요.
++VERDICT: APPROVE
+diff --git a/docs/COLLABORATION.md b/docs/COLLABORATION.md
+index 09fbcd0e68831f0d515014e468c822e5d1840e4b..bdce22513ca0e31d00fadcb8b61853f31f1f5910
+--- a/docs/COLLABORATION.md
++++ b/docs/COLLABORATION.md
+@@ -54,3 +54,4 @@
+ | 2026-12-14 | GPT | #27 무온 30초 1차 검토 보류. .ai-team/issue-27/gpt.md에 컷별 프롬프트 4개와 편집안 기록 |
+ | 2026-12-14 | GPT | #27 무온 2차 검토 보류. Gemini 의견을 반영해 gpt.md의 ④ 조명 전환과 자막 구간을 구체화 |
+ | 2026-12-14 | GPT | #27 무온 3차 검토 보류. 엔드 카드 번역 확인, gpt.md의 식탁 구도와 캔들 위치 통일. 1단계 산출물 6종 미제출 |
++| 2026-12-15 | GPT | #27 무온 1단계 콘티·프롬프트 승인. 첫 컷과 마지막 컷의 구도 통일, 손동작·점등 구간 명시, 임시판 30초·900프레임 확인 |
+diff --git a/docs/video/muon_30s_veo.md b/docs/video/muon_30s_veo.md
+index ecc76f7d86d4f1e5f47fa6b31d0ac4d7cf43c09e..42e46f743a9119d00ee39df05eb3104289872cb7
+--- a/docs/video/muon_30s_veo.md
++++ b/docs/video/muon_30s_veo.md
+@@ -5,7 +5,7 @@
+ 2. 아래 각 클립의 영어 블록을 **그대로** 붙여 넣습니다. 한국어 한 줄은 설명이라 붙여 넣지 않습니다.
+ 3. 톤 참고 사진(`assets/muon/` 안의 파일명이 적혀 있음): Gemini 앱은 첨부 사진을 **첫 프레임**으로 쓰는 경우가 많습니다. 그러면 정사각 제품 사진이 그대로 움직여서 네 클립이 같은 방으로 보이지 않습니다. 그래서 **먼저 사진 없이** 생성하고, 색이 너무 차갑거나 채도가 높게 나올 때만 해당 사진을 첨부해 다시 만듭니다. 사진은 색과 질감만 참고합니다.
+ 4. 저장 이름: `exports/video/clips/muon/clip1.mp4` … `clip4.mp4`. 그다음 `tools/video/assemble-30s.ps1 -Brand muon`을 실행합니다.
+-5. 원본에서 쓰는 구간: clip1 0–8초, clip2–4 1–7초. 램프가 켜지는 시점이 원본 2초에서 벗어나면 `tools/video/muon_30s.json`의 `clipIn`을 조정합니다.
++5. 원본에서 쓰는 구간은 clip1 0–8초, clip2–4 1–7초입니다. clip4의 점등 시작을 완성본 21초에 맞추려면 `tools/video/muon_30s.json`에서 clip4의 `clipIn`만 ‘원본 점등 시작 초 − 1’로 조정합니다. 8초 원본에서 6초를 확보하려면 이 값이 0–2초여야 합니다. 범위를 벗어나면 clip4만 다시 생성합니다.
+ 
+ 네 프롬프트는 마지막 두 문장(STYLE / AVOID)이 글자 하나까지 같습니다. 같은 방·같은 색으로 나오게 하려는 장치이니 고치지 마세요.
+ 
+@@ -16,7 +16,7 @@
+ 설명: 아침의 빈 방. 테이블 위에는 꺼진 램프 하나만 있고, 창 그림자가 벽을 천천히 지나갑니다.
+ 
+ ```
+-16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 35 mm lens at table height, no camera movement at all. An empty, quiet room in early morning. A long low table with a pale travertine top runs across the lower third of the frame; a folded oatmeal linen runner lies at its left end; at its right end stands one unlit table lamp with a natural linen drum shade and an ivory textured ceramic base. Nothing else on the table. Behind it, a bare warm stone-greige lime plaster wall fills the upper two thirds. Soft, slightly cool morning daylight comes from a large window just outside frame left, through a sheer ivory linen curtain whose edge is barely visible at the far left. The soft diagonal shadow of the window frame drifts very slowly across the plaster wall; the curtain edge sways faintly once. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
++16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 35 mm lens at table height, no camera movement at all. Straight-on wide view. The front edge of a pale travertine table runs horizontally across the lower third. A folded oatmeal linen runner rests at the far left. A single unlit lamp stands at the right end, centered four-fifths of the way across the frame, with a natural linen drum shade and an ivory textured ceramic base. A bare warm stone-greige lime plaster wall fills the upper two thirds. A sliver of sheer ivory linen curtain borders the far left. Early morning. Nothing else on the table. Soft, slightly cool daylight enters through the curtain from a window just outside frame left. The soft diagonal shadow of the window frame drifts very slowly across the plaster wall; the curtain edge sways faintly once. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+ ```
+ 
+ ## Clip 2 — STILL, 한낮의 캔들 (완성본 0:08–0:14)
+@@ -24,7 +24,7 @@
+ 설명: 같은 테이블 왼쪽에 불 켜진 구리 캔들. 불꽃만 가볍게 흔들리고 뒤에는 꺼진 램프가 흐리게 보입니다.
+ 
+ ```
+-16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 50 mm lens at table height, shallow depth of field, no camera movement. Late morning in the same quiet room. On the pale travertine table top, in the left third of the frame, stands one lit candle in a brushed copper tumbler with a cream wax surface, beside the folded oatmeal linen runner. Far behind it on the right, softly out of focus, the unlit linen-shaded lamp with its ivory ceramic base. Background: bare warm stone-greige lime plaster wall. Bright, diffused daylight from frame left through a sheer ivory linen curtain. The only motion: the small flame quivers gently and a thin thread of smoke rises and curls. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
++16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 50 mm lens at table height, shallow depth of field, no camera movement. Late morning in the same quiet room. On the pale travertine table top, in the left third of the frame, stands one lit candle in a brushed copper tumbler with a cream wax surface, beside the folded oatmeal linen runner. Far behind it on the right, softly out of focus, the unlit lamp with a natural linen drum shade and an ivory textured ceramic base. Background: bare warm stone-greige lime plaster wall. Bright, diffused daylight from frame left through a sheer ivory linen curtain. The only motion: the small flame quivers gently and a thin thread of smoke rises and curls. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+ ```
+ 
+ ## Clip 3 — SLOW SUPPER, 오후의 그릇 (완성본 0:14–0:20)
+@@ -32,7 +32,7 @@
+ 설명: 셀라돈 접시 위에 손이 아이보리 볼을 내려놓고 빠집니다. 캔들은 왼쪽 뒤에서 흐린 빛망울로 남습니다.
+ 
+ ```
+-16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 50 mm lens looking down at about 30 degrees, no camera movement. Late afternoon in the same quiet room. On the pale travertine table, center frame, one wide celadon-glazed stoneware plate with visible throwing rings. The lit brushed copper candle glows softly out of focus in the back left. Low, warm golden window light from frame left casts long soft shadows across the table. At about second two, a relaxed hand and forearm in an oatmeal linen sleeve enters from the right edge, slowly sets one small ivory-glazed stoneware bowl onto the plate, and withdraws out of frame by second five; the rest of the shot is perfectly still. Only the hand and forearm are visible, never a face or body. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
++16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 50 mm lens looking down at about 30 degrees, no camera movement. Late afternoon in the same quiet room. On the pale travertine table, center frame, one wide celadon-glazed stoneware plate with visible throwing rings. The lit candle in a brushed copper tumbler glows softly out of focus in the back left. Low, warm golden window light from frame left casts long soft shadows across the table. 0–2 seconds: the plate is empty. 2–4 seconds: one hand in an oatmeal linen sleeve enters from frame right already holding a small ivory-glazed stoneware bowl, lowers it to the center of the plate and releases it. 4–5 seconds: the empty hand retreats to the right. 5–8 seconds: hold on the still bowl resting on the plate. Only the hand and forearm are visible, never a face or body. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+ ```
+ 
+ ## Clip 4 — AFTERGLOW, 해질녘 램프 (완성본 0:20–0:26)
+@@ -40,7 +40,7 @@
+ 설명: 클립 1과 같은 구도의 해질녘. 원본 2초에 램프가 스스로 켜지고 따뜻한 빛이 벽에 번진 뒤 그대로 머뭅니다.
+ 
+ ```
+-16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 35 mm lens at table height, exactly the same framing as an early-morning shot of this room, no camera movement. Dusk in the same quiet room: a long low pale travertine table across the lower third, a folded oatmeal linen runner at its left end, and now on the table a lit brushed copper candle, a celadon plate with a small ivory bowl on it, and at the right end the linen-shaded lamp with its ivory ceramic base. Behind, the bare warm stone-greige lime plaster wall. Dim blue-grey dusk light from a window just outside frame left. At second two the lamp switches on by itself, no hand: over about one second a soft amber glow rises inside the linen shade and spreads across the plaster wall around it, then holds steady to the end while the cool window light stays unchanged. Locked exposure, white balance and framing. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
++16:9, 8 seconds, real-time speed. A single locked-off tripod shot, 35 mm lens at table height, no camera movement at all. Straight-on wide view. The front edge of a pale travertine table runs horizontally across the lower third. A folded oatmeal linen runner rests at the far left. A single unlit lamp stands at the right end, centered four-fifths of the way across the frame, with a natural linen drum shade and an ivory textured ceramic base. A bare warm stone-greige lime plaster wall fills the upper two thirds. A sliver of sheer ivory linen curtain borders the far left. Dusk. A lit candle in a brushed copper tumbler sits beside the runner in the left third, slightly behind a centered celadon plate holding one small ivory bowl. Dim blue-grey window light from frame left stays constant. 0–2 seconds: the lamp is off, its shade dark. 2–3 seconds: the lamp switches on once by itself, a soft amber glow building inside the shade and spreading onto the adjacent wall. 3–8 seconds: the lamp stays steadily lit. No people or hands enter. Locked exposure, white balance and framing. Keep the lower left quarter of the frame calm and plain. STYLE: calm minimalist interior film, natural light only, low contrast, warm neutral grade, fine film grain, generous empty space, one copper accent at most. AVOID: people's faces, any text, letters, logos or labels, camera shake, zoom, music, speech.
+ ```
+ 
+ ---
+@@ -48,5 +48,5 @@
+ ### 생성 후 확인할 것 (클립을 넣기 전)
+ - 네 클립의 벽 색, 트래버틴 상판, 램프 모양이 같은지. 다르면 그 클립만 다시 생성
+ - clip1과 clip4의 테이블 높이·램프 위치가 거의 같은지 (같은 방으로 돌아온 느낌이 반전의 핵심)
+-- clip3의 손가락 수와 모양, 그릇이 손에 녹아들지 않는지. 계속 실패하면 대안: 손 없이 "a thin wisp of steam rises from the bowl" 문장으로 바꾸기 (GPT 검토 후 결정)
++- clip3 원본 2초에 볼을 든 손이 들어와 5초까지 빠지는지, 손가락과 그릇이 분리되고 볼이 접시 중앙에 남는지 확인합니다. 동작이 잘리거나 물체가 변형되면 이 컷만 다시 생성합니다.
+ - 화면 안에 글자·로고가 생기지 않았는지
+System.Management.Automation.RemoteException
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '[Console]::OutputEncoding=[Text.Encoding]::UTF8; git diff --check -- docs/COLLABORATION.md docs/video/muon_30s_veo.md .ai-team/issue-27/gpt.md; Get-Content .ai-team/issue-27/gpt.md -Tail 1' in C:\Users\sogum\ai-team-work
+ succeeded in 818ms:
+warning: in the working copy of '.ai-team/issue-27/gpt.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/video/muon_30s_veo.md', LF will be replaced by CRLF the next time Git touches it
+VERDICT: APPROVE
 System.Management.Automation.RemoteException
 codex
-**#27 MUON 30초 영상 3차 검토 완료 — 수정 필요**
+**#27 MUON 30초 영상 1단계 GPT 검토 승인**
 System.Management.Automation.RemoteException
-- Veo 프롬프트 4개에 구도와 소품의 연속성 반영
-- 기존 엔드 카드의 한영 확정 카피 확인
-- `.ai-team/issue-27/gpt.md` 및 협업 로그 갱신
+- 첫 컷과 마지막 컷의 구도·소품 묘사 통일
+- 손동작과 램프 점등 타이밍 구체화
+- 확정 카피·번역·공통 프롬프트 문구 확인
+- 임시판 30초, 1920×1080, 30fps, 900프레임 확인
 System.Management.Automation.RemoteException
-Claude의 사용량 제한으로 계획서와 1단계 산출물 6종이 누락됐고, Gemini 검토도 요청 한도 초과로 중단됐습니다. 영상 길이와 자막 가독성은 아직 검증하지 못했습니다.
+검토 결과를 `.ai-team/issue-27/gpt.md`에 기록했습니다.
 System.Management.Automation.RemoteException
-`VERDICT: CHANGES`
-**#27 MUON 30초 영상 3차 검토 완료 — 수정 필요**
-
-- Veo 프롬프트 4개에 구도와 소품의 연속성 반영
-- 기존 엔드 카드의 한영 확정 카피 확인
-- `.ai-team/issue-27/gpt.md` 및 협업 로그 갱신
-
-Claude의 사용량 제한으로 계획서와 1단계 산출물 6종이 누락됐고, Gemini 검토도 요청 한도 초과로 중단됐습니다. 영상 길이와 자막 가독성은 아직 검증하지 못했습니다.
-
-`VERDICT: CHANGES`
+조립 스크립트는 구문 검사만 완료했습니다. 실제 Veo 생성본 검증과 Gemini 승인은 남아 있습니다.
+System.Management.Automation.RemoteException
+`VERDICT: APPROVE`
 tokens used
-18,233
+21,497
+**#27 MUON 30초 영상 1단계 GPT 검토 승인**
+
+- 첫 컷과 마지막 컷의 구도·소품 묘사 통일
+- 손동작과 램프 점등 타이밍 구체화
+- 확정 카피·번역·공통 프롬프트 문구 확인
+- 임시판 30초, 1920×1080, 30fps, 900프레임 확인
+
+검토 결과를 `.ai-team/issue-27/gpt.md`에 기록했습니다.
+
+조립 스크립트는 구문 검사만 완료했습니다. 실제 Veo 생성본 검증과 Gemini 승인은 남아 있습니다.
+
+`VERDICT: APPROVE`
