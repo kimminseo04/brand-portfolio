@@ -3,3 +3,4 @@ __pycache__/
 .DS_Store
 exports/video/shots/
 exports/video/caps/
+exports/video/tmp/
