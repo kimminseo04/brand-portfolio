@@ -22,7 +22,7 @@ param(
   [string]$Base = 'review/all',
   [string]$Label = 'ai-team',
   [int]$MaxRounds = 3,
-  [int]$MaxJobsPerDay = 6,
+  [int]$MaxJobsPerDay = 30,   # runaway guard only; each AI's own plan limits still apply
   [int]$IntervalSec = 120,
   [switch]$Once
 )
@@ -46,7 +46,13 @@ $Tags = '^\s*\[(Claude|GPT|Gemini|AI-Team)\]'
 function Log($m) { $l = '{0:yyyy-MM-dd HH:mm:ss}  {1}' -f (Get-Date), $m; Write-Host $l; Add-Content -Path $LogFile -Value $l -Encoding UTF8 }
 # named Invoke-*: a function called Git/Gh would shadow git/gh (PowerShell names are case-insensitive) and recurse
 function Invoke-Git { & git.exe @args; if ($LASTEXITCODE) { throw "git $($args -join ' ') failed ($LASTEXITCODE)" } }
-function Invoke-Gh { $o = & gh.exe @args; if ($LASTEXITCODE) { throw "gh $($args[0]) $($args[1]) failed ($LASTEXITCODE)" }; $o }
+function Invoke-Gh {
+  $ErrorActionPreference = 'Continue'   # function scope: stderr must not throw under PowerShell 5.1
+  $err = Join-Path $StateDir 'gh-stderr.txt'
+  $o = & gh.exe @args 2> $err
+  if ($LASTEXITCODE) { throw "gh $($args[0]) $($args[1]) failed ($LASTEXITCODE): $((Get-Content $err -Raw -ErrorAction SilentlyContinue))" }
+  $o
+}
 function Need($cmd) { if (-not (Get-Command $cmd -ErrorAction SilentlyContinue)) { throw "'$cmd' not found. See docs/AI_TEAM.md" } }
 Need gh.exe; Need git.exe; Need codex.cmd; Need claude.cmd; Need gemini.cmd
 
@@ -91,13 +97,15 @@ function Run-Agent($who, $prompt, $dir) {
   $out = Join-Path $dir "$($who.ToLower())-output.txt"
   $ErrorActionPreference = 'Continue'
   switch ($who) {
-    'Claude' { $prompt | & claude.cmd -p --permission-mode acceptEdits --permission-prompts none --allowedTools Read Edit Write Glob Grep 'Bash(ffmpeg:*)' 'Bash(ffprobe:*)' 'Bash(node:*)' 'Bash(git status:*)' 'Bash(git diff:*)' 'Bash(git log:*)' 2>&1 | ForEach-Object { "$_" } | Out-File -FilePath $out -Encoding UTF8 }
+    'Claude' { $prompt | & claude.cmd -p --permission-mode acceptEdits --permission-prompts none --allowedTools Read Edit Write Glob Grep 'Bash(ffmpeg:*)' 'Bash(ffprobe:*)' 'Bash(node:*)' 'Bash(python:*)' 'Bash(py:*)' 'Bash(git status:*)' 'Bash(git diff:*)' 'Bash(git log:*)' 2>&1 | ForEach-Object { "$_" } | Out-File -FilePath $out -Encoding UTF8 }
     'GPT'    { $prompt | & codex.cmd exec --sandbox workspace-write --skip-git-repo-check -C $Workdir - 2>&1 | ForEach-Object { "$_" } | Out-File -FilePath $out -Encoding UTF8 }
     'Gemini' { $prompt | & gemini.cmd -p 'Follow the instructions above. Reply with the review only.' --approval-mode plan 2>&1 | ForEach-Object { "$_" } | Out-File -FilePath $out -Encoding UTF8 }
   }
   $code = $LASTEXITCODE
   $ErrorActionPreference = 'Stop'
   Log "$who exited with $code"
+  # a usage limit is not a result: stop the job so it is retried later instead of burning the remaining rounds
+  if ($code -and (Read-Utf8 $out) -match "(hit your .{0,20}limit|exceeded your current quota|rate limit|usage limit)") { throw "LIMIT: $who usage limit" }
   return $code
 }
 
@@ -199,7 +207,8 @@ while ($true) {
   $today = (Get-Date).ToString('yyyy-MM-dd')
   if ($st.day -ne $today) { $st.day = $today; $st.jobs = 0 }
 
-  $issues = @(Invoke-Gh issue list -R $Repo --label $Label --state open --author $Owner --json 'number,title,body' --limit 30 | ConvertFrom-Json)
+  try {
+  $issues = @(Invoke-Gh issue list -R $Repo --label $Label --state open --author $Owner --json 'number,title,body' --limit 30 | ConvertFrom-Json | ForEach-Object { $_ })   # PowerShell 5.1 keeps a JSON array as one object: unroll it
   foreach ($is in $issues) {
     $k = "$($is.number)"
     $all = @(Invoke-Gh api --paginate "repos/$Repo/issues/$k/comments?per_page=100" --jq '.[] | {id, body, user: .user.login}' | ForEach-Object { $_ | ConvertFrom-Json } | Sort-Object { [long]$_.id })
@@ -216,12 +225,23 @@ while ($true) {
     $st.issues[$k] = $last
     Save-State $st
     Log "job for issue #$k$(if ($feedback) { ' (owner feedback)' })"
-    try { Run-Job $is $feedback } catch { Log "job failed: $_"; try { Comment $k "[AI-Team] 작업 중 오류로 멈췄습니다: $_" } catch {} }
+    try { Run-Job $is $feedback } catch {
+      if ("$_" -like 'LIMIT:*') {
+        # forget this pass so the issue is picked up again, then wait before trying anything else
+        $st.issues.Remove($k); $st.jobs--; Save-State $st
+        Log "$_ on issue #$k; retrying in 30 min"
+        try { Comment $k "[AI-Team] $("$_".Substring(6).Trim()) 에 걸려 잠시 멈춥니다. 30분 뒤 이 이슈를 처음부터 다시 진행합니다." } catch {}
+        Start-Sleep -Seconds 1800
+        break
+      }
+      Log "job failed: $_"; try { Comment $k "[AI-Team] 작업 중 오류로 멈췄습니다: $_" } catch {}
+    }
     # comments we posted during the job are ours: start the next look after them
     $after = @(Invoke-Gh api --paginate "repos/$Repo/issues/$k/comments?per_page=100" --jq '.[].id')
     if ($after.Count) { $st.issues[$k] = [long]($after | Sort-Object { [long]$_ } | Select-Object -Last 1) }
     Save-State $st
   }
+  } catch { Log "check failed, will retry: $_" }   # a network or GitHub hiccup must not stop the always-on loop
   Save-State $st
   if ($Once) { break }
   Start-Sleep -Seconds $IntervalSec
