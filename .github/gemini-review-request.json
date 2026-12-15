@@ -1,0 +1,10 @@
+{
+  "request_id": "muon-oval-connection-verification-20261214",
+  "mode": "visual-review",
+  "focus": "continuity",
+  "source_sha": "b7142845f5e3ebc99400280162b46360fa0a9476",
+  "files": [
+    "assets/muon/m08_set_oval.jpg",
+    "assets/muon/m08_set_group.jpg"
+  ]
+}

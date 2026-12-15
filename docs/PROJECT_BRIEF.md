@@ -16,7 +16,7 @@
 규칙
 - 영어 카피에는 항상 한국어 번역을 옆에 붙인다.
 - 크리스마스 버전은 만들지 않는다 (일반 카피만).
-- 모르는 제품 정보는 지어내지 않고 `[YOUR PRICE]`, `[00]cm` 같은 자리표시자로 둔다.
+- ~~모르는 제품 정보는 자리표시자로 둔다~~ → **2026-12-10 소유자 변경:** 비슷한 실제 판매 상품의 수치를 기준으로 채운다(`docs/FACTS.md`, `generators/common/facts.py`). 할인 표현은 쓰지 않는다(홍보용).
 - 주류 상세·랜딩에는 가상 브랜드 고지와 음주 경고 문구를 넣는다.
 - 실제 사진이 없으므로 이미지는 코드로 그린 일러스트·그라데이션으로 대신한다 (나중에 실제 이미지로 교체 가능).
 
@@ -24,19 +24,19 @@
 
 ## 1. NOCTURNE & CO. — 주류 모회사 (6개 브랜드)
 
-- 모회사 카피: **Pour the mood. Play the moment.** — 기분을 따르고, 순간을 연주해.
-- 보조: **Every mood has its own song.** — 모든 기분에는 저마다의 노래가 있어.
+- 모회사 카피: **Pour the mood. Play the moment.** — 기분을 따르고, 순간을 연주하세요.
+- 보조: **Every mood has its own song.** — 모든 기분에는 저마다의 노래가 있어요.
 - 콘셉트: NOCTURNE(야상곡). 술은 밤에만 마시는 게 아니라 기분마다 다른 곡을 한 잔에 담는 것.
 - 공통 톤: 블랙 #0B0B0C, 아이보리 #EDE6DA, 브라스 골드 #B08D57, Playfair Display.
 
 | 브랜드 | 주종 | 카피 (EN — KO) | 아이덴티티 |
 |---|---|---|---|
-| RED NOEL GIN | 진 | Not every gin plays it safe. — 모든 진이 무난할 필요는 없지. | Anton, #FF1F3D |
-| MIDNIGHT FIZZ | 하이볼 (캔) | Crack it open. The night just started. — 캔을 따. 밤은 이제 시작이야. | Bebas Neue, #E0123F + #E3C27A |
+| RED NOEL GIN | 진 | Not every gin plays it safe. — 모든 진이 무난할 필요는 없죠. | Anton, #FF1F3D |
+| MIDNIGHT FIZZ | 하이볼 (캔) | Crack it open. The night just started. — 캔을 따세요. 밤은 이제 시작이에요. | Bebas Neue, #E0123F + #E3C27A |
 | SNOW RIOT | 막걸리 | Pure white. Then, a whisper. — 완전한 하양. 그리고, 속삭임. | Noto Serif KR Light, 흰 바탕 + 빨간 도장 #C8102E |
 | GLOW WINE | 뱅쇼 | Hot wine for cold cities. — 차가운 도시를 위한 따뜻한 와인. | Archivo Black, #5A0F1F + #E8743B |
 | FELIZ NOCHE | 데킬라 | Made for nights that don't end early. — 일찍 끝나지 않는 밤을 위해. | Abril Fatface, #FF3E8A + #E1062C |
-| STACVORE (스탁보어) | 피트 위스키 | Pick a night. Any night. Warm, slow, and deeply smoky. — 아무 밤이나 골라봐. 따뜻하고, 느리고, 깊게 스모키하게. | Cinzel + Cormorant, #0D0B0A + #8C4A1C + #B08D57 |
+| STACVORE (스탁보어) | 피트 위스키 | Pick a night. Any night. Warm, slow, and deeply smoky. — 아무 밤이나 골라 보세요. 따뜻하고, 느리고, 깊게 스모키하게. | Cinzel + Cormorant, #0D0B0A + #8C4A1C + #B08D57 |
 
 STACVORE 이름: 게일어 *Stac*(바위 기둥) + *Mhòr*(거대한). 아드벡 같은 느낌을 원했지만 Ard-/-beg를 베끼지 않는 조건. 웹 검색으로 같은 이름의 위스키가 없는 것을 확인했다 (후보였던 RUVAIG도 확인함).
 
@@ -44,9 +44,9 @@ STACVORE 이름: 게일어 *Stac*(바위 기둥) + *Mhòr*(거대한). 아드벡
 
 ## 2. MUON (무온 · 無溫) — 홈리빙 (3개 라인)
 
-- 브랜드 카피: **Make room for warmth.** — 온기가 머물 자리를 만들어. / 아무것도 없지만, 따뜻한.
+- 브랜드 카피: **Make room for warmth.** — 온기가 머물 자리를 만들어요. / 아무것도 없지만, 따뜻한.
 - STILL (캔들): **Stillness, scented.** — 향이 있는 고요함.
-- SLOW SUPPER (테이블웨어): **Every meal is a warm welcome. Nothing more.** — 모든 식사는 따뜻한 환대야. 그 이상은 필요 없어.
+- SLOW SUPPER (테이블웨어): **Every meal is a warm welcome. Nothing more.** — 모든 식사는 따뜻한 환대예요. 그 이상은 필요 없어요.
 - AFTERGLOW (조명): **Just enough light to change everything.** — 모든 걸 바꾸기에 딱 충분한 빛.
 - 카드뉴스: "Every meal is a warm welcome." — 혼자 먹는 저녁도 손님처럼. 나를 위한 한 끼를 5분 만에 차리는 법 (세팅 3단계).
 
@@ -59,8 +59,8 @@ STACVORE 이름: 게일어 *Stac*(바위 기둥) + *Mhòr*(거대한). 아드벡
 
 ## 3. RANOK (라녹) — 바다 앞 모던 숙소
 
-- 카피: **Sea air. Open horizon. Rolling waves. Nowhere to be.** — 바다향. 탁 트인 수평선. 일렁이는 파도. 서둘러 갈 곳은 없어.
-- 마무리: **Let your days flow with the sea.** — 너의 하루가 바다와 함께 흐르게.
+- 카피: **Sea air. Open horizon. Rolling waves. Nowhere to be.** — 바다향. 탁 트인 수평선. 일렁이는 파도. 서둘러 갈 곳은 없어요.
+- 마무리: **Let your days flow with the sea.** — 당신의 하루가 바다와 함께 흐르도록.
 - RANOK = '아침'이라는 뜻. 하루 흐름: 06:00 일출 · 10:00 테라스 브런치 · 17:00 블루아워 · 22:00 파도 소리.
 - 객실: Horizon Room (2인) · Tide Suite (2–3인) · Salt House (4인 독채).
 - 카드뉴스: "바다 앞 숙소에서 아무것도 안 하는 법" 5가지.
@@ -95,3 +95,5 @@ STACVORE 이름: 게일어 *Stac*(바위 기둥) + *Mhòr*(거대한). 아드벡
 - 테이블웨어 카피의 "고요한".
 - "Slow days, flowing with the sea." (느림보 느낌).
 - 위스키 카피 "24잔" (너무 많음).
+
+- 2026-12-10 소유자 확정: STACVORE 기준컷은 GPT 버전(`n_pack_stac`, PR #16). RANOK 랜딩 안내 값(수영장 07:00–22:00, 수온 약 30°C, 전 구역 금연, 제주공항에서 차로 약 1시간) 그대로 사용.

@@ -5,6 +5,8 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from objects import (Scene, uid, _r as r, plate_top, quatrefoil, vase_tall, bottle, bowl_side, tumbler,
                      candle, stones, lamp, icon, CHALK, COPPER, GREIGE, CHAR, SHADOW)
+from photo import grain_css, with_photo, find_photo, desktop1920, DESKTOP_W  # noqa: E402
+from facts import MUON as MUON_F  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'canvases', 'muon')
@@ -20,16 +22,17 @@ KSERIF = "font-family: 'Noto Serif KR', serif"
 SANS = "font-family: 'Noto Sans KR', sans-serif"
 
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400'
-         '&amp;family=Noto+Serif+KR:wght@300;400;500&amp;family=Noto+Sans+KR:wght@300;400;500&amp;display=swap" rel="stylesheet">')
+         '&amp;family=Noto+Serif+KR:wght@300;400;500;600&amp;family=Noto+Sans+KR:wght@300;400;500&amp;display=swap" rel="stylesheet">')
 
 
 def page(title, lang, w, h, root, css=''):
-    body_css = 'body{margin:0;background:#E7E3DB}' if w in (860, 1440) else 'body{margin:0}'
+    body_css = ('body{margin:0;background:#E7E3DB;word-break:keep-all}' if w in (860, 1440, 1920)
+                else 'body{margin:0;word-break:keep-all}')
     return ('<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<title>%s</title>\n'
             '<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n%s\n<style>\n%s\n%s</style>\n</helmet>\n'
             '%s\n</x-dc>\n<script type="text/x-dc" data-dc-script data-props=\'{"$preview":{"width":%d,"height":%d}}\'>\n'
             'class Component extends DCLogic { renderVals() { return {}; } }\n</script>\n</body>\n</html>\n'
-            % (lang, title, FONTS, body_css, css, root, w, h))
+            % (lang, title, FONTS, body_css + grain_css(.08), css, root, w, h))
 
 
 def write(name, text):
@@ -80,6 +83,7 @@ FILL = 'position:absolute;left:0;top:0;width:%dpx;height:%dpx'
 
 def banner_main():
     sc = Scene(1080, 1080)
+    with_photo(sc, 'muon', 'm01_hero_still_life', '50% 50%')
     backdrop(sc, ground=836)
     sc.side(vase_tall(), 172, 944, 1.3)
     sc.side(bottle(), 340, 964, 1.55)
@@ -95,7 +99,7 @@ def banner_main():
   <div style="position: absolute; left: 560px; top: 196px; width: 424px; display: flex; flex-direction: column">
     <h1 style="margin: 0; %(serif)s; font-weight: 300; font-size: 84px; line-height: 0.98; letter-spacing: -0.01em">Make room<br>for <span style="font-style: italic; color: %(cu)s">warmth.</span></h1>
     <div style="width: 56px; height: 1px; background: %(ink)s; margin: 36px 0 22px"></div>
-    <p style="margin: 0; font-size: 18px; font-weight: 300; line-height: 1.8; color: #3B3833">온기가 머물 자리를 만들어.<br>아무것도 없지만, 따뜻한.</p>
+    <p style="margin: 0; font-size: 18px; font-weight: 300; line-height: 1.8; color: #3B3833">온기가 머물 자리를 만들어요.<br>아무것도 없지만, 따뜻한.</p>
     <div style="display: flex; flex-direction: column; margin-top: 34px; font-size: 13px; letter-spacing: 0.22em; color: %(mute)s">
       <div style="display: flex; justify-content: space-between; padding: 11px 0; border-top: 1px solid %(hair)s"><span>01 STILL</span><span>CANDLE</span></div>
       <div style="display: flex; justify-content: space-between; padding: 11px 0; border-top: 1px solid %(hair)s"><span>02 SLOW SUPPER</span><span>TABLEWARE</span></div>
@@ -109,6 +113,7 @@ def banner_main():
 
 def banner_still():
     sc = Scene(1080, 1080)
+    with_photo(sc, 'muon', 'm02_still_candle', scrim=('bottom', 'rgba(231,227,219,.92)', 300))
     flat(sc, '#EAE6DE', '#DDD8CD', (0, 0, 0, 1))
     i = uid()
     sc.raw('<radialGradient id="%sg" cx="50%%" cy="50%%" r="50%%"><stop offset="0" stop-color="#F6BE72" stop-opacity=".22"/><stop offset="1" stop-color="#F6BE72" stop-opacity="0"/></radialGradient>' % i,
@@ -133,6 +138,7 @@ def banner_still():
 
 def banner_supper():
     sc = Scene(1080, 1080)
+    with_photo(sc, 'muon', 'm03_supper_banner', scrim=('bottom', 'rgba(231,227,219,.8)', 300))
     flat(sc, '#E6E3D9', '#DDDACF')
     sc.top(quatrefoil('cream', 11, 110), 190, 240, 600, -8)
     sc.top(quatrefoil('cream', 12, 90, True), 150, 790, 460, 12)
@@ -142,7 +148,7 @@ def banner_supper():
     root = '''<div style="position: relative; width: 1080px; height: 1080px; overflow: hidden; color: %(ink)s; font-family: 'Noto Sans KR', sans-serif">
   %(svg)s
   <div style="position: absolute; left: 120px; top: 110px; writing-mode: vertical-rl; %(kserif)s; font-weight: 400; font-size: 60px; line-height: 1; letter-spacing: 0.06em">모든 식사는 따뜻한 환대</div>
-  <div style="position: absolute; left: 204px; top: 150px; writing-mode: vertical-rl; %(kserif)s; font-weight: 400; font-size: 22px; line-height: 1; letter-spacing: 0.14em">그 이상은 필요 없어.</div>
+  <div style="position: absolute; left: 204px; top: 150px; writing-mode: vertical-rl; %(kserif)s; font-weight: 400; font-size: 22px; line-height: 1; letter-spacing: 0.14em">그 이상은 필요 없어요.</div>
   <div style="position: absolute; right: 96px; top: 96px; display: flex; gap: 20px">%(icons)s</div>
   <div style="position: absolute; left: 640px; top: 150px; width: 344px; display: flex; flex-direction: column">
     <span style="%(serif)s; font-weight: 300; font-size: 64px; line-height: 1">N°02</span>
@@ -150,13 +156,14 @@ def banner_supper():
     <div style="width: 100%%; height: 1px; background: %(hair)s; margin: 14px 0 12px"></div>
     <span style="font-size: 13px; letter-spacing: 0.12em; color: %(mute)s">TABLEWARE · 테이블웨어</span>
   </div>
-  <p style="position: absolute; left: 660px; top: 884px; width: 324px; margin: 0; %(serif)s; font-style: italic; font-weight: 400; font-size: 30px; line-height: 1.28">Every meal is a warm welcome. Nothing more.</p>
-</div>''' % dict(ink=INK, mute=MUTE, hair=HAIR, serif=SERIF, kserif=KSERIF, svg=sc.svg(FILL % (1080, 1080)), icons=icons)
+  <p style="position: absolute; %(cpos)s; width: 330px; margin: 0; %(serif)s; font-style: italic; font-weight: 500; font-size: 34px; line-height: 1.25">Every meal is a warm welcome. Nothing more.</p>
+</div>''' % dict(cpos=('left: 120px; top: 930px' if find_photo('muon', 'm03_supper_banner') else 'left: 660px; top: 884px'), ink=INK, mute=MUTE, hair=HAIR, serif=SERIF, kserif=KSERIF, svg=sc.svg(FILL % (1080, 1080)), icons=icons)
     write('Banner_SlowSupper.dc.html', page('MUON SLOW SUPPER 배너', 'ko', 1080, 1080, root))
 
 
 def banner_afterglow():
     sc = Scene(1080, 1080)
+    with_photo(sc, 'muon', 'm05_afterglow_lamp')
     flat(sc, '#221F1B', '#161411', (0, 0, 0, 1))
     i = uid()
     sc.raw('<linearGradient id="%ss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D2925"/><stop offset="1" stop-color="#1B1815"/></linearGradient>'
@@ -192,6 +199,7 @@ def card_1():
     sc.top(plate_top('cream', 21, .62, 110, True), 810, 1010, 580)
     sc.top(quatrefoil('cream', 22, 90, True), 250, 1130, 430, 10)
     sc.top(plate_top('sage', 23, .64, 60, True), 560, 1275, 190)
+    with_photo(sc, 'muon', 'm03_supper_top', '50% 60%', flip=True, box=(470, 500, 610, 850), bg='#E9E5DC', feather=('rect', 90))
     root = '''<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; color: %(ink)s; font-family: 'Noto Sans KR', sans-serif">
   %(svg)s
   %(meta)s
@@ -216,10 +224,13 @@ def card_2():
         sc = Scene(190, 190)
         if kind == 'plate':
             sc.top(plate_top('cream', 31, .66, 60, True), 95, 95, 176)
+            with_photo(sc, 'muon', 'm04_supper_detail')
         elif kind == 'lamp':
             sc.side(lamp(GREIGE, True, glow=False), 95, 184, .46)
+            with_photo(sc, 'muon', 'm05_afterglow_lamp', '85% 50%')
         else:
             sc.side(candle(COPPER, True, None, glow=False), 95, 186, .85)
+            with_photo(sc, 'muon', 'm02_still_candle', '50% 60%')
         last = ' border-bottom: 1px solid %s;' % HAIR if k == 2 else ''
         html += '''<div style="display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 44px 0; border-top: 1px solid %(hair)s;%(last)s">
         <div style="display: flex; flex-direction: column; gap: 12px; flex: 1">
@@ -250,11 +261,12 @@ def card_3():
            '<rect y="1040" width="1080" height="310" fill="url(#%ss)"/><rect y="1040" width="1080" height="1.5" fill="#fff" opacity=".12"/>'
            '<ellipse cx="540" cy="1050" rx="320" ry="36" fill="url(#%sr)"/>' % (i, i))
     sc.side(candle(COPPER, True, 'MUON'), 540, 1046, 2.3)
+    with_photo(sc, 'muon', 'm02_still_candle', '50% 62%', box=(96, 560, 888, 540), bg='#161411')
     root = '''<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; color: #F1E8D8; font-family: 'Noto Sans KR', sans-serif">
   %(svg)s
   %(meta)s
   <h2 style="position: absolute; left: 96px; top: 168px; margin: 0; %(serif)s; font-weight: 300; font-size: 120px; line-height: 0.98; letter-spacing: -0.01em">Make room<br>for <span style="font-style: italic; color: #E3B27E">warmth.</span></h2>
-  <p style="position: absolute; left: 96px; top: 440px; margin: 0; font-size: 24px; font-weight: 300; line-height: 1.7; color: #D5CAB6">온기가 머물 자리를 만들어.<br>아무것도 없지만, 따뜻한.</p>
+  <p style="position: absolute; left: 96px; top: 440px; margin: 0; font-size: 24px; font-weight: 300; line-height: 1.7; color: #D5CAB6">온기가 머물 자리를 만들어요.<br>아무것도 없지만, 따뜻한.</p>
   <div style="position: absolute; left: 96px; right: 96px; top: 1140px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; font-size: 14px; letter-spacing: 0.18em; color: #BDB19B">
     <span>01 STILL · 캔들</span><span>02 SLOW SUPPER · 테이블웨어</span><span>03 AFTERGLOW · 조명</span>
   </div>
@@ -275,6 +287,7 @@ def label(num, text):
 def detail():
     # hero scene
     hs = Scene(740, 620)
+    with_photo(hs, 'muon', 'm03_supper_top')
     flat(hs, '#D9D4C9', '#CBC5B8')
     hs.top(quatrefoil('cream', 41, 100), 200, 215, 330, -6)
     hs.top(plate_top('cream', 42, .62, 110, True), 528, 330, 400)
@@ -282,6 +295,7 @@ def detail():
     hs.top(plate_top('clay', 44, .6, 50, True), 626, 570, 120)
     # side-view still life
     ss = Scene(740, 520)
+    with_photo(ss, 'muon', 'm04_supper_detail')
     backdrop(ss, ground=392, folds=True)
     ss.side(tumbler(GREIGE), 110, 468, 1.35)
     ss.side(bowl_side(GREIGE), 330, 480, 1.2)
@@ -296,11 +310,29 @@ def detail():
         return sc.svg('display:block;width:100%;height:auto')
 
     items = [
-        ('디너 플레이트', '지름 [00]cm', lambda s: s.top(plate_top('cream', 51, .7, 90), 175, 150, 250), ('#DAD5CA', '#CFC9BC')),
-        ('디저트 플레이트', '지름 [00]cm', lambda s: s.top(quatrefoil('cream', 52, 70), 175, 150, 210, 8), ('#E1DDD3', '#D6D1C5')),
-        ('딥 볼', '지름 [00]cm', lambda s: s.top(plate_top('sage', 53, .66, 60, True), 175, 150, 220), ('#E1DDD3', '#D6D1C5')),
-        ('머그', '용량 [000]ml', lambda s: s.side(tumbler(GREIGE), 175, 232, 1.75), ('#DAD5CA', '#CFC9BC')),
+        ('디너 플레이트', '지름 27cm · 20,900원', lambda s: s.top(plate_top('cream', 51, .7, 90), 175, 150, 250), ('#DAD5CA', '#CFC9BC')),
+        ('디저트 플레이트', '지름 20cm · 15,900원', lambda s: s.top(quatrefoil('cream', 52, 70), 175, 150, 210, 8), ('#E1DDD3', '#D6D1C5')),
+        ('딥 볼', '지름 15cm · 12,900원', lambda s: s.top(plate_top('sage', 53, .66, 60, True), 175, 150, 220), ('#E1DDD3', '#D6D1C5')),
+        ('머그', '용량 350ml · 12,900원', lambda s: s.side(tumbler(GREIGE), 175, 232, 1.75), ('#DAD5CA', '#CFC9BC')),
     ]
+    # real photo of each piece where it exists (tools/muon_set.py), else the drawn one
+    SET_PHOTO = {'디너 플레이트': 'm08_set_dinner', '디저트 플레이트': 'm08_set_dessert', '딥 볼': 'm08_set_bowl', '머그': 'm08_set_mug',
+                 '밥공기': 'm08_set_rice', '오벌 플래터': 'm08_set_oval'}
+
+    def set_tile(name, fn, bg):
+        # owner 2026-12-10: THE SET shows the pieces alone, no backdrop -> transparent cut-outs when present
+        cut = find_photo('muon', SET_PHOTO[name].replace('m08_set_', 'm08_cut_'))
+        if cut:
+            return ('<div role="img" aria-label="%s" style="aspect-ratio: 7 / 6; background: url(%s) center/82%% no-repeat"></div>' % (name, cut))
+        url = find_photo('muon', SET_PHOTO[name])
+        if url:
+            return '<div role="img" aria-label="%s" style="aspect-ratio: 7 / 6; background: #DAD5CA url(%s) center/cover"></div>' % (name, url)
+        return tile(fn, bg)
+
+    # add-on pieces sold separately (only when their photo exists)
+    for nm, size, price in MUON_F['supper'].get('addons', []):
+        if find_photo('muon', SET_PHOTO[nm]):
+            items.append((nm, '%s · %s · 단품' % (size, price), None, None))
     grid = ''
     for name, spec, fn, bg in items:
         grid += '''<div style="display: flex; flex-direction: column; gap: 14px">
@@ -308,14 +340,17 @@ def detail():
           <div style="display: flex; flex-direction: column; gap: 6px"><span style="%(kserif)s; font-weight: 400; font-size: 22px">%(n)s</span><span style="font-size: 13px; color: %(mute)s">%(s)s</span></div>
           <div style="display: flex; justify-content: flex-end; border-top: 1px solid %(hair)s; padding-top: 10px; font-size: 12px; letter-spacing: 0.14em; color: %(mute)s">more →</div>
         </div>
-        ''' % dict(svg=tile(fn, bg), kserif=KSERIF, n=name, s=spec, mute=MUTE, hair=HAIR)
+        ''' % dict(svg=set_tile(name, fn, bg), kserif=KSERIF, n=name, s=spec, mute=MUTE, hair=HAIR)
 
     cols = ''
-    for nm, g, ko in (('Cream', 'cream', '크림'), ('Sage', 'sage', '세이지'), ('Terracotta', 'clay', '테라코타')):
+    # glaze swatches cropped from the real set photos (owner-referenced v2 set, 2026-12-10)
+    for nm, g, ko in (('Pale Celadon', 'celadon', '연청'), ('Ivory White', 'ivory', '백자')):
         cs = Scene(230, 230)
-        cs.top(plate_top(g, 60 + len(nm), .66, 70, True), 115, 115, 206)
+        cs.top(plate_top(g if g in ('cream', 'sage', 'clay') else 'cream', 60 + len(nm), .66, 70, True), 115, 115, 206)
+        gurl = find_photo('muon', 'm09_glaze_%s' % g)
+        swatch = ('<div role="img" aria-label="%s 유약" style="aspect-ratio: 1; background: url(%s) center/cover"></div>' % (nm, gurl)) if gurl else cs.svg('display:block;width:100%;height:auto')
         cols += '''<div style="display: flex; flex-direction: column; gap: 12px">%s<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid %s; padding-top: 10px"><span style="font-size: 18px; font-weight: 500">%s</span><span style="font-size: 13px; color: %s">%s</span></div></div>
-        ''' % (cs.svg('display:block;width:100%;height:auto'), HAIR, nm, MUTE, ko)
+        ''' % (swatch, HAIR, nm, MUTE, ko)
 
     def row(a, b, last=False):
         bb = ' border-bottom: 1px solid %s;' % HAIR if last else ''
@@ -335,7 +370,7 @@ def detail():
   <div style="padding: 72px 60px 0">
     <h1 style="margin: 0; %(serif)s; font-weight: 300; font-size: 104px; line-height: 0.95; letter-spacing: -0.005em">SLOW SUPPER</h1>
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 36px">
-      <p style="margin: 0; max-width: 400px; font-size: 14px; line-height: 1.8; font-weight: 300; color: %(mute)s">Every meal is a warm welcome. Nothing more.<br>모든 식사는 따뜻한 환대야. 그 이상은 필요 없어.</p>
+      <p style="margin: 0; max-width: 400px; font-size: 14px; line-height: 1.8; font-weight: 300; color: %(mute)s">Every meal is a warm welcome. Nothing more.<br>모든 식사는 따뜻한 환대예요. 그 이상은 필요 없어요.</p>
       <a href="#set" style="display: inline-flex; align-items: center; gap: 12px; height: 44px; padding: 0 26px; box-sizing: border-box; border: 1px solid %(ink)s; border-radius: 999px; font-size: 14px; letter-spacing: 0.08em; white-space: nowrap">catalog →</a>
     </div>
   </div>
@@ -359,7 +394,7 @@ def detail():
 
   <div style="display: flex; gap: 40px; padding: 100px 60px 0">
     %(l4)s
-    <div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+    <div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
       %(cols)s
     </div>
   </div>
@@ -373,21 +408,23 @@ def detail():
       <div style="display: flex; flex-direction: column">
         %(f1)s%(f2)s%(f3)s
       </div>
-      <p style="margin: 0; font-size: 13px; font-weight: 300; color: %(mute)s; line-height: 1.7">※ 포트폴리오용 가상 브랜드입니다. [ ] 표시는 실제 제품 정보가 들어갈 자리입니다.</p>
+      <p style="margin: 0; font-size: 13px; font-weight: 300; color: %(mute)s; line-height: 1.7">※ 포트폴리오용 가상 브랜드입니다. 제품 정보는 비슷한 실제 판매 상품을 참고했습니다.</p>
     </div>
   </div>
 
   <div style="padding: 130px 60px 80px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
     <h2 style="margin: 0; %(serif)s; font-weight: 300; font-size: 64px; line-height: 1.05">Make room <span style="font-style: italic; color: %(cu)s">for warmth.</span></h2>
+    <span style="%(kserif)s; font-size: 18px; color: %(mute)s">온기가 머물 자리를 만들어요.</span>
     <span style="font-size: 13px; letter-spacing: 0.4em; color: %(mute)s">MUON · 無溫</span>
   </div>
 </div>''' % dict(stone=STONE, ink=INK, hair=HAIR, mute=MUTE, cu=COPPER_T, serif=SERIF, kserif=KSERIF,
                 hero=hs.svg('display:block;width:100%;height:auto', label='SLOW SUPPER 식기를 위에서 본 모습'),
-                still=ss.svg('display:block;width:100%;height:auto', label='SLOW SUPPER 식기를 옆에서 본 모습'),
+                still=(('<div role="img" aria-label="SLOW SUPPER 식기 세트" style="aspect-ratio: 16 / 9; background: url(%s) center/cover"></div>' % find_photo('muon', 'm08_set_group'))
+                       if find_photo('muon', 'm08_set_group') else ss.svg('display:block;width:100%;height:auto', label='SLOW SUPPER 식기를 옆에서 본 모습')),
                 l1=label('/01', 'CONCEPT'), l2=label('/02', 'THE SET'),
                 l4=label('/03', 'COLOR'), l5=label('/04', 'SPEC &amp; CARE'),
                 grid=grid, cols=cols,
-                r1=row('소재', '스톤웨어 (무광 유약)'), r2=row('식기세척기', '[가능 / 불가]'), r3=row('전자레인지', '[가능 / 불가]', True),
+                r1=row('소재', '스톤웨어 (연청 · 백자 반유광 유약)'), r2=row('식기세척기', '사용 가능'), r3=row('전자레인지 · 오븐', '전자레인지 가능 · 오븐 불가', True),
                 f1=faq('배송은 얼마나 걸리나요?'), f2=faq('선물 포장이 가능한가요?'), f3=faq('사용 전에 길들여야 하나요?', True))
     write('Detail_SlowSupper.dc.html', page('MUON SLOW SUPPER 상세페이지', 'ko', 860, 4300, root,
                                             'a{color:%s;text-decoration:none}a:hover{color:%s}\n' % (INK, COPPER_T)))
@@ -399,6 +436,7 @@ def detail():
 
 def landing():
     hs = Scene(1312, 620)
+    with_photo(hs, 'muon', 'm01_hero_still_life', '0% 100%')
     backdrop(hs, ground=500)
     hs.side(vase_tall(), 230, 600, 1.35)
     hs.side(bottle(), 410, 612, 1.5)
@@ -414,6 +452,7 @@ def landing():
 
     about = sq(lambda s: (s.top(quatrefoil('cream', 71, 90), 220, 230, 360, -8),
                           s.top(plate_top('sage', 72, .64, 60, True), 400, 420, 300)), size=560)
+    with_photo(about, 'muon', 'm06_vase')
     t1 = Scene(600, 600)
     flat(t1, '#E9E5DC', '#DDD8CD', (0, 0, 0, 1))
     i = uid()
@@ -421,30 +460,34 @@ def landing():
            '<rect y="470" width="600" height="130" fill="url(#%ss)"/><rect y="470" width="600" height="2" fill="#fff" opacity=".5"/>' % i)
     t1.side(candle(COPPER, True, 'STILL'), 270, 490, 1.9)
     t1.side(stones(), 470, 494, .9)
+    with_photo(t1, 'muon', 'm02_still_candle')
     t2 = Scene(600, 600)
     flat(t2, '#E1DDD3', '#D6D1C5')
     t2.top(quatrefoil('cream', 73, 90, True), 190, 210, 330, -8)
     t2.top(plate_top('cream', 74, .62, 100, True), 400, 390, 380)
     t2.top(plate_top('sage', 75, .64, 50, True), 170, 470, 190)
+    # bright ivory-linen tableware shot for the collection tile (owner 2026-12-10); supper top-down until it arrives
+    with_photo(t2, 'muon', 'm11_supper_bright' if find_photo('muon', 'm11_supper_bright') else 'm03_supper_top')
     t3 = Scene(600, 600)
     flat(t3, '#221F1B', '#161411', (0, 0, 0, 1))
     j = uid()
     t3.raw('<linearGradient id="%ss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D2925"/><stop offset="1" stop-color="#1B1815"/></linearGradient>' % j,
            '<rect y="500" width="600" height="100" fill="url(#%ss)"/><rect y="500" width="600" height="1.5" fill="#fff" opacity=".12"/>' % j)
     t3.side(lamp(GREIGE, True), 300, 500, 1.05)
+    with_photo(t3, 'muon', 'm05_afterglow_lamp')
 
     def tile(sc, kind, name, sub, dark=False):
         c = '#F1E8D8' if dark else INK
         m = '#A8A092' if dark else MUTE
         return '''<a href="#" style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px; color: inherit">
         %(svg)s
-        <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid %(hair)s; padding-top: 14px"><span style="%(serif)s; font-size: 40px; font-weight: 300; line-height: 1">%(n)s</span><span style="font-size: 13px; letter-spacing: 0.2em; color: %(m)s">%(k)s →</span></div>
+        <div style="display: flex; gap: 12px; justify-content: space-between; align-items: baseline; border-top: 1px solid %(hair)s; padding-top: 14px"><span style="%(serif)s; font-size: 40px; font-weight: 300; line-height: 1; white-space: nowrap">%(n)s</span><span style="font-size: 12px; letter-spacing: 0.08em; color: %(m)s; white-space: nowrap">%(k)s →</span></div>
         <span style="font-size: 15px; font-weight: 300; color: %(m)s">%(s)s</span>
       </a>''' % dict(svg=sc.svg('display:block;width:100%;height:auto'), hair=HAIR, serif=SERIF, n=name, m=MUTE, k=kind, s=sub)
 
-    tiles = (tile(t1, 'CANDLE', 'STILL', 'Stillness, scented. — 향이 있는 고요함.') +
-             tile(t2, 'TABLEWARE', 'Slow Supper', 'Every meal is a warm welcome. Nothing more.') +
-             tile(t3, 'LIGHT', 'Afterglow', 'Just enough light to change everything.'))
+    tiles = (tile(t1, 'CANDLE · 캔들', 'STILL', 'Stillness, scented. — 향이 있는 고요함.') +
+             tile(t2, 'TABLEWARE · 테이블웨어', 'Slow Supper', 'Every meal is a warm welcome. Nothing more. — 모든 식사는 따뜻한 환대예요. 그 이상은 필요 없어요.') +
+             tile(t3, 'LIGHT · 조명', 'Afterglow', 'Just enough light to change everything. — 모든 걸 바꾸기에 딱 충분한 빛.'))
 
     root = '''<div style="width: 100%%; box-sizing: border-box; background: %(stone)s; color: %(ink)s; font-family: 'Noto Sans KR', sans-serif">
 
@@ -456,7 +499,7 @@ def landing():
   <div style="padding: 48px 64px 0; display: flex; flex-direction: column; align-items: center">
     <h1 style="margin: 0; %(serif)s; font-weight: 300; font-size: clamp(120px, 27vw, 400px); line-height: 0.86; letter-spacing: 0.04em; padding-left: 0.04em">MUON</h1>
     <div style="width: 100%%; max-width: 1312px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-top: 40px; padding: 18px 0; border-top: 1px solid %(hair)s; border-bottom: 1px solid %(hair)s; font-size: 13px; letter-spacing: 0.2em; color: %(mute)s">
-      <span>無溫 · HOME LIVING</span><span style="%(serif)s; font-size: 22px; font-style: italic; letter-spacing: 0.02em; color: %(ink)s">Make room for warmth.</span><span>온기가 머물 자리를 만들어.</span>
+      <span>無溫 · HOME LIVING</span><span style="%(serif)s; font-size: 22px; font-style: italic; letter-spacing: 0.02em; color: %(ink)s">Make room for warmth.</span><span>온기가 머물 자리를 만들어요.</span>
     </div>
   </div>
   <div style="padding: 40px 64px 0; max-width: 1440px; margin: 0 auto; box-sizing: border-box">%(hero)s</div>
@@ -473,14 +516,14 @@ def landing():
   <div id="collection" style="padding: 150px 64px 0; max-width: 1312px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
     <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
       <span style="font-size: 12px; letter-spacing: 0.3em; color: %(cu)s">/02  COLLECTION</span>
-      <h2 style="margin: 0; %(serif)s; font-weight: 300; font-size: 64px; letter-spacing: 0.12em; line-height: 1">COLLECTION</h2>
+      <h2 style="margin: 0; %(serif)s; font-weight: 300; font-size: clamp(36px, 9vw, 64px); letter-spacing: 0.12em; line-height: 1">COLLECTION</h2>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 32px">%(tiles)s</div>
   </div>
 
   <div id="story" style="padding: 170px 64px 150px; display: flex; flex-direction: column; gap: 30px; align-items: center; text-align: center">
     <span style="font-size: 12px; letter-spacing: 0.3em; color: %(cu)s">/03  STORY</span>
-    <p style="margin: 0; %(serif)s; font-weight: 300; font-size: 56px; line-height: 1.3; max-width: 900px">無 비어 있음, <span style="font-style: italic; color: %(cu)s">溫</span> 따뜻함.</p>
+    <p style="margin: 0; %(kserif)s; font-weight: 300; font-size: 50px; line-height: 1.4; max-width: 900px"><span style="font-weight: 600; color: %(cu)s">無</span> 비어 있음, <span style="font-weight: 600; color: %(cu)s">溫</span> 따뜻함.</p>
     <p style="margin: 0; font-size: 17px; font-weight: 300; color: %(mute)s; line-height: 1.9; max-width: 560px">비워서 남는 것이 따뜻함이 된다는 믿음으로, 무온은 집 안의 작은 자리를 만듭니다.</p>
   </div>
 
@@ -492,17 +535,12 @@ def landing():
                 hero=hs.svg('display:block;width:100%;height:auto', label='MUON 컬렉션 정물'),
                 about=about.svg('display:block;width:100%;height:auto'), tiles=tiles)
     css = 'a{color:%s;text-decoration:none}a:hover{color:%s}\n' % (INK, COPPER_T)
-    write('Landing.dc.html', page('MUON 랜딩페이지', 'ko', 1440, 3500, root, css))
+    root, css = desktop1920(root, css)
+    write('Landing.dc.html', page('MUON 랜딩페이지', 'ko', DESKTOP_W, 3500, root, css))
 
 
 if __name__ == '__main__':
-    banner_main()
-    banner_still()
-    banner_supper()
-    banner_afterglow()
-    card_1()
-    card_2()
-    card_3()
+    # main banner, line banners and card news are now promo-style (generators/promo/build.py, cards.py)
     detail()
     landing()
     print('ok')

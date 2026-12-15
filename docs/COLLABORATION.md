@@ -32,3 +32,22 @@ GitHub 저장소가 공용 작업대예요. 두 AI는 서로 직접 대화하지
 | 날짜 | 누가 | 한 일 |
 |---|---|---|
 | 2026-12-08 | Claude | zip 업로드본으로 저장소 초기화, AGENTS.md·협업 문서·렌더링 점검 도구 추가, 1차 렌더링 점검 |
+| 2026-12-08 | Claude | PR #1 리뷰 댓글. NOCTURNE "Liner Notes" 시안 13개 아트보드 제작 (`claude/nocturne-liner-notes`), 렌더링 점검 통과 |
+| 2026-12-08 | Claude | 소유자 레퍼런스(위스키 시네마틱 무드) 저장, `docs/briefs/nocturne-cinematic.md` 브리프 작성, GPT에게 시안 요청 |
+| 2026-12-08 | Claude | 레퍼런스 반영 NOCTURNE "Cinematic" 시안 13개 (`claude/nocturne-cinematic`, `generators/nocturne/cinematic.py`) |
+| 2026-12-08 | Claude | 세 브랜드 실사풍 마감 (`generators/common/photo.py`), 비교 이미지 `docs/drafts/claude-photoreal/` |
+| 2026-12-08 | GPT | Claude 시네마틱 시안 13장과 MUON·RANOK을 묶은 28점 전시 페이지 초안 (`gpt/cinematic-showcase`) |
+| 2026-12-08 | Claude | 소유자 요청으로 세 브랜드 실사 사진 + 레퍼런스 디자인 요소 브리프 작성 (`docs/briefs/photoreal-assets.md`, ChatGPT용 메시지 `photoreal-chatgpt-message.md`), `assets/` 폴더 추가 |
+| 2026-12-08 | GPT | 추가 API 비용 없이 NOCTURNE·MUON·RANOK 실사 사진 자산을 제작해 PR #12에 반영하고, Claude PR #11의 문구·미확정 수치·주류 고지를 시각 검토해 수정 요청 |
+| 2026-12-10 | GPT | PDF 7개 의견 반영. 패키지 4종, 단체 사진, 배너와 카드 제목 수정. 글자 제거용 B는 이전 버전. |
+| 2026-12-14 | Claude | 광고영상 3편 완성: 60초 16:9 + 15초 9:16 (exports/video/final). Flow 크레딧 소진으로 실사 사진 기반 렌더(generators/video/render.py), Flow 17컷·Flow Music 음악은 생기면 자동 교체 |
+| 2026-12-14 | Claude | 작업 B 검토 수정 6건 통합 (NOCTURNE 라인업 크롭·390px 라인업·상세 고지문, RANOK 지도 라벨·640px 화살표, export_b.js 경로), 28장 크기 확인, B 재생성 |
+| 2026-12-14 | Claude | 소유자 확인 항목 수정: 번역 보완 5곳, MANIFESTO 얼룩·'연주' 서체, 상세 히어로 경계·크롭, RANOK 카드 3 대비, MUON 배너 겹침. 28장 크기 확인, 검토판 갱신 |
+| 2026-12-14 | Claude | 소유자 결정 정리: 12-10 검토본의 결정 4건은 이미 반영돼 있음을 커밋으로 확인, STATUS 갱신. 09b0bec 수정 8건 소유자 검토 결과 전부 유지 |
+| 2026-12-14 | Claude | 소유자 선택 반영: NOCTURNE 상세 히어로 페이드 되돌림, MUON 랜딩 라벨 한 줄 고정, MUON 상세 마무리 번역 존댓말. MUON 랜딩 4334, 28장 board=page |
+| 2026-12-14 | Claude | MUON 번역 '온기가 머물 자리를 만들어요.'로 전체 통일(보드 4장·웹·사이트·카드/배너 내보내기·광고영상 엔드카드 재합성·PROJECT_BRIEF). 28장 board=page |
+| 2026-12-14 | Claude | 소유자 요청: 반말 번역 12개 존댓말로 통일(NOCTURNE 8·MUON 1·RANOK 3, '너의 하루가…흐르게'→'당신의 하루가…흐르도록'). 시안·웹·사이트·내보내기·광고영상 6편 재합성·브리프. NOCTURNE 랜딩 4610, 28장 board=page |
+| 2026-12-14 | Claude | 반응형 웹 비율 확장: 1440 이하는 그대로, 1440→1920 구간에서 글자·여백·내용 폭(최대 1680)이 화면에 비례해 커짐(generators/web/common.py fluid). 390·1440 페이지 높이 변화 없음, 15쪽 1920 가로 넘침 없음. RANOK 소개 제목 줄바꿈 정리 |
+| 2026-12-14 | Claude | 랜딩 시안 3장 1920 보드로 전환: 1440 구도를 4/3배(zoom, vw·vh 보정)로 표시(photo.desktop1920). NOCTURNE 1920×6148 · MUON 1920×5784 · RANOK 1920×9641, 홍보 섹션 삽입 위치 보정(promo/_tree.py), 28장 board=page |
+| 2026-12-14 | Claude | RANOK 랜딩 B 1920×9354→9641: export_b.js 뷰포트 높이를 screenshot.js와 같게(min(h,1400)), 폰트 로드 대기, 보드 높이와 다르면 경고. B 28장 모두 보드 크기와 일치 |
+| 2026-12-14 | Claude | claude.ai 원본 캔버스 3개를 저장소 최신본으로 동기화(손 수정 없음 확인: 라이브 파일이 12-08 원본과 해시 동일). 사진 50장 캔버스 자산 업로드, Banner_*→Promo_* 정리, RANOK 갤러리·객실 배경 이미지를 <img>로(화면 동일) |

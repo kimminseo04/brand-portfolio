@@ -1,6 +1,10 @@
 """SVG still-life objects for the MUON canvas (ceramics, candle, stones, lamp)."""
 import math
+import os
 import random
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "common"))
+from photo import cylinder, photo_img  # noqa: E402
 
 _n = [0]
 
@@ -160,6 +164,7 @@ def vase_tall(c=CHALK, seed=3):
             _grain(rng, 70, 28, 22, 92, 352, i + 'c') +
             '<ellipse cx="60" cy="22" rx="30" ry="6.5" fill="url(#%sr)"/>' % i +
             '<ellipse cx="60" cy="22" rx="30" ry="6.5" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>')
+    body += cylinder(d, 28, 92, 22, 352, 'ceramic', '#ffffff', .55)
     return dict(defs=defs, body=body, w=120, h=360, base=352)
 
 
@@ -177,6 +182,7 @@ def bottle(c=CHALK, seed=4):
             _grain(rng, 55, 12, 20, 118, 184, i + 'c') +
             '<ellipse cx="65" cy="20" rx="13" ry="4" fill="%s"/>' % c[2] +
             '<ellipse cx="65" cy="20" rx="13" ry="4" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/>')
+    body += cylinder(d, 12, 118, 20, 184, 'ceramic', '#ffffff', .55)
     return dict(defs=defs, body=body, w=130, h=200, base=183)
 
 
@@ -195,6 +201,7 @@ def bowl_side(c=GREIGE, seed=5, rim='#B08A6B'):
             _grain(rng, 55, 10, 24, 210, 100, i + 'c', color='#5E4C3C') +
             '<ellipse cx="110" cy="20" rx="100" ry="11" fill="%s"/>' % c[2] +
             '<ellipse cx="110" cy="21" rx="92" ry="8" fill="%s" opacity=".55"/>' % c[1])
+    body += cylinder(d, 10, 210, 20, 100, 'ceramic', '#ffffff', .5)
     return dict(defs=defs, body=body, w=220, h=110, base=106)
 
 
@@ -211,6 +218,7 @@ def tumbler(c=GREIGE, seed=6):
             '<path d="%s" fill="url(#%sg)"/>' % (d, i) +
             _grain(rng, 30, 18, 12, 82, 104, i + 'c', color='#5E4C3C') +
             '<ellipse cx="50" cy="12" rx="32" ry="6" fill="%s"/>' % c[2])
+    body += cylinder(d, 18, 82, 12, 104, 'ceramic', '#ffffff', .55)
     return dict(defs=defs, body=body, w=110, h=115, base=106)
 
 
@@ -238,6 +246,7 @@ def candle(c=COPPER, lit=True, label='STILL', label_color='#F4E4D2', glow=True):
     if label:
         body += ('<text x="80" y="140" text-anchor="middle" font-family="Cormorant Garamond, serif" '
                  'font-size="16" letter-spacing="5" fill="%s">%s</text>' % (label_color, label))
+    body += cylinder('M20 72 L20 196 A60 9 0 0 0 140 196 L140 72 Z', 20, 140, 72, 205, 'metal', '#FFD9A8', .75)
     return dict(defs=defs, body=body, w=160, h=220, base=204)
 
 
@@ -275,6 +284,8 @@ def lamp(base=GREIGE, lit=True, glow=True):
     body += '<path d="M60 40 L30 170 A100 14 0 0 0 230 170 L200 40 Z" fill="url(#%sh)"/>' % i
     body += '<ellipse cx="130" cy="40" rx="70" ry="10" fill="#FFF0CE"/>'
     body += '<ellipse cx="130" cy="40" rx="70" ry="10" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>'
+    body += cylinder('M130 196 C80 205 62 270 76 330 C82 362 100 374 130 374 C160 374 178 362 184 330 C198 270 180 205 130 196 Z', 66, 194, 196, 374, 'ceramic', '#FFD9A8', .9)
+    body += cylinder('M60 40 L30 170 A100 14 0 0 0 230 170 L200 40 Z', 30, 230, 40, 184, 'paper', '#ffffff', .6)
     return dict(defs=defs, body=body, w=260, h=400, base=374)
 
 
@@ -310,6 +321,11 @@ class Scene:
         self.parts.append('<g transform="%s">%s</g>' % (tr, obj['body']))
 
     def svg(self, style, label=None):
+        ph = getattr(self, 'photo', None)
+        if ph:
+            img = photo_img(ph[0], ph[1], style + ';aspect-ratio:%d/%d' % (self.w, self.h), label, ph[2], **(ph[3] if len(ph) > 3 else {}))
+            if img:
+                return img
         a = 'aria-hidden="true"' if not label else 'role="img" aria-label="%s"' % label
         return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" style="%s" %s>'
                 '<defs>%s</defs>%s</svg>' % (self.w, self.h, style, a, ''.join(self.defs), ''.join(self.parts)))
