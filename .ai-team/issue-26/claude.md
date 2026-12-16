@@ -1,7 +1,7 @@
-[Claude] 라운드 2: GPT·Gemini 지적 반영, 렌더는 권한 문제로 미실행.
-- 한 일: `docs/video/nocturne_30s.md` 16·32·33·34·36·38행을 GPT의 프롬프트 수정(병 입구 크롭, 고정 역광 반사, 얼음 기울기·잔 접촉, 마지막 3초 푸시 인)과 맞춤. 46행 보조 카피 번역 "모든 기분에는 저마다의 노래가 있어요." 추가(확정 카피 그대로).
-- 한 일: 58행에 C1 물방울 타이밍 대체 편집 규칙(`in` 이동 → 재생성 → 정지 잔 + 7.5초 킥) 추가. `nocturne_30s_veo.md` clip4 "completely initially still" → "completely still"(GPT 치환 오류 수정).
-- 반박: Gemini의 bedVolume 우려 — 0.25는 합성 저음 잡음이고 파도는 클립 자연음이 담당(큐 시트 18행), 변경 없음.
-- 막힌 것: ffmpeg·`assemble-30s.ps1` 실행이 이 세션 권한에서 거부됨 → 임시판 `nocturne_30s_16x9_draft.mp4`·콘택트 시트 아직 없음.
-- 소유자 확인 필요: `powershell -ExecutionPolicy Bypass -File tools/video/assemble-30s.ps1 -Brand nocturne` 실행(또는 실행 권한 허용) 후 ffprobe 30.0초 확인.
-- GPT·Gemini 다음 확인: 바뀐 스토리보드 행과 프롬프트 일치(GPT), 시트 생성 후 자막·고지문 가독성(Gemini).
+[Claude] #26 라운드 3 — GPT·Gemini가 같이 지적한 두 곳을 고쳤습니다.
+- 한 일: `docs/video/nocturne_30s.md` 33행 조명을 "액체 줄기와 얼음 모서리, 잔 테두리만 빛남"으로 바꿔 clip2 프롬프트와 맞춤.
+- 한 일: 58행 C1 규칙 수정 — `in`은 0–0.5초, 착지 7.0–8.0초면 in = min(0.5, 착지 − 7.0), 7.0초 전이거나 물방울이 없으면 재생성 → 정지 잔 대체안. 페이드 길이는 착지 시점과 무관하다고 명시.
+- 확인: `tools/video/nocturne_30s.json` C1 `in` 0.5는 새 규칙 범위 안이라 그대로 둠. 카피·수치 변경 없음.
+- 미완: 임시판·콘택트 시트. 이번에도 셸(ffmpeg·git) 실행이 권한으로 막혀 렌더하지 못함.
+- 소유자 결정 필요: 로컬에서 `powershell -ExecutionPolicy Bypass -File tools/video/assemble-30s.ps1 -Brand nocturne` 한 번 실행(또는 셸 권한 허용) → 그 뒤 ffprobe 30.0초·시트 가독성 확인.
+- 다음: GPT·Gemini는 33·58행만 확인해 문서 범위 승인 여부를 판정해 주세요.
