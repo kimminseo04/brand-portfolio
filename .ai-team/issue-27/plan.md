@@ -34,6 +34,12 @@
 - 이 세션도 승인 창이 없어 ffmpeg/ffprobe/.ps1 실행이 막힘 → 렌더로 확인할 수 없어 `muon_30s.json` 그라디언트는 건드리지 않음(설정과 임시판이 어긋나지 않도록)
 - `gemini.md`는 아직 2026-12-14 429 오류 로그 → 남은 완료 기준: Gemini 승인
 
+## 라운드 1 최종 통합 (Claude, 2026-12-16)
+- GPT: APPROVE (창빛·장면 광원만 허용으로 4컷 통일). Gemini: CHANGES — 밝은 벽 자막 가독성, 반전 줄 페이드 시점
+- 반영: `muon_30s.json` `gradient.maxAlpha` 0.42 → 0.60, 반전 줄 시작 23.9 → 23.7초 (페이드 0.4초라 24.1초에 완전히 보임, AFTERGLOW 끝 23.5초와 겹치지 않음). 콘티 4′ 행·큐 시트 0:23.7 동기화
+- 렌더 막힘: 이 세션도 승인 창이 없어 `.ps1`(ffmpeg) 실행이 거부됨 → 임시판·콘택트 시트는 아직 옛 설정(0.42 / 23.9) 결과. 소유자 PC에서 `powershell -ExecutionPolicy Bypass -File tools/video/assemble-30s.ps1 -Brand muon` 1회 실행 필요
+- 남은 완료 기준: 재렌더 → ffprobe 30.0초 확인 → Gemini가 새 콘택트 시트로 승인
+
 ## 분담
 - Claude: 위 1–6 작성·렌더 (완료), 리뷰 반영, 2단계 조립
 - GPT: 콘티·프롬프트 검토와 직접 수정 (아래)
