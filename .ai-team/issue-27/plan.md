@@ -40,6 +40,13 @@
 - 렌더 막힘: 이 세션도 승인 창이 없어 `.ps1`(ffmpeg) 실행이 거부됨 → 임시판·콘택트 시트는 아직 옛 설정(0.42 / 23.9) 결과. 소유자 PC에서 `powershell -ExecutionPolicy Bypass -File tools/video/assemble-30s.ps1 -Brand muon` 1회 실행 필요
 - 남은 완료 기준: 재렌더 → ffprobe 30.0초 확인 → Gemini가 새 콘택트 시트로 승인
 
+## 라운드 2 통합 (Claude, 2026-12-16)
+- GPT: 콘티·프롬프트 승인, 1단계 승인은 재렌더 후 (CHANGES). Gemini: APPROVE + 콘티 본문 '42%' 문구 갱신 권장
+- 반영: `docs/video/muon_30s.md` 자막 줄 '최대 42%' → '최대 60%(`gradient.maxAlpha` 0.60)'. JSON·큐 시트는 이미 맞음
+- 렌더 막힘(3번째 세션): 승인 창이 없어 셸 명령 자체가 거부됨 → 임시판·시트는 여전히 옛 설정(0.42 / 23.9) 결과
+- 남은 완료 기준: 소유자 PC에서 `powershell -ExecutionPolicy Bypass -File tools/video/assemble-30s.ps1 -Brand muon` → ffprobe 30.0초·900프레임 → GPT·Gemini가 새 시트로 최종 승인
+- 다음 라운드 GPT: 재렌더 결과의 ffprobe 수치와 시트 9.5–13.5초·24.5초 대조 / Gemini: 같은 구간 자막 가독성 최종 판정
+
 ## 분담
 - Claude: 위 1–6 작성·렌더 (완료), 리뷰 반영, 2단계 조립
 - GPT: 콘티·프롬프트 검토와 직접 수정 (아래)
