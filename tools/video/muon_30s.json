@@ -1,0 +1,19 @@
+{
+  "brand": "muon",
+  "note": "MUON 30s. Times are seconds on the final timeline. clipIn = start second inside the 8 s Veo clip. Copy only from docs/PROJECT_BRIEF.md.",
+  "fadeColor": "0xE6E2DB",
+  "segments": [
+    {"clip": "clip1.mp4", "clipIn": 0.0, "dur": 8.0, "photo": "assets/muon/m00_main_still_life.jpg", "cropY": 0.02, "fadeIn": 0.8},
+    {"clip": "clip2.mp4", "clipIn": 1.0, "dur": 6.0, "photo": "assets/muon/m02_still_candle.jpg", "cropY": 0.38},
+    {"clip": "clip3.mp4", "clipIn": 1.0, "dur": 6.0, "photo": "assets/muon/m03_supper_banner.jpg", "cropY": 0.30},
+    {"clip": "clip4.mp4", "clipIn": 1.0, "dur": 6.0, "photo": "assets/muon/m05_afterglow_lamp.jpg", "cropY": 0.30, "fadeOutToColor": 0.5}
+  ],
+  "endCard": {"png": "exports/video/cards/muon_end_16x9.png", "dur": 4.0, "fadeIn": 0.5},
+  "gradient": {"start": 8.0, "end": 25.5, "height": 420, "maxAlpha": 0.60},
+  "captions": [
+    {"start": 9.0,  "end": 13.4, "label": "STILL",       "en": "Stillness, scented.",                          "ko": "향이 있는 고요함."},
+    {"start": 15.0, "end": 19.6, "label": "SLOW SUPPER", "en": "Every meal is a warm welcome. Nothing more.",  "ko": "모든 식사는 따뜻한 환대예요. 그 이상은 필요 없어요."},
+    {"start": 21.3, "end": 23.5, "label": "AFTERGLOW",   "en": "Just enough light to change everything.",      "ko": "모든 걸 바꾸기에 딱 충분한 빛."},
+    {"start": 23.7, "end": 25.5, "label": "",            "en": "",                                             "ko": "아무것도 없지만, 따뜻한."}
+  ]
+}
