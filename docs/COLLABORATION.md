@@ -53,3 +53,4 @@ GitHub 저장소가 공용 작업대예요. 두 AI는 서로 직접 대화하지
 | 2026-12-14 | Claude | claude.ai 원본 캔버스 3개를 저장소 최신본으로 동기화(손 수정 없음 확인: 라이브 파일이 12-08 원본과 해시 동일). 사진 50장 캔버스 자산 업로드, Banner_*→Promo_* 정리, RANOK 갤러리·객실 배경 이미지를 <img>로(화면 동일) |
 | 2026-12-21 | Claude | 포트폴리오 재구성 시작: 직무별 사례(브랜드=NOCTURNE, 마케팅=MUON, 웹·서비스=RANOK). MUON 마케팅 공유 브리프 docs/portfolio/MUON_marketing_brief.md, GPT 협업 이슈로 넘김 |
 | 2026-12-21 | Claude | NOCTURNE 브랜드 기획 브리프 docs/portfolio/NOCTURNE_brand_brief.md: 타깃(홈바 애주가)·콘셉트 A(음악 유지) 소유자 확정 |
+| 2026-12-21 | Claude | RANOK 웹·서비스 기획 브리프 docs/portfolio/RANOK_service_brief.md: 사용자·유입·불편·목표·성공 기준 소유자 확정, 해결 화면 제안 |
