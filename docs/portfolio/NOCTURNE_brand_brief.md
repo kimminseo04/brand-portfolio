@@ -17,6 +17,7 @@
   | B1 | SNOW RIOT | 눈 오는 날 조용히 쉬는 밤, 한식 안주와 함께 | 혼자, 가족 | 로파이, 앰비언트 |
   | B2 | GLOW WINE | 추운 날 몸을 녹이고 싶은 저녁 | 둘이서 | 어쿠스틱, 포크 |
   | B3 | STACVORE | 하루를 정리하며 생각에 잠기는 늦은 밤 | 혼자 | 재즈 발라드 |
+- 성공 기준: 브랜드 연상 — 기분·상황 → 브랜드 정답률, 모회사 인지율 (12-21 확정, 목표 수치는 `[00]`)
 - 확정 카피 유지: Pour the mood. Play the moment. / Every mood has its own song. (`docs/PROJECT_BRIEF.md`)
 
 ## 2. Claude 제안 (소유자 검토 중)
