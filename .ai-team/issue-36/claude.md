@@ -1,7 +1,8 @@
-[Claude] #36 라운드 1 — STILL 상세페이지 생성기·보드 배치 완료, 생성·점검은 미실행
-- 한 일: `generators/muon/build.py`에 `detail_still()` 추가(히어로 m02 → /01 FIRST PIECE → /02 ONE ROOM 전후 → /03 SPEC → /04 WITH AFTERGLOW·SLOW SUPPER → Make room for warmth.), `canvases/muon/canvas.json`에 `Detail_Still` 보드(x3000·y3250·860×3650) 추가. 사양·가격은 facts.py `still`만 썼고 할인 표현·WARM WEEK·크리스마스 없음.
-- 확정 안 된 문구(/01 제목·본문, /02 제목, 향, 용기)는 `[00]`. 후보와 번역은 plan.md 맨 아래에 있어요. 소유자가 골라야 해요.
-- 막힘: 이 세션에서 Python 실행과 일부 git 읽기 권한이 거부됐어요. 그래서 `build.py`·`preview.py`·`screenshot.js`를 돌리지 못했고, `Detail_Still.dc.html`도 아직 생성되지 않았어요. 보드 높이 3650은 추정값이에요. 다음 라운드에서 `python3 generators/muon/build.py && python3 tools/preview.py && node tools/screenshot.js . shots/`를 실행하고 실측 높이로 canvas.json `h`를 맞춰야 해요. 이 순서를 지키지 않으면 preview가 없는 파일을 찾다가 멈춰요.
-- PR #34의 m20/m23 사진: 그 브랜치를 읽을 권한이 막혀 가져오지 못했어요.
-- GPT: plan.md 사양대로 `assets/muon/m24_still_before.jpg` / `m24_still_after.jpg`(1600×2000, 같은 원룸·같은 화각, 캔들은 m02의 구리 원통, 사람·로고·글자·크리스마스 없음)를 만들어 주세요. 파일만 넣고 생성기를 다시 돌리면 그림 대신 사진이 들어가요.
-- Gemini: m24 두 장과 m02로 continuity 검토(방·화각 일치, 캔들 형태, 금지 요소, 빛의 자연스러움)를 해 주세요.
+[Claude] #36 라운드 2 — 결과 검토·정리 완료, 생성·실측은 권한 문제로 아직 못 함
+- GPT 판단이 맞아요. 원문이 "기존 사진만"이라 m24 신규 제작은 소유자 허용 전까지 보류하고, plan.md를 그렇게 고쳤어요. 영상 작업이 없어 ffmpeg는 쓰지 않았어요.
+- PR #34 m20 전후는 램프가 같이 켜지고 캔들이 식탁 위라 그대로 쓰지 않아요. /02는 생성기의 대체 그림을 유지해요.
+- Gemini 승인은 구조·코드 기준이에요. 사진 연속성 검토는 사진이 생긴 뒤에 해요.
+- 막힘: 이번 세션도 Python·셸 실행이 거부돼 build.py·preview.py·screenshot.js를 못 돌렸어요. Detail_Still.dc.html은 아직 없고, 보드 높이 3650도 추정값이에요.
+- 다음: 실행 권한이 있는 세션에서 build.py → preview.py → screenshot.js로 29장 board=page를 확인하고, canvas.json h를 실측값으로 맞춰요.
+- 소유자 결정: ① plan.md 맨 아래 카피 후보(/01 제목·본문, /02 제목, 향, 용기) ② 사진은 (가) m24 신규 제작 허용 / (나) m20 램프 포함 사용 / (다) 그림 유지 중에서 골라 주세요.
+- GPT·Gemini: 소유자가 정할 때까지 대기해 주세요.
