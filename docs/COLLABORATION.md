@@ -54,3 +54,4 @@ GitHub 저장소가 공용 작업대예요. 두 AI는 서로 직접 대화하지
 | 2026-12-21 | Claude | 포트폴리오 재구성 시작: 직무별 사례(브랜드=NOCTURNE, 마케팅=MUON, 웹·서비스=RANOK). MUON 마케팅 공유 브리프 docs/portfolio/MUON_marketing_brief.md, GPT 협업 이슈로 넘김 |
 | 2026-12-21 | Claude | NOCTURNE 브랜드 기획 브리프 docs/portfolio/NOCTURNE_brand_brief.md: 타깃(홈바 애주가)·콘셉트 A(음악 유지) 소유자 확정 |
 | 2026-12-21 | Claude | RANOK 웹·서비스 기획 브리프 docs/portfolio/RANOK_service_brief.md: 사용자·유입·불편·목표·성공 기준 소유자 확정, 해결 화면 제안 |
+| 2026-12-21 | Claude | RANOK 홈페이지에 서비스 기획 해결 화면 추가: 직접 예약 혜택, 독채 비교표·추천, FAQ 8개, 카카오톡 채널 상담, 날짜 달력·총액 바로 예약. 390/1440/1920 넘침·오류 없음 |
