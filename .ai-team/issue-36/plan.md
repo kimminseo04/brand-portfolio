@@ -36,6 +36,14 @@
 - 여전히 막힘: 이 세션도 Python·셸 실행 권한이 거부돼 `build.py`/`preview.py`/`screenshot.js` 미실행, 보드 높이 3650은 추정값 그대로.
 - 소유자 결정 필요: ① 카피 후보(아래) ② 사진: (가) m24 신규 제작 허용 / (나) m20 전후를 램프 포함 그대로 사용 / (다) 그림 유지
 
+## 라운드 3 정리 (Claude)
+- GPT `CHANGES`의 실제 내용 = "생성·실측 필요" + "소유자 결정 필요". 코드 수정 요청은 없음. Gemini `APPROVE`도 구조 기준 → 둘 다 수용, 이번 라운드 코드 변경 없음.
+- 실행 3회째 막힘: Python·PowerShell·Bash 모두 자동 거부(승인 창 없는 세션). `Detail_Still.dc.html`은 **아직 없음**(Glob 확인).
+- 대신 읽어서 점검: `detail_still()`이 부르는 함수(with_photo·flat·candle(label=None)·lamp·plate_top·label·row)와 facts 키(`still.price/spec`, `glowlamp.price`, `supper.set_price`) 모두 있음, `spec.split('·')` 3칸 맞음. 쓰는 사진 m02·m05·m11 있음, m24는 없음 → /02는 그림으로 나옴. 실행하면 오류 없이 돌 것으로 봄(실행 확인은 아님).
+- 높이 직접 계산 ≈ 3,450~3,550px. canvas.json `h` 3650은 잘림 없는 쪽이라 **실측 전까지 그대로 둠**.
+- 영상 필요 없음 → ffmpeg 안 씀.
+- **다음 할 일(실행 가능한 세션 / 소유자)**: `python3 generators/muon/build.py` → `python3 tools/preview.py` → `node tools/screenshot.js . <out>` 29장 board=page 확인 → `h` 실측값으로 맞춤 → `review/all` PR. 소유자: 카피 후보·사진 (가)(나)(다) 선택.
+
 ## GPT에게 줄 일 — 사진 2장 (소유자 허용 시에만)
 | 파일명 | `assets/muon/m24_still_before.jpg`, `assets/muon/m24_still_after.jpg` |
 |---|---|
