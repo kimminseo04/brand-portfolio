@@ -22,7 +22,7 @@
 - 확정 카피 유지: Pour the mood. Play the moment. / Every mood has its own song. (`docs/PROJECT_BRIEF.md`)
 
 ## 2. Claude 제안 (소유자 검토 중)
-- (없음. 브랜드 체계는 12-21 확정되어 1번으로 옮김)
+- (없음. 브랜드 체계는 12-21 확정되어 1번으로 옮김. 사례 원고 `NOCTURNE_brand_case.md`의 문제 정의·층위별 역할·비주얼 읽는 법·카드뉴스 해석·지표 정의·측정 설계도 12-21 확정)
 
 ## 3. 미결
 - (없음)
