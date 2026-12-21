@@ -564,7 +564,7 @@ def detail_still():
                 l3=label('/03', 'SPEC'), l4=label('/04', 'WITH'),
                 r1=row('가격', f['price']), r2=row('왁스 · 용량', wax), r3=row('연소 시간', burn), r4=row('심지', wick),
                 r5=row('향', PH), r6=row('용기', PH, True))
-    write('Detail_Still.dc.html', page('MUON STILL 상세페이지', 'ko', 860, 4300, root,
+    write('Detail_Still.dc.html', page('MUON STILL 상세페이지', 'ko', 860, 3515, root,
                                        'a{color:%s;text-decoration:none}a:hover{color:%s}\n' % (INK, COPPER_T)))
 
 
