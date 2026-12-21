@@ -75,6 +75,38 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .ft-site .n{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px}
 @media(max-width:900px){.lines{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.bar{font-size:11.5px;letter-spacing:.03em}.bar b{margin-right:6px}.hd .in{flex-wrap:nowrap;flex-direction:column;align-items:flex-start;gap:0}.hd nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.hd nav a{white-space:nowrap;margin-right:16px}.lines{grid-template-columns:minmax(0,1fr)}.tagrow{grid-template-columns:1fr;text-align:center}.tagrow span:last-child{text-align:center}.heroph{aspect-ratio:4/5}.ft-site .in{grid-template-columns:minmax(0,1fr)}}
+/* intro: dark room, the lamp then the candle light it up as you scroll (owner 12-21) */
+.intro{position:relative;height:420svh;background:#0B0907}
+.intro .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#0B0907;--r1:0px;--r2:0px;--lx:75%;--ly:42%;--cx:28%;--cy:66%}
+.intro .ly{position:absolute;inset:0}
+.intro .ly img{width:100%;height:100%;object-fit:cover}
+.intro .lamp img{object-position:72% 50%}
+.intro .room img{object-position:28% 60%}
+.intro .lamp{-webkit-mask-image:radial-gradient(circle at var(--lx) var(--ly),#000 calc(var(--r1) * .3),transparent var(--r1));mask-image:radial-gradient(circle at var(--lx) var(--ly),#000 calc(var(--r1) * .3),transparent var(--r1))}
+.intro .room{-webkit-mask-image:radial-gradient(circle at var(--cx) var(--cy),#000 calc(var(--r2) * .3),transparent var(--r2));mask-image:radial-gradient(circle at var(--cx) var(--cy),#000 calc(var(--r2) * .3),transparent var(--r2))}
+.intro .dim{position:absolute;inset:0;background:#0B0907;opacity:var(--d,0)}
+.intro .spark{position:absolute;left:var(--px);top:var(--py);width:28vmax;height:28vmax;margin:-14vmax 0 0 -14vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.85) 0,rgba(255,178,96,.35) 18%,rgba(255,160,80,0) 60%);opacity:var(--sp,0);pointer-events:none}
+.intro .word{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#EDE3D2;opacity:var(--w,1);transform:scale(var(--ws,1))}
+.intro .word h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(84px,19vw,300px);line-height:.85;letter-spacing:.06em;padding-left:.06em}
+.intro .word p{font:500 13px 'Noto Sans KR',sans-serif;letter-spacing:.3em;color:#A89C8A;margin-top:22px}
+.intro .cap{position:absolute;left:max(6vw,16px);bottom:max(9svh,72px);max-width:min(560px,88vw);color:#F3EBDD;opacity:0;display:flex;flex-direction:column;gap:6px;text-shadow:0 1px 18px rgba(0,0,0,.55)}
+.intro .cap i{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,3.6vw,54px);line-height:1.1}
+.intro .cap span{font-size:clamp(15px,1.3vw,18px)}
+.intro .c1{opacity:var(--c1,0)}
+.intro .c2{opacity:var(--c2,0);color:#2A2825;text-shadow:0 1px 18px rgba(243,235,221,.8);left:auto;right:max(6vw,16px);text-align:right;align-items:flex-end}
+.intro .fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right;padding-inline:max(6vw,16px);color:#2A2825;opacity:var(--f,0)}
+.intro .fin .mk{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(56px,9vw,150px);line-height:.9;letter-spacing:.06em}
+.intro .fin .b{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.2vw,48px);margin-top:18px}
+.intro .fin .b i{color:var(--cop)}
+.intro .fin .k{font-size:clamp(15px,1.3vw,18px);margin-top:6px;color:#4A443D}
+.intro .hint{position:absolute;left:0;right:0;bottom:max(5svh,28px);text-align:center;font:13px 'Noto Sans KR',sans-serif;letter-spacing:.12em;color:#A89C8A;opacity:var(--h,1)}
+.intro .hint span{display:block;font-size:18px;margin-top:6px;animation:mu-drop 1.8s ease-in-out infinite}
+.intro .skip{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));font:500 13px 'Noto Sans KR',sans-serif;letter-spacing:.1em;color:#A89C8A;text-decoration:none;padding:12px 4px;opacity:var(--h2,1)}
+@keyframes mu-drop{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(6px);opacity:1}}
+.intro.static{height:auto}
+.intro.static .stage{position:relative;height:100svh;--r1:300vmax;--r2:300vmax;--w:0;--h:0;--h2:0;--f:1}
+@media(max-width:600px){.intro .fin{align-items:center;text-align:center;justify-content:flex-start;padding-top:14svh}.intro .c2{left:max(6vw,16px);right:auto;text-align:left;align-items:flex-start;bottom:auto;top:14svh}}
+@media(prefers-reduced-motion:reduce){.intro .hint span{animation:none}}
 """
 
 
@@ -100,6 +132,48 @@ LINES = [('STILL', '캔들', 'Stillness, scented.', '향이 있는 고요함.', 
           MF['glowlamp']['spec'], MF['glowlamp']['price'], 'm05_afterglow_lamp', '#collection')]
 
 
+def intro():
+    return ('<section class="intro" id="intro" aria-label="MUON 소개: 스크롤하면 조명과 촛불이 켜져요"><div class="stage">'
+            '<div class="ly lamp">%s</div><div class="dim"></div><div class="spark" style="--px:var(--lx);--py:var(--ly);opacity:var(--sp1,0)"></div>'
+            '<div class="ly room">%s</div><div class="spark" style="--px:var(--cx);--py:var(--cy);opacity:var(--sp2,0)"></div>'
+            '<div class="word"><h1>MUON</h1><p>無溫 · HOME LIVING</p></div>'
+            '<p class="cap c1"><i>Just enough light to change everything.</i><span>모든 걸 바꾸기에 딱 충분한 빛.</span></p>'
+            '<p class="cap c2"><i>Stillness, scented.</i><span>향이 있는 고요함.</span></p>'
+            '<div class="fin"><p class="mk">MUON</p><p class="b">Make room <i>for warmth.</i></p><p class="k">온기가 머물 자리를 만들어요.</p></div>'
+            '<p class="hint" aria-hidden="true">스크롤해서 불을 켜 보세요<span>↓</span></p>'
+            '<a class="skip" href="#collection">건너뛰기</a></div></section>') % (
+        img('muon', 'm05_afterglow_lamp', '어두운 방에 켜진 AFTERGLOW 조명', eager=True),
+        img('muon', 'm01_hero_still_life', '구리 캔들과 돌, 연청 접시가 놓인 정물', eager=True))
+
+
+INTRO_JS = r"""
+const io = document.getElementById('intro'), st = io.querySelector('.stage');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const pts = {lamp: [.75, .42, .72, .5], room: [.276, .66, .28, .6]};   // point in the photo (x, y) and its object-position
+const at = ([fx, fy, px, py]) => { const W = st.clientWidth, H = st.clientHeight, S = Math.max(W, H);
+  return [fx * S - (S - W) * px, fy * S - (S - H) * py]; };
+const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+const bump = (p, a, b, c, d) => p < a || p > d ? 0 : p < b ? ease((p - a) / (b - a)) : p > c ? 1 - ease((p - c) / (d - c)) : 1;
+let R = 0, ticking = false;
+const layout = () => { const [lx, ly] = at(pts.lamp), [cx, cy] = at(pts.room);
+  st.style.setProperty('--lx', lx + 'px'); st.style.setProperty('--ly', ly + 'px');
+  st.style.setProperty('--cx', cx + 'px'); st.style.setProperty('--cy', cy + 'px');
+  R = Math.hypot(st.clientWidth, st.clientHeight) * 1.25; frame(); };
+const set = (k, v) => st.style.setProperty(k, v);
+const frame = () => { ticking = false; if (io.classList.contains('static')) return;
+  const span = io.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -io.getBoundingClientRect().top / (span || 1)));
+  set('--h', 1 - ease(p / .05)); set('--h2', 1 - ease((p - .75) / .1));
+  set('--w', 1 - ease((p - .08) / .14)); set('--ws', 1 + ease((p - .08) / .14) * .06);
+  set('--r1', ease((p - .1) / .3) * R + 'px'); set('--d', .55 * (1 - ease((p - .12) / .3)));
+  set('--sp1', bump(p, .08, .12, .16, .3)); set('--c1', bump(p, .22, .28, .4, .46));
+  set('--r2', ease((p - .48) / .3) * R + 'px'); set('--sp2', bump(p, .44, .49, .52, .66)); set('--c2', bump(p, .56, .62, .7, .76));
+  set('--f', ease((p - .8) / .12)); };
+const mode = () => { io.classList.toggle('static', still.matches); layout(); };
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, {passive: true});
+addEventListener('resize', layout); still.addEventListener?.('change', mode); mode();
+"""
+
+
 def home():
     lines = ''.join(('<a class="line" href="%s"><div class="ph">%s</div><h3>%s<small>%s</small></h3><span class="pill">%s</span>'
                      '<p class="en">%s</p><p class="ko">%s</p><span class="sp">%s</span><div class="ft"><span class="pr">%s</span>'
@@ -107,10 +181,7 @@ def home():
         href, img('muon', ph, a + ' ' + b, sizes='(min-width:900px) 400px, (min-width:600px) 45vw, 92vw'), a, b, tag, en, ko, sp, pr,
         '자세히 →' if href.endswith('.html') else 'WARM WEEK')
         for a, b, en, ko, tag, sp, pr, ph, href in LINES)
-    body = (header() + '<main>'
-            '<section class="g"><div class="in"><h1 class="word">MUON</h1>'
-            '<div class="tagrow"><span>無溫 · HOME LIVING</span><i>Make room for warmth.</i><span>온기가 머물 자리를 만들어요.</span></div>'
-            '<div class="heroph">%s</div></div></section>'
+    body = (intro() + header() + '<main>'
             '<section class="sec g" id="collection"><div class="in center"><p class="lab">/02 COLLECTION · 컬렉션</p><h2 class="h2">WARM WEEK</h2>'
             '<p style="margin-top:12px">웜 위크 · 세 가지 라인</p><div class="lines" style="text-align:left">%s</div>'
             '<p class="note">%s</p></div></section>'
@@ -121,13 +192,12 @@ def home():
             '<h2><b>無</b> 비어 있음, <b>溫</b> 따뜻함.</h2><p>비워서 남는 것이 따뜻함이 된다는 믿음으로, 무온은 집 안의 작은 자리를 만듭니다.</p>'
             '<div class="grid4">%s</div></div></section>'
             '</main>' + footer()) % (
-        img('muon', 'm01_hero_still_life', '구리 캔들과 돌, 연청 접시가 놓인 정물', eager=True),
         lines, NOTICE_MUON.lstrip('※ '),
         img('muon', 'm06_vase', '마른 가지가 꽂힌 백토 화병', sizes='(min-width:900px) 560px, 92vw'),
         ''.join(img('muon', n, a, sizes='(min-width:900px) 300px, 45vw') for n, a in
                 [('m07_grid_a', 'MUON 정물 1'), ('m07_grid_b', 'MUON 정물 2'), ('m07_grid_c', 'MUON 정물 3'), ('m07_grid_d', 'MUON 정물 4')]))
     doc('muon/index.html', 'MUON 無溫 — Make room for warmth.', '불빛 하나, 그릇 하나, 향 하나. 홈리빙 브랜드 MUON의 웜 위크 컬렉션 (포트폴리오용 가상 브랜드).',
-        FONTS, CSS, body, scheme='light', theme='#E7E3DB', icon='logo.svg')
+        FONTS, CSS, body, INTRO_JS, scheme='light', theme='#0B0907', icon='logo.svg')
 
 
 DCSS = """
