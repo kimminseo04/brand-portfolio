@@ -38,7 +38,7 @@ footer{color:#666;font-size:13px;padding-block:10px 40px}
 ROWS = [('주류', 'NOCTURNE &amp; CO.', 'nocturne', 'n00_main_hero', '#0B0B0C', '#EDE6DA', '여섯 가지 술을 앨범의 A면·B면처럼 소개하는 주류 하우스.',
          [('nocturne/index.html', '홈페이지', '라인업 · 선언문 · 트랙 리스트'), ('nocturne/stacvore.html', '상세페이지', 'STACVORE 제품 페이지'), ('cards/nocturne.html', '카드뉴스 4장', '피드 · 정사각 · 스토리 · 웹'), ('banners/nocturne.html', '배너 6장', '정사각 · 가로형 · 스토리')]),
         ('홈리빙', 'MUON 無溫', 'muon', 'm01_hero_still_life', '#E7E3DB', '#2A2825', '불빛 하나, 그릇 하나, 향 하나. 비워서 따뜻한 홈리빙.',
-         [('muon/index.html', '홈페이지', '웜 위크 컬렉션 · 이야기'), ('muon/slow-supper.html', '상세페이지', 'SLOW SUPPER · 세트 구성 계산'), ('cards/muon.html', '카드뉴스 3장', '피드 · 정사각 · 스토리 · 웹'), ('banners/muon.html', '배너 3장', '정사각 · 가로형 · 스토리')]),
+         [('muon/index.html', '홈페이지', '첫 화면 연출 · 컬렉션 · 이야기'), ('muon/slow-supper.html', '상세페이지', 'SLOW SUPPER · 세트 구성 계산'), ('cards/muon.html', '카드뉴스 3장', '피드 · 정사각 · 스토리 · 웹'), ('banners/muon.html', '배너 3장', '정사각 · 가로형 · 스토리')]),
         ('숙소', 'RANOK 라녹', 'ranok', 'r00_main_bluehour', '#0A0F12', '#ECE8DF', '서귀포 남원 바닷가, 돌담 안의 오션뷰 독채 세 동.',
          [('ranok/index.html', '홈페이지', '공간 · 객실 · 오시는 길 · 예약'), ('ranok/villa.html', '상세페이지', '객실 3동 · 탭으로 전환'), ('cards/ranok.html', '카드뉴스 3장', '피드 · 정사각 · 스토리 · 웹'), ('banners/ranok.html', '배너 1장', '정사각 · 가로형 · 스토리')])]
 

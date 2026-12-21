@@ -112,8 +112,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 
 def header(home=True):
     p = '' if home else 'index.html'
-    return ('<div class="bar"><b>WARM WEEK</b>웜 위크 · CANDLE · TABLEWARE · LIGHT</div>'
-            '<header class="hd g"><div class="in"><a class="logo" href="index.html">MUON</a><nav aria-label="메뉴">'
+    return ('<header class="hd g"><div class="in"><a class="logo" href="index.html">MUON</a><nav aria-label="메뉴">'
             '<a href="%s#about">ABOUT</a><a href="%s#collection">COLLECTION</a><a href="slow-supper.html">SLOW SUPPER</a><a href="%s#story">STORY</a>'
             '<a href="../cards/muon.html">카드뉴스</a></nav></div></header>') % (p, p, p)
 
@@ -125,7 +124,7 @@ def footer():
             '<p class="n">%s</p></div></footer>') % NOTICE_MUON
 
 
-LINES = [('STILL', '캔들', 'Stillness, scented.', '향이 있는 고요함.', 'WARM WEEK · 웜 위크', MF['still']['spec'], MF['still']['price'], 'm02_still_candle', '#collection'),
+LINES = [('STILL', '캔들', 'Stillness, scented.', '향이 있는 고요함.', 'CANDLE · 캔들', MF['still']['spec'], MF['still']['price'], 'm02_still_candle', '#collection'),
          ('SLOW SUPPER', '테이블웨어', 'Every meal is a warm welcome. Nothing more.', '모든 식사는 따뜻한 환대예요. 그 이상은 필요 없어요.',
           'TABLE FOR ONE · 나를 위한 식탁', 'STONEWARE · 4 PIECES', MF['supper']['set_price'], 'm11_supper_bright', 'slow-supper.html'),
          ('AFTERGLOW', '조명', 'Just enough light to change everything.', '모든 걸 바꾸기에 딱 충분한 빛.', 'NEW LIGHT · 새 조명 출시',
@@ -179,11 +178,11 @@ def home():
                      '<p class="en">%s</p><p class="ko">%s</p><span class="sp">%s</span><div class="ft"><span class="pr">%s</span>'
                      '<span class="go">%s</span></div></a>') % (
         href, img('muon', ph, a + ' ' + b, sizes='(min-width:900px) 400px, (min-width:600px) 45vw, 92vw'), a, b, tag, en, ko, sp, pr,
-        '자세히 →' if href.endswith('.html') else 'WARM WEEK')
+        '자세히 →' if href.endswith('.html') else ('STILL' if 'still' in ph else 'AFTERGLOW'))
         for a, b, en, ko, tag, sp, pr, ph, href in LINES)
     body = (intro() + header() + '<main>'
-            '<section class="sec g" id="collection"><div class="in center"><p class="lab">/02 COLLECTION · 컬렉션</p><h2 class="h2">WARM WEEK</h2>'
-            '<p style="margin-top:12px">웜 위크 · 세 가지 라인</p><div class="lines" style="text-align:left">%s</div>'
+            '<section class="sec g" id="collection"><div class="in center"><p class="lab">/02 COLLECTION · 컬렉션</p><h2 class="h2">COLLECTION</h2>'
+            '<p style="margin-top:12px">캔들 · 테이블웨어 · 조명, 세 가지 라인</p><div class="lines" style="text-align:left">%s</div>'
             '<p class="note">%s</p></div></section>'
             '<section class="sec g" id="about" style="padding-top:0"><div class="in about"><div class="ph">%s</div><div><p class="lab">/01 ABOUT</p>'
             '<h2>더하는 대신 덜어내서<br>남는 것.</h2><p>불빛 하나, 그릇 하나, 향 하나만으로 충분한 집을 위해 MUON을 만들었습니다. 아무것도 없지만, 따뜻한 자리.</p>'
@@ -196,7 +195,7 @@ def home():
         img('muon', 'm06_vase', '마른 가지가 꽂힌 백토 화병', sizes='(min-width:900px) 560px, 92vw'),
         ''.join(img('muon', n, a, sizes='(min-width:900px) 300px, 45vw') for n, a in
                 [('m07_grid_a', 'MUON 정물 1'), ('m07_grid_b', 'MUON 정물 2'), ('m07_grid_c', 'MUON 정물 3'), ('m07_grid_d', 'MUON 정물 4')]))
-    doc('muon/index.html', 'MUON 無溫 — Make room for warmth.', '불빛 하나, 그릇 하나, 향 하나. 홈리빙 브랜드 MUON의 웜 위크 컬렉션 (포트폴리오용 가상 브랜드).',
+    doc('muon/index.html', 'MUON 無溫 — Make room for warmth.', '불빛 하나, 그릇 하나, 향 하나. 홈리빙 브랜드 MUON의 세 가지 라인 (포트폴리오용 가상 브랜드).',
         FONTS, CSS, body, INTRO_JS, scheme='light', theme='#0B0907', icon='logo.svg')
 
 
