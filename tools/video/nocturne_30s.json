@@ -1,0 +1,38 @@
+{
+  "brand": "nocturne",
+  "clipsDir": "exports/video/clips/nocturne",
+  "endCard": "exports/video/cards/nocturne_end_16x9.png",
+  "endDuration": 4.0,
+  "final": "exports/video/final/nocturne_30s_16x9.mp4",
+  "draft": "exports/video/review/nocturne_30s_16x9_draft.mp4",
+  "sheet": "exports/video/review/nocturne_30s_sheet.png",
+  "music": "",
+  "musicVolume": 0.6,
+  "bedVolume": 0.25,
+  "style": { "fg": "EDE6DA", "accent": "B08D57", "sheetBg": "0B0B0C" },
+  "segments": [
+    {
+      "clip": "clip1.mp4", "in": 0.5, "dur": 7.5, "fadeIn": 1.0, "fadeOut": 0,
+      "photo": "assets/nocturne/n07_stac.jpg", "move": "still",
+      "labels": [],
+      "en": "Every mood has its own song.", "ko": "모든 기분에는 저마다의 노래가 있어요.", "capStart": 2.0, "capEnd": 7.0
+    },
+    { "clip": "clip2.mp4", "in": 0.6, "dur": 2.5, "fadeIn": 0, "fadeOut": 0, "photo": "assets/nocturne/n10_splash.jpg",       "move": "in",  "labels": [] },
+    { "clip": "clip3.mp4", "in": 0.6, "dur": 2.5, "fadeIn": 0, "fadeOut": 0, "photo": "assets/nocturne/n08_stac_charcoal.jpg", "move": "pan", "labels": [] },
+    { "clip": "clip2.mp4", "in": 3.1, "dur": 1.5, "fadeIn": 0, "fadeOut": 0, "photo": "assets/nocturne/n10_splash.jpg",       "move": "in",  "labels": [] },
+    { "clip": "clip3.mp4", "in": 3.1, "dur": 1.5, "fadeIn": 0, "fadeOut": 0, "photo": "assets/nocturne/n08_stac_charcoal.jpg", "move": "pan", "labels": [] },
+    { "clip": "clip2.mp4", "in": 4.6, "dur": 1.0, "fadeIn": 0, "fadeOut": 0, "photo": "assets/nocturne/n10_splash.jpg",       "move": "in",  "labels": [] },
+    { "clip": "clip3.mp4", "in": 4.6, "dur": 1.0, "fadeIn": 0, "fadeOut": 0, "photo": "assets/nocturne/n08_stac_charcoal.jpg", "move": "pan", "labels": [] },
+    { "clip": "clip2.mp4", "in": 5.6, "dur": 1.0, "fadeIn": 0, "fadeOut": 0, "photo": "assets/nocturne/n10_splash.jpg",       "move": "in",  "labels": [] },
+    { "clip": "clip3.mp4", "in": 5.6, "dur": 1.0, "fadeIn": 0, "fadeOut": 0, "photo": "assets/nocturne/n08_stac_charcoal.jpg", "move": "pan", "labels": [] },
+    { "clip": "clip2.mp4", "in": 6.6, "dur": 0.5, "fadeIn": 0, "fadeOut": 0, "photo": "assets/nocturne/n10_splash.jpg",       "move": "in",  "labels": [] },
+    { "clip": "clip3.mp4", "in": 6.6, "dur": 0.5, "fadeIn": 0, "fadeOut": 0, "photo": "assets/nocturne/n08_stac_charcoal.jpg", "move": "pan", "labels": [] },
+    { "clip": "clip2.mp4", "in": 7.1, "dur": 0.5, "fadeIn": 0, "fadeOut": 0, "photo": "assets/nocturne/n10_splash.jpg",       "move": "in",  "labels": [] },
+    { "clip": "clip3.mp4", "in": 7.1, "dur": 0.5, "fadeIn": 0, "fadeOut": 0, "photo": "assets/nocturne/n08_stac_charcoal.jpg", "move": "pan", "labels": [] },
+    {
+      "clip": "clip4.mp4", "in": 1.0, "dur": 4.5, "fadeIn": 0, "fadeOut": 0.5,
+      "photo": "assets/nocturne/n09_stac_glass.jpg", "move": "still",
+      "labels": []
+    }
+  ]
+}
