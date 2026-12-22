@@ -174,83 +174,81 @@ def n_cards():
 # ---------------------------------------------------------------- MUON (홈리빙)
 STONE, INK, COP, DARK, CREAM = '#E7E3DB', '#2A2825', '#8C4F2C', '#1E1B18', '#F1E6D3'
 MCSS = """
-.mb{--cb:%s;--cf:%s}
-.mb.dk{--cb:%s;--cf:%s}
-.mb .c{font-family:'Noto Serif KR',serif}
-.ww{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:calc(var(--u)*13);line-height:.85;letter-spacing:-.01em}
-.ww i{color:%s}
-.mk{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:calc(var(--u)*7.4);line-height:.98}
-.mk i{color:#C98A5E}
-.mh{font-size:calc(var(--u)*3.4);font-weight:400;line-height:1.3}
-.en3{font-family:'Cormorant Garamond',serif;font-size:calc(var(--u)*3.6);line-height:1.05}
-.en3 i{color:%s}
-.badge{position:absolute;right:calc(var(--u)*5.6);top:calc(var(--u)*8);width:calc(var(--u)*15);aspect-ratio:1;border-radius:50%%;background:%s;color:%s;display:grid;place-content:center;text-align:center;font-family:'Noto Serif KR',serif;z-index:2;line-height:1.1}
-.badge b{font-size:calc(var(--u)*3.6);font-weight:600}
-.badge span{font-family:'Cormorant Garamond',serif;font-size:calc(var(--u)*1.5);letter-spacing:.2em}
-.badge small{font-family:'Noto Sans KR';font-size:calc(var(--u)*.95);letter-spacing:.14em}
-.mbox{background:%s;color:%s;padding:calc(var(--u)*1.8) calc(var(--u)*2.2);font-size:calc(var(--u)*1.5);line-height:1.5}
-.mbox b{display:block;font-family:'Noto Sans KR';font-size:.8em;letter-spacing:.14em;font-weight:500}
-.mbox strong{display:block;font-size:1.25em;font-weight:400}
-.mbox small{display:block;font-family:'Noto Sans KR';font-size:.75em;letter-spacing:.1em;opacity:.8}
-.step{display:flex;gap:calc(var(--u)*2.6);align-items:stretch;border-top:1px solid rgba(42,40,37,.2);padding-top:calc(var(--u)*1.8)}
-.step .tx{flex:1 1 0;display:flex;flex-direction:column;gap:calc(var(--u)*.7)}
-.step .no{font-family:'Cormorant Garamond',serif;font-style:italic;color:%s;font-size:calc(var(--u)*2)}
-.step h3{font-weight:400;font-size:calc(var(--u)*2.8);line-height:1.25}
-.step p{font-family:'Noto Sans KR';font-size:calc(var(--u)*1.4);opacity:.75}
-.step .pill{align-self:flex-start;font-family:'Noto Sans KR';font-size:calc(var(--u)*1.1);font-weight:700;background:%s;color:#fff;padding:.3em .7em;letter-spacing:.04em}
-.step .pr{font-family:'Noto Sans KR';font-weight:700;font-size:calc(var(--u)*1.5)}
-.step .ph{flex:0 0 36%%}
-@container card (aspect-ratio > 1.2){.step{flex-direction:column-reverse;border-top:0;padding-top:0}.step .ph{flex:1 1 0;min-height:calc(var(--u)*12)}}
-.prod{display:flex;flex-direction:column;gap:calc(var(--u)*.7)}
-.prod .ph{flex:1 1 0;min-height:calc(var(--u)*10)}
-.prod h4{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:calc(var(--u)*2.6);letter-spacing:.02em}
-.prod h4 small{font-family:'Noto Serif KR';font-size:.5em;margin-left:.4em;opacity:.75}
-.prod .t{font-family:'Noto Sans KR';font-size:calc(var(--u)*1.1);font-weight:700;color:#C98A5E;letter-spacing:.04em}
-.prod .pr{font-family:'Noto Sans KR';font-weight:700;font-size:calc(var(--u)*1.8)}
-.btn{border:1px solid currentColor;padding:.6em 1.2em;font-family:'Noto Sans KR';white-space:nowrap}
-""" % (STONE, INK, DARK, CREAM, COP, COP, COP, '#F3EDE3', '#F3EDE3', INK, COP, COP)
+.mb{--cb:#14110E;--cf:#F3EDE3}
+.mb .c{font-family:'Noto Serif KR',serif;z-index:1}
+.mb .top{font-family:'Noto Sans KR';opacity:.85}
+.mb .note{font-family:'Noto Sans KR';opacity:.7}
+.mb .bgph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,14,.55) 0%,rgba(20,17,14,0) 26%,rgba(20,17,14,0) 48%,rgba(20,17,14,.88) 100%)}
+.mb.lt .bgph::after{background:linear-gradient(180deg,rgba(20,17,14,.45) 0%,rgba(20,17,14,0) 24%,rgba(20,17,14,0) 50%,rgba(20,17,14,.82) 100%)}
+.mt{font-weight:400;font-size:calc(var(--u)*7);line-height:1.18;letter-spacing:-.01em}
+.ms{font-size:calc(var(--u)*2.3);line-height:1.45;opacity:.92}
+.mh{font-weight:400;font-size:calc(var(--u)*4.2);line-height:1.3}
+.me{font-family:'Cormorant Garamond',serif;font-size:calc(var(--u)*4.4);line-height:1.08}
+.me i{color:#E0A774}
+.mk{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:calc(var(--u)*6.4);line-height:1}
+.mk i{color:#E0A774}
+.chipm{align-self:flex-start;font-family:'Noto Sans KR';font-weight:500;font-size:calc(var(--u)*1.3);letter-spacing:.16em;padding:.45em .9em;background:rgba(243,237,227,.92);color:#2A2825}
+.chipm.cold{background:#DCE3E8;color:#2E3A42}
+.chipm.warm{background:#E0A774;color:#1E1B18}
+.mcap{font-family:'Noto Sans KR';font-size:calc(var(--u)*1.7);opacity:.9}
+.swipe{font-family:'Noto Sans KR';font-size:calc(var(--u)*1.4);letter-spacing:.08em;opacity:.85}
+.duo{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.duo .ph{height:100%}
+.duo .ph+.ph{border-left:calc(var(--u)*.35) solid #F3EDE3}
+.duo .tg{position:absolute;top:calc(var(--u)*11);left:calc(var(--u)*2.4);z-index:2}
+.duo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,14,.45) 0%,rgba(20,17,14,0) 18%,rgba(20,17,14,0) 56%,rgba(20,17,14,.72) 78%,rgba(20,17,14,.92) 100%)}
+.mb .c{text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.pl{display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.pl div{display:flex;justify-content:space-between;align-items:baseline;gap:1em;border-top:1px solid rgba(243,237,227,.3);padding-top:calc(var(--u)*1.2);font-family:'Noto Sans KR'}
+.pl b{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:calc(var(--u)*2.8);letter-spacing:.03em}
+.pl b small{font-family:'Noto Sans KR';font-size:.45em;letter-spacing:.04em;margin-left:.6em;opacity:.8}
+.pl span{font-size:calc(var(--u)*1.5);opacity:.9;text-align:right}
+.pl em{font-style:normal;display:block;font-size:.8em;color:#E0A774}
+.cta{align-self:flex-start;font-family:'Noto Sans KR';font-weight:500;font-size:calc(var(--u)*1.6);background:#F3EDE3;color:#2A2825;padding:.7em 1.3em}
+@container card (aspect-ratio > 1.2){
+ .mb .bgph::after,.mb.lt .bgph::after{background:linear-gradient(90deg,rgba(20,17,14,.9) 0%,rgba(20,17,14,.55) 38%,rgba(20,17,14,0) 66%)}
+ .duo::after{background:linear-gradient(90deg,rgba(20,17,14,.94) 0%,rgba(20,17,14,.82) 34%,rgba(20,17,14,.2) 50%,rgba(20,17,14,0) 60%)}
+ .mb .c{max-width:52%}
+ .mt{font-size:calc(var(--u)*6)}
+ .duo .tg{top:auto;bottom:calc(var(--u)*3)}
+ .duo .ph:first-child .tg{left:auto;right:calc(var(--u)*2.4)}
+}
+@container card (aspect-ratio < .7){.duo::after{background:linear-gradient(180deg,rgba(20,17,14,.4) 0%,rgba(20,17,14,0) 12%,rgba(20,17,14,0) 70%,rgba(20,17,14,.78) 86%,rgba(20,17,14,.92) 100%)}.duo{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.duo .ph+.ph{border-left:0;border-top:calc(var(--u)*.35) solid #F3EDE3}.duo .tg{top:calc(var(--u)*2.4)}.mt{font-size:calc(var(--u)*8)}}
+"""
 
 
 def m_cards():
-    note = lambda: '<p class="note" style="font-family:\'Noto Sans KR\'">%s</p>' % NOTICE_MUON
-    top = lambda n, extra='': '<div class="top" style="font-family:\'Noto Sans KR\'"><span>MUON — 나를 위한 한 끼</span><span>%02d / 03%s</span></div>' % (n, extra)
-    badge = '<div class="badge"><span>MUON</span><b>無溫</b><small>HOME LIVING</small></div>'
-    s = MF['supper']
-    c1 = ('<div class="c">%s<p style="font-family:\'Noto Sans KR\';font-size:calc(var(--u)*1.4)">혼자 먹는 저녁도, 손님처럼</p>'
-          '<div class="split grow"><div style="display:flex;flex-direction:column;gap:calc(var(--u)*2)">'
-          '<p class="ww">WARM<br><i>WEEK</i></p><p style="font-size:calc(var(--u)*2.2)">웜 위크</p>'
-          '<p class="en3">Every meal<br>is a <i>warm</i><br><i>welcome.</i></p>'
-          '<p style="font-size:calc(var(--u)*1.6);opacity:.8">나를 위한 한 끼를<br>5분 만에 근사하게 차리는 법</p></div>'
-          '<div class="ph grow" style="min-height:calc(var(--u)*24)">%s'
-          '<div class="mbox" style="position:absolute;left:calc(var(--u)*2);bottom:calc(var(--u)*2);max-width:70%%"><b>5 MINUTES · 5분</b>'
-          '<strong>그릇 하나, 불빛 하나, 향 하나</strong><small>STILL · SLOW SUPPER · AFTERGLOW</small></div></div></div>%s</div>%s') % (
-        top(1, ' →'), img('muon', 'm03_supper_top', '연청 그릇이 겹쳐 놓인 저녁 식탁', eager=True, sizes='(min-width:800px) 600px, 86vw'),
-        note(), badge)
-    st = [('/01', '그릇은 하나만, 비워서', '접시 하나 위에 여백을 남기면 음식이 더 귀해 보여요.', 'SLOW SUPPER · TABLE FOR ONE 나를 위한 식탁',
-           s['set_price'], 'm04_supper_detail', '연청 접시 클로즈업'),
-          ('/02', '천장 불은 끄고, 빛은 낮게', '식탁 근처의 작은 불빛 하나가 저녁의 분위기를 바꿉니다.', 'AFTERGLOW · NEW LIGHT 새 조명 출시',
-           MF['glowlamp']['price'], 'm05_afterglow_lamp', '리넨 갓 조명이 켜진 저녁'),
-          ('/03', '식사 전에 불 하나 붙이기', '향이 있는 고요함이 식사를 하나의 의식으로 만들어요.', 'STILL · WARM WEEK 웜 위크',
-           MF['still']['price'], 'm02_still_candle', '구리 용기 캔들')]
-    steps = ''.join('<div class="step grow"><div class="tx"><span class="no">%s</span><h3>%s</h3><p>%s</p>'
-                    '<span class="pill">%s</span><span class="pr">%s</span></div><div class="ph">%s</div></div>' % (
-                        a, b, c, d, e, img('muon', f, g, sizes='300px')) for a, b, c, d, e, f, g in st)
-    c2 = ('<div class="c">%s<div><p class="mh">테이블 세팅, 세 가지면 충분해요</p>'
-          '<p style="font-family:\'Noto Sans KR\';font-size:calc(var(--u)*1.4);opacity:.75">세팅에 필요한 건 MUON의 세 가지면 충분해요.</p></div>'
-          '<div class="rows h grow">%s</div><div class="foot" style="font-family:\'Noto Sans KR\'"><span>MUON · 無溫</span><span>다음 장 →</span></div>%s</div>') % (
-        top(2), steps, note())
-    pr = [('STILL', '캔들', 'WARM WEEK · 웜 위크', MF['still']['price'], 'm02_still_candle'),
-          ('SLOW SUPPER', '테이블웨어', 'TABLE FOR ONE · 나를 위한 식탁', s['set_price'], 'm11_supper_bright'),
-          ('AFTERGLOW', '조명', 'NEW LIGHT · 새 조명 출시', MF['glowlamp']['price'], 'm05_afterglow_lamp')]
-    prods = ''.join('<div class="prod grow"><div class="ph">%s</div><h4>%s<small>%s</small></h4><span class="t">%s</span><span class="pr">%s</span></div>' % (
-        img('muon', f, a + ' ' + b, sizes='260px'), a, b, t, p) for a, b, t, p, f in pr)
-    c3 = ('<div class="c">%s<p class="mk">Make room<br>for <i>warmth.</i></p>'
-          '<p style="font-size:calc(var(--u)*1.7);opacity:.85">온기가 머물 자리를 만들어요.<br>아무것도 없지만, 따뜻한.</p>'
-          '<p style="font-family:\'Noto Sans KR\';font-size:calc(var(--u)*1.15);letter-spacing:.16em;opacity:.7">WARM WEEK · 웜 위크 — THREE LINES</p>'
-          '<div class="rows h grow" style="flex-direction:row">%s</div>'
-          '<div class="foot" style="font-family:\'Noto Sans KR\'"><span>MAKE ROOM FOR WARMTH</span><span class="btn">컬렉션 보러 가기 →</span></div>%s</div>%s') % (
-        top(3), prods, note(), badge.replace('class="badge"', 'class="badge" style="background:#8C4F2C;color:#F3EDE3"'))
-    return [('m1', '표지 · 웜 위크', c1), ('m2', '세 가지 세팅', c2), ('m3', '마무리 · 세 가지 라인', c3, 'dk')]
+    """Instagram set (owner 12-21): one-room studio lit by one lamp and one candle. Photos m20-m23 are GPT's (issue #33)."""
+    note = lambda: '<p class="note">%s</p>' % NOTICE_MUON
+    top = lambda n, extra='': '<div class="top"><span>MUON — 원룸, 조명 하나로</span><span>%02d / 05%s</span></div>' % (n, extra)
+    sz = '(min-width:800px) 600px, 86vw'
+    c1 = ('<div class="duo"><div class="ph">%s<span class="chipm cold tg">BEFORE · 전</span></div><div class="ph">%s<span class="chipm warm tg">AFTER · 후</span></div></div>'
+          '<div class="c">%s<div class="grow"></div><h2 class="mt">원룸,<br>조명 하나로</h2><p class="ms">형광등 대신 조명 하나와 촛불 하나.</p>'
+          '<p class="swipe">옆으로 넘겨 보세요 →</p>%s</div>') % (
+        img('muon', 'm20_studio_before', '천장 형광등만 켠 원룸', eager=True, sizes=sz),
+        img('muon', 'm20_studio_after', '조명과 캔들만 켠 같은 원룸', eager=True, sizes=sz), top(1, ' →'), note())
+    c2 = ('<div class="bgph">%s</div><div class="c">%s<div class="grow"></div><span class="chipm cold">BEFORE · 전</span>'
+          '<p class="mh">천장 형광등 아래,<br>저녁 9시의 원룸</p><p class="mcap">하얗고 평평한 빛, 그림자 없는 방.</p>%s</div>') % (
+        img('muon', 'm20_studio_before', '천장 형광등만 켠 원룸', sizes=sz), top(2), note())
+    c3 = ('<div class="bgph">%s</div><div class="c">%s<div class="grow"></div><span class="chipm warm">AFTER · 후</span>'
+          '<p class="me">Just enough light<br>to change <i>everything.</i></p><p class="ms">모든 걸 바꾸기에 딱 충분한 빛.</p>'
+          '<p class="mcap">같은 방, 천장 불을 끄고 AFTERGLOW 조명과 STILL 캔들만.</p>%s</div>') % (
+        img('muon', 'm20_studio_after', '조명과 캔들만 켠 같은 원룸', sizes=sz), top(3), note())
+    c4 = ('<div class="duo"><div class="ph">%s<span class="chipm cold tg">BEFORE · 전</span></div><div class="ph">%s<span class="chipm warm tg">AFTER · 후</span></div></div>'
+          '<div class="c">%s<div class="grow"></div><p class="me">Every meal is a <i>warm welcome.</i><br>Nothing more.</p>'
+          '<p class="ms">모든 식사는 따뜻한 환대예요. 그 이상은 필요 없어요.</p><p class="mcap">같은 한 끼를 SLOW SUPPER 그릇에 옮겨 담고, 촛불 하나.</p>%s</div>') % (
+        img('muon', 'm21_supper_before', '편의점 용기에 담긴 한 끼', sizes=sz),
+        img('muon', 'm21_supper_after', 'SLOW SUPPER 그릇에 담은 같은 한 끼', sizes=sz), top(4), note())
+    st, gl, sp = MF['still'], MF['glowlamp'], MF['supper']
+    c5 = ('<div class="bgph">%s</div><div class="c">%s<div class="grow"></div><p class="mk">Make room<br>for <i>warmth.</i></p>'
+          '<p class="ms">온기가 머물 자리를 만들어요.</p>'
+          '<div class="pl"><div><b>STILL<small>캔들</small></b><span>%s<em>처음이라면 여기서부터</em></span></div>'
+          '<div><b>AFTERGLOW<small>조명</small></b><span>%s</span></div>'
+          '<div><b>SLOW SUPPER<small>테이블웨어</small></b><span>%s</span></div></div>'
+          '<span class="cta">오늘의집에서 보기 →</span>%s</div>') % (
+        img('muon', 'm23_living', '사이드테이블의 AFTERGLOW 조명과 STILL 캔들', sizes=sz), top(5), st['price'], gl['price'], sp['set_price'], note())
+    return [('m1', '표지 · 원룸, 조명 하나로', c1), ('m2', '전 · 형광등 아래', c2), ('m3', '후 · 조명과 촛불', c3, 'lt'),
+            ('m4', '한 끼 · 전후', c4), ('m5', '제품 · 구매 안내', c5)]
 
 
 # ---------------------------------------------------------------- RANOK (숙소)
