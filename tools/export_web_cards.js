@@ -3,7 +3,7 @@
 const {chromium} = require('playwright');
 const fs = require('fs'), path = require('path');
 const R = [['4x5_feed', '45', 1080, 1350], ['1x1_square', '11', 1080, 1080], ['9x16_story', '916', 1080, 1920], ['16x9_web', '169', 1920, 1080]];
-const C = {nocturne: ['n1', 'n2', 'n3', 'n4'], muon: ['m1', 'm2', 'm3'], ranok: ['r1', 'r2', 'r3']};
+const C = {nocturne: ['n1', 'n2', 'n3', 'n4'], muon: ['m1', 'm2', 'm3', 'm4', 'm5'], ranok: ['r1', 'r2', 'r3']};
 const TOPIC = {nocturne: '1_주류_NOCTURNE', muon: '2_홈리빙_MUON', ranok: '3_숙소_RANOK'};
 (async () => {
   const b = await chromium.launch();
