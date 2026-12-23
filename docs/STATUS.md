@@ -21,14 +21,15 @@
 | 커밋 작성자 | `git -c user.name=kimminseo04 -c user.email=kimminseo04@users.noreply.github.com commit` |
 
 ## 3. 세션 명부
-| 세션 | ID | 맡은 일 | 상태 (12-14) |
+| 세션 | ID | 맡은 일 | 상태 (12-23) |
 |---|---|---|---|
 | 관리 (부모) | `session_0113BLebGkv6FdHmQ8rnn7eH` | 우선순위·배분, GPT 창구, 검토·통합, 최종 점검, 이 문서 관리 | 운영 중 |
 | 작업 A "Claude↔GPT 자동 협업 이어가기" | `session_0113BLedcufcKRy9VyW4FxxR` | 주 작업자: GPT PR 통합, 웹·배너, 광고영상 렌더 | 광고영상 6편, 작업 B 6건, 소유자 확인 항목 수정 완료(12-14). 대기 |
 | 작업 B "28장 디자인 검토 (GPT 인계)" | `session_0113BLedYUWtACXqEq9ysy6X` | 28장 검토 수정 (`claude/photoreal`) | 검토 결과 회신 완료(12-14). 대기. 커밋 c754302는 로컬에만 있고 남은 수정은 작업 A가 옮김 |
+| 작업 C (소유자 지시 세션) | `session_0113BLeaDhqLv6JzJy887Lm3` | 포트폴리오 사례 원고 NOCTURNE·RANOK(PR #39), STILL 상세 높이 보정(81343ec), 이슈 #40 생성 | 12-23 보고 완료 |
 | Claude Code Project | `chan_012Y5NB43yXrbeHisinvqd9b` | (관리 세션에서 메시지 불가) | 확인만 |
 | GPT (ChatGPT·Codex) | - | 사진 생성, 비교안 | PR #12로만 연락 |
-| AI팀 (소유자 PC의 Claude·GPT·Gemini, `docs/AI_TEAM.md` on `claude/automation`) | - | `ai-team` 라벨 이슈를 `ai/issue-<번호>` 브랜치에서 처리 → `review/all` PR | 12-14 시작. #25(시험, PR 열림), #26~#28 30초 홍보 영상 진행 중. 소유자 PC가 켜져 있을 때만 |
+| AI팀 (소유자 PC의 Claude·GPT·Gemini, `docs/AI_TEAM.md` on `claude/automation`) | - | `ai-team` 라벨 이슈를 `ai/issue-<번호>` 브랜치에서 처리 → `review/all` PR | 12-14 시작. 소유자 PC가 켜져 있을 때만. 실행 권한(Python·웹 접속)이 막혀 생성·조사는 못 하는 경우 있음 → 관리 세션이 보충 |
 
 ## 4. 브랜치 잠금 (겹치는 수정 방지)
 한 경로는 한 세션만 고쳐요. 다른 세션 영역을 고쳐야 하면 먼저 부모 세션에 알리고, 부모가 이 표를 바꾼 뒤 시작해요.
@@ -66,6 +67,16 @@
   - #28 RANOK → PR #29 (헤드 8f14aa4): 관리 세션 검토 통과, 제목 깨짐 고침, [Claude] 댓글. 병합은 소유자 결정. 최종본은 소유자가 Veo 클립을 넣은 뒤 만듦
   - #27 MUON: 12-15 재실행. 산출물은 ai/issue-27(bf5fad7)에 다 있음(임시판 30초·1920×1080·30fps·H.264, 카피 확정본 일치) but GPT 사용 한도로 마무리 전 멈춤, PR 아직 없음. 주의: `tools/video/assemble-30s.ps1`을 #28과 따로 새로 만들어 두 PR을 함께 병합하면 이 파일이 충돌(add/add) → 병합 시 하나로 통일 필요
   - #26 NOCTURNE: 아직 시작 안 됨
+
+- [ ] 12-21~23 MUON 마케팅 사례 (관리 세션 검토 완료, 병합은 소유자 결정)
+  - #33 생활 사진 7장 → PR #34: 통과, 소유자 승인으로 review/all 병합(f5917cd). 인스타 카드뉴스(작업 A)도 병합(a40d2ce)
+  - #32 마케팅 사례 원고 → PR #35: 통과. 소유자 결정 5건 반영(56392c5): 제안 전부 확정, 인스타그램 발견 채널, 자사몰 재구매 혜택 = 할인 없이 함께 쓸 조명·그릇 소개, KPI `[00]` 유지, STILL 상세 제작
+  - #36 STILL 상세 → PR #37: 구조 통과. 생성 파일·높이 3515는 관리 세션(6c486d2)·작업 C(81343ec)가 보충. 29장 board=page. 카피·향·용기 `[00]` 대기
+  - #38 비슷한 브랜드 문구 조사 → STILL 카피: AI팀 결론 T2+B1+A1(Evening begins when you light the candle. / 집에 들어와 가방을 내려놓아요… / Same room, softer.). 소유자 PC에서 웹 접속이 막혀 브랜드 조사표는 비어 있음. 소유자 선택 대기
+  - #40 STILL 원룸 전후 사진 m24 2장 (작업 C가 생성, AI팀 대기)
+  - 소유자 방향(12-21): 퇴근 후 아무도 없는 어두운 집의 감정을 빛의 온기로. 단, 그 감정을 직접 말하지 않음(거부감)
+  - MUON 생성 순서: `generators/muon/build.py` → `generators/promo/pages.py` (상세·랜딩 홍보 섹션). build.py만 돌리면 Detail_SlowSupper·Landing이 짧아짐
+- [ ] PR #39 NOCTURNE·RANOK 사례 원고 (작업 C): 검토·병합 대기
 
 ## 7. 보고 방식 (하위 세션)
 - 일 하나가 끝나면: 커밋·푸시 → 이 문서 3절 자기 상태와 6절 체크를 한 줄 갱신 → 부모 세션에 send_message로 한 줄 보고 (`[완료] 무엇 / 커밋 / 다음`).
