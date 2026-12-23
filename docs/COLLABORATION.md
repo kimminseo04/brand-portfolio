@@ -69,3 +69,4 @@ GitHub 저장소가 공용 작업대예요. 두 AI는 서로 직접 대화하지
 - 12-23 Claude: 스토리보드·Flow 붙여넣기 웹(web/storyboard, web/paste) 재생성(흰 무광 그릇 문구). 광고영상 클립 안내판(claude.ai 아티팩트) 전달, 소유자가 Sora·Veo로 클립 제작 예정.
 - 12-23 Claude: NOCTURNE 광고영상 엔드카드 영어 줄 아래 번역 추가(소유자 결정), 60초·15초 재편집.
 - 12-23 Claude: MUON 광고영상 엔드카드 '無溫 · HOME LIVING' 아래 '무온 · 홈리빙' 추가(소유자 결정), 60초·15초 재편집.
+- 12-23 Claude: 첫 실사 클립 N04(Gemini Veo, 소유자 업로드) 반영. assemble.py: Gemini 별 워터마크 자동 지움(delogo), NOCTURNE 60초·15초 재편집.

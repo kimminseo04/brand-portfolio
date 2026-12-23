@@ -29,6 +29,24 @@ BED = {
 }
 
 
+
+# Gemini app (Veo) clips carry a small sparkle mark near the bottom-right corner; blur it out.
+# Box as fractions of the frame, measured on a 1280x720 Veo clip (centre about 1160,600).
+WATERMARK = {'gemini': (.875, .79, .065, .115)}
+
+
+def watermark_off(path):
+    try:
+        out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
+                              '-of', 'csv=p=0', path], capture_output=True, text=True).stdout.strip().split(',')
+        w, h = int(out[0]), int(out[1])
+    except Exception:
+        return ''
+    if w * 9 != h * 16:   # 9:16 clips (Sora/Veo vertical) are handled when one arrives
+        return ''
+    x, y, bw, bh = WATERMARK['gemini']
+    return 'delogo=x=%d:y=%d:w=%d:h=%d,' % (x * w, y * h, bw * w, bh * h)
+
 def src_for(sid, tag):
     vert = os.path.join(V, 'clips', sid + '_9x16.mp4')   # a clip made in 9:16 for the vertical cut wins there
     if tag == '9x16' and os.path.exists(vert):
@@ -60,13 +78,16 @@ def build(f, tag):
         dis = tag == '16x9' and k > 0 and ('디졸브' in s['trans'])
         dd = d + (XF if dis else 0)
         durs.append((dd, dis))
-        if s['frame'] == 'END':
-            inputs += ['-loop', '1', '-t', '%.3f' % dd, '-i', os.path.join(V, 'cards', '%s_end_%s.png' % (f['key'], tag))]
-        else:
-            p, _ = src_for(s['id'], tag)
+        pre = ''
+        if s['frame'] != 'END':
+            p, is_clip = src_for(s['id'], tag)
             inputs += ['-i', p]
-        chains.append('[%d:v]trim=0:%.3f,setpts=PTS-STARTPTS,fps=%d,scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,format=yuv420p,settb=1/24[s%d]' % (
-            k, dd, FPS, W, H, W, H, k))
+            if is_clip:
+                pre = watermark_off(p)
+        else:
+            inputs += ['-loop', '1', '-t', '%.3f' % dd, '-i', os.path.join(V, 'cards', '%s_end_%s.png' % (f['key'], tag))]
+        chains.append('[%d:v]%strim=0:%.3f,setpts=PTS-STARTPTS,fps=%d,scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,format=yuv420p,settb=1/24[s%d]' % (
+            k, pre, dd, FPS, W, H, W, H, k))
     # join: concat for cuts, xfade for dissolves
     cur, t = 's0', durs[0][0]
     end_t = None
