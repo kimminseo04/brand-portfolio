@@ -54,6 +54,31 @@ SPEC = {
  'R12': dict(src='ranok/r09_night_waves', cam=(.5, .5, 1.0, .5, .5, 1.05), fx=[('shimmer', .5)]),
 }
 
+# AI-team start frames (issue #45): exports/video/frames/<ID>.jpg, when present, replaces the photo/drawn shot
+FRAMES = os.path.join(ROOT, 'exports', 'video', 'frames')
+FRAME_SPEC = {
+ 'N01': dict(cam=(.5, .55, 1.0, .5, .52, 1.08), fx=[('rain', 1.0)]),
+ 'N02': dict(cam=(.5, .5, 1.0, .52, .5, 1.1), fx=[('haze', .2)]),
+ 'N03': dict(cam=(.5, .5, 1.0, .5, .5, 1.06)),
+ 'N04': dict(cam=(.45, .5, 1.05, .55, .5, 1.12)),
+ 'N08': dict(cam=(.5, .5, 1.0, .5, .5, 1.05)),
+ 'N13': dict(cam=(.5, .5, 1.04, .5, .5, 1.0), fx=[('rain', .4)]),
+ 'M01': dict(cam=(.5, .5, 1.0, .5, .5, 1.04), fx=[('dust', 40)]),
+ 'M03': dict(cam=(.5, .5, 1.0, .5, .5, 1.05), fx=[('dusk', .4)]),
+ 'M05': dict(cam=(.5, .5, 1.0, .5, .5, 1.08)),
+ 'M06': dict(cam=(.5, .5, 1.0, .5, .5, 1.06), fx=[('flicker_auto', .1)]),
+ 'M08': dict(cam=(.55, .55, 1.0, .55, .55, 1.08), fx=[('flicker_auto', .1)]),
+ 'M09': dict(cam=(.5, .5, 1.0, .5, .5, 1.06), fx=[('flicker_auto', .1)]),
+ 'R02': dict(cam=(.5, .5, 1.0, .5, .5, 1.1)),
+ 'R05': dict(cam=(.5, .5, 1.06, .5, .5, 1.0), fx=[('sweep', (255, 230, 200), .35)]),
+ 'R06': dict(cam=(.5, .5, 1.0, .5, .5, 1.06)),
+ 'R07': dict(cam=(.5, .6, 1.0, .5, .6, 1.08), fx=[('shimmer', .58), ('steam', (.5, .7, .4))]),
+ 'R08': dict(cam=(.5, .5, 1.0, .5, .5, 1.06), fx=[('sunglow', .3)]),
+}
+for _k, _v in FRAME_SPEC.items():
+    if os.path.exists(os.path.join(FRAMES, _k + '.jpg')):
+        SPEC[_k] = dict(src='@frames/' + _k, **_v)
+
 
 def ease(t, kind):
     if kind == 'out':
@@ -69,7 +94,8 @@ _cache = {}
 def load(src, W, H):
     key = (src, W, H)
     if key not in _cache:
-        im = Image.open(os.path.join(ROOT, 'assets', src + '.jpg')).convert('RGB')
+        path = os.path.join(FRAMES, src[8:] + '.jpg') if src.startswith('@frames/') else os.path.join(ROOT, 'assets', src + '.jpg')
+        im = Image.open(path).convert('RGB')
         s = max(2 * W / im.width, 2 * H / im.height, 1)
         if s > 1:
             im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
