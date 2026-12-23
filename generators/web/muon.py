@@ -2,7 +2,7 @@
 (product page, from the SLOW SUPPER detail page, with a live set builder)."""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'common'))
-from common import doc, img, NOTICE_MUON, svg_file
+from common import doc, img, NOTICE_MUON, svg_file, ASSETS
 from facts import MUON as MF
 
 FONTS = 'family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@400;500;700'
@@ -107,6 +107,26 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .intro.static .stage{position:relative;height:100svh;--r1:300vmax;--r2:300vmax;--w:0;--h:0;--h2:0;--f:1}
 @media(max-width:600px){.intro .fin{align-items:center;text-align:center;justify-content:flex-start;padding-top:14svh}.intro .c2{left:max(6vw,16px);right:auto;text-align:left;align-items:flex-start;bottom:auto;top:14svh}}
 @media(prefers-reduced-motion:reduce){.intro .hint span{animation:none}}
+/* before/after: same room, ceiling light vs one lamp + candle (issue #33; photos m20-m22 from GPT) */
+.ba-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;text-align:left}
+.ba{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--dark);--x:50%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ba .im,.ba .wait{position:absolute;inset:0;width:100%;height:100%}
+.ba .im img{width:100%;height:100%;object-fit:cover}
+.ba .bf{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba .rule{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#F3EDE3;box-shadow:0 0 8px rgba(0,0,0,.35);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--x);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#F3EDE3;color:var(--ink);display:grid;place-items:center;font:15px 'Noto Sans KR',sans-serif;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba input:focus-visible~.knob{outline:2px solid var(--cop);outline-offset:3px}
+.ba .tg{position:absolute;top:12px;font:500 12px 'Noto Sans KR',sans-serif;letter-spacing:.12em;background:rgba(30,27,24,.62);color:#F3EDE3;padding:4px 9px;pointer-events:none}
+.ba .tg.l{left:12px}.ba .tg.r{right:12px}
+.ba-cap{margin-top:12px;font:14px 'Noto Sans KR',sans-serif;color:var(--mute)}
+.wait{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,#2A2622 0 14px,#24201D 14px 28px);color:#C9B79E;font:13px/1.6 'Noto Sans KR',sans-serif}
+.wait.cold{background:repeating-linear-gradient(135deg,#D8DCDF 0 14px,#CFD4D8 14px 28px);color:#5E646A}
+.line .ph{position:relative}
+.line .ph .scn{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.line:hover .ph .scn,.line:focus-visible .ph .scn{opacity:1}
+@media(max-width:900px){.ba-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.ba-grid{grid-template-columns:minmax(0,1fr)}}
 """
 
 
@@ -140,7 +160,7 @@ def intro():
             '<p class="cap c2"><i>Stillness, scented.</i><span>향이 있는 고요함.</span></p>'
             '<div class="fin"><p class="mk">MUON</p><p class="b">Make room <i>for warmth.</i></p><p class="k">온기가 머물 자리를 만들어요.</p></div>'
             '<p class="hint" aria-hidden="true">스크롤해서 불을 켜 보세요<span>↓</span></p>'
-            '<a class="skip" href="#collection">건너뛰기</a></div></section>') % (
+            '<a class="skip" href="#light">건너뛰기</a></div></section>') % (
         img('muon', 'm05_afterglow_lamp', '어두운 방에 켜진 AFTERGLOW 조명', eager=True),
         img('muon', 'm01_hero_still_life', '구리 캔들과 돌, 연청 접시가 놓인 정물', eager=True))
 
@@ -173,14 +193,59 @@ addEventListener('resize', layout); still.addEventListener?.('change', mode); mo
 """
 
 
+def have(name):
+    return os.path.exists(os.path.join(ASSETS, 'muon', name + '.jpg'))
+
+
+def photo(name, alt, cold=False, sizes='(min-width:900px) 400px, (min-width:600px) 45vw, 92vw'):
+    """The GPT lifestyle photo if it is in assets/muon/, else a striped placeholder naming the file it waits for."""
+    if have(name):
+        return img('muon', name, alt, sizes=sizes)
+    return '<div class="wait%s" role="img" aria-label="%s (사진 준비 중)"><span>사진 준비 중<br>%s.jpg</span></div>' % (
+        ' cold' if cold else '', alt, name)
+
+
+# (file stem, scene label, after alt, before alt) — photos ordered in docs/briefs/gpt-muon-lifestyle.md
+SCENES = [('m20_studio', 'A · 원룸, 저녁 9시', '조명과 캔들만 켠 원룸', '천장 형광등만 켠 같은 원룸'),
+          ('m21_supper', 'B · 혼자 먹는 저녁', 'SLOW SUPPER 그릇에 담은 한 끼', '편의점 용기에 담긴 같은 한 끼'),
+          ('m22_entry', 'C · 퇴근 후 현관에서', '조명 하나만 켜진 방', '불이 꺼진 같은 방')]
+LINE_SCENE = {'m02_still_candle': ('m23_living', '사이드테이블의 STILL 캔들과 AFTERGLOW 조명'),
+              'm11_supper_bright': ('m21_supper_after', 'SLOW SUPPER 그릇에 담은 한 끼'),
+              'm05_afterglow_lamp': ('m20_studio_after', 'AFTERGLOW 조명을 켠 원룸')}
+
+
+def before_after():
+    cards = ''.join(
+        '<figure style="margin:0"><div class="ba"><div class="im">%s</div><div class="im bf">%s</div>'
+        '<span class="tg l">BEFORE · 전</span><span class="tg r">AFTER · 후</span><span class="rule"></span>'
+        '<input type="range" min="0" max="100" value="50" aria-label="%s: 전후 비교, 왼쪽은 전 오른쪽은 후">'
+        '<span class="knob" aria-hidden="true">↔</span></div><figcaption class="ba-cap">%s</figcaption></figure>' % (
+            photo(st + '_after', aft), photo(st + '_before', bef, cold=True), lab, lab)
+        for st, lab, aft, bef in SCENES)
+    return ('<section class="sec g" id="light"><div class="in center"><p class="lab">BEFORE / AFTER · 전후 비교</p>'
+            '<h2 class="h2" style="font-size:clamp(34px,4.6vw,64px)">Just enough light<br>to change everything.</h2>'
+            '<p style="margin-top:12px">모든 걸 바꾸기에 딱 충분한 빛.</p>'
+            '<div class="ba-grid">%s</div><p class="note">가운데 손잡이를 좌우로 끌어 보세요.</p></div></section>') % cards
+
+
+BA_JS = r"""
+document.querySelectorAll('.ba').forEach(b => { const r = b.querySelector('input');
+  const f = () => b.style.setProperty('--x', r.value + '%'); r.addEventListener('input', f); f(); });
+"""
+
+
 def home():
+    def ph(name, alt):
+        s = LINE_SCENE.get(name)
+        extra = img('muon', s[0], s[1], cls='scn', sizes='(min-width:900px) 400px, (min-width:600px) 45vw, 92vw') if s and have(s[0]) else ''
+        return img('muon', name, alt, sizes='(min-width:900px) 400px, (min-width:600px) 45vw, 92vw') + extra
     lines = ''.join(('<a class="line" href="%s"><div class="ph">%s</div><h3>%s<small>%s</small></h3><span class="pill">%s</span>'
                      '<p class="en">%s</p><p class="ko">%s</p><span class="sp">%s</span><div class="ft"><span class="pr">%s</span>'
                      '<span class="go">%s</span></div></a>') % (
-        href, img('muon', ph, a + ' ' + b, sizes='(min-width:900px) 400px, (min-width:600px) 45vw, 92vw'), a, b, tag, en, ko, sp, pr,
-        '자세히 →' if href.endswith('.html') else ('STILL' if 'still' in ph else 'AFTERGLOW'))
-        for a, b, en, ko, tag, sp, pr, ph, href in LINES)
-    body = (intro() + header() + '<main>'
+        href, ph(pic, a + ' ' + b), a, b, tag, en, ko, sp, pr,
+        '자세히 →' if href.endswith('.html') else ('STILL' if 'still' in pic else 'AFTERGLOW'))
+        for a, b, en, ko, tag, sp, pr, pic, href in LINES)
+    body = (intro() + header() + '<main>' + before_after().replace('%', '%%') +
             '<section class="sec g" id="collection"><div class="in center"><p class="lab">/02 COLLECTION · 컬렉션</p><h2 class="h2">COLLECTION</h2>'
             '<p style="margin-top:12px">캔들 · 테이블웨어 · 조명, 세 가지 라인</p><div class="lines" style="text-align:left">%s</div>'
             '<p class="note">%s</p></div></section>'
@@ -196,7 +261,7 @@ def home():
         ''.join(img('muon', n, a, sizes='(min-width:900px) 300px, 45vw') for n, a in
                 [('m07_grid_a', 'MUON 정물 1'), ('m07_grid_b', 'MUON 정물 2'), ('m07_grid_c', 'MUON 정물 3'), ('m07_grid_d', 'MUON 정물 4')]))
     doc('muon/index.html', 'MUON 無溫 — Make room for warmth.', '불빛 하나, 그릇 하나, 향 하나. 홈리빙 브랜드 MUON의 세 가지 라인 (포트폴리오용 가상 브랜드).',
-        FONTS, CSS, body, INTRO_JS, scheme='light', theme='#0B0907', icon='logo.svg')
+        FONTS, CSS, body, INTRO_JS + BA_JS, scheme='light', theme='#0B0907', icon='logo.svg')
 
 
 DCSS = """
