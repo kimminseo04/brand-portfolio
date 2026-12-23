@@ -66,8 +66,11 @@ def build(f, tag):
             k, dd, FPS, W, H, W, H, k))
     # join: concat for cuts, xfade for dissolves
     cur, t = 's0', durs[0][0]
+    end_t = None
     for k in range(1, len(seq)):
         dd, dis = durs[k]
+        if seq[k][0]['frame'] == 'END':
+            end_t = t - XF if dis else t   # letterbox bars stop here so the end card's notice line shows
         if dis:
             chains.append('[%s][s%d]xfade=transition=fade:duration=%.3f:offset=%.3f,settb=1/24[j%d]' % (cur, k, XF, t - XF, k))
             t += dd - XF
@@ -79,7 +82,8 @@ def build(f, tag):
     look = GRADE[f['key']] + ',noise=alls=7:allf=t+u,vignette=angle=PI/5'
     if tag == '16x9':
         b = BAR[f['key']]
-        look += ',drawbox=x=0:y=0:w=iw:h=%d:color=black:t=fill,drawbox=x=0:y=ih-%d:w=iw:h=%d:color=black:t=fill' % (b, b, b)
+        en = (":enable='lt(t,%.3f)'" % end_t) if end_t is not None else ''
+        look += ',drawbox=x=0:y=0:w=iw:h=%d:color=black:t=fill%s,drawbox=x=0:y=ih-%d:w=iw:h=%d:color=black:t=fill%s' % (b, en, b, b, en)
     look += ',fade=t=in:st=0:d=0.6,fade=t=out:st=%.3f:d=0.8' % (total - .8)
     chains.append('[%s]%s[g]' % (cur, look))
     # captions
