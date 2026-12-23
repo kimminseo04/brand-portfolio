@@ -7,7 +7,7 @@ SLOW SUPPER 그릇이 나오는 사진 20장을 **같은 파일 이름·같은 �
 - [ ] 20장 모두 `assets/muon/`에 같은 이름·같은 픽셀 크기로 덮어씀 (목록은 request.md 표)
 - [ ] 그릇에 연청·초록빛·유광 반사(줄무늬 하이라이트, 거울 같은 반짝임)가 하나도 없음
 - [ ] 20장의 그릇 색·점 밀도·질감이 서로, 그리고 `m06_vase`와 같은 계열
-- [ ] 그릇 모양·크기·비율·배치, 그릇 외 요소가 원본과 같음 (m08 단품 6장은 흰 배경 유지)
+- [ ] 그릇 모양·크기·비율·배치, 그릇 외 요소가 원본과 같음 (m08 단품 6장은 지금의 따뜻한 크림색 무지 배경 유지 — 순백 아님)
 - [ ] 사람·손·얼굴·글자·로고·실존 브랜드 없음, 3D 렌더·광고 스튜디오 느낌 없음
 - [ ] Claude가 빌드·웹·카드 내보내기로 반영하고 화면에서 확인
 
@@ -16,7 +16,11 @@ SLOW SUPPER 그릇이 나오는 사진 20장을 **같은 파일 이름·같은 �
 |---|---|
 | GPT | 20장을 원본 첨부 편집으로 다시 생성 → 같은 이름·크기로 덮어쓰기 (사진 파일만) |
 | Gemini | 20장 시각 검토: 서로/m06_vase와 일치, 연청·유광 잔존 여부, 구도 유지 |
-| Claude | 계획(이 문서), 크기·이름 검사, `sh tools/build_all.sh` → `python3 generators/web/build.py` → `node tools/export_web_cards.js`, 최종 확인·보고 |
+| Claude | 계획(이 문서), 크기·이름 검사(`python3 .ai-team/issue-41/check_photos.py`), `sh tools/build_all.sh` → `python3 generators/web/build.py` → `node tools/export_web_cards.js`, 최종 확인·보고 |
+
+Claude 확인(2026-12-23): 20장 실제 픽셀 크기를 재 보니 아래 표와 모두 같음. `check_photos.py`는 이름·크기·JPEG·RGB와 "a68e881 이후 실제로 바뀌었는지"를 장마다 검사(지금은 20장 모두 크기 OK, 아직 안 바뀜).
+주의: `tools/muon_set.py`는 옛 스크립트로, 돌리면 m08_set_dinner(700×600)·m09 견본을 잘라 붙인 사진으로 **덮어쓴다**. build_all.sh에 없으니 이번 작업에서는 절대 돌리지 않는다.
+영상(`generators/video/render.py`)도 이 사진들을 쓴다. 사진 반영 뒤 영상 다시 렌더는 소유자에게 따로 물어본다(이번 범위 밖).
 
 참고(Claude 확인): MUON 사진은 `tools/photo_grade.py`의 PLAN에 없어서 빌드 때 다시 그레이딩되지 않는다. 즉 GPT가 넣은 파일이 그대로 쓰인다. 그릇 문구("Speckled White 점박이 백토 · 무광", "Raw Texture 거친 흙 질감")는 이미 코드에 반영돼 있다.
 
@@ -27,6 +31,7 @@ SLOW SUPPER 그릇이 나오는 사진 20장을 **같은 파일 이름·같은 �
 - 출력은 원본과 **같은 픽셀 크기**. 다르면 원본 비율로 생성 후 정확히 리사이즈. JPEG, 같은 파일 이름.
 - 주의: `m07_grid_c`의 테두리는 유약이 고여 **살짝 반짝인다**. 거기서는 **점(철분 점)의 크기·밀도·색만** 가져오고, 표면 마감은 `m06_vase`처럼 **완전 무광**으로.
 - 조명 방향·색온도는 원본 그대로 두고, 그릇 위 하이라이트만 넓고 부드럽게(무광 확산) 바꾼다.
+- 촛불 장면(m08_set_group 등)에서는 흰 흙이 따뜻한 빛을 받아 살짝 크림·호박빛으로 보이는 건 괜찮다. 다만 연청·초록 기운이 남거나, 장면 전체 색을 흰색으로 바꾸면 안 된다. 지금 그릇의 줄무늬 유광 하이라이트(머그·볼 표면)가 가장 잘 남는 부분이니 특히 확인.
 
 ### 공통 프롬프트 (영어로 붙여 넣기)
 ```
@@ -54,7 +59,7 @@ Output size: [W]x[H] px.
 | m11_supper_bright | 1254×1254 | Change every dish on the table; leave the food as it is. |
 | m04_plate_macro | 1122×1402 | Macro of a dinner plate: speckles and throwing rings clearly visible, zero glaze shine. |
 | m04_supper_detail | 1122×1402 | Rim macro: rough matte edge, speckles, faint rings, zero glaze shine. |
-| m08_set_dinner / dessert / bowl / mug / rice / oval | 1400×1200 each | Single product on the same plain white background and soft shadow; outline unchanged. |
+| m08_set_dinner / dessert / bowl / mug / rice / oval | 1400×1200 each | Single product on the same plain warm-cream background (not pure white) and soft shadow; outline unchanged. |
 | m08_set_group | 2000×1125 | All six pieces; same candles and linen; every piece the same clay and speckle. |
 | m09_glaze_ivory | 460×460 | Flat close-up swatch filling the frame: white clay with iron speckles ("Speckled White"). |
 | m09_glaze_celadon | 460×460 | Flat close-up swatch: rough clay grain and faint throwing rings ("Raw Texture"), same white clay — NOT celadon. Keep the file name. |
