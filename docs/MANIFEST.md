@@ -3,7 +3,7 @@
 - A: `preview/<brand>/<시안>.html` — 원본 시안과 같은 크기, 글자 포함 완성본
 - B: `assets/<brand>/…` — 글자 없는 사진 원본(라벨 무지). 한 시안이 여러 장을 쓰면 모두 적음
 - 원본 JPG: GPT에게 보낸 시안 내보내기(`GPT전달/<폴더>/<시안>.jpg`). 크기는 원본 JPG 픽셀 = 생성 보드 크기(`canvas.json`)로 일치 확인
-총 28개 시안.
+총 29개 시안.
 
 - B 사진: 장면 원본 사진(`assets/`). B 합성본: 시안과 같은 크기에서 글자만 뺀 이미지(`exports/B/`, `node tools/export_b.js . exports/B`)
 - 생성: `python3 tools/manifest.py` (preview를 다시 만든 뒤 실행)
@@ -33,7 +33,8 @@
 | `canvases/muon/Card_01.dc.html`<br>카드뉴스 1/3 | `2_MUON/Card_01.jpg` | 1080×1350 | `preview/muon/Card_01.html` | `exports/B/muon/Card_01.jpg` | `assets/muon/m03_supper_top.jpg` |
 | `canvases/muon/Card_02.dc.html`<br>카드뉴스 2/3 | `2_MUON/Card_02.jpg` | 1080×1350 | `preview/muon/Card_02.html` | `exports/B/muon/Card_02.jpg` | `assets/muon/m02_still_candle.jpg`<br>`assets/muon/m04_supper_detail.jpg`<br>`assets/muon/m05_afterglow_lamp.jpg` |
 | `canvases/muon/Card_03.dc.html`<br>카드뉴스 3/3 | `2_MUON/Card_03.jpg` | 1080×1350 | `preview/muon/Card_03.html` | `exports/B/muon/Card_03.jpg` | `assets/muon/m02_still_candle.jpg`<br>`assets/muon/m03_supper_top.jpg`<br>`assets/muon/m05_afterglow_lamp.jpg` |
-| `canvases/muon/Detail_SlowSupper.dc.html`<br>상세페이지 · SLOW SUPPER | `2_MUON/Detail_SlowSupper.jpg` | 860×5054 | `preview/muon/Detail_SlowSupper.html` | `exports/B/muon/Detail_SlowSupper.jpg` | `assets/muon/m03_supper_top.jpg`<br>`assets/muon/m08_set_bowl.jpg`<br>`assets/muon/m08_set_dessert.jpg`<br>`assets/muon/m08_set_dinner.jpg`<br>`assets/muon/m08_set_group.jpg`<br>`assets/muon/m08_set_mug.jpg`<br>`assets/muon/m08_set_oval.jpg`<br>`assets/muon/m08_set_rice.jpg`<br>`assets/muon/m09_glaze_celadon.jpg`<br>`assets/muon/m09_glaze_ivory.jpg` |
+| `canvases/muon/Detail_SlowSupper.dc.html`<br>상세페이지 · SLOW SUPPER | `2_MUON/Detail_SlowSupper.jpg` | 860×5090 | `preview/muon/Detail_SlowSupper.html` | `exports/B/muon/Detail_SlowSupper.jpg` | `assets/muon/m03_supper_top.jpg`<br>`assets/muon/m08_set_bowl.jpg`<br>`assets/muon/m08_set_dessert.jpg`<br>`assets/muon/m08_set_dinner.jpg`<br>`assets/muon/m08_set_group.jpg`<br>`assets/muon/m08_set_mug.jpg`<br>`assets/muon/m08_set_oval.jpg`<br>`assets/muon/m08_set_rice.jpg`<br>`assets/muon/m09_glaze_celadon.jpg`<br>`assets/muon/m09_glaze_ivory.jpg` |
+| `canvases/muon/Detail_Still.dc.html`<br>상세페이지 · STILL | `2_MUON/Detail_Still.jpg` | 860×3547 | `preview/muon/Detail_Still.html` | `exports/B/muon/Detail_Still.jpg` | `assets/muon/m02_still_candle.jpg`<br>`assets/muon/m05_afterglow_lamp.jpg`<br>`assets/muon/m11_supper_bright.jpg` |
 | `canvases/muon/Landing.dc.html`<br>랜딩페이지 · MUON | `2_MUON/Landing.jpg` | 1920×5784 | `preview/muon/Landing.html` | `exports/B/muon/Landing.jpg` | `assets/muon/m01_hero_still_life.jpg`<br>`assets/muon/m02_still_candle.jpg`<br>`assets/muon/m03_supper_top.jpg`<br>`assets/muon/m05_afterglow_lamp.jpg`<br>`assets/muon/m06_vase.jpg`<br>`assets/muon/m11_supper_bright.jpg` |
 | `canvases/muon/Main.dc.html`<br>배너 · MUON 브랜드 | `2_MUON/Main.jpg` | 1080×1080 | `preview/muon/Main.html` | `exports/B/muon/Main.jpg` | `assets/muon/m00_main_still_life.jpg` |
 | `canvases/muon/Promo_Afterglow.dc.html`<br>홍보 배너 · AFTERGLOW | — (신규 홍보 배너) | 1080×1080 | `preview/muon/Promo_Afterglow.html` | `exports/B/muon/Promo_Afterglow.jpg` | `assets/muon/m05_afterglow_lamp.jpg` |

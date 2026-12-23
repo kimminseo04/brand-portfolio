@@ -6,7 +6,7 @@ badge, price and period — not just a product photo. Each banner uses a differe
 
 Rules kept: no invented numbers (price / discount / dates are [placeholders]), every English line has a
 Korean line, no Christmas motifs, liquor banners carry the fictional-brand + drinking notice.
-Promo labels (NEW RELEASE, WARM WEEK …) are proposals: candidates are listed in PROMO_COPY_CANDIDATES.
+Promo labels (NEW RELEASE, QUIET HOURS …) are proposals: candidates are listed in PROMO_COPY_CANDIDATES.
 
 Run: python3 generators/promo/build.py   (writes canvases/<brand>/Promo_*.dc.html and adds them to canvas.json)
 """
@@ -51,7 +51,7 @@ PROMO_COPY_CANDIDATES = {
     'glow': [('HOT WINE NIGHTS', '따뜻한 와인의 밤'), ('WARM IT UP', '데워 마시는 와인'), ('COLD CITY', '차가운 도시')],
     'feliz': [('PARTY WEEK', '파티 위크'), ('LATE NIGHT', '늦은 밤'), ('FIESTA', '피에스타')],
     'stac': [('LIMITED RELEASE', '한정 출시'), ("COLLECTOR'S PICK", '컬렉터 추천'), ('SMOKE SEASON', '스모크 시즌')],
-    'still': [('WARM WEEK', '웜 위크'), ('QUIET HOURS', '고요한 시간'), ('SCENT WEEK', '향기 주간')],
+    'still': [('QUIET HOURS', '고요한 시간'), ('SCENT WEEK', '향기 주간')],
     'supper': [('TABLE FOR ONE', '나를 위한 식탁'), ('TABLE WEEK', '테이블 위크'), ('NEW SET', '새 구성')],
     'glowlamp': [('NEW LIGHT', '새 조명 출시'), ('EVENING LIGHT', '저녁의 빛'), ('LIGHT WEEK', '라이트 위크')],
     'ranok': [('PRIVATE POOL VILLA', '프라이빗 풀빌라'), ('OCEAN VIEW STAY', '오션뷰 독채'), ('SLOW MORNING', '느린 아침')],
@@ -317,15 +317,15 @@ SERIF = "font-family:'Cormorant Garamond',serif"
 
 
 def still():
-    en, ko = P('still')
+    en, ko = 'Make room for warmth.', '온기가 머물 자리를 만들어요'  # owner 2026-12-23: replaces WARM WEEK
     inner = (
         photo('muon', 'm02_still_candle', 0, 0, 1080, 1080, 1080, (0, 0))
         + '<div style="position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(180deg,rgba(231,227,219,.92) 30%,rgba(231,227,219,0))"></div>'
         + '<div style="position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(0deg,rgba(231,227,219,.95) 25%,rgba(231,227,219,0))"></div>'
         + '<div style="position:absolute;left:72px;top:60px;right:72px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.32em;color:#6E675E"><span>MUON — STILL</span><span>CANDLE<span style="letter-spacing:.04em"> · 캔들</span></span></div>'
-        + ('<div style="position:absolute;left:66px;top:96px;%s;font-weight:600;font-size:168px;line-height:.9;color:%s;letter-spacing:-2px">%s</div>'
-           % (SERIF, INK, en.replace(' ', '<br><span style="font-style:italic;color:%s">' % COPPER) + '</span>'))
-        + '<div style="position:absolute;left:74px;top:410px;%s;font-size:28px;font-weight:500;color:%s">%s · 캔들 기획전</div>' % (KSER, INK, ko)
+        + ('<div style="position:absolute;left:66px;top:96px;%s;font-weight:600;font-size:110px;line-height:.95;color:%s;letter-spacing:-1px">%s</div>'
+           % (SERIF, INK, ' '.join(en.split()[:len(en.split())//2]) + '<br><span style="font-style:italic;color:%s">' % COPPER + ' '.join(en.split()[len(en.split())//2:]) + '</span>'))
+        + '<div style="position:absolute;left:74px;top:410px;%s;font-size:28px;font-weight:500;color:%s">%s</div>' % (KSER, INK, ko)
         + sticker(780, 150, 210, COPPER, '#F4EFE6', [('45', 'font-family:Inter,sans-serif;font-weight:400;font-size:62px;letter-spacing:-2px'), ('HOURS', SERIF + ';font-size:24px;letter-spacing:.2em;margin-top:2px'), ('200g 소이 왁스', '%s;font-size:13px;margin-top:6px' % KS)],
                   rot=0, font="'Cormorant Garamond',serif", ring='rgba(244,239,230,.45)')
         + ('<div style="position:absolute;left:74px;bottom:110px;width:600px">'
@@ -334,7 +334,7 @@ def still():
            % (SERIF, INK, SERIF, INK, KS))
         + ('<div style="position:absolute;right:74px;bottom:112px;text-align:right;font-size:15px;line-height:1.9;letter-spacing:.08em;color:#6E675E">'
            'SOY WAX · COTTON WICK<br>COPPER VESSEL · 구리빛 용기</div>')
-        + '<div style="position:absolute;left:74px;right:74px;bottom:58px;border-top:1px solid #B9B0A2;padding-top:12px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.16em;color:#6E675E"><span>CANDLE · 캔들</span><span>MAKE ROOM FOR WARMTH · 온기가 머물 자리를 만들어요</span></div>'
+        + '<div style="position:absolute;left:74px;right:74px;bottom:58px;border-top:1px solid #B9B0A2;padding-top:12px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.16em;color:#6E675E"><span>CANDLE · 캔들</span><span>MUON 無溫</span></div>'
         + notice(NOTICE_OTHER, '#8C857A', 18))
     return board(inner, STONE, INK)
 

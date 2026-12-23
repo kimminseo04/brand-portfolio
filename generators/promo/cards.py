@@ -21,7 +21,7 @@ LIQ, MUF, RAF, pick = pb.LIQUOR, pb.MUON_F, pb.RANOK_F, pb.pick
 MUON_PRICE = {'still': MUF['still']['price'], 'supper': MUF['supper']['set_price'], 'glowlamp': MUF['glowlamp']['price']}
 
 # umbrella campaign per brand (proposal, EN — KO); alternatives in the report
-UMBRELLA = {'nocturne': ('SIX MOODS', '여섯 가지 기분'), 'muon': ('WARM WEEK', '웜 위크'), 'ranok': ('PRIVATE POOL VILLA', '프라이빗 풀빌라')}
+UMBRELLA = {'nocturne': ('SIX MOODS', '여섯 가지 기분'), 'muon': ('Make room for warmth.', '온기가 머물 자리를 만들어요'), 'ranok': ('PRIVATE POOL VILLA', '프라이빗 풀빌라')}
 
 # where the product sits in each photo (fraction of width, height) and which labels are still drawn in code
 FOCUS = {'n02_gin': (.5, .45), 'n03_fizz': (.72, .5), 'n04_feliz': (.52, .45), 'n05_snow': (.7, .5), 'n06_glow': (.55, .5),
@@ -228,11 +228,10 @@ def m_main():
         fit('muon', 'm00_main_still_life', 0, 0, 1080, 1080)
         + '<div style="position:absolute;left:96px;top:96px;%s;font-weight:400;font-size:100px;line-height:1;color:%s">無<br>溫</div>' % (KSER, INK)
         + '<div style="position:absolute;left:520px;top:100px;font-size:13px;letter-spacing:.3em;color:%s">MUON · 무온 — HOME LIVING</div>' % MUTE
-        + ('<div style="position:absolute;left:514px;top:140px;%s;font-weight:300;font-size:120px;line-height:.9;color:%s">%s</div>'
-           % (SER, INK, en.replace(' ', '<br><span style="font-style:italic;color:%s">' % COPPER) + '</span>'))
-        + '<div style="position:absolute;left:522px;top:372px;%s;font-weight:600;font-size:26px;color:%s">%s · 세 가지 라인 기획전</div>' % (KSER, INK, ko)
-        + ('<div style="position:absolute;left:522px;top:430px;%s;font-style:italic;font-size:30px;color:%s">Make room for warmth.</div>'
-           '<div style="position:absolute;left:522px;top:472px;font-size:16px;line-height:1.7;color:%s">온기가 머물 자리를 만들어요.<br>아무것도 없지만, 따뜻한.</div>' % (SER, INK, MUTE))
+        + ('<div style="position:absolute;left:514px;top:140px;%s;font-weight:300;font-size:84px;line-height:.95;color:%s">%s</div>'
+           % (SER, INK, ' '.join(en.split()[:len(en.split())//2]) + '<br><span style="font-style:italic;color:%s">' % COPPER + ' '.join(en.split()[len(en.split())//2:]) + '</span>'))
+        + '<div style="position:absolute;left:522px;top:372px;%s;font-weight:600;font-size:26px;color:%s">%s · 세 가지 라인</div>' % (KSER, INK, ko)
+        + '<div style="position:absolute;left:522px;top:424px;font-size:16px;line-height:1.7;color:%s">아무것도 없지만, 따뜻한.</div>' % MUTE
         + '<div style="position:absolute;left:522px;right:64px;top:560px">%s<div style="border-top:1px solid %s"></div></div>' % (rows, HAIR)
         + m_badge(820, 760, 180)
         + '<div style="position:absolute;left:522px;top:770px;font-size:15px;letter-spacing:.14em;color:%s">%s</div>' % (MUTE, 'CANDLE · TABLEWARE · LIGHT')
@@ -247,8 +246,8 @@ def m_card1():
         + '<div style="position:absolute;left:380px;top:420px;width:200px;height:930px;background:linear-gradient(90deg,%s,rgba(231,227,219,0))"></div>' % STONE
         + topbar('MUON — 나를 위한 한 끼', '', '01 / 03 →', MUTE)
         + '<div style="position:absolute;left:64px;top:118px;font-size:16px;color:%s">혼자 먹는 저녁도, 손님처럼</div>' % MUTE
-        + ('<div style="position:absolute;left:58px;top:150px;%s;font-weight:300;font-size:176px;line-height:.86;color:%s;letter-spacing:-3px">%s</div>'
-           % (SER, INK, en.replace(' ', '<br><span style="font-style:italic;color:%s">' % COPPER) + '</span>'))
+        + ('<div style="position:absolute;left:58px;top:150px;%s;font-weight:300;font-size:80px;line-height:.95;color:%s;letter-spacing:-1px">%s</div>'
+           % (SER, INK, ' '.join(en.split()[:len(en.split())//2]) + '<br><span style="font-style:italic;color:%s">' % COPPER + ' '.join(en.split()[len(en.split())//2:]) + '</span>'))
         + '<div style="position:absolute;left:66px;top:470px;%s;font-weight:600;font-size:30px;color:%s">%s</div>' % (KSER, INK, ko)
         + ('<div style="position:absolute;left:66px;top:560px;width:330px"><div style="%s;font-weight:500;font-size:50px;line-height:1.02;color:%s">Every meal<br>is a <i style="color:%s">warm</i><br><i style="color:%s">welcome.</i></div>'
            '<div style="margin-top:26px;%s;font-weight:400;font-size:18px;line-height:1.65;color:%s">나를 위한 한 끼를<br>5분 만에 근사하게 차리는 법</div></div>' % (SER, INK, COPPER, COPPER, KSER, MUTE))
@@ -301,11 +300,11 @@ def m_card3():
         + ('<div style="position:absolute;left:64px;top:120px;%s;font-weight:300;font-size:112px;line-height:.92;color:#F1E6D3">Make room<br>for <i style="color:#E7B98A">warmth.</i></div>'
            '<div style="position:absolute;left:66px;top:350px;font-size:19px;line-height:1.7;color:#C9BDA8">온기가 머물 자리를 만들어요.<br>아무것도 없지만, 따뜻한.</div>' % SER)
         + m_badge(820, 130, 190)
-        + '<div style="position:absolute;left:64px;top:480px;font-size:14px;letter-spacing:.24em;color:#B5A994">%s · %s — THREE LINES</div>' % (en, ko)
+        + '<div style="position:absolute;left:64px;top:480px;font-size:14px;letter-spacing:.24em;color:#B5A994">THREE LINES · 세 가지 라인</div>'
         + tiles
         + ('<div style="position:absolute;left:64px;right:64px;bottom:66px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(241,230,211,.25);padding-top:16px">'
            '<span style="font-size:15px;letter-spacing:.14em;color:#B5A994">%s</span>'
-           '<span style="border:1px solid #F1E6D3;color:#F1E6D3;padding:12px 22px;%s;font-size:17px">컬렉션 보러 가기 →</span></div>' % ('MAKE ROOM FOR WARMTH', KSER))
+           '<span style="border:1px solid #F1E6D3;color:#F1E6D3;padding:12px 22px;%s;font-size:17px">컬렉션 보러 가기 →</span></div>' % ('MUON 無溫 · HOME LIVING', KSER))
         + notice(NOTICE_OTHER, '#8F8574', 22))
     write('muon', 'Card_03.dc.html', 'MUON 카드뉴스 3 마무리', card(inner, '#1E1B18', '#F1E6D3'), '#1E1B18')
 

@@ -164,13 +164,19 @@ const boards = {
       "Detail_SlowSupper.html",
       "상세페이지 · SLOW SUPPER",
       860,
-      5054
+      5090
     ],
     [
       "Landing.html",
       "랜딩페이지 · MUON",
       1920,
       5784
+    ],
+    [
+      "Detail_Still.html",
+      "상세페이지 · STILL",
+      860,
+      3547
     ]
   ]
 };

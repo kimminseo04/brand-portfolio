@@ -156,7 +156,7 @@ def landing_pages():
     # NOCTURNE: one line-up only (owner 2026-12-10) — the landing's own line-up carries photo, price and ABV
     jobs = [('nocturne', 2, '6 MOODS · 여섯 가지 기분', None),
             ('muon', 3, 'CANDLE · TABLEWARE · LIGHT',
-             event('muon', 'COLLECTION · 컬렉션', 'WARM WEEK', '웜 위크 · 세 가지 라인', '※ 포트폴리오용 가상 브랜드입니다. 제품 정보는 비슷한 실제 판매 상품을 참고했습니다.', m_tiles)),
+             event('muon', 'COLLECTION · 컬렉션', 'Make room for warmth.', '온기가 머물 자리를 만들어요 · 세 가지 라인', '※ 포트폴리오용 가상 브랜드입니다. 제품 정보는 비슷한 실제 판매 상품을 참고했습니다.', m_tiles)),
             # RANOK landing is a stay homepage with its own VILLAS section: announce bar only
             ('ranok', 0, '제주 서귀포 · 오션뷰 독채 3동', None)]
     for brand, at, line, ev in jobs:

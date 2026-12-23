@@ -183,12 +183,12 @@ def still():
                '<div class="stk" style="background:#8C4F2C;color:#F3EDE3;transform:none;font:calc(var(--u)*1.1)/1.2 \'Noto Sans KR\'">'
                '<b style="font:300 calc(var(--u)*5)/1 \'Cormorant Garamond\',serif">45</b><span style="font:calc(var(--u)*1.3) \'Cormorant Garamond\';letter-spacing:.2em">HOURS</span>200g 소이 왁스</div>'
                '<div class="c" style="font-family:\'Noto Serif KR\',serif"><div class="top"><span>MUON — STILL</span><span>CANDLE · 캔들</span></div>'
-               '<p style="font:300 calc(var(--u)*12)/.86 \'Cormorant Garamond\',serif">WARM<br><i style="color:#8C4F2C">WEEK</i></p>'
-               '<p style="font-size:calc(var(--u)*1.9)">웜 위크 · 캔들 기획전</p>'
+               '<p style="font:300 calc(var(--u)*7.5)/.95 \'Cormorant Garamond\',serif">Make room<br><i style="color:#8C4F2C">for warmth.</i></p>'
+               '<p style="font-size:calc(var(--u)*1.9)">온기가 머물 자리를 만들어요</p>'
                '<div class="grow"></div>'
                '<div><p style="font:calc(var(--u)*5) \'Cormorant Garamond\',serif;letter-spacing:.06em">STILL</p><p class="sm"><i style="font-family:\'Cormorant Garamond\'">Stillness, scented.</i> — 향이 있는 고요함.</p>'
                '<p style="font:calc(var(--u)*1.1)/1.6 \'Noto Sans KR\';letter-spacing:.12em;margin-top:.6em;opacity:.8">SOY WAX · COTTON WICK<br>COPPER VESSEL · 구리빛 용기</p></div>'
-               '<div class="ft"><span>CANDLE · 캔들</span><span>MAKE ROOM FOR WARMTH · 온기가 머물 자리를 만들어요</span></div><p class="nt">%s</p></div>' % NOTICE_MUON)
+               '<div class="ft"><span>CANDLE · 캔들</span><span>MUON 無溫</span></div><p class="nt">%s</p></div>' % NOTICE_MUON)
 
 
 def supper():
