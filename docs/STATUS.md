@@ -68,7 +68,7 @@
   - #27 MUON: 12-15 재실행. 산출물은 ai/issue-27(bf5fad7)에 다 있음(임시판 30초·1920×1080·30fps·H.264, 카피 확정본 일치) but GPT 사용 한도로 마무리 전 멈춤, PR 아직 없음. 주의: `tools/video/assemble-30s.ps1`을 #28과 따로 새로 만들어 두 PR을 함께 병합하면 이 파일이 충돌(add/add) → 병합 시 하나로 통일 필요
   - #26 NOCTURNE: 아직 시작 안 됨
 
-- [ ] 12-21~23 MUON 마케팅 사례 (관리 세션 검토 완료, 병합은 소유자 결정)
+- [x] 12-21~23 MUON 마케팅 사례 (#34·#35·#37 모두 review/all 병합, 12-23)
   - #33 생활 사진 7장 → PR #34: 통과, 소유자 승인으로 review/all 병합(f5917cd). 인스타 카드뉴스(작업 A)도 병합(a40d2ce)
   - #32 마케팅 사례 원고 → PR #35: 통과. 소유자 결정 5건 반영(56392c5): 제안 전부 확정, 인스타그램 발견 채널, 자사몰 재구매 혜택 = 할인 없이 함께 쓸 조명·그릇 소개, KPI `[00]` 유지, STILL 상세 제작
   - #36 STILL 상세 → PR #37: 구조 통과. 생성 파일·높이 3515는 관리 세션(6c486d2)·작업 C(81343ec)가 보충. 29장 board=page. 카피·향·용기는 소유자가 12-23 작업 C 세션에서 결정(/01 처음 들이는 온기 하나, /02 같은 방, 불 하나 차이, 향 우디 앰버, 용기 구리 도금 스틸) → PR #39 브랜치에 반영
@@ -76,8 +76,8 @@
   - #40 STILL 원룸 전후 사진 m24 2장 (작업 C가 생성, AI팀 대기)
   - 소유자 방향(12-21): 퇴근 후 아무도 없는 어두운 집의 감정을 빛의 온기로. 단, 그 감정을 직접 말하지 않음(거부감)
   - MUON 생성 순서: `generators/muon/build.py` → `generators/promo/pages.py` (상세·랜딩 홍보 섹션). build.py만 돌리면 Detail_SlowSupper·Landing이 짧아짐
-- [ ] PR #39 (작업 C, 소유자 지시 "최종본만"): NOCTURNE·RANOK 사례 원고 + #34·#35·#37 병합 + STILL 카피 확정 + 새 `portfolio/`(index.html·portfolio.pdf 27쪽, tools/portfolio.py·portfolio_capture.js). 검토·병합 대기
-- [ ] web/cards/muon.html 소개 문구가 옛 3장 카드 설명 그대로 → 작업 A에 전달(12-23)
+- [x] PR #39 (작업 C, 소유자 지시 "최종본만"): NOCTURNE·RANOK 사례 원고 + #34·#35·#37 병합 + STILL 카피 확정 + 새 `portfolio/`(index.html·portfolio.pdf 27쪽, tools/portfolio.py·portfolio_capture.js). 관리 세션 검토 통과, 모바일 메뉴·markdown 안내 손질(1d42f66) 후 소유자 승인으로 review/all 병합(d8e0605, 12-23). #35·#37도 함께 병합 처리됨
+- [x] web/cards/muon.html 소개 문구 → 5장 세트 설명으로 정정(작업 A, 73dfc2f)
 
 ## 7. 보고 방식 (하위 세션)
 - 일 하나가 끝나면: 커밋·푸시 → 이 문서 3절 자기 상태와 6절 체크를 한 줄 갱신 → 부모 세션에 send_message로 한 줄 보고 (`[완료] 무엇 / 커밋 / 다음`).
