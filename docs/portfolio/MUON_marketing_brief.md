@@ -23,7 +23,7 @@
 
 ## 2. 이미 있는 것 (저장소)
 - 확정 카피: Make room for warmth. — 온기가 머물 자리를 만들어요. / 아무것도 없지만, 따뜻한. (`docs/PROJECT_BRIEF.md`)
-- 라인: STILL 캔들 39,000원 · SLOW SUPPER 테이블웨어 4P 세트 62,600원 · AFTERGLOW 조명 129,000원 (`docs/FACTS.md`)
+- 라인: STILL 캔들 29,000원 · SLOW SUPPER 테이블웨어 4P 세트 62,600원 · AFTERGLOW 조명 129,000원 (`docs/FACTS.md`)
 - 결과물: 배너 4, 카드뉴스 3, 상세 1, 랜딩 1, 반응형 웹(메인·상세), 광고영상 60초·15초
 
 ## 3. Claude 조사 (출처 포함, 검토 대상)

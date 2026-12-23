@@ -198,7 +198,7 @@ def supper():
         'linear-gradient(180deg,rgba(231,227,219,.95),rgba(231,227,219,0) 40%,rgba(231,227,219,0) 55%,rgba(231,227,219,.97) 80%)')
     rows = ''.join('<p style="display:flex;justify-content:space-between;gap:1em;border-top:1px solid rgba(42,40,37,.2);padding:.35em 0"><span>%s</span><span style="opacity:.7">%s</span></p>' % r
                    for r in [('디너 플레이트', '지름 27cm'), ('디저트 플레이트', '지름 20cm'), ('딥 볼', '지름 15cm'), ('머그', '용량 350ml')])
-    return ban('supper', v, bg('muon', 'm03_supper_banner', '연청 그릇 세트', True) +
+    return ban('supper', v, bg('muon', 'm03_supper_banner', '흰 무광 그릇 세트', True) +
                '<div class="stk" style="background:#8C4F2C;color:#F3EDE3;bottom:14%%;transform:none;font:calc(var(--u)*1.6)/1.1 \'Cormorant Garamond\',serif;letter-spacing:.1em">'
                'HAND<br>MADE<br><span style="font-size:.75em">STONEWARE</span><small style="font:calc(var(--u)*.95) \'Noto Sans KR\';letter-spacing:0;margin-top:.4em">손으로 빚은 스톤웨어</small></div>'
                '<div class="c" style="font-family:\'Noto Serif KR\',serif"><div class="top"><span>MUON — N°02 SLOW SUPPER</span><span>TABLEWARE · 테이블웨어</span></div>'
@@ -228,15 +228,15 @@ def afterglow():
 
 # ---------------------------------------------------------------- 숙소
 def ranok():
-    v = '--cb:#0A0F12;--cf:#ECE8DF;--px:50%%;--sq:%s;--wd:%s;--tl:%s' % (
-        'linear-gradient(180deg,rgba(10,15,18,.75),rgba(10,15,18,0) 45%,rgba(10,15,18,.2) 65%,rgba(10,15,18,.92))',
-        'linear-gradient(90deg,rgba(10,15,18,.95) 0%,rgba(10,15,18,.7) 42%,rgba(10,15,18,0) 70%)',
-        'linear-gradient(180deg,rgba(10,15,18,.8),rgba(10,15,18,0) 35%,rgba(10,15,18,0) 60%,rgba(10,15,18,.95))')
+    v = '--cb:#0E1A26;--cf:#ECE8DF;--px:50%%;--sq:%s;--wd:%s;--tl:%s' % (
+        'linear-gradient(180deg,rgba(14,26,38,.75),rgba(14,26,38,0) 45%,rgba(14,26,38,.2) 65%,rgba(14,26,38,.92))',
+        'linear-gradient(90deg,rgba(14,26,38,.95) 0%,rgba(14,26,38,.7) 42%,rgba(14,26,38,0) 70%)',
+        'linear-gradient(180deg,rgba(14,26,38,.8),rgba(14,26,38,0) 35%,rgba(14,26,38,0) 60%,rgba(14,26,38,.95))')
     return ban('ranok', v, bg('ranok', 'r10_private_pool', '바다와 맞닿은 프라이빗 온수풀', True) +
                '<div class="c" style="font-family:\'Noto Serif KR\',serif;text-align:center;align-items:center"><div class="top" style="width:100%%"><span style="font-family:Marcellus,serif;letter-spacing:.3em">RANOK 라녹</span><span>OCEAN VIEW STAY · 바다 앞 숙소</span></div>'
                '<p style="font:calc(var(--u)*7.4)/1.05 Marcellus,serif;letter-spacing:.04em">PRIVATE POOL<br>VILLA</p>'
-               '<p style="font-size:calc(var(--u)*2.2);color:#E7B070">프라이빗 풀빌라</p>'
-               '<p style="background:#E7B070;color:#0A0F12;border-radius:999px;padding:.5em 1.2em;font-size:calc(var(--u)*1.35)"><b style="font-family:Marcellus,serif;font-weight:400;margin-right:.5em">Private Pool</b>사계절 온수풀 · 오션뷰 자쿠지 · 통창 욕조</p>'
+               '<p style="font-size:calc(var(--u)*2.2);color:#D8C3A0">프라이빗 풀빌라</p>'
+               '<p style="background:#D8C3A0;color:#0E1A26;border-radius:999px;padding:.5em 1.2em;font-size:calc(var(--u)*1.35)"><b style="font-family:Marcellus,serif;font-weight:400;margin-right:.5em">Private Pool</b>사계절 온수풀 · 오션뷰 자쿠지 · 통창 욕조</p>'
                '<div class="grow"></div>'
                '<p style="font:calc(var(--u)*2.8)/1.25 Marcellus,serif">Sea air. Open horizon.<br>Rolling waves. Nowhere to be.</p>'
                '<p class="sm" style="color:#C9D0D3">바다향. 탁 트인 수평선. 일렁이는 파도. 서둘러 갈 곳은 없어요.</p>'
@@ -251,7 +251,7 @@ TOPICS = [
      '#0B0B0C', '#EDE6DA', '#2A2A2E', 'dark'),
     ('muon', '홈리빙 배너', 'MUON 無溫', [('still', 'STILL', still), ('supper', 'SLOW SUPPER', supper), ('afterglow', 'AFTERGLOW', afterglow)],
      '#E7E3DB', '#2A2825', '#C9C3B8', 'light'),
-    ('ranok', '숙소 배너', 'RANOK 라녹', [('ranok', 'PRIVATE POOL VILLA', ranok)], '#0A0F12', '#ECE8DF', '#24323A', 'dark'),
+    ('ranok', '숙소 배너', 'RANOK 라녹', [('ranok', 'PRIVATE POOL VILLA', ranok)], '#0E1A26', '#ECE8DF', '#2A3D52', 'dark'),
 ]
 
 JS = """

@@ -24,11 +24,11 @@ B, SIDE_A, SIDE_B = pc.B, pc.SIDE_A, pc.SIDE_B
 ROOT = pb.ROOT
 
 THEME = {
-    'nocturne': dict(bg='#0B0B0C', fg='#EDE6DA', sub='#8C857A', acc='#FF1F3D', acc_fg='#FFFFFF', line='rgba(237,230,218,.18)',
+    'nocturne': dict(bg='#0B0B0C', fg='#EDE6DA', sub='#8C857A', acc='#7A1C2E', acc_fg='#FFFFFF', line='rgba(237,230,218,.18)',
                      head="font-family:Anton,sans-serif", serif="font-family:'Playfair Display',serif", cta='구매하기 →'),
     'muon': dict(bg='#E7E3DB', fg='#2A2825', sub='#6E675E', acc='#8C4F2C', acc_fg='#F4EFE6', line='#C9C1B4',
                  head="font-family:'Cormorant Garamond',serif;font-weight:300", serif="font-family:'Cormorant Garamond',serif", cta='구매하기 →'),
-    'ranok': dict(bg='#0A0F12', fg='#ECE8DF', sub='#9AA5AA', acc='#E7B070', acc_fg='#0A0F12', line='#1E2A30',
+    'ranok': dict(bg='#0E1A26', fg='#ECE8DF', sub='#9AA5AA', acc='#D8C3A0', acc_fg='#0E1A26', line='#223447',
                   head="font-family:'Marcellus',serif", serif="font-family:'Marcellus',serif", cta='예약하기 →'),
 }
 
@@ -144,7 +144,7 @@ def landing_pages():
     L, M, R = pb.LIQUOR, pb.MUON_F, pb.RANOK_F
     tn = dict(THEME['nocturne'], tile='#141215')
     tm = dict(THEME['muon'], tile='#EFEBE4')
-    tr = dict(THEME['ranok'], tile='#0F161A')
+    tr = dict(THEME['ranok'], tile='#13212F')
     n_tiles = ''.join(tile('nocturne', pb.cinematic.photo_name(b['key'], 'pack'), b['name'] if b['key'] != 'feliz' else 'Feliz Noche',
                            b['type_ko'], P(b['key']), tn, b['font'].replace(' 0.24em', ' .12em'),
                            '%s · %s' % (L[b['key']]['abv'], L[b['key']]['vol']), L[b['key']]['price']) for b in SIDE_A + SIDE_B)

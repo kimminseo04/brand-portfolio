@@ -133,20 +133,14 @@ def n_main():
 
 
 def n_card1():
-    en, ko = UMBRELLA['nocturne']
     inner = (
         fit('nocturne', 'n09_stac_glass', 0, 380, 1080, 760)
         + '<div style="position:absolute;left:0;right:0;top:380px;height:260px;background:linear-gradient(180deg,#0B0B0C,rgba(11,11,12,0))"></div>'
         + '<div style="position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(0deg,#0B0B0C 40%,rgba(11,11,12,0))"></div>'
-        + topbar('NOCTURNE &amp; CO.', 'POUR THE MOOD<span style="letter-spacing:.04em"> · 기분을 따르세요</span>', '01 / 04', NM)
-        + '<div style="position:absolute;left:64px;top:118px">%s</div>' % chip('%s <span style="%s;font-weight:700;font-size:15px;letter-spacing:0">%s</span>' % (en, KS, ko), RED, '#fff', 20)
-        + '<h1 style="position:absolute;left:58px;top:170px;margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:178px;line-height:.9;color:#F6F1F2">POUR<br><span style="color:%s">THE MOOD.</span></h1>' % NG
-        + '<div style="position:absolute;left:66px;top:520px;font-size:24px;color:%s">기분을 따르세요.</div>' % NI
-        + sticker(818, 470, 200, RED, '#fff', [('SIDE A', 'font-size:18px'), ('+', 'font-family:Anton,sans-serif;font-size:40px'), ('SIDE B', 'font-size:18px'), ('여섯 가지 기분', '%s;font-size:13px;font-weight:700;margin-top:4px' % KS)], rot=10, ring='rgba(255,255,255,.5)')
+        + '<h1 style="position:absolute;left:58px;top:110px;margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:178px;line-height:.9;color:#F6F1F2">POUR<br><span style="color:%s">THE MOOD.</span></h1>' % NG
+        + '<div style="position:absolute;left:66px;top:460px;font-size:26px;color:%s">기분을 따르세요.</div>' % NI
         + ('<div style="position:absolute;left:64px;right:64px;bottom:150px">'
-           '<div style="%s;font-weight:400;font-size:52px;color:#fff">6가지 기분, 6곡의 노래</div>'
-           '<div style="margin-top:12px;font-size:22px;color:%s">오늘 기분엔 어떤 한 잔이 어울릴까요?</div></div>' % (KSER, NI))
-        + period_bar(NI, 'rgba(237,230,218,.2)', 'NOCTURNE &amp; CO. · EST. 2026', '옆으로 넘겨서 확인하기 →', 66)
+           '<div style="%s;font-weight:400;font-size:60px;color:#fff">6가지 기분, 6곡의 노래</div></div>' % KSER)
         + notice(NOTICE_LIQUOR, NM, 22))
     write('nocturne', 'Card_01.dc.html', '카드뉴스 1', card(inner, NB, NI), NB)
 
@@ -155,53 +149,33 @@ def n_side(n, side_en, side_ko, title, brands, nxt):
     rows = ''
     for i, b in enumerate(brands):
         y = 300 + i * 300
-        en, ko = P(b['key'])
         name_style = b['font'] + ';font-size:%dpx;line-height:1;color:%s' % (46 if b['key'] != 'snow' else 40, b['accent'] if b['key'] not in ('snow',) else '#FFFFFF')
         if b['key'] == 'feliz':
             name_style = b['font'] + ';font-size:50px;line-height:1;color:#FF5C9C'
         acc = b['accent'] if b['key'] not in ('snow', 'stac') else ('#C8102E' if b['key'] == 'snow' else '#8C4A1C')
         rows += ('<div style="position:absolute;left:64px;top:%dpx;width:952px;height:268px;background:#141215;border:1px solid #241f1c"></div>' % y
                  + fit('nocturne', pb.cinematic.photo_name(b['key'], 'pack'), 64, y, 230, 268)
-                 + (('<div style="position:absolute;left:322px;top:%dpx;width:470px">'
-                    '<div style="font-size:13px;letter-spacing:.14em;color:%s">%s · %s · ' + LIQ[b['key']]['abv'].replace('%', '%%') + ' ABV</div>'
-                    '<div style="margin-top:10px;%s">%s</div>'
-                    '<div style="margin-top:12px">%s</div>'
-                    '<div style="margin-top:12px;font-family:\'Playfair Display\',serif;font-style:italic;font-size:20px;color:%s">%s</div>'
-                    '<div style="margin-top:4px;font-size:15px;color:%s">%s</div>'
-                    '<div style="margin-top:10px;font-family:\'Archivo Black\',sans-serif;font-size:18px;color:%s">' + LIQ[b['key']]['price'] + '</div></div>')
-                    % (y + 24, NM, b['track'], b['type_ko'], name_style, b['name'] if b['key'] != 'feliz' else 'Feliz Noche',
-                       chip('%s · <span style="%s;font-weight:700;letter-spacing:0">%s</span>' % (en, KS, ko), acc, '#fff', 14),
-                       NI, pb.cinematic.full_copy(b), NM, b['ko'], NI))
-                 + coupon(820, y, 196, 268, acc, '#fff', LIQ[b['key']]['abv'], LIQ[b['key']]['vol'].upper(), '도수 · 용량', '#0B0B0C'))
+                 + (('<div style="position:absolute;left:322px;top:%dpx;width:470px;height:268px;display:flex;flex-direction:column;justify-content:center">'
+                    '<div style="%s">%s</div>'
+                    '<div style="margin-top:22px;font-family:\'Archivo Black\',sans-serif;font-size:26px;color:%s">' + LIQ[b['key']]['price'] + '</div></div>')
+                    % (y, name_style, b['name'] if b['key'] != 'feliz' else 'Feliz Noche', NI))
+                 + coupon(820, y, 196, 268, acc, '#fff', LIQ[b['key']]['abv'], '', '', '#0B0B0C'))
     inner = (
-        topbar('NOCTURNE &amp; CO.', 'POUR THE MOOD<span style="letter-spacing:.04em"> · 기분을 따르세요</span>', '0%d / 04' % n, NM)
-        + ('<div style="position:absolute;left:64px;top:118px"><div style="font-family:\'Playfair Display\',serif;font-style:italic;font-size:28px;color:%s">%s <span style="%s;font-style:normal;font-size:17px;color:%s">· %s</span></div>'
-           '<h2 style="margin:12px 0 0;%s;font-weight:400;font-size:54px;line-height:1.2;color:#fff">%s</h2></div>' % (NG, side_en, KS, NM, side_ko, KSER, title))
+        '<h2 style="position:absolute;left:64px;top:130px;margin:0;%s;font-weight:400;font-size:60px;line-height:1.2;color:#fff">%s</h2>' % (KSER, title)
         + rows
-        + period_bar(NI, 'rgba(237,230,218,.2)', side_en.upper().split(' —')[0] + ' · ' + side_ko, nxt, 66)
         + notice(NOTICE_LIQUOR, NM, 22))
     write('nocturne', 'Card_%02d.dc.html' % n, '카드뉴스 %d' % n, card(inner, NB, NI), NB)
 
 
 def n_card4():
     en, ko = UMBRELLA['nocturne']
-    tickets = ''.join('<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px dashed rgba(11,11,12,.25)">'
-                      '<span style="font-size:15px;letter-spacing:.12em;color:#0B0B0C">%s</span>'
-                      '<span style="font-family:\'Archivo Black\',sans-serif;font-size:14px;color:%s">%s · %s</span></div>'
-                      % (b['name'], '#B3001F', LIQ[b['key']]['abv'], LIQ[b['key']]['vol']) for b in SIDE_A + SIDE_B)
     inner = (
-        topbar('NOCTURNE &amp; CO.', 'POUR THE MOOD<span style="letter-spacing:.04em"> · 기분을 따르세요</span>', '04 / 04', NM)
-        + ('<div style="position:absolute;left:0;right:0;top:120px;text-align:center"><div style="font-family:\'Playfair Display\',serif;font-style:italic;font-size:30px;color:%s">Every mood has its own song.</div>'
-           '<div style="margin-top:8px;font-size:17px;color:%s">모든 기분에는 저마다의 노래가 있어요.</div>'
-           '<div style="margin-top:26px;font-family:Anton,sans-serif;font-size:120px;line-height:.95;color:#fff">%s</div>'
-           '<div style="margin-top:10px;%s;font-weight:900;font-size:30px;color:%s">%s · %s</div></div>' % (NI, NM, en, KS, RED, ko, '6 SONGS · 여섯 곡'))
-        + fit('nocturne', 'n01_lineup', 0, 470, 1080, 430)
-        + '<div style="position:absolute;left:0;right:0;top:470px;height:120px;background:linear-gradient(180deg,#0B0B0C,rgba(11,11,12,0))"></div>'
-        + '<div style="position:absolute;left:0;right:0;top:800px;height:100px;background:linear-gradient(0deg,#0B0B0C,rgba(11,11,12,0))"></div>'
-        + ('<div style="position:absolute;left:120px;right:120px;top:900px;background:%s;box-shadow:0 20px 50px rgba(0,0,0,.5)">'
-           '<div style="background:#0B0B0C;color:%s;padding:12px 18px;font-family:\'Archivo Black\',sans-serif;font-size:15px;letter-spacing:.2em;display:flex;justify-content:space-between">'
-           '<span>TRACK LIST · 도수 · 용량</span></div>%s</div>' % (NI, NG, tickets))
-        + '<div style="position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:18px;letter-spacing:.1em;color:%s">Pour the mood. Play the moment. <span style="letter-spacing:0">— 기분을 따르고, 순간을 연주하세요.</span></div>' % NI
+        ('<div style="position:absolute;left:0;right:0;top:150px;text-align:center">'
+           '<div style="font-family:Anton,sans-serif;font-size:150px;line-height:.95;color:#fff">%s</div>'
+           '<div style="margin-top:16px;%s;font-weight:900;font-size:36px;color:%s">%s</div></div>' % (en, KS, RED, ko))
+        + fit('nocturne', 'n01_lineup', 0, 480, 1080, 720)
+        + '<div style="position:absolute;left:0;right:0;top:480px;height:140px;background:linear-gradient(180deg,#0B0B0C,rgba(11,11,12,0))"></div>'
+        + '<div style="position:absolute;left:0;right:0;top:1060px;height:160px;background:linear-gradient(0deg,#0B0B0C,rgba(11,11,12,0))"></div>'
         + notice(NOTICE_LIQUOR, NM, 22))
     write('nocturne', 'Card_04.dc.html', '카드뉴스 4', card(inner, NB, NI), NB)
 
@@ -310,7 +284,7 @@ def m_card3():
 
 
 # ───────────────────────── RANOK ─────────────────────────
-RB, RT, RS, AMB = '#0A0F12', '#ECE8DF', '#9AA5AA', '#E7B070'
+RB, RT, RS, AMB = '#0E1A26', '#ECE8DF', '#9AA5AA', '#D8C3A0'
 MAR = "font-family:'Marcellus',serif"
 
 
@@ -329,8 +303,8 @@ def r_card1():
     en, ko = UMBRELLA['ranok']
     inner = (
         fit('ranok', pick('ranok', 'r10_private_pool', 'r01_0600_sunrise'), 0, 0, 1080, 1350)
-        + '<div style="position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(180deg,rgba(10,15,18,.85),rgba(10,15,18,0))"></div>'
-        + '<div style="position:absolute;left:0;right:0;bottom:0;height:720px;background:linear-gradient(0deg,#0A0F12 45%,rgba(10,15,18,0))"></div>'
+        + '<div style="position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(180deg,rgba(14,26,38,.85),rgba(14,26,38,0))"></div>'
+        + '<div style="position:absolute;left:0;right:0;bottom:0;height:720px;background:linear-gradient(0deg,#0E1A26 45%,rgba(14,26,38,0))"></div>'
         + r_head(1)
         + ('<div style="position:absolute;left:0;right:0;top:700px;text-align:center"><div style="%s;font-size:24px;color:%s">바다 앞 숙소에서</div>'
            '<div style="margin-top:14px;%s;font-weight:400;font-size:96px;line-height:1.15;color:%s">아무것도<br>안 하는 법</div>'
@@ -345,14 +319,14 @@ def r_card2():
     ways = [('01', '알람을 끄고, 파도에 눈뜨기', '커튼 사이로 들어오는 첫 빛이 알람입니다.'), ('02', '커피는 천천히 내리기', '김이 피어오르는 걸 끝까지 바라봅니다.'),
             ('03', '자쿠지에서 수평선 보기', '따뜻한 물에 몸을 담그면 하루의 속도가 느려집니다.'), ('04', '수평선만 보며 멍하니', '할 일 목록은 객실 밖에 두고 들어옵니다.'),
             ('05', '블루아워에 불 켜지 않기', '해 진 뒤 푸른 시간을 그대로 두세요.')]
-    rows = ''.join('<div style="display:flex;gap:28px;align-items:baseline;border-top:1px solid #1E2A30;padding:20px 0">'
+    rows = ''.join('<div style="display:flex;gap:28px;align-items:baseline;border-top:1px solid #223447;padding:20px 0">'
                    '<span style="%s;font-size:28px;color:%s">%s</span><div><div style="%s;font-size:32px;color:%s">%s</div>'
                    '<div style="margin-top:6px;%s;font-size:17px;color:%s">%s</div></div></div>' % (MAR, AMB, n, KSER, RT, t, KSER, RS, d) for n, t, d in ways)
     en, ko = UMBRELLA['ranok']
     inner = (
         r_head(2)
         + fit('ranok', pick('ranok', 'r11_jacuzzi', 'r03_1700_bluehour'), 64, 120, 952, 250)
-        + '<div style="position:absolute;left:64px;right:64px;top:400px">%s<div style="border-top:1px solid #1E2A30"></div></div>' % rows
+        + '<div style="position:absolute;left:64px;right:64px;top:400px">%s<div style="border-top:1px solid #223447"></div></div>' % rows
         + ('<div style="position:absolute;left:64px;right:64px;top:1080px;background:%s;color:%s;padding:22px 28px;display:flex;justify-content:space-between;align-items:center">'
            '<div><div style="%s;font-size:26px">%s <span style="%s;font-size:17px">· %s</span></div><div style="margin-top:6px;font-size:15px;letter-spacing:.1em">%s</div></div>'
            '<div style="text-align:right;font-size:16px;line-height:1.6;font-weight:700">체크인 %s<br>체크아웃 %s</div></div>' % (AMB, RB, MAR, en, KSER, ko, RAF['pool'], RAF['checkin'], RAF['checkout']))
@@ -384,7 +358,7 @@ def r_card3():
            '<div style="margin-top:16px;%s;font-size:20px;color:%s">당신의 하루가 바다와 함께 흐르도록.</div></div>' % (MAR, RT, KSER, RS))
         + r_pill('<span style="%s;font-size:20px">%s</span><span style="font-size:15px;font-weight:700">%s · %s</span>' % (MAR, en, ko, '오션뷰 독채 3동'), 380)
         + rows
-        + ('<div style="position:absolute;left:64px;right:64px;bottom:66px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1E2A30;padding-top:16px">'
+        + ('<div style="position:absolute;left:64px;right:64px;bottom:66px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #223447;padding-top:16px">'
            '<span style="%s;font-size:15px;color:%s">RANOK · 아침이라는 뜻</span><span style="border:1px solid %s;color:%s;padding:12px 24px;%s;font-size:17px">예약하기 →</span></div>' % (KSER, '#C9D0D3', RT, RT, KSER))
         + notice(NOTICE_OTHER, '#A9B3B7', 22))
     write('ranok', 'Card_03.dc.html', 'RANOK 카드뉴스 3 마무리', card(inner, RB, RT), RB)

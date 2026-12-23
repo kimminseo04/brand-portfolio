@@ -32,11 +32,11 @@ from rscenes import sea_scene, horizon_scene, room_scene, local_map, ic  # noqa:
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'canvases', 'ranok')
 
-BG = '#0A0F12'
+BG = '#0E1A26'
 TXT = '#ECE8DF'
 MUTE = '#9AA5AA'
 HAIR = '#2A363C'
-AMB = '#E7B070'
+AMB = '#D8C3A0'
 CREAM = '#F1EDE4'
 CINK = '#1A1F22'
 CMUTE = '#5C625F'
@@ -78,7 +78,7 @@ def chev(side, x, y, color='#ECE8DF', size=40):
     return ('<div style="position: absolute; left: %dpx; top: %dpx; color: %s">%s</div>' % (x, y, color, ic(side, size, color, 1)))
 
 
-def dots(n, active, color=TXT, dim='#3A474D'):
+def dots(n, active, color=TXT, dim='#3A4C60'):
     return ''.join('<span style="width: 6px; height: 6px; border-radius: 50%%; background: %s"></span>' % (color if k == active else dim) for k in range(n))
 
 
@@ -344,7 +344,7 @@ LANDING_SCRIPT = r"""class Component extends DCLogic {
     const s = this.state;
     const spaces = __SPACES__;
     const rooms = __ROOMS__;
-    const on = '#ECE8DF', off = 'transparent', line = '#3A474D', dark = '#0A0F12';
+    const on = '#ECE8DF', off = 'transparent', line = '#3A4C60', dark = '#0E1A26';
     const n = spaces.length;
     return {
       sp: spaces[s.sp],
@@ -384,7 +384,7 @@ LANDING_SCRIPT = r"""class Component extends DCLogic {
 
 def landing_defaults(spaces, rooms):
     """The default state's renderVals, for tools/preview.py (static preview of the landing)."""
-    on, off, line, dark = '#ECE8DF', 'transparent', '#3A474D', '#0A0F12'
+    on, off, line, dark = '#ECE8DF', 'transparent', '#3A4C60', '#0E1A26'
     d = dict(sp=spaces[0], spNo='01 / %02d' % len(spaces),
              spaces=[dict(ko=t['ko'], url=t['url'], ring=on if i == 0 else 'transparent', dim=1 if i == 0 else .55) for i, t in enumerate(spaces)],
              rooms=[dict(name=r['name'], cap=r['cap'], url=r['url'], feat=r['feat'], size=r['size'], price=r['price'],
@@ -452,8 +452,8 @@ def real_map(w=1312, h=640):
            label(90, h - 44, '2km', 13, '#5B5850', 500),
            '<g transform="translate(%d 40)"><circle r="20" fill="#fff" stroke="#D2CCBF"/><path d="M0 -13 L6 4 L0 0 L-6 4 Z" fill="#C8102E"/><text y="16" font-size="10" text-anchor="middle" fill="#5B5850" style="font-family:Inter,sans-serif">N</text></g>' % (w - 44),
            '<g transform="translate(%d %d)"><ellipse cy="2" rx="9" ry="4" fill="rgba(0,0,0,.25)"/>'
-           '<path d="M0 0 C-4 -12 -18 -20 -18 -34 A18 18 0 1 1 18 -34 C18 -20 4 -12 0 0 Z" fill="#0A0F12"/><circle cy="-34" r="7" fill="#E7B070"/></g>' % (pin_x, pin_y),
-           '<g transform="translate(%d %d)"><rect x="-70" y="-104" width="140" height="44" rx="6" fill="#0A0F12"/>'
+           '<path d="M0 0 C-4 -12 -18 -20 -18 -34 A18 18 0 1 1 18 -34 C18 -20 4 -12 0 0 Z" fill="#0E1A26"/><circle cy="-34" r="7" fill="#D8C3A0"/></g>' % (pin_x, pin_y),
+           '<g transform="translate(%d %d)"><rect x="-70" y="-104" width="140" height="44" rx="6" fill="#0E1A26"/>'
            '<text y="-84" font-size="16" fill="#ECE8DF" text-anchor="middle" style="font-family:Marcellus,serif;letter-spacing:.18em">RANOK</text>'
            '<text y="-67" font-size="11" fill="#9AA5AA" text-anchor="middle" style="font-family:\'Noto Sans KR\',sans-serif">라녹 · 가상 위치</text></g>' % (pin_x, pin_y),
            '</svg>']
@@ -497,7 +497,7 @@ def landing():
 
     root = """<div style="width: 100%%; min-height: 100vh; box-sizing: border-box; background: %(bg)s; color: %(txt)s; %(ks)s">
 
-  <div class="lp-pad" style="position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 14px 18px; justify-content: space-between; align-items: center; padding: 20px clamp(16px, 4vw, 64px); background: rgba(10,15,18,.92); border-bottom: 1px solid %(hair)s">
+  <div class="lp-pad" style="position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 14px 18px; justify-content: space-between; align-items: center; padding: 20px clamp(16px, 4vw, 64px); background: rgba(14,26,38,.92); border-bottom: 1px solid %(hair)s">
     %(logo)s
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; %(mar)s; font-size: 13px; letter-spacing: 0.2em">
       <a href="#about">ABOUT</a><a href="#space">SPACE</a><a href="#villas">VILLAS</a><a href="#amenity">AMENITY</a><a href="#guide">GUIDE</a><a href="#location">LOCATION</a>
@@ -506,7 +506,7 @@ def landing():
   </div>
 
   <div style="position: relative; height: min(86vh, 860px); min-height: 520px; background: #000 url(%(hero)s) center/cover; overflow: hidden">
-    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,15,18,.15) 40%%, rgba(10,15,18,.85))"></div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,26,38,.15) 40%%, rgba(14,26,38,.85))"></div>
     <div class="lp-pad" style="position: absolute; left: clamp(16px, 4vw, 64px); right: clamp(16px, 4vw, 64px); bottom: 64px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px">
       <div style="display: flex; flex-direction: column; gap: 16px">
         <span style="%(mar)s; font-size: 14px; letter-spacing: 0.32em; color: %(amb)s">JEJU · OCEANFRONT PRIVATE POOL VILLA</span>
@@ -537,7 +537,7 @@ def landing():
     </div>
     <div style="position: relative; width: 100%%; aspect-ratio: 3 / 2; background: #000; overflow: hidden"><img src="{{sp.url}}" alt="{{sp.ko}}" style="position: absolute; inset: 0; width: 100%%; height: 100%%; object-fit: cover; display: block">
       %(sprev)s%(snext)s
-      <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 28px 24px; background: linear-gradient(0deg, rgba(10,15,18,.85), rgba(10,15,18,0)); display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline">
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 28px 24px; background: linear-gradient(0deg, rgba(14,26,38,.85), rgba(14,26,38,0)); display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline">
         <span style="%(mar)s; font-size: 14px; letter-spacing: 0.24em; color: %(amb)s">{{sp.en}}</span>
         <span style="font-size: 22px">{{sp.ko}}</span>
         <span style="font-size: 16px; font-weight: 300; color: %(mute)s">{{sp.cap}}</span>
@@ -557,7 +557,7 @@ def landing():
     %(h_villas)s
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%%, 360px), 1fr)); gap: 28px">
       <sc-for list="{{rooms}}" as="rm" hint-placeholder-count="3">
-        <div style="display: flex; flex-direction: column; background: #0F161A; border: 1px solid %(hair)s">
+        <div style="display: flex; flex-direction: column; background: #13212F; border: 1px solid %(hair)s">
           <img src="{{rm.url}}" alt="{{rm.name}}" style="display: block; width: 100%%; aspect-ratio: 4 / 3; object-fit: cover; background: #000">
           <div style="padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1">
             <span style="%(mar)s; font-size: 32px; line-height: 1">{{rm.name}}</span>
@@ -623,7 +623,7 @@ def landing():
     </div>
   </div>
 
-  <div style="padding: 56px clamp(16px, 4vw, 64px); background: #070B0D; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: center; font-size: 13px; color: %(mute)s">
+  <div style="padding: 56px clamp(16px, 4vw, 64px); background: #0A131D; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: center; font-size: 13px; color: %(mute)s">
     %(logo)s
     <div style="display: flex; flex-wrap: wrap; gap: 12px 32px"><span>주소 제주특별자치도 서귀포시 남원읍 (가상 주소)</span><span>문의 064-555-0108</span><span>포트폴리오용 가상 브랜드입니다. 정보는 비슷한 실제 숙소를 참고했습니다.</span></div>
   </div>

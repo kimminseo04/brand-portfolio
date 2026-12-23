@@ -143,7 +143,7 @@ def banner_supper():
     sc.top(quatrefoil('cream', 11, 110), 190, 240, 600, -8)
     sc.top(quatrefoil('cream', 12, 90, True), 150, 790, 460, 12)
     sc.top(plate_top('cream', 13, .62, 110, True), 800, 570, 560)
-    sc.top(plate_top('sage', 14, .64, 60, True), 540, 995, 230)
+    sc.top(plate_top('cream', 14, .64, 60, True), 540, 995, 230)
     icons = ''.join(icon(n, 28, INK) for n in ('plate', 'bowl', 'cup'))
     root = '''<div style="position: relative; width: 1080px; height: 1080px; overflow: hidden; color: %(ink)s; font-family: 'Noto Sans KR', sans-serif">
   %(svg)s
@@ -198,7 +198,7 @@ def card_1():
     flat(sc, '#E9E5DC', '#DFDACF', (0, 0, 0, 1))
     sc.top(plate_top('cream', 21, .62, 110, True), 810, 1010, 580)
     sc.top(quatrefoil('cream', 22, 90, True), 250, 1130, 430, 10)
-    sc.top(plate_top('sage', 23, .64, 60, True), 560, 1275, 190)
+    sc.top(plate_top('cream', 23, .64, 60, True), 560, 1275, 190)
     with_photo(sc, 'muon', 'm03_supper_top', '50% 60%', flip=True, box=(470, 500, 610, 850), bg='#E9E5DC', feather=('rect', 90))
     root = '''<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; color: %(ink)s; font-family: 'Noto Sans KR', sans-serif">
   %(svg)s
@@ -291,7 +291,7 @@ def detail():
     flat(hs, '#D9D4C9', '#CBC5B8')
     hs.top(quatrefoil('cream', 41, 100), 200, 215, 330, -6)
     hs.top(plate_top('cream', 42, .62, 110, True), 528, 330, 400)
-    hs.top(plate_top('sage', 43, .64, 60, True), 250, 505, 220)
+    hs.top(plate_top('cream', 43, .64, 60, True), 250, 505, 220)
     hs.top(plate_top('clay', 44, .6, 50, True), 626, 570, 120)
     # side-view still life
     ss = Scene(740, 520)
@@ -312,7 +312,7 @@ def detail():
     items = [
         ('디너 플레이트', '지름 27cm · 20,900원', lambda s: s.top(plate_top('cream', 51, .7, 90), 175, 150, 250), ('#DAD5CA', '#CFC9BC')),
         ('디저트 플레이트', '지름 20cm · 15,900원', lambda s: s.top(quatrefoil('cream', 52, 70), 175, 150, 210, 8), ('#E1DDD3', '#D6D1C5')),
-        ('딥 볼', '지름 15cm · 12,900원', lambda s: s.top(plate_top('sage', 53, .66, 60, True), 175, 150, 220), ('#E1DDD3', '#D6D1C5')),
+        ('딥 볼', '지름 15cm · 12,900원', lambda s: s.top(plate_top('cream', 53, .66, 60, True), 175, 150, 220), ('#E1DDD3', '#D6D1C5')),
         ('머그', '용량 350ml · 12,900원', lambda s: s.side(tumbler(GREIGE), 175, 232, 1.75), ('#DAD5CA', '#CFC9BC')),
     ]
     # real photo of each piece where it exists (tools/muon_set.py), else the drawn one
@@ -344,11 +344,11 @@ def detail():
 
     cols = ''
     # glaze swatches cropped from the real set photos (owner-referenced v2 set, 2026-12-10)
-    for nm, g, ko in (('Pale Celadon', 'celadon', '연청'), ('Ivory White', 'ivory', '백자')):
+    for nm, g, ko in (('Speckled White', 'ivory', '점박이 백토 · 무광'), ('Raw Texture', 'celadon', '거친 흙 질감')):  # owner 12-23: all white, matte rough stoneware
         cs = Scene(230, 230)
         cs.top(plate_top(g if g in ('cream', 'sage', 'clay') else 'cream', 60 + len(nm), .66, 70, True), 115, 115, 206)
         gurl = find_photo('muon', 'm09_glaze_%s' % g)
-        swatch = ('<div role="img" aria-label="%s 유약" style="aspect-ratio: 1; background: url(%s) center/cover"></div>' % (nm, gurl)) if gurl else cs.svg('display:block;width:100%;height:auto')
+        swatch = ('<div role="img" aria-label="%s 표면" style="aspect-ratio: 1; background: url(%s) center/cover"></div>' % (nm, gurl)) if gurl else cs.svg('display:block;width:100%;height:auto')
         cols += '''<div style="display: flex; flex-direction: column; gap: 12px">%s<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid %s; padding-top: 10px"><span style="font-size: 18px; font-weight: 500">%s</span><span style="font-size: 13px; color: %s">%s</span></div></div>
         ''' % (swatch, HAIR, nm, MUTE, ko)
 
@@ -424,7 +424,7 @@ def detail():
                 l1=label('/01', 'CONCEPT'), l2=label('/02', 'THE SET'),
                 l4=label('/03', 'COLOR'), l5=label('/04', 'SPEC &amp; CARE'),
                 grid=grid, cols=cols,
-                r1=row('소재', '스톤웨어 (연청 · 백자 반유광 유약)'), r2=row('식기세척기', '사용 가능'), r3=row('전자레인지 · 오븐', '전자레인지 가능 · 오븐 불가', True),
+                r1=row('소재', '스톤웨어 (점박이 백토 · 무광 마감)'), r2=row('식기세척기', '사용 가능'), r3=row('전자레인지 · 오븐', '전자레인지 가능 · 오븐 불가', True),
                 f1=faq('배송은 얼마나 걸리나요?'), f2=faq('선물 포장이 가능한가요?'), f3=faq('사용 전에 길들여야 하나요?', True))
     write('Detail_SlowSupper.dc.html', page('MUON SLOW SUPPER 상세페이지', 'ko', 860, 4300, root,
                                             'a{color:%s;text-decoration:none}a:hover{color:%s}\n' % (INK, COPPER_T)))
@@ -589,7 +589,7 @@ def landing():
         return sc
 
     about = sq(lambda s: (s.top(quatrefoil('cream', 71, 90), 220, 230, 360, -8),
-                          s.top(plate_top('sage', 72, .64, 60, True), 400, 420, 300)), size=560)
+                          s.top(plate_top('cream', 72, .64, 60, True), 400, 420, 300)), size=560)
     with_photo(about, 'muon', 'm06_vase')
     t1 = Scene(600, 600)
     flat(t1, '#E9E5DC', '#DDD8CD', (0, 0, 0, 1))
@@ -603,7 +603,7 @@ def landing():
     flat(t2, '#E1DDD3', '#D6D1C5')
     t2.top(quatrefoil('cream', 73, 90, True), 190, 210, 330, -8)
     t2.top(plate_top('cream', 74, .62, 100, True), 400, 390, 380)
-    t2.top(plate_top('sage', 75, .64, 50, True), 170, 470, 190)
+    t2.top(plate_top('cream', 75, .64, 50, True), 170, 470, 190)
     # bright ivory-linen tableware shot for the collection tile (owner 2026-12-10); supper top-down until it arrives
     with_photo(t2, 'muon', 'm11_supper_bright' if find_photo('muon', 'm11_supper_bright') else 'm03_supper_top')
     t3 = Scene(600, 600)

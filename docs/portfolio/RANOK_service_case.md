@@ -30,7 +30,7 @@
 | 메인 | **Sea air. Open horizon. Rolling waves. Nowhere to be.** — 바다향. 탁 트인 수평선. 일렁이는 파도. 서둘러 갈 곳은 없어요. |
 | 마무리 | **Let your days flow with the sea.** — 당신의 하루가 바다와 함께 흐르도록. |
 
-디자인: 검정 바탕 #0A0F12, 텍스트 #ECE8DF, 보조 #9AA5AA, 포인트 앰버 #E7B070, 정보 섹션만 크림 #F1EDE4. Marcellus(영문) + Noto Serif KR(한글).
+디자인: 깊은 바다 네이비 바탕 #0E1A26, 텍스트 #ECE8DF, 보조 #9AA5AA, 포인트 모래 베이지 #D8C3A0(2026-12-23 소유자 선택, 종전 초록빛 검정·앰버), 정보 섹션만 크림 #F1EDE4. Marcellus(영문) + Noto Serif KR(한글).
 
 ## 4. 불편 → 해결 화면
 

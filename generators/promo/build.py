@@ -388,19 +388,19 @@ def glowlamp():
 
 def ranok():
     en, ko = P('ranok')
-    amber, txt = '#E7B070', '#ECE8DF'
+    amber, txt = '#D8C3A0', '#ECE8DF'
     mar = "font-family:'Marcellus',serif"
     inner = (
         photo('ranok', pick('ranok', 'r10_private_pool', 'r00_main_bluehour'), 0, 0, 1080, 1080, 1080, (0, 0))
-        + '<div style="position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(10,15,18,.85) 25%,rgba(10,15,18,0))"></div>'
-        + '<div style="position:absolute;left:0;right:0;bottom:0;height:360px;background:linear-gradient(0deg,#0A0F12 20%,rgba(10,15,18,0))"></div>'
+        + '<div style="position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(14,26,38,.85) 25%,rgba(14,26,38,0))"></div>'
+        + '<div style="position:absolute;left:0;right:0;bottom:0;height:360px;background:linear-gradient(0deg,#0E1A26 20%,rgba(14,26,38,0))"></div>'
         + '<div style="position:absolute;left:64px;right:64px;top:56px;display:flex;justify-content:space-between;align-items:center"><span style="%s;font-size:26px;letter-spacing:.3em;color:%s">RANOK <span style="%s;font-size:14px;letter-spacing:.1em">라녹</span></span>'
           '<span style="font-size:13px;letter-spacing:.3em;color:#9AA5AA">OCEAN VIEW STAY<span style="letter-spacing:.04em"> · 바다 앞 숙소</span></span></div>' % (mar, txt, KSER)
         + ('<div style="position:absolute;left:0;right:0;top:150px;text-align:center"><div style="%s;font-size:112px;line-height:.95;color:%s;letter-spacing:.02em">%s</div>'
            '<div style="margin-top:16px;%s;font-size:30px;color:%s">%s</div></div>' % (mar, txt, 'PRIVATE POOL<br>VILLA', KSER, amber, ko))
         + ('<div style="position:absolute;left:0;right:0;top:470px;display:flex;justify-content:center">'
-           '<div style="display:inline-flex;align-items:center;gap:18px;background:%s;color:#0A0F12;padding:14px 28px;border-radius:999px">'
-           '<span style="%s;font-size:24px">Private Pool</span><span style="width:1px;height:24px;background:#0A0F12;opacity:.4"></span>'
+           '<div style="display:inline-flex;align-items:center;gap:18px;background:%s;color:#0E1A26;padding:14px 28px;border-radius:999px">'
+           '<span style="%s;font-size:24px">Private Pool</span><span style="width:1px;height:24px;background:#0E1A26;opacity:.4"></span>'
            '<span style="font-size:18px;font-weight:700">사계절 온수풀 · 오션뷰 자쿠지 · 통창 욕조</span></div></div>' % (amber, mar))
         + ('<div style="position:absolute;left:64px;right:64px;bottom:110px;display:flex;justify-content:space-between;align-items:flex-end">'
            '<div><p style="margin:0;%s;font-size:34px;line-height:1.25;color:%s">Sea air. Open horizon.<br>Rolling waves. Nowhere to be.</p>'
@@ -410,7 +410,7 @@ def ranok():
            % (mar, txt, KSER, 'JEJU · SEOGWIPO · 독채 3동', txt, txt, KSER))
         + '<div style="position:absolute;left:64px;right:64px;bottom:58px;border-top:1px solid rgba(236,232,223,.2);padding-top:12px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.16em;color:#9AA5AA"><span>체크인 16:00 · 체크아웃 11:00</span><span>HORIZON · TIDE · SALT</span></div>'
         + notice(NOTICE_OTHER, '#7F8A8F', 18))
-    return board(inner, '#0A0F12', txt)
+    return board(inner, '#0E1A26', txt)
 
 
 BANNERS = [
@@ -423,7 +423,7 @@ BANNERS = [
     ('muon', 'Promo_Still', '홍보 배너 · STILL', still, STONE),
     ('muon', 'Promo_SlowSupper', '홍보 배너 · SLOW SUPPER', supper, STONE),
     ('muon', 'Promo_Afterglow', '홍보 배너 · AFTERGLOW', glowlamp, '#14110E'),
-    ('ranok', 'Promo_Ranok', '홍보 배너 · RANOK', ranok, '#0A0F12'),
+    ('ranok', 'Promo_Ranok', '홍보 배너 · RANOK', ranok, '#0E1A26'),
 ]
 
 

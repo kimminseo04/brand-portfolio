@@ -9,8 +9,8 @@ from facts import RANOK as RF
 
 FONTS = 'family=Marcellus&family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@400;500;700'
 
-LOGO = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0A0F12"/>'
-        '<path d="M10 40h44" stroke="#9AA5AA" stroke-width="2"/><path d="M18 40a14 14 0 0 1 28 0" fill="#E7B070"/>'
+LOGO = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0E1A26"/>'
+        '<path d="M10 40h44" stroke="#9AA5AA" stroke-width="2"/><path d="M18 40a14 14 0 0 1 28 0" fill="#D8C3A0"/>'
         '<path d="M12 47c6-3 10 3 16 0s10 3 16 0 8 2 10 0" stroke="#ECE8DF" stroke-width="2" fill="none"/></svg>')
 
 # Amenity line icons, drawn for the web pages (amber line on dark)
@@ -36,15 +36,15 @@ CSS = """
 /* VOICE occasion-hushed: a seaside stay's own homepage
    IDEA a framed window onto the sea: every section opens on a big photograph, text in calm two-line pairs
    PICTURE full-bleed photographs of the villa and the sea; a road map of the coast
-   COLOUR near-black sea #0A0F12, sand ink #ECE8DF, one amber #E7B070 for sun and calls to action; cream #F1EDE4 for info bands
+   COLOUR near-black sea #0E1A26, sand ink #ECE8DF, one amber #D8C3A0 for sun and calls to action; cream #F1EDE4 for info bands
    TYPE Marcellus + Noto Serif KR, Noto Sans KR for details
    LAYOUT laptop: hero full screen, villas 3 across, info bands 2 columns; phone: one column, book bar at bottom */
-:root{--bg:#0A0F12;--ink:#ECE8DF;--sub:#9AA5AA;--amb:#E7B070;--line:#1F2B31;--cream:#F1EDE4;--cink:#1B2226;--cline:#D9D3C7;color-scheme:dark}
+:root{--bg:#0E1A26;--ink:#ECE8DF;--sub:#9AA5AA;--amb:#D8C3A0;--line:#1F2B31;--cream:#F1EDE4;--cink:#1B2226;--cline:#D9D3C7;color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font:16px/1.75 'Noto Serif KR',serif}
 h1,h2,h3,p{margin:0;font-weight:400}
 .mar{font-family:Marcellus,serif;letter-spacing:.24em}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:31}
-.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(10,15,18,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(14,26,38,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hd .in{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;min-height:62px}
 .logo{font-family:Marcellus,serif;font-size:22px;letter-spacing:.3em;text-decoration:none;white-space:nowrap}
 .logo small{font-family:'Noto Serif KR',serif;font-size:13px;letter-spacing:0;color:var(--sub);margin-left:6px}
@@ -52,11 +52,11 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .hd nav a{text-decoration:none;padding:10px 0;white-space:nowrap;color:#C9D0D3}
 .hd nav a:hover{color:var(--amb)}
 .btn{display:inline-flex;align-items:center;gap:.5em;font:500 15px 'Noto Sans KR',sans-serif;border:1px solid var(--ink);color:var(--ink);background:none;padding:12px 22px;text-decoration:none;cursor:pointer;min-height:44px;white-space:nowrap}
-.btn.amb{background:var(--amb);border-color:var(--amb);color:#0A0F12}
-.btn:hover{background:var(--ink);color:#0A0F12;border-color:var(--ink)}
+.btn.amb{background:var(--amb);border-color:var(--amb);color:#0E1A26}
+.btn:hover{background:var(--ink);color:#0E1A26;border-color:var(--ink)}
 .hero{position:relative;min-height:min(94svh,980px);display:grid;place-items:center;text-align:center;overflow:hidden}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,18,.35),rgba(10,15,18,.1) 40%,rgba(10,15,18,.75))}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,38,.35),rgba(14,26,38,.1) 40%,rgba(14,26,38,.75))}
 .hero .tx{position:relative;z-index:1;padding:80px 16px}
 .hero h1{font-family:Marcellus,serif;font-size:clamp(56px,10vw,140px);letter-spacing:.24em;line-height:1;margin:14px 0 22px;padding-left:.24em}
 .hero p.k{font-size:clamp(17px,1.9vw,22px)}
@@ -96,11 +96,11 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .vl .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:14px;flex-wrap:wrap}
 .vl .pr{font:700 18px 'Noto Sans KR',sans-serif;white-space:nowrap}
 .cream{background:var(--cream);color:var(--cink)}
-.cream .lab{color:#9A6A2A}
+.cream .lab{color:#8A7350}
 .cream .muted{color:#5E6A6F}
 .am{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;border-top:1px solid var(--cline)}
 .am div{display:flex;gap:16px;align-items:flex-start;padding:22px 18px 22px 0;border-bottom:1px solid var(--cline)}
-.ic{width:42px;height:42px;flex:none;color:#9A6A2A}
+.ic{width:42px;height:42px;flex:none;color:#8A7350}
 .am b{display:block;font-weight:600;font-size:17px}
 .am span{font:14px 'Noto Sans KR',sans-serif;color:#5E6A6F}
 .gd{width:100%;border-collapse:collapse;font:15px 'Noto Sans KR',sans-serif}
@@ -111,7 +111,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .book{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
 .rooms label{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);padding:16px 18px;cursor:pointer;margin-bottom:10px}
 .rooms input{position:absolute;opacity:0}
-.rooms label:has(input:checked){border-color:var(--ink);background:var(--ink);color:#0A0F12}
+.rooms label:has(input:checked){border-color:var(--ink);background:var(--ink);color:#0E1A26}
 .rooms label:has(input:focus-visible){outline:2px solid var(--amb);outline-offset:2px}
 .rooms b{font-family:Marcellus,serif;font-weight:400;font-size:20px}
 .rooms span{font:14px 'Noto Sans KR',sans-serif}
@@ -119,7 +119,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .step div{display:flex;align-items:center;gap:6px}
 .step button{width:44px;height:44px;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer}
 .step output{min-width:4ch;text-align:center}
-.sum{background:#0F171B;border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:10px;align-self:start}
+.sum{background:#132233;border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:10px;align-self:start}
 .sum h3{font-family:Marcellus,serif;font-size:30px}
 .sum .tt{font:700 28px 'Noto Sans KR',sans-serif}
 .sum small{color:var(--sub);font:13px 'Noto Sans KR',sans-serif}
@@ -143,30 +143,30 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .cmp th,.cmp td{text-align:left;padding:16px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .cmp thead th{font-weight:500;color:var(--sub);font-size:14px}
 .cmp tbody th{font:400 22px Marcellus,serif;white-space:nowrap}
-.cmp tr.fit{background:#0F171B}
-.cmp tr.best{background:#16221F;box-shadow:inset 3px 0 0 var(--amb)}
+.cmp tr.fit{background:#132233}
+.cmp tr.best{background:#1B2B3E;box-shadow:inset 3px 0 0 var(--amb)}
 .cmp tr.no td,.cmp tr.no th{color:#5D6A70}
-.cmp .tag{display:inline-block;font:12px 'Noto Sans KR',sans-serif;color:#0A0F12;background:var(--amb);padding:2px 8px;margin-left:8px;vertical-align:middle;letter-spacing:0}
+.cmp .tag{display:inline-block;font:12px 'Noto Sans KR',sans-serif;color:#0E1A26;background:var(--amb);padding:2px 8px;margin-left:8px;vertical-align:middle;letter-spacing:0}
 .cmp .pick{font:14px 'Noto Sans KR',sans-serif;color:var(--ink);background:none;border:1px solid var(--line);padding:9px 14px;cursor:pointer;white-space:nowrap}
-.cmp tr.best .pick{background:var(--amb);border-color:var(--amb);color:#0A0F12}
+.cmp tr.best .pick{background:var(--amb);border-color:var(--amb);color:#0E1A26}
 .cmp-note{margin-top:12px;font:14px 'Noto Sans KR',sans-serif;color:var(--sub)}
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,6vw,96px);align-items:start}
 .faq details{border-bottom:1px solid var(--cline)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-size:17px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:300 24px/1 'Noto Sans KR',sans-serif;color:#9A6A2A}
+.faq summary::after{content:"+";font:300 24px/1 'Noto Sans KR',sans-serif;color:#8A7350}
 .faq details[open] summary::after{content:"−"}
 .faq details p{padding:0 0 20px;font:15px/1.8 'Noto Sans KR',sans-serif;color:#46535A}
-.kk{display:inline-flex;align-items:center;gap:8px;background:#FEE500;color:#191919;border:0;font:600 15px 'Noto Sans KR',sans-serif;padding:13px 20px;text-decoration:none;cursor:pointer;margin-top:24px}
+.kk{display:inline-flex;align-items:center;gap:8px;background:#F4F0E8;color:#0E1A26;border:1px solid #D8C3A0;font:600 15px 'Noto Sans KR',sans-serif;padding:13px 20px;text-decoration:none;cursor:pointer;margin-top:24px}
 .kk svg{width:20px;height:20px}
 .kk-float{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:29;margin:0;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.kk-msg{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:29;max-width:300px;background:#ECE8DF;color:#0A0F12;font:14px 'Noto Sans KR',sans-serif;padding:12px 14px}
+.kk-msg{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:29;max-width:300px;background:#ECE8DF;color:#0E1A26;font:14px 'Noto Sans KR',sans-serif;padding:12px 14px}
 .dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:6px}
 .dates label{display:flex;flex-direction:column;gap:6px;font:14px 'Noto Sans KR',sans-serif;color:var(--sub)}
-.dates input{font:16px 'Noto Sans KR',sans-serif;color:var(--ink);background:#0F171B;border:1px solid var(--line);padding:12px;min-height:48px;color-scheme:dark}
+.dates input{font:16px 'Noto Sans KR',sans-serif;color:var(--ink);background:#132233;border:1px solid var(--line);padding:12px;min-height:48px;color-scheme:dark}
 .adds{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font:15px 'Noto Sans KR',sans-serif}
 .adds label{display:flex;gap:10px;align-items:center;cursor:pointer}
-.adds input{width:20px;height:20px;accent-color:#E7B070}
+.adds input{width:20px;height:20px;accent-color:#D8C3A0}
 .adds small{color:var(--sub)}
 .lines{list-style:none;padding:0;margin:4px 0 0;font:15px 'Noto Sans KR',sans-serif}
 .lines li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
@@ -177,7 +177,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 @media(max-width:900px){.two,.book{grid-template-columns:minmax(0,1fr)}.villas{grid-template-columns:minmax(0,1fr)}.am{grid-template-columns:repeat(2,minmax(0,1fr))}.thumbs{grid-template-columns:repeat(6,minmax(0,1fr))}.hd .cta{display:none}}
 @media(max-width:600px){.am,.addr{grid-template-columns:minmax(0,1fr)}.ft-site .in{grid-template-columns:minmax(0,1fr)}.gd th{width:auto;white-space:normal}
  .hd .in{flex-direction:column;align-items:flex-start;gap:0;padding-block:6px}.hd nav{width:100%;gap:0}.hd nav a{margin-right:18px}
- .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(10,15,18,.96);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:12px;font:14px 'Noto Sans KR',sans-serif}}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(14,26,38,.96);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:12px;font:14px 'Noto Sans KR',sans-serif}}
 """
 
 SPACES = [('r14_exterior_aerial', 'EXTERIOR', '외관 전경', '현무암 돌담 안에 낮게 앉은 독채 세 동, 그 앞은 바로 바다.'),
@@ -214,7 +214,7 @@ for r, f in zip(ROOMS, RF['rooms']):
     r.update(f)
 
 
-KAKAO_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.9S17.5 3 12 3z"/></svg>')
+KAKAO_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0E1A26" d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.9S17.5 3 12 3z"/></svg>')
 # The real channel address is not decided yet ([KAKAO CHANNEL URL]); the button explains that instead of opening a link.
 KAKAO_FLOAT = ('<button type="button" class="kk kk-float" data-kakao aria-label="카카오톡 채널로 상담하기">' + KAKAO_SVG + '카카오톡 상담</button>'
                '<p class="kk-msg" id="kkmsg" role="status" hidden></p>'
@@ -276,7 +276,7 @@ def home():
             '<div class="gal" id="gal" tabindex="0" aria-label="공간 사진 넘기기">%s</div>'
             '<div class="gnav"><button type="button" id="gp" aria-label="이전 사진">‹</button><button type="button" id="gn" aria-label="다음 사진">›</button><span id="gi">01 / 12</span></div>'
             '<div class="thumbs" role="group" aria-label="공간 바로 가기">%s</div></div></section>'
-            '<section class="sec g" id="villas" style="background:#070B0D"><div class="in"><p class="lab">VILLAS</p><h2 class="h2">독채 세 동</h2>'
+            '<section class="sec g" id="villas" style="background:#0A131D"><div class="in"><p class="lab">VILLAS</p><h2 class="h2">독채 세 동</h2>'
             '<p class="muted" style="margin-top:10px">모든 객실에서 수평선이 보입니다. 방마다 다른 방식으로 바다를 들입니다.</p><div class="villas">%s</div></div></section>'
             '__COMPARE__'
             '<section class="sec g cream" id="amenity"><div class="in"><p class="lab">AMENITY</p><h2 class="h2">머무는 동안<br>쓸 수 있는 것들</h2><div class="am">%s</div></div></section>'
@@ -287,7 +287,7 @@ def home():
             '<div class="map">%s</div><div class="addr"><p><b style="font-family:Marcellus,serif;font-weight:400;font-size:20px">RANOK</b> 라녹 · 가상 위치<br>%s</p>'
             '<p>제주국제공항 → 남조로(1118) 경유 차로 약 1시간<br>서귀포 시내 → 일주동로(1132) 약 25분<br>%s</p></div>'
             '<p class="muted" style="font:13px \'Noto Sans KR\',sans-serif;margin-top:12px">주변 지명과 도로 번호는 실제 기준이며, 라녹의 위치는 가상입니다.</p></div></section>'
-            '<section class="sec g" id="reserve" style="background:#070B0D"><div class="in"><p class="lab">RESERVATION</p><h2 class="h2" style="margin-bottom:28px">바다 앞에서<br>하룻밤.</h2>'
+            '<section class="sec g" id="reserve" style="background:#0A131D"><div class="in"><p class="lab">RESERVATION</p><h2 class="h2" style="margin-bottom:28px">바다 앞에서<br>하룻밤.</h2>'
             '<form class="book" id="bk" novalidate><div><div class="rooms" role="radiogroup" aria-label="객실">%s</div>'
             '<div class="dates"><label for="ci">체크인 (16:00부터)<input type="date" id="ci" required></label><label for="co">체크아웃 (11:00까지)<input type="date" id="co" required></label></div>'
             '<div class="step"><span>인원</span><div><button type="button" data-s="g" data-d="-1" aria-label="인원 줄이기">−</button><output id="gv">2명</output><button type="button" data-s="g" data-d="1" aria-label="인원 늘리기">+</button></div></div>'
@@ -306,7 +306,7 @@ def home():
     rows = ''.join(('<tr data-k="%d"><th scope="row">%s<span class="tag" hidden>추천</span></th><td data-l="인원">%s</td><td data-l="구성">%s</td><td data-l="물놀이 · 바깥 공간">%s</td><td data-l="요금">%s</td>'
                     '<td><button type="button" class="pick" data-pick="%d">이 독채로 예약</button></td></tr>') % (
         i, r['name'], r['cap'], r['size'], r['feat'], r['price'], i) for i, r in enumerate(ROOMS))
-    compare = ('<section class="sec g" id="compare" style="padding-top:0;background:#070B0D"><div class="in"><div class="cmp-top"><div><p class="lab">COMPARE</p>'
+    compare = ('<section class="sec g" id="compare" style="padding-top:0;background:#0A131D"><div class="in"><div class="cmp-top"><div><p class="lab">COMPARE</p>'
                '<h2 class="h2">독채 한눈에 비교하기</h2><p class="muted" style="margin-top:10px">몇 명이 오시는지 알려 주시면 맞는 독채를 골라 드려요.</p></div>'
                '<div class="cmp-ask"><span>오시는 인원</span><div><button type="button" data-c="-1" aria-label="인원 줄이기">−</button><output id="cv">2명</output>'
                '<button type="button" data-c="1" aria-label="인원 늘리기">+</button></div></div></div>'
@@ -381,23 +381,23 @@ const pick = location.hash.match(/^#(horizon|tide|salt)$/);
 draw();
 """ % (data, extra)
     doc('ranok/index.html', 'RANOK 라녹 — 제주 오션뷰 프라이빗 풀빌라', '서귀포 남원 바닷가, 돌담 안의 오션뷰 독채 세 동 (포트폴리오용 가상 숙소).',
-        FONTS, CSS + '.scroll{overflow-x:auto}', body, js, scheme='dark', theme='#0A0F12', icon='logo.svg')
+        FONTS, CSS + '.scroll{overflow-x:auto}', body, js, scheme='dark', theme='#0E1A26', icon='logo.svg')
 
 
 VCSS = """
 .vh{position:relative;min-height:min(88svh,900px);display:grid;align-items:end;overflow:hidden}
 .vh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,18,.2),rgba(10,15,18,.85))}
+.vh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,38,.2),rgba(14,26,38,.85))}
 .vh .in{position:relative;z-index:1;width:100%;padding-block:64px 48px}
 .vh h1{font-family:Marcellus,serif;font-size:clamp(48px,7vw,104px);letter-spacing:.04em;line-height:1.05;margin-top:12px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 .tabs a{font:14px Marcellus,serif;letter-spacing:.12em;border:1px solid rgba(236,232,223,.5);padding:10px 16px;text-decoration:none;white-space:nowrap}
-.tabs a[aria-current=true]{background:var(--ink);color:#0A0F12;border-color:var(--ink)}
+.tabs a[aria-current=true]{background:var(--ink);color:#0E1A26;border-color:var(--ink)}
 .pi{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);border:1px solid var(--line)}
 .pi dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0;padding:12px 28px}
 .pi dt,.pi dd{padding:14px 0;border-bottom:1px solid var(--line);margin:0;font:15px 'Noto Sans KR',sans-serif}
 .pi dt{color:var(--sub);padding-right:24px;white-space:nowrap}
-.pi .price{background:#0F171B;padding:32px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.pi .price{background:#132233;padding:32px;display:flex;flex-direction:column;gap:12px;justify-content:center}
 .pi .price b{font:700 36px 'Noto Sans KR',sans-serif}
 .pi .price small{color:var(--sub);font:13px 'Noto Sans KR',sans-serif}
 .inside{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
@@ -411,7 +411,7 @@ VCSS = """
 .info span{font:14px 'Noto Sans KR',sans-serif;color:#5E6A6F}
 .closing{position:relative;min-height:560px;display:grid;place-items:center;text-align:center;overflow:hidden}
 .closing>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.closing::after{content:"";position:absolute;inset:0;background:rgba(10,15,18,.45)}
+.closing::after{content:"";position:absolute;inset:0;background:rgba(14,26,38,.45)}
 .closing div{position:relative;z-index:1;padding:48px 16px}
 .closing p.b{font-family:Marcellus,serif;font-size:clamp(36px,5.4vw,72px);line-height:1.2}
 @media(max-width:900px){.pi{grid-template-columns:minmax(0,1fr)}.inside{grid-template-columns:repeat(2,minmax(0,1fr))}.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -462,7 +462,7 @@ addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
 show();
 """
     doc('ranok/villa.html', '객실 — RANOK 라녹', 'Horizon Room · Tide Suite · Salt House, 라녹의 오션뷰 독채 세 동 (포트폴리오용 가상 숙소).',
-        FONTS, CSS + VCSS + '.scroll{overflow-x:auto}', body, js, scheme='dark', theme='#0A0F12', icon='logo.svg')
+        FONTS, CSS + VCSS + '.scroll{overflow-x:auto}', body, js, scheme='dark', theme='#0E1A26', icon='logo.svg')
 
 
 def build():

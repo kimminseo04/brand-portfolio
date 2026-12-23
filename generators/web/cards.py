@@ -107,15 +107,15 @@ NCSS = """
 .prow .tg{align-self:flex-start;font-family:'Archivo Black',sans-serif;font-size:calc(var(--u)*1.05);padding:.3em .6em}
 .prow .en{font-family:'Playfair Display',serif;font-style:italic;font-size:calc(var(--u)*1.6);line-height:1.3}
 .prow .ko{font-size:calc(var(--u)*1.3);opacity:.7}
-.prow .pr{font-weight:700;font-size:calc(var(--u)*1.6)}
+.prow .pr{font-weight:700;font-size:calc(var(--u)*2.2)}
 .prow .cp{flex:0 0 21%%;display:grid;place-content:center;text-align:center;font-family:Anton,sans-serif;line-height:1;-webkit-mask:radial-gradient(circle at 0 50%%,transparent calc(var(--u)*1.2),#000 calc(var(--u)*1.25))}
 .prow .cp b{font-size:calc(var(--u)*5.6);font-weight:400}
 .prow .cp span{font-size:calc(var(--u)*1.6);letter-spacing:.04em}
 .prow .cp small{font-family:'Noto Sans KR';font-size:calc(var(--u)*1.05);font-weight:700;margin-top:.4em}
 @container card (aspect-ratio > 1.2){
  .prow{flex-direction:column}
- .prow .pk{flex:1.3 1 0;min-height:0;position:relative}
- .prow .tx{flex:1 1 auto;justify-content:flex-start}
+ .prow .pk{flex:1 1 0;min-height:0;position:relative}
+ .prow .tx{flex:0 0 auto;justify-content:flex-start;padding-bottom:calc(var(--u)*2)}
  .prow .cp{flex:0 0 auto;padding:calc(var(--u)*1.2);-webkit-mask:none;grid-auto-flow:column;gap:.6em;align-items:baseline}
  .prow .cp b{font-size:calc(var(--u)*3.6)}
  .prow .en{font-size:calc(var(--u)*1.4)}
@@ -128,47 +128,38 @@ NCSS = """
 .tl li{display:flex;justify-content:space-between;gap:1em;border-top:1px solid rgba(0,0,0,.15);padding:.45em 0;font-size:calc(var(--u)*1.45);font-weight:700}
 .tl li span{font-weight:400;white-space:nowrap}
 .slog{text-align:center;font-size:calc(var(--u)*1.7)}
+.fitc img{object-fit:contain}
 """ % (NB, NI, NG, NG, NI, NI, NB)
 
 
 def n_prow(k):
     tr, nm, st, tag, tb, tf, en, ko, pk = NPROD[k]
     f = LIQUOR[k]
-    return ('<div class="prow grow"><div class="pk ph">%s</div><div class="tx"><span class="tr">%s · %s ABV</span>'
-            '<span class="nm" style="%s">%s</span><span class="tg" style="background:%s;color:%s">%s</span>'
-            '<span class="en">%s</span><span class="ko">%s</span><span class="pr">%s</span></div>'
-            '<div class="cp" style="background:%s;color:%s"><b>%s</b><span>%s</span><small>도수 · 용량</small></div></div>') % (
-        img('nocturne', pk, nm + ' 제품 사진', sizes='300px'), tr, f['abv'], st, nm, tb, tf, tag, en, ko, f['price'],
-        tb, tf, f['abv'], f['vol'].upper(), )
+    # owner 12-23: small text removed — name, price and ABV only
+    return ('<div class="prow grow"><div class="pk ph">%s</div><div class="tx">'
+            '<span class="nm" style="%s">%s</span><span class="pr">%s</span></div>'
+            '<div class="cp" style="background:%s;color:%s"><b>%s</b></div></div>') % (
+        img('nocturne', pk, nm + ' 제품 사진', sizes='300px'), st, nm, f['price'], tb, tf, f['abv'])
 
 
 def n_cards():
-    top = lambda n: '<div class="top"><span>NOCTURNE &amp; CO.</span><span class="land-hide">POUR THE MOOD · 기분을 따르세요</span><span>%02d / 04</span></div>' % n
+    # owner 12-23: small text on liquor cards removed (top/foot bars, chips, sticker, taglines, track list); big topic,
+    # its Korean translation (owner rule) and the liquor notice (required) stay
     note = '<p class="note">%s</p>' % NOTICE_LIQ
-    c1 = ('<div class="bgph">%s</div><div class="c">%s'
-          '<div><span class="chipn">SIX MOODS · 여섯 가지 기분</span></div>'
-          '<p class="big">Pour<br><span class="gd">the mood.</span></p><p style="font-size:calc(var(--u)*2)">기분을 따르세요.</p>'
+    c1 = ('<div class="bgph">%s</div><div class="c">'
+          '<p class="big">Pour<br><span class="gd">the mood.</span></p><p style="font-size:calc(var(--u)*2.2)">기분을 따르세요.</p>'
           '<div class="grow"></div>'
-          '<div class="cap"><h2>6가지 기분, 6곡의 노래</h2><p>오늘 기분엔 어떤 한 잔이 어울릴까요?</p></div>'
-          '<div class="foot"><span>NOCTURNE &amp; CO. · EST. 2026</span><span>옆으로 넘겨서 확인하기 →</span></div>%s</div>'
-          '<div class="stk">SIDE A<br>+<br>SIDE B<small>여섯 가지 기분</small></div>') % (
-        img('nocturne', 'n09_stac_glass', '얼음 위로 위스키가 담긴 잔', eager=True), top(1), note)
-    side = lambda n, en, ko, title, keys, nxt: (
-        '<div class="c">%s<div><p class="side">%s<small>%s</small></p><p class="nt">%s</p></div>'
-        '<div class="rows h grow">%s</div><div class="foot"><span>%s</span><span>%s</span></div>%s</div>') % (
-        top(n), en, ko, title, ''.join(n_prow(k) for k in keys), 'SIDE %s · %s' % (en[5], ko), nxt, note)
-    c2 = side(2, 'Side A — bold moods', '대담한 기분', '짜릿하고 대담한 기분엔', ['gin', 'fizz', 'feliz'], '다음 장: 고요하고 따뜻한 기분 →')
-    c3 = side(3, 'Side B — quiet moods', '고요한 기분', '고요하고 따뜻한 기분엔', ['snow', 'glow', 'stac'], '다음 장: 마무리 →')
-    tl = ''.join('<li>%s<span>%s · %s</span></li>' % (NPROD[k][1].upper(), LIQUOR[k]['abv'], LIQUOR[k]['vol'])
-                 for k in ['gin', 'fizz', 'feliz', 'snow', 'glow', 'stac'])
-    c4 = ('<div class="c">%s<p class="slog" style="font-family:\'Playfair Display\',serif;font-style:italic;font-size:calc(var(--u)*2.4)">Every mood has its own song.<br>'
-          '<span style="font-family:\'Noto Sans KR\';font-style:normal;font-size:.7em;opacity:.8">모든 기분에는 저마다의 노래가 있어요.</span></p>'
-          '<p class="sixm">SIX MOODS</p><p class="sixs">여섯 가지 기분 · 6 SONGS · 여섯 곡</p>'
-          '<div class="split grow"><div class="ph grow" style="min-height:calc(var(--u)*18)">%s</div>'
-          '<div class="tl" style="align-self:center;width:100%%"><h4>TRACK LIST · 도수 · 용량</h4><ul>%s</ul></div></div>'
-          '<p class="slog">Pour the mood. Play the moment. — 기분을 따르고, 순간을 연주하세요.</p>%s</div>') % (
-        top(4), img('nocturne', 'n01_lineup', '여섯 병이 나란히 선 라인업 사진', sizes='(min-width:800px) 760px, 86vw'), tl, note)
-    return [('n1', '표지', c1), ('n2', 'Side A · 대담한 기분', c2), ('n3', 'Side B · 고요한 기분', c3), ('n4', '마무리 · 트랙 리스트', c4)]
+          '<div class="cap"><h2>6가지 기분, 6곡의 노래</h2></div>%s</div>') % (
+        img('nocturne', 'n09_stac_glass', '얼음 위로 위스키가 담긴 잔', eager=True), note)
+    side = lambda title, keys: (
+        '<div class="c"><p class="nt">%s</p><div class="rows h grow">%s</div>%s</div>') % (
+        title, ''.join(n_prow(k) for k in keys), note)
+    c2 = side('짜릿하고 대담한 기분엔', ['gin', 'fizz', 'feliz'])
+    c3 = side('고요하고 따뜻한 기분엔', ['snow', 'glow', 'stac'])
+    c4 = ('<div class="c"><p class="sixm">SIX MOODS</p><p class="sixs">여섯 가지 기분</p>'
+          '<div class="ph grow fitc" style="min-height:calc(var(--u)*18)">%s</div>%s</div>') % (
+        img('nocturne', 'n01_lineup', '여섯 병이 나란히 선 라인업 사진', sizes='(min-width:800px) 760px, 86vw'), note)
+    return [('n1', '표지', c1), ('n2', 'Side A · 대담한 기분', c2), ('n3', 'Side B · 고요한 기분', c3), ('n4', '마무리 · 여섯 가지 기분', c4)]
 
 
 # ---------------------------------------------------------------- MUON (홈리빙)
@@ -252,19 +243,19 @@ def m_cards():
 
 
 # ---------------------------------------------------------------- RANOK (숙소)
-RB, RT, RS, AMB = '#0A0F12', '#ECE8DF', '#9AA5AA', '#E7B070'
+RB, RT, RS, AMB = '#0E1A26', '#ECE8DF', '#9AA5AA', '#D8C3A0'
 RCSS = """
 .rb{--cb:%s;--cf:%s}
 .rb .c{font-family:'Noto Serif KR',serif}
 .rb .top{font-family:Marcellus,serif;letter-spacing:.3em}
-.rb .bgph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,18,.55) 0%%,rgba(10,15,18,0) 30%%,rgba(10,15,18,.25) 55%%,rgba(10,15,18,.9) 100%%)}
+.rb .bgph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,38,.55) 0%%,rgba(14,26,38,0) 30%%,rgba(14,26,38,.25) 55%%,rgba(14,26,38,.9) 100%%)}
 .rb .c{z-index:1}
 .rh{font-size:calc(var(--u)*6.4);font-weight:400;line-height:1.25;text-align:center;letter-spacing:.04em}
 .rsub{font-family:Marcellus,serif;letter-spacing:.3em;text-align:center;font-size:calc(var(--u)*1.5)}
 .rpill{align-self:center;background:%s;color:%s;border-radius:999px;padding:.5em 1.2em;font-size:calc(var(--u)*1.35);text-align:center}
 .rpill b{font-family:Marcellus,serif;font-weight:400;margin-right:.5em}
 .wl{list-style:none;padding:0;display:flex;flex-direction:column;justify-content:space-between}
-.wl li{display:flex;gap:calc(var(--u)*2);border-bottom:1px solid #1E2A30;padding:calc(var(--u)*1.2) 0;align-items:baseline}
+.wl li{display:flex;gap:calc(var(--u)*2);border-bottom:1px solid #223447;padding:calc(var(--u)*1.2) 0;align-items:baseline}
 .wl li b{font-family:Marcellus,serif;font-weight:400;color:%s;font-size:calc(var(--u)*2)}
 .wl li h3{font-weight:400;font-size:calc(var(--u)*2.4)}
 .wl li p{font-family:'Noto Sans KR';font-size:calc(var(--u)*1.35);color:%s}
@@ -322,7 +313,7 @@ TOPICS = [
      '여섯 가지 술을 기분의 A면·B면으로 소개하는 4장 세트예요.'),
     ('muon', '홈리빙 카드뉴스', 'MUON 無溫', 'mb', MCSS, m_cards, '#E7E3DB', '#2A2825', '#C9C3B8', 'light',
      '원룸에 조명 하나와 촛불 하나를 두면 달라지는 저녁을 보여주는 5장 세트예요.'),
-    ('ranok', '숙소 카드뉴스', 'RANOK 라녹', 'rb', RCSS, r_cards, '#0A0F12', '#ECE8DF', '#24323A', 'dark',
+    ('ranok', '숙소 카드뉴스', 'RANOK 라녹', 'rb', RCSS, r_cards, '#0E1A26', '#ECE8DF', '#2A3D52', 'dark',
      '바다 앞 풀빌라에서 아무것도 안 하는 다섯 가지 방법, 3장 세트예요.'),
 ]
 

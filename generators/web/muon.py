@@ -108,7 +108,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 @media(max-width:600px){.intro .fin{align-items:center;text-align:center;justify-content:flex-start;padding-top:14svh}.intro .c2{left:max(6vw,16px);right:auto;text-align:left;align-items:flex-start;bottom:auto;top:14svh}}
 @media(prefers-reduced-motion:reduce){.intro .hint span{animation:none}}
 /* before/after: same room, ceiling light vs one lamp + candle (issue #33; photos m20-m22 from GPT) */
-.ba-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;text-align:left}
+.ba-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:40px;text-align:left}
 .ba{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--dark);--x:50%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ba .im,.ba .wait{position:absolute;inset:0;width:100%;height:100%}
 .ba .im img{width:100%;height:100%;object-fit:cover}
@@ -162,7 +162,7 @@ def intro():
             '<p class="hint" aria-hidden="true">스크롤해서 불을 켜 보세요<span>↓</span></p>'
             '<a class="skip" href="#light">건너뛰기</a></div></section>') % (
         img('muon', 'm05_afterglow_lamp', '어두운 방에 켜진 AFTERGLOW 조명', eager=True),
-        img('muon', 'm01_hero_still_life', '구리 캔들과 돌, 연청 접시가 놓인 정물', eager=True))
+        img('muon', 'm01_hero_still_life', '구리 캔들과 돌, 흰 무광 접시가 놓인 정물', eager=True))
 
 
 INTRO_JS = r"""
@@ -209,9 +209,17 @@ def photo(name, alt, cold=False, sizes='(min-width:900px) 400px, (min-width:600p
 SCENES = [('m20_studio', 'A · 원룸, 저녁 9시', '조명과 캔들만 켠 원룸', '천장 형광등만 켠 같은 원룸'),
           ('m21_supper', 'B · 혼자 먹는 저녁', 'SLOW SUPPER 그릇에 담은 한 끼', '편의점 용기에 담긴 같은 한 끼'),
           ('m22_entry', 'C · 퇴근 후 현관에서', '조명 하나만 켜진 방', '불이 꺼진 같은 방')]
+# owner 12-23: not only the one-room — show several living spaces. New pairs come from the AI team (issue #41);
+# a pair is used once both its photos are in assets/muon, otherwise the one-room set above stays.
+SCENES_NEW = [('m20_studio', '원룸 · 저녁 9시', '조명과 캔들만 켠 원룸', '천장 형광등만 켠 같은 원룸'),
+              ('m25_living', '거실 · 소파 옆', 'AFTERGLOW 조명과 STILL 캔들만 켠 거실', '천장 형광등만 켠 같은 거실'),
+              ('m26_dining', '식탁 · 둘이 먹는 저녁', 'SLOW SUPPER 그릇과 캔들을 올린 식탁', '배달 용기가 놓인 같은 식탁'),
+              ('m27_bedroom', '침실 · 잠들기 전', 'AFTERGLOW 조명만 켠 침실', '천장등만 켠 같은 침실')]
+if all(have(st + suf) for st, *_ in SCENES_NEW[1:] for suf in ('_after', '_before')):
+    SCENES = SCENES_NEW
 LINE_SCENE = {'m02_still_candle': ('m23_living', '사이드테이블의 STILL 캔들과 AFTERGLOW 조명'),
-              'm11_supper_bright': ('m21_supper_after', 'SLOW SUPPER 그릇에 담은 한 끼'),
-              'm05_afterglow_lamp': ('m20_studio_after', 'AFTERGLOW 조명을 켠 원룸')}
+              'm11_supper_bright': ('m26_dining_after' if have('m26_dining_after') else 'm21_supper_after', 'SLOW SUPPER 그릇에 담은 저녁'),
+              'm05_afterglow_lamp': ('m27_bedroom_after' if have('m27_bedroom_after') else 'm20_studio_after', 'AFTERGLOW 조명을 켠 방')}
 
 
 def before_after():
@@ -341,19 +349,19 @@ def slow_supper():
             '<p class="d">손님이 올 때만 꺼내는 그릇이 아니라, 혼자 먹는 평범한 저녁에도 꺼내고 싶은 그릇. SLOW SUPPER는 장식을 덜어내고 흙의 질감과 여백만 남겼습니다.</p>'
             '<div class="wide">%s</div></div></div>'
             '<div class="chap"><p class="lab">/02 THE SET</p><div class="set">%s</div></div>'
-            '<div class="chap"><p class="lab">/03 COLOR</p><div class="sw"><div>%s<p><b>Pale Celadon</b><span>연청</span></p></div><div>%s<p><b>Ivory White</b><span>백자</span></p></div></div></div>'
+            '<div class="chap"><p class="lab">/03 COLOR</p><div class="sw"><div>%s<p><b>Speckled White</b><span>점박이 백토 · 무광</span></p></div><div>%s<p><b>Raw Texture</b><span>거친 흙 질감 · 물레 자국</span></p></div></div></div>'
             '<div class="chap"><p class="lab">/04 SPEC &amp; CARE</p><div><div class="scroll"><table class="spec"><tbody>'
-            '<tr><th>소재</th><td>스톤웨어 (연청 · 백자 반유광 유약)</td></tr><tr><th>식기세척기</th><td>사용 가능</td></tr><tr><th>전자레인지 · 오븐</th><td>전자레인지 가능 · 오븐 불가</td></tr>'
+            '<tr><th>소재</th><td>스톤웨어 (점박이 백토 · 무광 마감)</td></tr><tr><th>식기세척기</th><td>사용 가능</td></tr><tr><th>전자레인지 · 오븐</th><td>전자레인지 가능 · 오븐 불가</td></tr>'
             '<tr><th>세트 구성</th><td>디너 플레이트 · 디저트 플레이트 · 딥 볼 · 머그 (4P)</td></tr></tbody></table></div>'
             '<div class="faq"><p>배송은 얼마나 걸리나요?<span>→</span></p><p>선물 포장이 가능한가요?<span>→</span></p><p>사용 전에 길들여야 하나요?<span>→</span></p></div>'
             '<p class="note">%s</p></div></div></div></section>'
             '<section class="sec g close"><div class="in"><p class="big">Make room <i>for warmth.</i></p><p style="margin-top:14px">온기가 머물 자리를 만들어요.</p><p style="margin-top:6px;opacity:.75">MUON · 無溫</p>'
             '<div style="margin-top:28px"><a class="btn" style="color:#F1E6D3;border-color:#F1E6D3" href="index.html#collection">다른 라인 보기 →</a></div></div></section>'
             '</main>' + footer()) % (
-        img('muon', 'm03_supper_top', '연청 그릇 세트가 차려진 저녁 식탁', eager=True, sizes='(min-width:900px) 55vw, 100vw'),
+        img('muon', 'm03_supper_top', '흰 무광 그릇 세트가 차려진 저녁 식탁', eager=True, sizes='(min-width:900px) 55vw, 100vw'),
         fixed, add, won(base), s['care'],
         img('muon', 'm08_set_group', 'SLOW SUPPER 세트 전체', sizes='(min-width:900px) 900px, 92vw'), grid,
-        img('muon', 'm09_glaze_celadon', '연청 유약 질감', sizes='400px'), img('muon', 'm09_glaze_ivory', '백자 유약 질감', sizes='400px'),
+        img('muon', 'm09_glaze_ivory', '점박이 백토 무광 표면', sizes='400px'), img('muon', 'm09_glaze_celadon', '거친 흙 질감과 물레 자국', sizes='400px'),
         NOTICE_MUON)
     js = """
 const base = %d, tot = document.getElementById('tot'), adds = [...document.querySelectorAll('[data-p]')];
@@ -361,7 +369,7 @@ const calc = () => base + adds.filter(a => a.checked).reduce((s, a) => s + +a.da
 adds.forEach(a => a.addEventListener('change', () => { tot.textContent = calc().toLocaleString('ko-KR') + '원'; }));
 document.getElementById('buy').onclick = () => { document.getElementById('msg').textContent = '합계 ' + calc().toLocaleString('ko-KR') + '원 — 포트폴리오용 가상 상품이라 실제 구매는 되지 않아요.'; };
 """ % base
-    doc('muon/slow-supper.html', 'SLOW SUPPER — MUON 無溫', '혼자 먹는 저녁에도 꺼내고 싶은 연청·백자 스톤웨어 4P 세트 (포트폴리오용 가상 브랜드).',
+    doc('muon/slow-supper.html', 'SLOW SUPPER — MUON 無溫', '혼자 먹는 저녁에도 꺼내고 싶은 흰 무광 스톤웨어 4P 세트 (포트폴리오용 가상 브랜드).',
         FONTS, CSS + DCSS + '.scroll{overflow-x:auto}', body, js, scheme='light', theme='#E7E3DB', icon='logo.svg')
 
 
