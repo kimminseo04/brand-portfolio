@@ -2,6 +2,7 @@
 
 순서
   node tools/portfolio_capture.js shots   # 웹 화면·STILL 상세 캡처 → portfolio/_src/
+  pip install markdown                    # 처음 한 번 (portfolio.py가 원고 .md를 HTML로 바꿀 때 씀)
   python3 tools/portfolio.py              # portfolio/index.html, portfolio/img/
   node tools/portfolio_capture.js pdf     # portfolio/portfolio.pdf
 
@@ -215,6 +216,8 @@ nav.top .w{display:flex;gap:24px;align-items:center;height:52px;font-size:13px;l
 nav.top b{font-weight:600;margin-right:auto;white-space:nowrap}
 nav.top a{text-decoration:none;color:var(--mute);white-space:nowrap}
 nav.top a:hover{color:var(--ink)}
+@media(max-width:600px){nav.top .w{gap:14px;font-size:12px;letter-spacing:.02em}}
+@media(max-width:370px){nav.top b{display:none}nav.top .w{justify-content:space-between}}
 .cover{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:80px 0}
 .eyebrow{font-size:12px;letter-spacing:.24em;color:var(--mute);text-transform:uppercase}
 .cover h1{font:400 clamp(44px,8vw,96px)/1.02 'Playfair Display',serif;margin:18px 0 22px;letter-spacing:-.01em}
@@ -308,7 +311,8 @@ def build():
                   % (c['key'], c['no'], c['role'], c['name'], c['sub'],
                      re.sub(r'<figcaption>.*?</figcaption>', '', c['hero']).replace('class="hero sq"', '').replace('class="hero"', ''))
                   for c in cases)
-    nav = ''.join('<a href="#%s">%s %s</a>' % (c['key'], c['no'], c['role']) for c in cases)
+    # short labels so all three fit at 390 px (role minus the trailing 기획)
+    nav = ''.join('<a href="#%s">%s %s</a>' % (c['key'], c['no'], c['role'].replace(' 기획', '')) for c in cases)
     secs = ''.join(
         '<section class="case" id="%(key)s"><div class="w">'
         '<div class="head"><span class="n">CASE %(no)s · %(role)s</span><h2>%(name)s</h2><p class="sub">%(sub)s</p>'
