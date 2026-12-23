@@ -77,6 +77,7 @@
   - 소유자 방향(12-21): 퇴근 후 아무도 없는 어두운 집의 감정을 빛의 온기로. 단, 그 감정을 직접 말하지 않음(거부감)
   - MUON 생성 순서: `generators/muon/build.py` → `generators/promo/pages.py` (상세·랜딩 홍보 섹션). build.py만 돌리면 Detail_SlowSupper·Landing이 짧아짐
 - [x] PR #39 (작업 C, 소유자 지시 "최종본만"): NOCTURNE·RANOK 사례 원고 + #34·#35·#37 병합 + STILL 카피 확정 + 새 `portfolio/`(index.html·portfolio.pdf 27쪽, tools/portfolio.py·portfolio_capture.js). 관리 세션 검토 통과, 모바일 메뉴·markdown 안내 손질(1d42f66) 후 소유자 승인으로 review/all 병합(d8e0605, 12-23). #35·#37도 함께 병합 처리됨
+- [x] 12-23 소유자 위임: 세 사례 목표 수치(근거·출처 포함)·RANOK 기준 인원 초과 1인 1박 30,000원(근거 의귀소담) → 작업 C 7acf04b·92e065f·c3d2043, 관리 세션 검토 후 review/all 반영. 포트폴리오 PDF 28쪽. 남은 자리표시: `[KAKAO CHANNEL URL]`, 포트폴리오 `[이름]`·`[연락처]`
 - [x] web/cards/muon.html 소개 문구 → 5장 세트 설명으로 정정(작업 A, 73dfc2f)
 
 ## 7. 보고 방식 (하위 세션)
