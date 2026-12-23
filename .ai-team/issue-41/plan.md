@@ -19,6 +19,7 @@ SLOW SUPPER 그릇이 나오는 사진 20장을 **같은 파일 이름·같은 �
 | Claude | 계획(이 문서), 크기·이름 검사(`python3 .ai-team/issue-41/check_photos.py`), `sh tools/build_all.sh` → `python3 generators/web/build.py` → `node tools/export_web_cards.js`, 최종 확인·보고 |
 
 Claude 확인(2026-12-23): 20장 실제 픽셀 크기를 재 보니 아래 표와 모두 같음. `check_photos.py`는 이름·크기·JPEG·RGB와 "a68e881 이후 실제로 바뀌었는지"를 장마다 검사(지금은 20장 모두 크기 OK, 아직 안 바뀜).
+재확인(2026-12-23 18시): `assets/muon/` 마지막 변경은 #33(dd21840)이라 GPT 사진은 아직 없음. Claude 빌드·내보내기는 사진이 들어온 뒤에 한다.
 주의: `tools/muon_set.py`는 옛 스크립트로, 돌리면 m08_set_dinner(700×600)·m09 견본을 잘라 붙인 사진으로 **덮어쓴다**. build_all.sh에 없으니 이번 작업에서는 절대 돌리지 않는다.
 영상(`generators/video/render.py`)도 이 사진들을 쓴다. 사진 반영 뒤 영상 다시 렌더는 소유자에게 따로 물어본다(이번 범위 밖).
 
