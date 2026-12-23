@@ -65,3 +65,4 @@ GitHub 저장소가 공용 작업대예요. 두 AI는 서로 직접 대화하지
 - 12-23 Claude: claude.ai MUON 캔버스 동기화 (소유자 지시, review/all 3d52b70 기준: WARM WEEK 교체·7건·Detail_Still 추가). 사진 #40~#42 반영 후 다시 필요.
 - 12-23 Claude: claude.ai NOCTURNE·RANOK 캔버스도 동기화 (소유자 지시, 보정된 사진 23장 새로 올림).
 - 12-23 Claude: 광고영상 RANOK 엔드카드 네이비 #0E1A26·모래 #D8C3A0으로, RANOK 60초·15초 재편집. MUON 영상 대본·Flow 프롬프트의 연청 그릇 → 흰 무광 점박이(web/ 생성물은 잠금이라 미갱신). AI팀 이슈 #45(Flow 대신 임시 컷 17개).
+- 12-23 GPT: #45 시작 프레임 17장 제작, 클립 생성 도구 없음. Gemini 검토 대기.
