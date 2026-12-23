@@ -430,6 +430,144 @@ def detail():
                                             'a{color:%s;text-decoration:none}a:hover{color:%s}\n' % (INK, COPPER_T)))
 
 
+PH = '[00]'  # unused since owner picked the copy 2026-12-23 (candidates in .ai-team/issue-36/plan.md)
+
+
+def detail_still():
+    """STILL candle detail page, 860 wide (issue #36, owner 12-21: the first-purchase product).
+    Order: first piece -> one room before/after -> spec -> goes well with AFTERGLOW / SLOW SUPPER (no discount wording)."""
+    f = MUON_F['still']
+    wax, burn, wick = [s.strip() for s in f['spec'].split('·')]
+    burn = burn.replace('연소 ', '')  # row label already says 연소 시간 -> '약 45시간'
+
+    # hero: the real candle photo, drawn candle as fallback
+    hs = Scene(740, 740)
+    with_photo(hs, 'muon', 'm02_still_candle', '50% 60%')
+    flat(hs, '#EAE6DE', '#DDD8CD', (0, 0, 0, 1))
+    hs.side(stones(), 560, 640, 1.2)
+    hs.side(candle(COPPER, True, 'STILL'), 370, 640, 2.0)
+
+    # one room, before / after (photos m24_still_before / m24_still_after from GPT; drawn room until they arrive)
+    def room(lit):
+        sc = Scene(350, 440)
+        with_photo(sc, 'muon', 'm24_still_after' if lit else 'm24_still_before')
+        if lit:
+            flat(sc, '#3A322A', '#221E1A', (0, 0, 0, 1))
+            i = uid()
+            sc.raw('<radialGradient id="%sg" cx="50%%" cy="50%%" r="50%%"><stop offset="0" stop-color="#F6BE72" stop-opacity=".42"/><stop offset="1" stop-color="#F6BE72" stop-opacity="0"/></radialGradient>' % i,
+                   '<circle cx="175" cy="300" r="210" fill="url(#%sg)"/>' % i)
+        else:
+            flat(sc, '#C9CCCD', '#AEB2B4', (0, 0, 0, 1))
+        j = uid()
+        sc.raw('<linearGradient id="%st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient>'
+               % ((j,) + (('#4A3F35', '#2C2520') if lit else ('#B8B5AE', '#A29F98'))),
+               '<rect y="350" width="350" height="90" fill="url(#%st)"/>' % j)
+        if lit:
+            sc.side(candle(COPPER, True, None), 175, 356, .9)
+        return sc.svg('display:block;width:100%;height:auto', label='캔들을 켜기 %s의 원룸' % ('후' if lit else '전'))
+
+    def row(a, b, last=False):
+        bb = ' border-bottom: 1px solid %s;' % HAIR if last else ''
+        return ('<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 20px 0; border-top: 1px solid %s;%s">'
+                '<span style="color: %s">%s</span><span>%s</span></div>' % (HAIR, bb, MUTE, a, b))
+
+    # goes well with: the other two lines, confirmed copy only, regular prices from facts.py
+    def pair(photo, fallback, kind, name, en, ko, price):
+        sc = Scene(350, 350)
+        with_photo(sc, 'muon', photo)
+        fallback(sc)
+        return '''<div style="display: flex; flex-direction: column; gap: 14px">
+          %(svg)s
+          <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid %(hair)s; padding-top: 12px"><span style="%(serif)s; font-size: 32px; font-weight: 300; line-height: 1">%(n)s</span><span style="font-size: 12px; letter-spacing: 0.08em; color: %(mute)s">%(k)s</span></div>
+          <span style="font-size: 14px; font-weight: 300; line-height: 1.7; color: %(mute)s">%(en)s<br>%(ko)s</span>
+          <span style="font-size: 14px">%(p)s</span>
+        </div>''' % dict(svg=sc.svg('display:block;width:100%;height:auto', label=name), hair=HAIR, serif=SERIF, mute=MUTE,
+                         n=name, k=kind, en=en, ko=ko, p=price)
+
+    def lamp_fb(s):
+        flat(s, '#221F1B', '#161411', (0, 0, 0, 1))
+        s.side(lamp(GREIGE, True), 175, 320, .8)
+
+    def supper_fb(s):
+        flat(s, '#E1DDD3', '#D6D1C5')
+        s.top(plate_top('cream', 81, .62, 100, True), 175, 175, 280)
+
+    pairs = (pair('m05_afterglow_lamp', lamp_fb, 'LIGHT · 조명', 'Afterglow',
+                  'Just enough light to change everything.', '모든 걸 바꾸기에 딱 충분한 빛.', MUON_F['glowlamp']['price']) +
+             pair('m11_supper_bright' if find_photo('muon', 'm11_supper_bright') else 'm03_supper_top', supper_fb,
+                  'TABLEWARE · 테이블웨어', 'Slow Supper', 'Every meal is a warm welcome. Nothing more.',
+                  '모든 식사는 따뜻한 환대예요. 그 이상은 필요 없어요.', MUON_F['supper']['set_price']))
+
+    root = '''<div style="width: 860px; box-sizing: border-box; background: %(stone)s; color: %(ink)s; font-family: 'Noto Sans KR', sans-serif">
+
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 34px 60px; border-bottom: 1px solid %(hair)s">
+    <span style="%(serif)s; font-size: 22px; letter-spacing: 0.24em">MUON</span>
+    <span style="font-size: 12px; letter-spacing: 0.3em; color: %(mute)s">STILL · N°01</span>
+  </div>
+
+  <div style="padding: 72px 60px 0">
+    <span style="font-size: 12px; letter-spacing: 0.3em; color: %(cu)s">CANDLE · 캔들</span>
+    <h1 style="margin: 18px 0 0; %(serif)s; font-weight: 300; font-size: 150px; line-height: 0.9; letter-spacing: 0.06em">STILL</h1>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 30px">
+      <p style="margin: 0; %(serif)s; font-style: italic; font-weight: 300; font-size: 40px; line-height: 1.1">Stillness, scented.<br><span style="font-family: 'Noto Sans KR', sans-serif; font-style: normal; font-size: 16px; color: %(mute)s">향이 있는 고요함.</span></p>
+      <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; white-space: nowrap"><span style="font-size: 26px; font-weight: 400">%(price)s</span><span style="font-size: 13px; color: %(mute)s">%(spec)s</span></div>
+    </div>
+  </div>
+  <div style="padding: 44px 60px 0">%(hero)s</div>
+
+  <div style="display: flex; gap: 40px; padding: 100px 60px 0">
+    %(l1)s
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 26px">
+      <h2 style="margin: 0; %(kserif)s; font-weight: 400; font-size: 38px; line-height: 1.3">처음 들이는 온기 하나</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.9; font-weight: 300; color: #3B3833">큰 가구를 바꾸지 않아도 돼요. 저녁에 불 하나를 켜는 것만으로 방의 온도가 달라져요.</p>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 40px; padding: 100px 60px 0">
+    %(l2)s
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 22px">
+      <h2 style="margin: 0; %(kserif)s; font-weight: 400; font-size: 32px; line-height: 1.3">같은 방, 불 하나 차이</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 12px">%(before)s<div style="display: flex; justify-content: space-between; border-top: 1px solid %(hair)s; padding-top: 10px; font-size: 13px; letter-spacing: 0.14em; color: %(mute)s"><span>BEFORE</span><span>켜기 전</span></div></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">%(after)s<div style="display: flex; justify-content: space-between; border-top: 1px solid %(hair)s; padding-top: 10px; font-size: 13px; letter-spacing: 0.14em; color: %(cu)s"><span>AFTER</span><span>켠 뒤</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 40px; padding: 100px 60px 0">
+    %(l3)s
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-direction: column; font-size: 17px">
+        %(r1)s%(r2)s%(r3)s%(r4)s%(r5)s%(r6)s
+      </div>
+      <p style="margin: 0; font-size: 13px; font-weight: 300; color: %(mute)s; line-height: 1.7">※ 포트폴리오용 가상 브랜드입니다. 제품 정보는 비슷한 실제 판매 상품을 참고했습니다.</p>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 40px; padding: 100px 60px 0">
+    %(l4)s
+    <div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+      %(pairs)s
+    </div>
+  </div>
+
+  <div style="padding: 130px 60px 80px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+    <h2 style="margin: 0; %(serif)s; font-weight: 300; font-size: 64px; line-height: 1.05">Make room <span style="font-style: italic; color: %(cu)s">for warmth.</span></h2>
+    <span style="%(kserif)s; font-size: 18px; color: %(mute)s">온기가 머물 자리를 만들어요.</span>
+    <span style="font-size: 13px; letter-spacing: 0.4em; color: %(mute)s">MUON · 無溫</span>
+  </div>
+</div>''' % dict(stone=STONE, ink=INK, hair=HAIR, mute=MUTE, cu=COPPER_T, serif=SERIF, kserif=KSERIF, ph=PH,
+                price=f['price'], spec=f['spec'],
+                hero=hs.svg('display:block;width:100%;height:auto', label='돌 받침 위에 켜 둔 STILL 구리 캔들'),
+                before=room(False), after=room(True), pairs=pairs,
+                l1=label('/01', 'FIRST PIECE'), l2=label('/02', 'ONE ROOM'),
+                l3=label('/03', 'SPEC'), l4=label('/04', 'WITH'),
+                r1=row('가격', f['price']), r2=row('왁스 · 용량', wax), r3=row('연소 시간', burn), r4=row('심지', wick),
+                r5=row('향', f['scent']), r6=row('용기', f['vessel'], True))
+    write('Detail_Still.dc.html', page('MUON STILL 상세페이지', 'ko', 860, 3547, root,
+                                       'a{color:%s;text-decoration:none}a:hover{color:%s}\n' % (INK, COPPER_T)))
+
+
 # =====================================================================
 # Landing page, fluid at 1440
 # =====================================================================
@@ -542,5 +680,6 @@ def landing():
 if __name__ == '__main__':
     # main banner, line banners and card news are now promo-style (generators/promo/build.py, cards.py)
     detail()
+    detail_still()
     landing()
     print('ok')

@@ -24,7 +24,8 @@ LIQUOR = {
 
 MUON = {
     # ref: 200g soy candles (Zara Home 200g US$29.90 · Soohyang 200g ≈ 45h)
-    'still': dict(price='39,000원', spec='소이 왁스 200g · 연소 약 45시간 · 코튼 심지'),
+    'still': dict(price='39,000원', spec='소이 왁스 200g · 연소 약 45시간 · 코튼 심지',
+                  scent='우디 앰버', vessel='구리 도금 스틸'),  # scent · vessel: owner 2026-12-23
     # ref: ProCook Boston stoneware 27cm (dishwasher · microwave safe) · Zara Home stoneware 4,900–20,900원
     'supper': dict(items=[('디너 플레이트', '지름 27cm', '20,900원'), ('디저트 플레이트', '지름 20cm', '15,900원'),
                           ('딥 볼', '지름 15cm', '12,900원'), ('머그', '용량 350ml', '12,900원')],

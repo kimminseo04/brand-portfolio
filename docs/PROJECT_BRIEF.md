@@ -62,7 +62,7 @@ STACVORE 이름: 게일어 *Stac*(바위 기둥) + *Mhòr*(거대한). 아드벡
 - 카피: **Sea air. Open horizon. Rolling waves. Nowhere to be.** — 바다향. 탁 트인 수평선. 일렁이는 파도. 서둘러 갈 곳은 없어요.
 - 마무리: **Let your days flow with the sea.** — 당신의 하루가 바다와 함께 흐르도록.
 - RANOK = '아침'이라는 뜻. 하루 흐름: 06:00 일출 · 10:00 테라스 브런치 · 17:00 블루아워 · 22:00 파도 소리.
-- 객실: Horizon Room (2인) · Tide Suite (2–3인) · Salt House (4인 독채).
+- 객실: Horizon Room (기준 2·최대 3인) · Tide Suite (기준·최대 4인) · Salt House (본채+별채, 기준 4·최대 6인). 인원은 `docs/FACTS.md` 기준(2026-12-21 소유자 확정).
 - 카드뉴스: "바다 앞 숙소에서 아무것도 안 하는 법" 5가지.
 - "slow"는 '느림보' 느낌이라 빼고 바다 특유의 감각 4요소로 카피를 확정했다.
 
