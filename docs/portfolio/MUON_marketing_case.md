@@ -123,7 +123,7 @@ STILL 캔들 상세페이지는 첫 구매 상품이라 새로 만들었습니�
 - 캔들 재구매율: 홈·내구재는 90일 재구매율 18% 미만이 보통입니다(EightX). STILL은 연소 약 45시간이라 저녁마다 1시간이면 6주 남짓에 다 써서 소모품에 가깝다고 보고 그보다 조금 높은 20%로 잡았습니다. 관찰 기간도 이 근거로 90일입니다.
 - 교차 구매율: 홈·가든의 재구매율은 보통 10~20%입니다(ReferralCandy). 다른 라인을 사는 것은 같은 캔들을 다시 사는 것보다 어렵다고 보고 8%로 잡았습니다. 근거가 가장 약한 값이라 첫 3개월 실측 후 다시 정합니다.
 - 인스타그램 유입 구매 전환율: 소셜 유입의 평균 구매 전환율은 1.4%입니다(Opensend). 홈·가구 평균(1.24%)과 홈 액세서리 하단(1.55%) 사이인 1.5%로 잡았습니다.
-- 출처: [InMotion Hosting 업종별 전환율](https://www.inmotionhosting.com/blog/ecommerce-conversion-rates-by-industry.md) · [EightX 업종별 재구매율](https://eightx.co/blog/average-ecommerce-repeat-purchase-rate-by-vertical-2026) · [ReferralCandy 업종별 재구매율](https://www.referralcandy.com/blog/repeat-purchase-rate-by-industry/) · [Opensend 소셜 전환율](https://opensend.com/post/social-media-engagement-rate-statistics-ecommerce)
+- 출처: [InMotion Hosting 업종별 전환율](https://www.inmotionhosting.com/blog/ecommerce-conversion-rates-by-industry/) · [EightX 업종별 재구매율](https://eightx.co/blog/average-ecommerce-repeat-purchase-rate-by-vertical-2026) · [ReferralCandy 업종별 재구매율](https://www.referralcandy.com/blog/repeat-purchase-rate-by-industry/) · [Opensend 소셜 전환율](https://opensend.com/post/social-media-engagement-rate-statistics-ecommerce)
 
 취소·반품 후 남은 구매만 인정합니다. 두 후속 구매율의 분모는 STILL 첫 구매 고객 중 관찰 기간이 모두 지난 사람이며, 각 지표에서 같은 고객은 한 번만 셉니다.
 
