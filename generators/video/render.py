@@ -55,6 +55,37 @@ SPEC = {
 }
 
 
+# Issue #45: the 17 placeholder Flow shots use the AI-made 16:9 start frame at exports/video/frames/<ID>.jpg when it exists
+# (instead of the assets/ photo or the drawn vinyl). Gentle push-in only; fx kept light because the frames already carry rain, steam, etc.
+FRAMES = os.path.join(ROOT, 'exports', 'video', 'frames')
+FRAME_SHOTS = {
+ 'N01': dict(cam=(.5, .5, 1.0, .5, .5, 1.08), fx=[('rain', .5)]),
+ 'N02': dict(cam=(.5, .5, 1.0, .5, .5, 1.1), fx=[('haze', .15)]),
+ 'N03': dict(cam=(.5, .5, 1.0, .5, .5, 1.08)),
+ 'N04': dict(cam=(.5, .5, 1.04, .5, .5, 1.14)),
+ 'N08': dict(cam=(.5, .5, 1.0, .52, .5, 1.08), fx=[('dusk', .25)]),
+ 'N13': dict(cam=(.5, .5, 1.04, .5, .5, 1.12), fx=[('dusk', .4)]),
+ 'M01': dict(cam=(.5, .5, 1.0, .5, .5, 1.04), fx=[('dust', 40)]),
+ 'M03': dict(cam=(.5, .5, 1.0, .5, .5, 1.05), fx=[('dusk', .35)]),
+ 'M05': dict(cam=(.5, .5, 1.0, .5, .5, 1.06)),
+ 'M06': dict(cam=(.5, .5, 1.0, .5, .5, 1.06), fx=[('flicker_auto', .08)]),
+ 'M08': dict(cam=(.5, .5, 1.0, .5, .5, 1.06)),
+ 'M09': dict(cam=(.5, .5, 1.0, .5, .5, 1.06), fx=[('flicker_auto', .06)]),
+ 'R02': dict(cam=(.5, .5, 1.0, .5, .5, 1.12)),
+ 'R05': dict(cam=(.5, .5, 1.04, .5, .5, 1.0), fx=[('sweep', (255, 230, 200), .3)]),
+ 'R06': dict(cam=(.46, .5, 1.08, .54, .5, 1.08)),
+ 'R07': dict(cam=(.5, .5, 1.0, .5, .5, 1.08)),
+ 'R08': dict(cam=(.5, .5, 1.0, .5, .5, 1.06), fx=[('sunglow', .25)]),
+}
+
+
+def spec_for(sid):
+    p = os.path.join(FRAMES, sid + '.jpg')
+    if sid in FRAME_SHOTS and os.path.exists(p):
+        return dict(FRAME_SHOTS[sid], src=p)
+    return SPEC[sid]
+
+
 def ease(t, kind):
     if kind == 'out':
         return 1 - (1 - t) ** 3
@@ -69,7 +100,7 @@ _cache = {}
 def load(src, W, H):
     key = (src, W, H)
     if key not in _cache:
-        im = Image.open(os.path.join(ROOT, 'assets', src + '.jpg')).convert('RGB')
+        im = Image.open(src if os.path.isabs(src) else os.path.join(ROOT, 'assets', src + '.jpg')).convert('RGB')
         s = max(2 * W / im.width, 2 * H / im.height, 1)
         if s > 1:
             im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
@@ -337,7 +368,7 @@ def vinyl_frame(spec, W, H, ts, dur):
 
 def render(job):
     sid, dur, W, H, path = job
-    spec = SPEC[sid]
+    spec = spec_for(sid)
     n = max(int(round(dur * FPS)), 1)
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
            '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', path]
