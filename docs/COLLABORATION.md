@@ -61,3 +61,4 @@ GitHub 저장소가 공용 작업대예요. 두 AI는 서로 직접 대화하지
 - 12-22 Claude: MUON 인스타 카드뉴스 '원룸, 조명 하나로' 5장×4비율 (branch claude/muon-insta, 524ac2e, PR #34 사진 기반). 병합 여부는 소유자가 결정합니다.
 - 12-23 Claude: MUON 카드 페이지 소개 문구를 실제 5장 구성에 맞게 수정 (작업 C 발견).
 - 12-23 Claude: WARM WEEK → 'Make room for warmth. / 온기가 머물 자리를 만들어요' (소유자 선택). 보드·프로모·웹 배너·최종 시안 7장 재출력, STILL 제품 칩은 기존 후보 QUIET HOURS, SlowSupper 상세 높이 5090.
+- 12-23 Claude: 포트폴리오 MUON 배너 칸에 STILL 배너 추가(3칸), 사이트·PDF 재출력 (소유자 승인).

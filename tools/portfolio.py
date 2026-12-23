@@ -161,8 +161,9 @@ def muon():
     life = grid(2, fig(p('assets', 'muon', 'm20_studio_before.jpg'), 'm_before', '전 · 천장 형광등 아래 원룸', 900),
                 fig(p('assets', 'muon', 'm20_studio_after.jpg'), 'm_after', '후 · AFTERGLOW 조명과 STILL 캔들만', 900))
     WB = lambda n: p('exports', 'banners_web', '2_홈리빙_MUON', '1x1_square_1080', n + '.jpg')
-    # WARM WEEK 기획전은 포트폴리오 사례에서 뺌(소유자 12-21): 브랜드·STILL 배너와 시안 상세·랜딩 대신 WARM WEEK 없는 웹 화면을 씀
-    banners = grid(2, fig(WB('02_supper'), 'm_b_supper', 'SLOW SUPPER', 600), fig(WB('03_afterglow'), 'm_b_afterglow', 'AFTERGLOW', 600))
+    # WARM WEEK는 12-23 'Make room for warmth.'로 교체(소유자) → STILL 배너도 넣음. 상세·랜딩은 계속 웹 화면을 씀
+    banners = grid(3, fig(WB('01_still'), 'm_b_still', 'STILL · 첫 구매 상품', 600),
+                   fig(WB('02_supper'), 'm_b_supper', 'SLOW SUPPER', 600), fig(WB('03_afterglow'), 'm_b_afterglow', 'AFTERGLOW', 600))
     pages = grid(3, tall(os.path.join(SRC, 'muon_Detail_Still.png'), 'm_still', '상세 · STILL (첫 구매 상품)'),
                  tall(os.path.join(SRC, 'muon_web_supper.png'), 'm_supper', '상세 · SLOW SUPPER (반응형 웹)', 960),
                  tall(os.path.join(SRC, 'muon_web_home.png'), 'm_home', '홈페이지 (반응형 웹)', 960))
