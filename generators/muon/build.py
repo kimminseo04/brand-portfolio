@@ -430,7 +430,7 @@ def detail():
                                             'a{color:%s;text-decoration:none}a:hover{color:%s}\n' % (INK, COPPER_T)))
 
 
-PH = '[00]'  # copy not confirmed by the owner yet (candidates in .ai-team/issue-36/plan.md)
+PH = '[00]'  # unused since owner picked the copy 2026-12-23 (candidates in .ai-team/issue-36/plan.md)
 
 
 def detail_still():
@@ -518,15 +518,15 @@ def detail_still():
   <div style="display: flex; gap: 40px; padding: 100px 60px 0">
     %(l1)s
     <div style="flex: 1; display: flex; flex-direction: column; gap: 26px">
-      <h2 style="margin: 0; %(kserif)s; font-weight: 400; font-size: 38px; line-height: 1.3">%(ph)s</h2>
-      <p style="margin: 0; font-size: 17px; line-height: 1.9; font-weight: 300; color: #3B3833">%(ph)s</p>
+      <h2 style="margin: 0; %(kserif)s; font-weight: 400; font-size: 38px; line-height: 1.3">처음 들이는 온기 하나</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.9; font-weight: 300; color: #3B3833">큰 가구를 바꾸지 않아도 돼요. 저녁에 불 하나를 켜는 것만으로 방의 온도가 달라져요.</p>
     </div>
   </div>
 
   <div style="display: flex; gap: 40px; padding: 100px 60px 0">
     %(l2)s
     <div style="flex: 1; display: flex; flex-direction: column; gap: 22px">
-      <h2 style="margin: 0; %(kserif)s; font-weight: 400; font-size: 32px; line-height: 1.3">%(ph)s</h2>
+      <h2 style="margin: 0; %(kserif)s; font-weight: 400; font-size: 32px; line-height: 1.3">같은 방, 불 하나 차이</h2>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
         <div style="display: flex; flex-direction: column; gap: 12px">%(before)s<div style="display: flex; justify-content: space-between; border-top: 1px solid %(hair)s; padding-top: 10px; font-size: 13px; letter-spacing: 0.14em; color: %(mute)s"><span>BEFORE</span><span>켜기 전</span></div></div>
         <div style="display: flex; flex-direction: column; gap: 12px">%(after)s<div style="display: flex; justify-content: space-between; border-top: 1px solid %(hair)s; padding-top: 10px; font-size: 13px; letter-spacing: 0.14em; color: %(cu)s"><span>AFTER</span><span>켠 뒤</span></div></div>
@@ -563,8 +563,8 @@ def detail_still():
                 l1=label('/01', 'FIRST PIECE'), l2=label('/02', 'ONE ROOM'),
                 l3=label('/03', 'SPEC'), l4=label('/04', 'WITH'),
                 r1=row('가격', f['price']), r2=row('왁스 · 용량', wax), r3=row('연소 시간', burn), r4=row('심지', wick),
-                r5=row('향', PH), r6=row('용기', PH, True))
-    write('Detail_Still.dc.html', page('MUON STILL 상세페이지', 'ko', 860, 3515, root,
+                r5=row('향', f['scent']), r6=row('용기', f['vessel'], True))
+    write('Detail_Still.dc.html', page('MUON STILL 상세페이지', 'ko', 860, 3547, root,
                                        'a{color:%s;text-decoration:none}a:hover{color:%s}\n' % (INK, COPPER_T)))
 
 
