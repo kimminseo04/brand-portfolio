@@ -36,6 +36,12 @@
 - 코드만 완료·사진 대기: SLOW SUPPER 흰 무광 그릇 사진 20장(#41, 그 전까지 상세 사진은 옛 연청 그릇), MUON 홈 전후 6장(#42, 오면 자동 전환), STILL 상세 전후 2장(#40)
 - 남음: 광고영상 옛 그릇·RANOK 색(사진 뒤 작업 A 판단), claude.ai MUON 캔버스 동기화(작업 A)
 
+## 3-2. 12-23 오후 현황 (소유자: 작업은 12-27 08:00 KST 재개)
+- AI팀 사진: #42 홈 전후 6장(PR #43)·#40 STILL 전후 2장(PR #44) 검토 통과, 아직 review/all 아님. #41 그릇 20장은 GPT 사용 한도로 멈춤(ai/issue-41에 계획만)
+- 12-27에 작업 C가 #40~#42를 한꺼번에 반영(웹 카드 4 m26 식탁 전후 교체 포함, 소유자 결정). 그때 작업 C 임시 잠금 다시 확인
+- 광고영상 6편: #45 시작 프레임 17컷 반영·엔드카드 고지 가림 수정(a0602cd). #45 PR이 열리면 render.py 충돌 가능(같은 기능 1d57981) → 프레임·기록만 받기
+- 사진 반영 뒤: MUON 영상 그릇 컷 재렌더, 스토리보드 웹 재생성, claude.ai MUON 캔버스 재동기화(작업 A)
+
 ## 4. 브랜치 잠금 (겹치는 수정 방지)
 한 경로는 한 세션만 고쳐요. 다른 세션 영역을 고쳐야 하면 먼저 부모 세션에 알리고, 부모가 이 표를 바꾼 뒤 시작해요.
 
@@ -45,7 +51,6 @@
 | `generators/web/`, `generators/promo/`, `web/`, `exports/banners_web/`, `exports/cards_web/` | 작업 A |
 | `generators/{nocturne,muon,ranok,common}/`, `canvases/`, `preview/`, `exports/B/`, `docs/MANIFEST.md` | 작업 A (작업 B는 `claude/photoreal`에서만, 통합은 부모 승인 뒤) |
 | `portfolio/`, `tools/portfolio.py`, `tools/portfolio_capture.js`, `docs/portfolio/*_case.md` | 작업 C |
-| **임시 (12-23, AI팀 사진 #40·#41·#42 반영이 끝날 때까지)**: 위 작업 A 경로 중 영상(첫 줄)을 뺀 전부 + `assets/muon/`. 영상 경로는 소유자 지시로 작업 A가 계속 맡음 | **작업 C** (`claude/adoring-shannon-f8mjlj`, 소유자 지시). 작업 A는 대기, 끝나면 관리 세션이 되돌림 |
 | `docs/STATUS.md`, `CLAUDE.md`, `AGENTS.md`, `docs/COLLABORATION.md` | 관리 세션 (다른 세션은 3·6절 자기 줄만 고침) |
 | `gpt/*` 브랜치 | GPT. Claude는 읽고 통합만 |
 | `ai/issue-*` 브랜치, `.ai-team/` | AI팀. 30초 영상 파일(`docs/video/*_30s*`, `tools/video/assemble-30s.ps1`, `exports/video/*30s*`)도 AI팀 몫이라 작업 A는 이 이름의 파일을 만들지 않음 |
