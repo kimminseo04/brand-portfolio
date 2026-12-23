@@ -96,12 +96,11 @@ MUON이 풀려는 문제는 지친 저녁에도 간단히 자신을 대접할 �
 |---|---|---|
 | 발견 (인스타그램) | 광고영상 15초 (9:16) | `exports/video/final/muon_15s_9x16.mp4` — 피드·릴스용 |
 | 발견 (인스타그램) | 카드뉴스 5장 | "원룸, 조명 하나로": 같은 원룸의 형광등 아래(전) → AFTERGLOW·STILL만 켠 저녁(후). 생활 장면 사진(PR #34) 기반, 4:5 · 1:1 · 9:16 · 16:9. `web/cards/muon.html`, `exports/cards_web/2_홈리빙_MUON/` |
-| 발견 (인스타그램) | 카드뉴스 3장 | 혼자 먹는 저녁을 위한 식탁 차림. `canvases/muon/Card_01~03` |
-| 발견 (인스타그램) | 배너 4 | 브랜드 `Main` + 라인별 `Promo_Still` · `Promo_SlowSupper` · `Promo_Afterglow` |
+| 발견 (인스타그램) | 배너 2 | 라인별 SLOW SUPPER · AFTERGLOW (1:1 · 1.91:1 · 9:16). `exports/banners_web/2_홈리빙_MUON/` |
 | 관심 | 광고영상 60초 (16:9) | `exports/video/final/muon_60s_16x9.mp4` — 노을 진 거실 → AFTERGLOW → SLOW SUPPER → STILL → "Make room for warmth." — 온기가 머물 자리를 만들어요. |
 | 첫 구매 (오늘의집) | STILL 상세페이지 | `canvases/muon/Detail_Still` (860×3547) — 가격·사양, 원룸 전후, 함께 쓰는 AFTERGLOW·SLOW SUPPER |
-| 그릇 구매 검토 (오늘의집) | 상세페이지 | `canvases/muon/Detail_SlowSupper` |
-| 재구매·확장 (자사몰) | 랜딩 · 반응형 웹 | `canvases/muon/Landing`, `web/muon/index.html`(메인) · `web/muon/slow-supper.html`(상세) |
+| 그릇 구매 검토 (오늘의집) | SLOW SUPPER 상세페이지 | 구성·가격, 콘셉트, 색, 사양·관리. `web/muon/slow-supper.html` |
+| 재구매·확장 (자사몰) | 홈페이지 (반응형 웹) | 원룸 전후 비교, 세 라인 컬렉션, 브랜드 이야기. `web/muon/index.html` |
 
 STILL 캔들 상세페이지는 첫 구매 상품이라 새로 만들었습니다(12-21 소유자 확정, PR #37). 원룸 전후 자리는 지금 그린 그림이며, 사진 2장은 이슈 #40으로 요청해 두었습니다.
 

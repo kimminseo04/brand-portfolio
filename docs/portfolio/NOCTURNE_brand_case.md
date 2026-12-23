@@ -95,8 +95,8 @@ NOCTURNE(야상곡)이라는 이름 그대로, 술은 밤에만 마시는 게 �
 |---|---|---|
 | 배너 7 | 모회사 `Main` + 브랜드별 6 (1:1 · 1.91:1 · 9:16 변형) | `canvases/nocturne/Main`, `Promo_*`, `exports/banners_web/1_주류_NOCTURNE/` |
 | 카드뉴스 4장 | 표지 → 대담한 기분 → 고요한 기분 → 슬로건 (4:5 · 1:1 · 9:16 · 16:9) | `canvases/nocturne/Card_01~04`, `web/cards/nocturne.html` |
-| 상세페이지 | STACVORE (860×4700) | `canvases/nocturne/Detail_Stacvore`, `web/nocturne/stacvore.html` |
-| 랜딩 · 반응형 웹 | 6종 라인업 (1440 반응형) | `canvases/nocturne/Landing`, `web/nocturne/index.html` |
+| 상세페이지 | STACVORE (860×5108) | `canvases/nocturne/Detail_Stacvore`, `web/nocturne/stacvore.html` |
+| 랜딩 · 반응형 웹 | 6종 라인업 (랜딩 1920, 반응형 웹 390~1920) | `canvases/nocturne/Landing`, `web/nocturne/index.html` |
 | 광고영상 | 60초 (16:9) · 15초 (9:16). "Every mood has its own song."으로 시작해 "Pour the mood. Play the moment."로 끝남 | `exports/video/final/nocturne_60s_16x9.mp4`, `nocturne_15s_9x16.mp4` |
 
 **[확정]** 카드뉴스의 "대담한 기분 → 고요한 기분" 순서는 A면 → B면 흐름과 같아, 확정된 앨범 구조를 그대로 보여 주는 결과물로 소개할 수 있습니다.
