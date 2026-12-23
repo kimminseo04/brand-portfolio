@@ -21,7 +21,7 @@
 **룩(모든 컷 앞에 붙이기)**
 `Photorealistic live-action commercial footage, shot on ARRI Alexa 35 with anamorphic lenses, 2.39:1, Kodak Vision3 500T film grain, crimson and teal neon, wet reflections, shallow depth of field, natural human motion, 24 fps.`
 
-**인물 설정 (제안 · 소유자 확인)**
+**인물 설정 (소유자 확정 12-23)**
 `A fictional Korean man in his early thirties, short tousled black hair, light stubble, dark charcoal wool overcoat over a black turtleneck, silver ring on his right hand, calm and quietly amused expression.`
 참조 이미지 프롬프트: 위 문장 + `Waist-up portrait in a dim bar with warm amber and teal neon light, looking slightly off camera, photorealistic, 35mm film still.`
 
@@ -90,7 +90,7 @@
 **제품 고정 문장 (그릇·조명·캔들이 나오는 컷에 붙이기)**
 `The tableware is rough matte speckled white stoneware with visible throwing rings. The lamp is a linen drum shade on a speckled oatmeal stone base. The candle is in a brushed copper-plated steel vessel.`
 
-**인물 설정 (제안 · 소유자 확인)**
+**인물 설정 (소유자 확정 12-23)**
 `A fictional Korean woman in her late twenties, shoulder-length straight black hair tucked behind one ear, no makeup look, oatmeal knit sweater and wide linen trousers, a canvas tote bag, tired but softening expression as the evening goes on.`
 참조 이미지 프롬프트: 위 문장 + `Waist-up portrait by a window at dusk in a small minimal apartment, soft warm light, photorealistic, 35mm film still.`
 
@@ -144,7 +144,7 @@
 **룩**
 `Photorealistic live-action travel film, shot on ARRI Alexa 35 with anamorphic lenses, 2.39:1, Fuji Eterna tones, natural golden-hour and blue-hour light, wide lenses, smooth steadicam and drone movement, Jeju island coast with black basalt stone walls, 24 fps.`
 
-**인물 설정 (제안 · 소유자 확인)**
+**인물 설정 (소유자 확정 12-23)**
 `A fictional Korean couple in their early thirties: a woman with a low bun in a cream linen dress, and a man with short hair in a loose white linen shirt; relaxed, unhurried, quietly happy.`
 참조 이미지 프롬프트: 위 문장 + `Full-body photo on a terrace by the sea at golden hour, natural light, photorealistic, 35mm film still.`
 
