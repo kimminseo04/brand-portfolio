@@ -124,7 +124,7 @@ Extreme close-up of the tonearm lifting off the slowing vinyl record, the light 
 > 해 질 녘, 혼자 사는 사람이 집에 돌아온다. 불 하나를 켜고, 손으로 빚은 그릇을 꺼내, 자신을 손님처럼 대접하는 저녁. 초가 조금 녹는 동안 집은 따뜻해진다.
 
 - 톤: 고요한 일상극 · 3막 · 낮은 고정 카메라와 빈 공간 컷
-- 룩: 테이블 높이의 낮은 고정 카메라, 대칭 구도, 창가 자연광, Kodak Portra 톤(스톤·연청), 옅은 그레인, 1.85:1
+- 룩: 테이블 높이의 낮은 고정 카메라, 대칭 구도, 창가 자연광, Kodak Portra 톤(스톤·오트밀), 옅은 그레인, 1.85:1
 - 소리: 음악 없음. 열쇠, 문, 가방 내려놓는 소리, 스위치, 도자기, 성냥, 촛불 — 소리가 리듬
 - 음악: 음악 없음 (생활 소리만)
 
@@ -140,8 +140,8 @@ Extreme close-up of the tonearm lifting off the slowing vinyl record, the light 
 | M02 | 1막 | 0:04–0:09 | 노을빛이 정물 뒤 벽을 따라 미끄러짐 (빈 공간 컷) | MS · 고정 | 컷 | — | — | 방 안의 고요 |
 | M03 | 1막 | 0:09–0:15 | 뒷모습, 가방을 내려놓고 창가에 서서 저무는 하늘을 봄 | MS · 뒤에서 · 고정 | 컷 | — | 아무것도 없지만, 따뜻한. | 가방 내려놓는 소리, 먼 새소리 |
 | M04 | 2막 | 0:15–0:21 | 손이 들어와 스위치를 켜고 리넨 갓 조명이 방을 채움 | MS · 고정 | 컷 | AFTERGLOW | — | 스위치 딸깍 |
-| M05 | 2막 | 0:21–0:26 | (회상) 물레 위 연청 흙을 빚는 흙 묻은 손 | CU · 고정 | 매치컷 (손 → 손) | SLOW SUPPER | 손으로 빚은 스톤웨어 | 물레 도는 소리 |
-| M06 | 2막 | 0:26–0:35 | 같은 모양의 손이 완성된 연청 볼을 접시 위에 내려놓음 (롱테이크) | CU · 고정 · 9초 | 매치컷 (빚는 손 → 놓는 손) | — | — | 도자기 닿는 소리 |
+| M05 | 2막 | 0:21–0:26 | (회상) 물레 위 흰 점박이 흙을 빚는 흙 묻은 손 | CU · 고정 | 매치컷 (손 → 손) | SLOW SUPPER | 손으로 빚은 스톤웨어 | 물레 도는 소리 |
+| M06 | 2막 | 0:26–0:35 | 같은 모양의 손이 완성된 흰 무광 볼을 접시 위에 내려놓음 (롱테이크) | CU · 고정 · 9초 | 매치컷 (빚는 손 → 놓는 손) | — | — | 도자기 닿는 소리 |
 | M07 | 2막 | 0:35–0:39 | 유약 표면 매크로, 물레 자국 위로 빛이 흐름 | ECU · 매크로 슬라이드 | 컷 | — | — | 아주 작은 실내음 |
 | M08 | 2막 | 0:39–0:45 | 성냥을 긋고 심지에 불이 붙음 | CU · 고정 | 컷 | STILL | — | 성냥 긋는 소리 |
 | M09 | 2막 | 0:45–0:50 | 위에서 본 1인 식탁, 밥공기에서 김이 오르고 손이 냅킨을 접어 놓음 | 탑뷰 · 고정 | 컷 | — | — | 김 오르는 소리, 천 접는 소리 |
@@ -155,61 +155,61 @@ Extreme close-up of the tonearm lifting off the slowing vinyl record, the light 
 **M01** · 텍스트로 생성 · 인물 참조 사용
 
 ```
-Static wide shot of an empty minimal entrance hall at dusk, a key turns in the lock and the door opens, warm evening light falls across the stone floor, a person steps in seen only from behind. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+Static wide shot of an empty minimal entrance hall at dusk, a key turns in the lock and the door opens, warm evening light falls across the stone floor, a person steps in seen only from behind. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and oatmeal tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M02** · 시작 프레임 `M02.jpg`
 
 ```
-Late afternoon sunlight slowly slides across the plaster wall behind the still life, dust motes float in the beam, completely static. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+Late afternoon sunlight slowly slides across the plaster wall behind the still life, dust motes float in the beam, completely static. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and oatmeal tones, gentle film grain, 1.85:1 framing, unhurried. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M03** · 텍스트로 생성 · 인물 참조 사용
 
 ```
-Static medium shot from behind of a person setting a canvas bag down on a wooden bench and standing still at a large window, the sky fading from amber to dusk outside. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+Static medium shot from behind of a person setting a canvas bag down on a wooden bench and standing still at a large window, the sky fading from amber to dusk outside. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and oatmeal tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M04** · 시작 프레임 `M04.jpg` · 인물 참조 사용
 
 ```
-A hand reaches into frame and switches on the linen shade lamp, its warm glow slowly fills the dim corner, static camera. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+A hand reaches into frame and switches on the linen shade lamp, its warm glow slowly fills the dim corner, static camera. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and oatmeal tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M05** · 텍스트로 생성
 
 ```
-Close-up of clay-dusted hands shaping a pale celadon bowl on a turning potter's wheel, wet clay glistening, throwing rings forming, soft studio window light. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+Close-up of clay-dusted hands shaping a speckled white matte stoneware bowl on a turning potter's wheel, wet clay glistening, throwing rings forming, soft studio window light. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and oatmeal tones, gentle film grain, 1.85:1 framing, unhurried. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M06** · 시작 프레임 `M06.jpg` · 인물 참조 사용
 
 ```
-A hand slowly and carefully places the pale celadon bowl onto the stacked plates with a soft ceramic clink, then withdraws, the table rests in candlelight, static camera, unhurried long take. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+A hand slowly and carefully places the speckled white matte stoneware bowl onto the stacked plates with a soft ceramic clink, then withdraws, the table rests in candlelight, static camera, unhurried long take. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and oatmeal tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M07** · 시작 프레임 `M07.jpg`
 
 ```
-Macro shot gliding slowly across the glossy celadon glaze and the throwing rings of the plate, candlelight reflections slide over the surface. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+Macro shot gliding slowly across the matte speckled white clay and the throwing rings of the plate, soft candlelight grazes the rough unglazed surface. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and oatmeal tones, gentle film grain, 1.85:1 framing, unhurried. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M08** · 시작 프레임 `M08.jpg` · 인물 참조 사용
 
 ```
-A hand strikes a match just at the edge of frame and lights the candle wick in the copper vessel, the flame grows and a thin ribbon of smoke rises, static camera. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+A hand strikes a match just at the edge of frame and lights the candle wick in the copper vessel, the flame grows and a thin ribbon of smoke rises, static camera. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and oatmeal tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M09** · 텍스트로 생성 · 인물 참조 사용
 
 ```
-Top-down static shot of a simple table set for one with pale celadon and ivory stoneware, steam rising from a rice bowl, a hand folds a linen napkin beside the plate, candle and lamp glow. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+Top-down static shot of a simple table set for one with speckled white matte stoneware, steam rising from a rice bowl, a hand folds a linen napkin beside the plate, candle and lamp glow. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and oatmeal tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 **M10** · 시작 프레임 `M10.jpg` · 인물 참조 사용
 
 ```
-Static wide shot as a person, seen from behind, sits down at the small candlelit table, a gentle timelapse as the candle burns slightly lower and the room deepens into warm evening. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and celadon tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
+Static wide shot as a person, seen from behind, sits down at the small candlelit table, a gentle timelapse as the candle burns slightly lower and the room deepens into warm evening. Quiet cinematic look: low static camera at table height, symmetrical composition, soft natural window light, Kodak Portra film palette in warm stone and oatmeal tones, gentle film grain, 1.85:1 framing, unhurried. The person is only ever seen from behind, as a silhouette, or as hands and feet; the face is never visible. Same person in every shot: dark short hair, oversized cream linen shirt. No on-screen text, no subtitles, no added logos; keep every label and product shape exactly as in the start frame. Audio: natural ambient sound effects only, no music, no dialogue.
 ```
 
 엔드 카드 아래: ※ 포트폴리오용 가상 브랜드입니다. 제품 정보는 비슷한 실제 판매 상품을 참고했습니다.

@@ -4,7 +4,7 @@ const films = JSON.parse(fs.readFileSync('docs/video/storyboard.json', 'utf8'));
 const STY = {
   nocturne: {bg: '#0B0B0C', fg: '#EDE6DA', ac: '#B08D57', head: "'Playfair Display',serif", sub: 'Every mood has its own song.'},
   muon: {bg: '#E7E3DB', fg: '#2A2825', ac: '#8C4F2C', head: "'Cormorant Garamond',serif", sub: '無溫 · HOME LIVING'},
-  ranok: {bg: '#0A0F12', fg: '#ECE8DF', ac: '#E7B070', head: "Marcellus,serif", sub: '제주 서귀포 · 프라이빗 풀빌라 · 독채 3동'},
+  ranok: {bg: '#0E1A26', fg: '#ECE8DF', ac: '#D8C3A0', head: "Marcellus,serif", sub: '제주 서귀포 · 프라이빗 풀빌라 · 독채 3동'},
 };
 const FONTS = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Marcellus&family=Noto+Sans+KR:wght@400;500&display=swap';
 (async () => {
