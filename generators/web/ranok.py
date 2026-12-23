@@ -256,7 +256,7 @@ def home():
           ('basket', '브런치 바구니', '무료 · 체크인 2일 전 신청'), ('kitchen', '주방', '인덕션 · 오븐 · 식기 일체'),
           ('bbq', '바비큐 · 화로', 'Salt House 마당'), ('parking', '전용 주차', '독채별 1–2대')]
     ams = ''.join('<div>%s<p><b>%s</b><span>%s</span></p></div>' % (icon(k), a, b) for k, a, b in am)
-    guide = [('체크인 · 체크아웃', '%s · %s' % (RF['checkin'], RF['checkout'])), ('기준 · 최대 인원', '객실별 상이 (객실 안내 참고) · 영유아 포함'),
+    guide = [('체크인 · 체크아웃', '%s · %s' % (RF['checkin'], RF['checkout'])), ('기준 · 최대 인원', '객실별 상이 (객실 안내 참고) · 영유아 포함 · 기준 초과 1인 1박 %s원' % format(RF['extra_guest'], ',')),
              ('수영장 · 자쿠지', '풀은 07:00–22:00 · 자쿠지는 입실 2일 전 신청'), ('브런치', RF['breakfast']),
              ('반려동물', '동반 불가'), ('흡연', '전 구역 금연 (실외 포함)')]
     rooms_in = ''.join('<label><input type="radio" name="room" id="rm-%s" value="%d"%s><b>%s</b><span>%s</span></label>' % (
@@ -313,7 +313,7 @@ def home():
                '<div class="scroll"><table class="cmp"><thead><tr><th>독채</th><th>인원</th><th>구성</th><th>물놀이 · 바깥 공간</th><th>요금</th><th></th></tr></thead>'
                '<tbody>' + rows + '</tbody></table></div><p class="cmp-note" id="cn"></p></div></section>')
     qa = [('체크인 · 체크아웃 시간이 궁금해요.', '체크인은 %s부터, 체크아웃은 %s까지예요.' % (RF['checkin'], RF['checkout'])),
-          ('독채마다 몇 명까지 묵을 수 있나요?', ' · '.join('%s %s' % (r['name'], r['cap']) for r in ROOMS) + '. 영유아도 인원에 포함돼요.'),
+          ('독채마다 몇 명까지 묵을 수 있나요?', ' · '.join('%s %s' % (r['name'], r['cap']) for r in ROOMS) + '. 영유아도 인원에 포함되고, 기준 인원을 넘으면 1인 1박 %s원이 더해져요.' % format(RF['extra_guest'], ',')),
           ('수영장과 자쿠지는 언제 쓸 수 있나요?', '사계절 온수 풀은 07:00–22:00에 쓸 수 있어요. 노천 자쿠지는 무료이고, 입실 2일 전까지 신청해 주세요.'),
           ('브런치는 어떻게 받나요?', RF['breakfast'] + '이에요. 예약할 때 함께 신청할 수 있어요.'),
           ('반려동물과 함께 갈 수 있나요?', '죄송하지만 반려동물은 동반할 수 없어요.'),
@@ -326,8 +326,10 @@ def home():
            + ''.join('<details><summary>%s</summary><p>%s</p></details>' % qa_ for qa_ in qa) + '</div></div></section>')
     body = body.replace('__COMPARE__', compare).replace('__FAQ__', faq).replace('__KK__', KAKAO_SVG)
     data = json.dumps([dict(name=r['name'], cap=r['cap'], rate=r['rate'], max=r['max'], base=BASE[r['key']]) for r in ROOMS], ensure_ascii=False)
+    extra = RF['extra_guest']
     js = """
 const R = %s;
+const EX = %d;
 const gal = document.getElementById('gal'), figs = [...gal.children], gi = document.getElementById('gi'), th = [...document.querySelectorAll('.thumbs button')];
 let gx = 0;
 const gto = n => { gx = (n + figs.length) %% figs.length; gal.scrollTo({left: figs[gx].offsetLeft - gal.offsetLeft, behavior: 'smooth'}); };
@@ -351,11 +353,12 @@ const draw = () => { const r = R[room]; guests = Math.min(guests, r.max); const 
   $('gv').textContent = guests + '명'; $('sn').textContent = r.name;
   $('sd').textContent = (n > 0 ? ci.value.replaceAll('-', '.') + ' → ' + co.value.replaceAll('-', '.') + ' · ' + n + '박' : '날짜를 골라 주세요') + ' · ' + guests + '명';
   const li = [[r.name + ' × ' + Math.max(n, 0) + '박', won(r.rate * Math.max(n, 0))]];
-  if (guests > r.base) li.push(['기준 인원 초과 ' + (guests - r.base) + '명', '[YOUR PRICE]']);
+  const ex = Math.max(guests - r.base, 0) * EX * Math.max(n, 0);
+  if (guests > r.base) li.push(['기준 인원 초과 ' + (guests - r.base) + '명 × ' + Math.max(n, 0) + '박', won(ex)]);
   if ($('ad-j').checked) li.push(['노천 자쿠지', '무료']);
   if ($('ad-b').checked) li.push(['브런치 바구니', '무료']);
   $('sl').innerHTML = ''; li.forEach(([a, b]) => { const e = document.createElement('li'); e.append(Object.assign(document.createElement('span'), {textContent: a}), Object.assign(document.createElement('span'), {textContent: b})); $('sl').append(e); });
-  $('st').textContent = '합계 ' + won(r.rate * Math.max(n, 0)) + (guests > r.base ? ' + 추가 인원 요금' : '');
+  $('st').textContent = '합계 ' + won(r.rate * Math.max(n, 0) + ex);
   $('mb').textContent = r.name + ' · ' + won(r.rate) + '~'; $('ok').textContent = ''; $('er').textContent = ''; };
 const setRoom = i => { room = i; document.querySelectorAll('input[name=room]')[i].checked = true; draw(); };
 document.querySelectorAll('input[name=room]').forEach(i => i.addEventListener('change', () => setRoom(+i.value)));
@@ -376,7 +379,7 @@ document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { guests
 fit();
 const pick = location.hash.match(/^#(horizon|tide|salt)$/);
 draw();
-""" % data
+""" % (data, extra)
     doc('ranok/index.html', 'RANOK 라녹 — 제주 오션뷰 프라이빗 풀빌라', '서귀포 남원 바닷가, 돌담 안의 오션뷰 독채 세 동 (포트폴리오용 가상 숙소).',
         FONTS, CSS + '.scroll{overflow-x:auto}', body, js, scheme='dark', theme='#0A0F12', icon='logo.svg')
 
