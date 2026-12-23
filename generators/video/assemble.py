@@ -30,6 +30,9 @@ BED = {
 
 
 def src_for(sid, tag):
+    vert = os.path.join(V, 'clips', sid + '_9x16.mp4')   # a clip made in 9:16 for the vertical cut wins there
+    if tag == '9x16' and os.path.exists(vert):
+        return vert, True
     flow = os.path.join(V, 'clips', sid + '.mp4')
     if os.path.exists(flow):
         return flow, True
