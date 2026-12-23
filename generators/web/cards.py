@@ -228,8 +228,13 @@ def m_cards():
     c4 = ('<div class="duo"><div class="ph">%s<span class="chipm cold tg">BEFORE · 전</span></div><div class="ph">%s<span class="chipm warm tg">AFTER · 후</span></div></div>'
           '<div class="c">%s<div class="grow"></div><p class="me">Every meal is a <i>warm welcome.</i><br>Nothing more.</p>'
           '<p class="ms">모든 식사는 따뜻한 환대예요. 그 이상은 필요 없어요.</p><p class="mcap">같은 한 끼를 SLOW SUPPER 그릇에 옮겨 담고, 촛불 하나.</p>%s</div>') % (
-        img('muon', 'm21_supper_before', '편의점 용기에 담긴 한 끼', sizes=sz),
-        img('muon', 'm21_supper_after', 'SLOW SUPPER 그릇에 담은 같은 한 끼', sizes=sz), top(4), note())
+        *(  # owner 2026-12-23: m21 after shows a hand -> m26 dining pair (same table before/after) once it exists
+            (img('muon', 'm26_dining_before', '배달 용기에 담긴 한 끼', sizes=sz),
+             img('muon', 'm26_dining_after', 'SLOW SUPPER 그릇에 담은 같은 한 끼', sizes=sz))
+            if os.path.exists(os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'muon', 'm26_dining_after.jpg'))
+            else (img('muon', 'm21_supper_before', '편의점 용기에 담긴 한 끼', sizes=sz),
+                  img('muon', 'm21_supper_after', 'SLOW SUPPER 그릇에 담은 같은 한 끼', sizes=sz))),
+        top(4), note())
     st, gl, sp = MF['still'], MF['glowlamp'], MF['supper']
     c5 = ('<div class="bgph">%s</div><div class="c">%s<div class="grow"></div><p class="mk">Make room<br>for <i>warmth.</i></p>'
           '<p class="ms">온기가 머물 자리를 만들어요.</p>'
