@@ -31,6 +31,11 @@
 | GPT (ChatGPT·Codex) | - | 사진 생성, 비교안 | PR #12로만 연락 |
 | AI팀 (소유자 PC의 Claude·GPT·Gemini, `docs/AI_TEAM.md` on `claude/automation`) | - | `ai-team` 라벨 이슈를 `ai/issue-<번호>` 브랜치에서 처리 → `review/all` PR | 12-14 시작. 소유자 PC가 켜져 있을 때만. 실행 권한(Python·웹 접속)이 막혀 생성·조사는 못 하는 경우 있음 → 관리 세션이 보충 |
 
+## 3-1. 12-23 소유자 7건 (작업 C, review/all 8a37a31에 합침)
+- 완료: STILL 29,000원(근거 FACTS), RANOK 네이비 #0E1A26 + 모래 #D8C3A0, 주류 카드 작은 글씨 정리, 주류 랜딩·상세 띠 버건디 #7A1C2E
+- 코드만 완료·사진 대기: SLOW SUPPER 흰 무광 그릇 사진 20장(#41, 그 전까지 상세 사진은 옛 연청 그릇), MUON 홈 전후 6장(#42, 오면 자동 전환), STILL 상세 전후 2장(#40)
+- 남음: 광고영상 옛 그릇·RANOK 색(사진 뒤 작업 A 판단), claude.ai MUON 캔버스 동기화(작업 A)
+
 ## 4. 브랜치 잠금 (겹치는 수정 방지)
 한 경로는 한 세션만 고쳐요. 다른 세션 영역을 고쳐야 하면 먼저 부모 세션에 알리고, 부모가 이 표를 바꾼 뒤 시작해요.
 
@@ -40,7 +45,6 @@
 | `generators/web/`, `generators/promo/`, `web/`, `exports/banners_web/`, `exports/cards_web/` | 작업 A |
 | `generators/{nocturne,muon,ranok,common}/`, `canvases/`, `preview/`, `exports/B/`, `docs/MANIFEST.md` | 작업 A (작업 B는 `claude/photoreal`에서만, 통합은 부모 승인 뒤) |
 | `portfolio/`, `tools/portfolio.py`, `tools/portfolio_capture.js`, `docs/portfolio/*_case.md` | 작업 C |
-| **임시 (12-23, 소유자 7건 지시가 끝날 때까지)**: 위 작업 A 경로 전부 + `assets/muon/` | **작업 C** (`claude/adoring-shannon-f8mjlj`). 작업 A는 대기, 끝나면 관리 세션이 되돌림 |
 | `docs/STATUS.md`, `CLAUDE.md`, `AGENTS.md`, `docs/COLLABORATION.md` | 관리 세션 (다른 세션은 3·6절 자기 줄만 고침) |
 | `gpt/*` 브랜치 | GPT. Claude는 읽고 통합만 |
 | `ai/issue-*` 브랜치, `.ai-team/` | AI팀. 30초 영상 파일(`docs/video/*_30s*`, `tools/video/assemble-30s.ps1`, `exports/video/*30s*`)도 AI팀 몫이라 작업 A는 이 이름의 파일을 만들지 않음 |
