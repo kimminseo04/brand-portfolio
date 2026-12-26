@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560" font-family="sans-serif" font-size="13">
+  <!-- Claude composition sketch for issue #42. Each frame is 4:5 (360x450). Warm = after light source. -->
+  <rect width="1240" height="560" fill="#f4f1ec"/>
+  <!-- m25 living -->
+  <g transform="translate(40,60)">
+    <text x="0" y="-20" font-weight="bold">m25 거실 — 넓게, 소파 오른쪽 앞 (m23과 좌우 반대)</text>
+    <rect width="360" height="450" fill="#3a332c"/>
+    <rect x="20" y="40" width="130" height="230" fill="#1f2630"/><!-- balcony window -->
+    <rect x="10" y="30" width="40" height="260" fill="#6d6458" opacity=".7"/><!-- sheer curtain -->
+    <line x1="0" y1="300" x2="360" y2="300" stroke="#5a4e42"/><!-- floor line -->
+    <ellipse cx="190" cy="390" rx="170" ry="40" fill="#6b5a48"/><!-- rug -->
+    <rect x="150" y="270" width="70" height="60" fill="#5b3f2a"/><!-- low square side table -->
+    <ellipse cx="175" cy="248" rx="13" ry="18" fill="#e8dcc8"/><rect x="158" y="210" width="34" height="26" fill="#e9c98f"/><!-- AFTERGLOW -->
+    <rect x="200" y="252" width="10" height="16" fill="#b06a3c"/><circle cx="205" cy="248" r="3" fill="#ffd27a"/><!-- STILL -->
+    <circle cx="180" cy="225" r="90" fill="#ffb347" opacity=".18"/>
+    <path d="M230 270 h130 v180 h-160 v-90 q0-30 30-30z" fill="#8a7d6c"/><!-- sofa end + arm -->
+  </g>
+  <!-- m26 dining -->
+  <g transform="translate(440,60)">
+    <text x="0" y="-20" font-weight="bold">m26 식탁 — 짧은 끝에서 정면, 두 자리, 뒤 주방</text>
+    <rect width="360" height="450" fill="#3a332c"/>
+    <rect x="30" y="40" width="300" height="70" fill="#4a423a"/><!-- upper cabinets -->
+    <rect x="30" y="170" width="300" height="40" fill="#4f463c"/><!-- counter -->
+    <ellipse cx="300" cy="150" rx="11" ry="15" fill="#e8dcc8"/><rect x="286" y="118" width="28" height="22" fill="#e9c98f"/><!-- AFTERGLOW back -->
+    <circle cx="300" cy="135" r="60" fill="#ffb347" opacity=".15"/>
+    <rect x="70" y="200" width="40" height="110" fill="#6b4c33"/><rect x="250" y="200" width="40" height="110" fill="#6b4c33"/><!-- chairs facing -->
+    <polygon points="120,250 240,250 320,450 40,450" fill="#8a6440"/><!-- table in perspective -->
+    <circle cx="125" cy="330" r="18" fill="#efe9df"/><circle cx="235" cy="330" r="18" fill="#efe9df"/><!-- place settings -->
+    <circle cx="110" cy="400" r="26" fill="#efe9df"/><circle cx="250" cy="400" r="26" fill="#efe9df"/>
+    <rect x="174" y="320" width="12" height="18" fill="#b06a3c"/><circle cx="180" cy="316" r="3" fill="#ffd27a"/><!-- STILL center -->
+    <circle cx="180" cy="330" r="55" fill="#ffb347" opacity=".2"/>
+  </g>
+  <!-- m27 bedroom -->
+  <g transform="translate(840,60)">
+    <text x="0" y="-20" font-weight="bold">m27 침실 — 협탁 높이, 머리맡만 가까이</text>
+    <rect width="360" height="450" fill="#2f2924"/>
+    <rect x="0" y="120" width="210" height="170" fill="#6e6356"/><!-- headboard -->
+    <rect x="20" y="230" width="90" height="50" rx="14" fill="#d9d0c2"/><rect x="100" y="235" width="90" height="48" rx="14" fill="#d3c9ba"/><!-- pillows -->
+    <path d="M0 290 h220 v160 h-220z" fill="#cfc4b3"/><!-- linen duvet -->
+    <rect x="230" y="300" width="120" height="150" fill="#5b3f2a"/><!-- nightstand -->
+    <ellipse cx="285" cy="270" rx="20" ry="28" fill="#e8dcc8"/><rect x="258" y="205" width="54" height="40" fill="#e9c98f"/><!-- AFTERGLOW -->
+    <rect x="315" y="290" width="32" height="8" fill="#b9ad9a"/><!-- book -->
+    <circle cx="280" cy="235" r="120" fill="#ffb347" opacity=".18"/>
+  </g>
+  <text x="40" y="545" fill="#555">호박색 원 = 후(after) 빛이 닿는 범위. 전(before)은 같은 배치, 천장 형광등만. 글자는 스케치 설명용이며 사진에는 넣지 않음.</text>
+</svg>
