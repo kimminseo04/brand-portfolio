@@ -144,6 +144,23 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .line:hover .ph .scn,.line:focus-visible .ph .scn{opacity:1}
 @media(max-width:900px){.ba-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:600px){.ba-grid{grid-template-columns:minmax(0,1fr)}}
+/* issue #47: small ceramic pieces under the three lines; solo cut, use cut on hover (side by side on touch) */
+.objs{margin-top:clamp(56px,3.889vw,74.7px);text-align:left}
+.objs .grp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px clamp(24px,4vw,clamp(56px,3.889vw,74.7px));border-top:1px solid var(--line);padding-block:clamp(28px,1.944vw,37.3px)}
+.objs .grp>.lab{padding-top:6px}
+.objs .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,1.667vw,32px)}
+.obj{background:var(--card);border:1px solid var(--line);padding:clamp(18px,1.25vw,24px);display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.obj .ph{position:relative;aspect-ratio:4/5;overflow:hidden;margin-bottom:clamp(8px,0.556vw,10.7px);background:#F1EEE8}
+.obj .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.obj .ph .use{opacity:0;transition:opacity .6s}
+.obj:hover .ph .use,.obj:focus-visible .ph .use{opacity:1}
+.obj h3{font-size:clamp(22px,1.528vw,29.3px)}
+.obj .sp{font:14px 'Noto Sans KR',sans-serif;color:var(--mute)}
+.obj .ft{display:flex;justify-content:space-between;gap:clamp(10px,0.694vw,13.3px);margin-top:auto;padding-top:clamp(10px,0.694vw,13.3px);border-top:1px solid var(--line);font-family:'Noto Sans KR',sans-serif;font-size:clamp(15px,1.042vw,17.2px)}
+.obj .ft .go{font-size:clamp(14px,0.972vw,16.1px);letter-spacing:.1em;white-space:nowrap}
+@media(hover:none){.obj .ph{aspect-ratio:8/5;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:none}.obj .ph img,.obj .ph .use{position:static;opacity:1}}
+@media(max-width:900px){.objs .grp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.objs .row{grid-template-columns:minmax(0,1fr)}}
 
 .ptop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,clamp(64px,4.444vw,85.3px));padding-block:clamp(28px,4vw,clamp(56px,3.889vw,74.7px))}
 .ptop .ph{position:relative;min-height:520px}
