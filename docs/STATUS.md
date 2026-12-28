@@ -56,7 +56,6 @@
 | `generators/web/`, `generators/promo/`, `web/`, `exports/banners_web/`, `exports/cards_web/` | 작업 A |
 | `generators/{nocturne,muon,ranok,common}/`, `canvases/`, `preview/`, `exports/B/`, `docs/MANIFEST.md` | 작업 A (작업 B는 `claude/photoreal`에서만, 통합은 부모 승인 뒤) |
 | `portfolio/`, `tools/portfolio.py`, `tools/portfolio_capture.js`, `docs/portfolio/*_case.md` | 작업 C |
-| **임시 (12-28, AI팀 사진 #40·#41·#42 반영이 끝날 때까지)**: `generators/{muon,nocturne,ranok,common}/`·`promo`·`web`·`canvases/`·`preview/`·`exports/*_web`·`exports/B`·`assets/muon/`·`portfolio/` (영상 경로 제외) | **작업 C** (`claude/adoring-shannon-f8mjlj`, 소유자 지시 "사진 다 나오면 바로 반영"). 작업 A는 영상만 |
 | `docs/STATUS.md`, `CLAUDE.md`, `AGENTS.md`, `docs/COLLABORATION.md` | 관리 세션 (다른 세션은 3·6절 자기 줄만 고침) |
 | `gpt/*` 브랜치 | GPT. Claude는 읽고 통합만 |
 | `ai/issue-*` 브랜치, `.ai-team/` | AI팀. 30초 영상 파일(`docs/video/*_30s*`, `tools/video/assemble-30s.ps1`, `exports/video/*30s*`)도 AI팀 몫이라 작업 A는 이 이름의 파일을 만들지 않음 |
