@@ -86,5 +86,12 @@ Output size: [W]x[H] px.
 - 돌려줄 형식: `gemini.md` 10줄 이내. 장마다 `파일명 — 통과/고침 — 이유 한 줄` (문제 있는 장만 적어도 됨)
 - 결과는 관찰로만 취급, Claude가 실제 파일로 다시 확인
 
+## 라운드 2 판정 (Claude, 2026-12-28)
+- GPT 90039ae: 20장 교체. `check_photos.py` 20/20 OK(이름·크기·JPEG·RGB·변경됨). 같은 원본 3쌍(m00=m01, m02=m07_grid_b, m04 두 장)은 원래도 같은 파일이라 17컷이 맞다.
+- Claude가 실제 파일 12장을 열어 봄: m00·m02·m03×2·m04·m08_group·m08_mug·m09×2·m11·m20·m21 — 그릇 모두 흰~오트밀 무광 점박이, 연청·유광 줄무늬 없음, 구도·소품 유지. m00 천·돌의 꼬불한 결은 원본에도 있던 것이라 이번 변경 아님.
+- Gemini 7bcc797: APPROVE. Claude 확인과 같음 → **GPT 재작업 없음**.
+- m21: 원본에 있던 오른쪽 손·소매·숟가락이 지워져 구도가 조금 바뀜("사람·손 금지" 규칙을 따름). 손이 있는 원래 구도를 원하면 소유자가 말해 주면 됨.
+- 반영(빌드·web·카드 내보내기)은 이 브랜치에서 **하지 않음**: STATUS.md 4절 임시 잠금으로 `canvases/`·`web/`·`exports/cards_web/`·`assets/muon/`은 작업 C 담당. 이 사진이 review/all에 들어간 뒤 작업 C(또는 관리 세션)가 `sh tools/build_all.sh` → `python3 generators/web/build.py` → `node tools/export_web_cards.js`를 돌림. 영상 다시 렌더도 범위 밖(소유자에게 따로 물어봄).
+
 ## 6. 순서
 1. GPT 20장 생성 → 2. Claude 크기·이름 검사 → 3. Gemini 검토 → 4. 필요 시 GPT 재작업(최대 2회) → 5. Claude 빌드·웹·카드 내보내기·확인 → 6. 보고
