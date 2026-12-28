@@ -127,6 +127,23 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .line:hover .ph .scn,.line:focus-visible .ph .scn{opacity:1}
 @media(max-width:900px){.ba-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:600px){.ba-grid{grid-template-columns:minmax(0,1fr)}}
+/* issue #47: small ceramic pieces under the three lines; solo cut, use cut on hover (side by side on touch) */
+.objs{margin-top:56px;text-align:left}
+.objs .grp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px clamp(24px,4vw,56px);border-top:1px solid var(--line);padding-block:28px}
+.objs .grp>.lab{padding-top:6px}
+.objs .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.obj{background:var(--card);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.obj .ph{position:relative;aspect-ratio:4/5;overflow:hidden;margin-bottom:8px;background:#F1EEE8}
+.obj .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.obj .ph .use{opacity:0;transition:opacity .6s}
+.obj:hover .ph .use,.obj:focus-visible .ph .use{opacity:1}
+.obj h3{font-size:22px}
+.obj .sp{font:14px 'Noto Sans KR',sans-serif;color:var(--mute)}
+.obj .ft{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-family:'Noto Sans KR',sans-serif;font-size:15px}
+.obj .ft .go{font-size:14px;letter-spacing:.1em;white-space:nowrap}
+@media(hover:none){.obj .ph{aspect-ratio:8/5;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:none}.obj .ph img{position:static;opacity:1}}
+@media(max-width:900px){.objs .grp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.objs .row{grid-template-columns:minmax(0,1fr)}}
 """
 
 
@@ -222,6 +239,31 @@ LINE_SCENE = {'m02_still_candle': ('m23_living', '사이드테이블의 STILL �
               'm05_afterglow_lamp': ('m27_bedroom_after' if have('m27_bedroom_after') else 'm20_studio_after', 'AFTERGLOW 조명을 켠 방')}
 
 
+# issue #47 (owner-approved in PR #46): three new ceramic pieces. Names are the Korean working names; price, size and
+# English names are not decided, so they stay [00]. A card appears only once both its photos are in assets/muon.
+OBJECTS = [('HOME OBJECT · 홈 오브제', [
+               ('m28_tray', '다용도 트레이', '낮고 길쭉한 무광 백토 트레이', '현관 선반 위 트레이에 놓인 열쇠', None),
+               ('m29_incense', '인센스 홀더', '스틱 구멍과 재받이가 있는 무광 백토 인센스 홀더', '거실 낮은 선반에서 피운 인센스', None)]),
+           ('SLOW SUPPER · 테이블 소품', [
+               ('m30_rest', '수저받침', '손으로 빚은 작은 무광 백토 수저받침', '1인 식탁 SLOW SUPPER 그릇 옆 수저받침', 'slow-supper.html')])]
+
+
+def objects():
+    grps = []
+    for lab, items in OBJECTS:
+        cards = ''.join(
+            ('<%s class="obj"%s><div class="ph">%s%s</div><h3>%s</h3><p class="sp">무광 백토 · 크기 [00]</p>'
+             '<div class="ft"><span>[00]원</span>%s</div></%s>') % (
+                'a' if href else 'div', ' href="%s"' % href if href else '',
+                img('muon', st + '_solo', solo, sizes='(min-width:900px) 360px, (min-width:600px) 45vw, 92vw'),
+                img('muon', st + '_use', use, cls='use', sizes='(min-width:900px) 360px, (min-width:600px) 45vw, 92vw'),
+                name, '<span class="go">SLOW SUPPER →</span>' if href else '', 'a' if href else 'div')
+            for st, name, solo, use, href in items if have(st + '_solo') and have(st + '_use'))
+        if cards:
+            grps.append('<div class="grp"><p class="lab">%s</p><div class="row">%s</div></div>' % (lab, cards))
+    return '<div class="objs">%s</div>' % ''.join(grps) if grps else ''
+
+
 def before_after():
     cards = ''.join(
         '<figure style="margin:0"><div class="ba"><div class="im">%s</div><div class="im bf">%s</div>'
@@ -255,7 +297,7 @@ def home():
         for a, b, en, ko, tag, sp, pr, pic, href in LINES)
     body = (intro() + header() + '<main>' + before_after().replace('%', '%%') +
             '<section class="sec g" id="collection"><div class="in center"><p class="lab">/02 COLLECTION · 컬렉션</p><h2 class="h2">COLLECTION</h2>'
-            '<p style="margin-top:12px">캔들 · 테이블웨어 · 조명, 세 가지 라인</p><div class="lines" style="text-align:left">%s</div>'
+            '<p style="margin-top:12px">캔들 · 테이블웨어 · 조명, 세 가지 라인</p><div class="lines" style="text-align:left">%s</div>%s'
             '<p class="note">%s</p></div></section>'
             '<section class="sec g" id="about" style="padding-top:0"><div class="in about"><div class="ph">%s</div><div><p class="lab">/01 ABOUT</p>'
             '<h2>더하는 대신 덜어내서<br>남는 것.</h2><p>불빛 하나, 그릇 하나, 향 하나만으로 충분한 집을 위해 MUON을 만들었습니다. 아무것도 없지만, 따뜻한 자리.</p>'
@@ -264,7 +306,7 @@ def home():
             '<h2><b>無</b> 비어 있음, <b>溫</b> 따뜻함.</h2><p>비워서 남는 것이 따뜻함이 된다는 믿음으로, 무온은 집 안의 작은 자리를 만듭니다.</p>'
             '<div class="grid4">%s</div></div></section>'
             '</main>' + footer()) % (
-        lines, NOTICE_MUON.lstrip('※ '),
+        lines, objects(), NOTICE_MUON.lstrip('※ '),
         img('muon', 'm06_vase', '마른 가지가 꽂힌 백토 화병', sizes='(min-width:900px) 560px, 92vw'),
         ''.join(img('muon', n, a, sizes='(min-width:900px) 300px, 45vw') for n, a in
                 [('m07_grid_a', 'MUON 정물 1'), ('m07_grid_b', 'MUON 정물 2'), ('m07_grid_c', 'MUON 정물 3'), ('m07_grid_d', 'MUON 정물 4')]))
