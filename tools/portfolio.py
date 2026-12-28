@@ -158,8 +158,11 @@ def nocturne():
 def muon():
     insta = grid(5, *[fig(CARD('2_홈리빙_MUON', '0%d_m%d' % (i, i)), 'm_insta%d' % i, c, 540) for i, c in
                       [(1, '1 · 표지'), (2, '2 · 전: 형광등 아래'), (3, '3 · 후: 조명 하나로'), (4, '4'), (5, '5')]])
-    life = grid(2, fig(p('assets', 'muon', 'm20_studio_before.jpg'), 'm_before', '전 · 천장 형광등 아래 원룸', 900),
-                fig(p('assets', 'muon', 'm20_studio_after.jpg'), 'm_after', '후 · AFTERGLOW 조명과 STILL 캔들만', 900))
+    # owner 2026-12-28: four spaces like the homepage (top row before, bottom row after)
+    spaces = [('m20_studio', 'm', '원룸 · 저녁 9시'), ('m25_living', 'm_living', '거실 · 소파 옆'),
+              ('m26_dining', 'm_dining', '식탁 · 둘이 먹는 저녁'), ('m27_bedroom', 'm_bedroom', '침실 · 잠들기 전')]
+    life = grid(4, *([fig(p('assets', 'muon', f + '_before.jpg'), n + '_before', '전 · ' + c, 600) for f, n, c in spaces]
+                     + [fig(p('assets', 'muon', f + '_after.jpg'), n + '_after', '후 · ' + c, 600) for f, n, c in spaces]))
     WB = lambda n: p('exports', 'banners_web', '2_홈리빙_MUON', '1x1_square_1080', n + '.jpg')
     # WARM WEEK는 12-23 'Make room for warmth.'로 교체(소유자) → STILL 배너도 넣음. 상세·랜딩은 계속 웹 화면을 씀
     banners = grid(3, fig(WB('01_still'), 'm_b_still', 'STILL · 첫 구매 상품', 600),
