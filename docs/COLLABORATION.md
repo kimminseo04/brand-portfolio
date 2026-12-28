@@ -70,3 +70,4 @@ GitHub 저장소가 공용 작업대예요. 두 AI는 서로 직접 대화하지
 - 12-23 Claude: NOCTURNE 광고영상 엔드카드 영어 줄 아래 번역 추가(소유자 결정), 60초·15초 재편집.
 - 12-23 Claude: MUON 광고영상 엔드카드 '無溫 · HOME LIVING' 아래 '무온 · 홈리빙' 추가(소유자 결정), 60초·15초 재편집.
 - 12-23 Claude: 첫 실사 클립 N04(Gemini Veo, 소유자 업로드) 반영. assemble.py: Gemini 별 워터마크 자동 지움(delogo), NOCTURNE 60초·15초 재편집.
+- 12-28 Claude: 실사 클립 N01·N13(12-23 업로드) 반영, NOCTURNE 60초·15초 재편집. N01 한글 간판 글씨 보임 → 소유자 판단 대기.
