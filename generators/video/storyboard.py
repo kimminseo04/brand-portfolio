@@ -217,7 +217,11 @@ def build():
         for s in f['shots']:
             if s['frame'] and s['frame'] != 'END':
                 out = os.path.join(FR, s['id'] + '.jpg')
-                crop_frame(s['frame'], s['focal'], out)
+                ai = os.path.join(ROOT, 'exports', 'video', 'frames', s['id'] + '.jpg')   # AI-team start frame (#45, #52) wins
+                if os.path.exists(ai):
+                    Image.open(ai).convert('RGB').resize((1920, 1080), Image.LANCZOS).save(out, quality=90)
+                else:
+                    crop_frame(s['frame'], s['focal'], out)
                 Image.open(out).resize((960, 540), Image.LANCZOS).save(os.path.join(thumbs, s['id'] + '.jpg'), quality=80)
     os.makedirs(os.path.join(ROOT, 'docs', 'video'), exist_ok=True)
     with open(os.path.join(ROOT, 'docs', 'video', 'storyboard.json'), 'w', encoding='utf-8') as fh:
