@@ -78,6 +78,21 @@ def world(sc, t, hz_ratio=.56, seed=1, sun=None):
         r(w + 4), r(hz + 1), P['isle']))
     # sea
     body += '<rect y="%s" width="%s" height="%s" fill="url(#%sm)"/>' % (r(hz), r(w), r(h - hz + 1), i)
+    # photographic water: stretched ripple noise, stronger near the viewer, plus a soft haze band on the horizon
+    body += ('<filter id="%(i)sw" x="0" y="0" width="100%%" height="100%%"><feTurbulence type="fractalNoise" baseFrequency=".0016 .075" numOctaves="3" seed="%(sd)d"/>'
+             '<feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -1.25"/></filter>'
+             '<filter id="%(i)sd" x="0" y="0" width="100%%" height="100%%"><feTurbulence type="fractalNoise" baseFrequency=".003 .16" numOctaves="2" seed="%(sd2)d"/>'
+             '<feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 0 0 0 -1.15"/></filter>'
+             '<linearGradient id="%(i)sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff"/></linearGradient>'
+             '<mask id="%(i)sk"><rect y="%(hz)s" width="%(w)s" height="%(sh)s" fill="url(#%(i)sf)"/></mask>'
+             % dict(i=i, sd=seed * 7 + t, sd2=seed * 11 + t, hz=r(hz), w=r(w), sh=r(h - hz + 1)))
+    body += ('<g mask="url(#%(i)sk)"><rect y="%(hz)s" width="%(w)s" height="%(sh)s" filter="url(#%(i)sw)" opacity="%(wo)s"/>'
+             '<rect y="%(hz)s" width="%(w)s" height="%(sh)s" filter="url(#%(i)sd)" opacity=".35"/></g>'
+             % dict(i=i, hz=r(hz), w=r(w), sh=r(h - hz + 1), wo={0: .22, 1: .3, 2: .2, 3: .14}[t]))
+    haze = {0: '#F6C9A0', 1: '#FFFFFF', 2: '#E6B08F', 3: '#2A4452'}[t]
+    defs += ('<linearGradient id="%shz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%s" stop-opacity="0"/>'
+             '<stop offset=".5" stop-color="%s" stop-opacity=".38"/><stop offset="1" stop-color="%s" stop-opacity="0"/></linearGradient>' % (i, haze, haze, haze))
+    body += '<rect y="%s" width="%s" height="%s" fill="url(#%shz)"/>' % (r(hz - .05 * h), r(w), r(.09 * h), i)
     # reflected glow
     if t in (0, 3):
         col = '#FFE0B0' if t == 0 else '#EFE8D4'
@@ -133,6 +148,22 @@ def house(sc, t, hz, right=.46, deck=.88, seed=2):
     if P['lit']:
         body += '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#%srf)" opacity="%s"/>' % (
             r((wx0 + wx1) / 2), r(dk + .02 * h), r((wx1 - wx0) * .7), r(.05 * h), i, r(P['lit'] * .8))
+    # concrete grain on the wall, sky reflection sheen on the glass, light bloom from lit panes
+    body += ('<filter id="%(i)scn" x="0" y="0" width="100%%" height="100%%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="%(sd)d"/>'
+             '<feColorMatrix values="0 0 0 0 .6 0 0 0 0 .6 0 0 0 0 .6 0 0 0 .5 0"/></filter>'
+             '<rect x="-6" y="%(y)s" width="%(w)s" height="%(hh)s" filter="url(#%(i)scn)" opacity=".18" style="mix-blend-mode:screen"/>'
+             % dict(i=i, sd=seed + t, y=r(by0), w=r(bx1 + 6), hh=r(dk - by0)))
+    defs += ('<linearGradient id="%ssh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+             '<stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/>'
+             '<stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+             '<filter id="%sbl" x="-30%%" y="-30%%" width="160%%" height="160%%"><feGaussianBlur stdDeviation="%s"/></filter>' % (i, i, r(.02 * h)))
+    for k in range(3):
+        x = wx0 + k * pw
+        body += '<rect x="%s" y="%s" width="%s" height="%s" fill="url(#%ssh)"/>' % (r(x + 2), r(wy0), r(pw - 4), r(wh), i)
+        if P['lit']:
+            lv = P['lit'] * (1.0, .55, .85)[k]
+            body += '<rect x="%s" y="%s" width="%s" height="%s" fill="#FFC97A" opacity="%s" filter="url(#%sbl)" style="mix-blend-mode:screen"/>' % (
+                r(x + 8), r(wy0 + 6), r(pw - 16), r(wh - 12), r(.35 * lv), i)
     # deck
     body += '<rect y="%s" width="%s" height="%s" fill="url(#%sdk)"/>' % (r(dk), r(w), r(h - dk + 1), i)
     for k in range(1, 6):
@@ -305,7 +336,7 @@ def local_map(w=1312, h=720):
             g = '<path d="M-22 12 H22"/><path d="M-14 12 A14 14 0 0 1 14 12"/><path d="M0 -10 V-18M-16 -4 L-22 -10M16 -4 L22 -10"/>'
         sc.raw('', '<circle cx="%s" cy="%s" r="46" fill="#16323A" stroke="%s" stroke-width="1.2" opacity=".96"/>'
                    '<g transform="translate(%s %s)" fill="none" stroke="%s" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">%s</g>'
-                   '<text x="%s" y="%s" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="17" fill="%s">%s</text>' % (
+                   '<text x="%s" y="%s" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="17" fill="%s" stroke="#1C3D42" stroke-width="7" stroke-linejoin="round" paint-order="stroke">%s</text>' % (
                        r(cx), r(cy), C, r(cx), r(cy - 2), C, g, r(cx), r(cy + 72), C, name))
     sc.raw('', '<g transform="translate(%s %s)" fill="none" stroke="%s" stroke-width="1.3"><circle r="22"/><path d="M0 -16 L5 4 L0 0 L-5 4 Z"/>'
                '<text y="-30" text-anchor="middle" font-family="Marcellus, serif" font-size="14" fill="%s" stroke="none">N</text></g>' % (r(w - 70), r(70), C, C))

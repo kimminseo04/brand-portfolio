@@ -1,3 +1,6 @@
 shots/
 __pycache__/
 .DS_Store
+exports/video/shots/
+exports/video/caps/
+portfolio/_src/

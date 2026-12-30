@@ -69,9 +69,12 @@ def convert(brand, name, src):
     body = re.sub(r'\s+onClick="[^"]*"', '', body)
     title = re.search(r'<title>(.*?)</title>', src)
     lang = re.search(r'<html lang="(\w+)"', src)
-    return ('<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    # Landing pages are responsive; every other board has a fixed width, so phones scale it to fit instead of cutting it off.
+    pv = re.search(r'"\$preview":\{"width":(\d+)', src)
+    vp = 'width=device-width, initial-scale=1' if name.startswith('Landing') or not pv else 'width=%s' % pv.group(1)
+    return ('<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="%s">\n'
             '<title>%s</title>\n%s\n</head>\n<body>\n%s\n</body>\n</html>\n'
-            % (lang.group(1) if lang else 'ko', title.group(1) if title else name, head_extra.strip(), body.strip()))
+            % (lang.group(1) if lang else 'ko', vp, title.group(1) if title else name, head_extra.strip(), body.strip()))
 
 
 def main():
