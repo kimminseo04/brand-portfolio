@@ -240,25 +240,25 @@ LINE_SCENE = {'m02_still_candle': ('m23_living', '사이드테이블의 STILL �
 
 
 # issue #47 (owner-approved in PR #46): three new ceramic pieces. Names are the Korean working names; price, size and
-# English names are not decided, so they stay [00]. A card appears only once both its photos are in assets/muon.
+# A card appears only once both its photos are in assets/muon.
 OBJECTS = [('HOME OBJECT · 홈 오브제', [
-               ('m28_tray', '다용도 트레이', '낮고 길쭉한 무광 백토 트레이', '현관 선반 위 트레이에 놓인 열쇠', None),
-               ('m29_incense', '인센스 홀더', '스틱 구멍과 재받이가 있는 무광 백토 인센스 홀더', '거실 낮은 선반에서 피운 인센스', None)]),
+               ('m28_tray', '다용도 트레이', 'Stoneware Catchall Tray', '18×10×2cm', '29,000원', '낮고 길쭉한 무광 백토 트레이', '현관 선반 위 트레이에 놓인 열쇠', None),
+               ('m29_incense', '인센스 홀더', 'Stoneware Incense Holder', '20×6×2cm', '24,000원', '스틱 구멍과 재받이가 있는 무광 백토 인센스 홀더', '거실 낮은 선반에서 피운 인센스', None)]),
            ('SLOW SUPPER · 테이블 소품', [
-               ('m30_rest', '수저받침', '손으로 빚은 작은 무광 백토 수저받침', '1인 식탁 SLOW SUPPER 그릇 옆 수저받침', 'slow-supper.html')])]
+               ('m30_rest', '수저받침', 'Stoneware Cutlery Rest', '8.5×2.5×1.2cm', '8,900원 / 1개', '손으로 빚은 작은 무광 백토 수저받침', '1인 식탁 SLOW SUPPER 그릇 옆 수저받침', 'slow-supper.html')])]
 
 
 def objects():
     grps = []
     for lab, items in OBJECTS:
         cards = ''.join(
-            ('<%s class="obj"%s><div class="ph">%s%s</div><h3>%s</h3><p class="sp">무광 백토 · 크기 [00]</p>'
-             '<div class="ft"><span>[00]원</span>%s</div></%s>') % (
+            ('<%s class="obj"%s><div class="ph">%s%s</div><h3>%s</h3><p class="sp">%s</p><p class="sp">무광 백토 · %s</p>'
+             '<div class="ft"><span>%s</span>%s</div></%s>') % (
                 'a' if href else 'div', ' href="%s"' % href if href else '',
                 img('muon', st + '_solo', solo, sizes='(min-width:900px) 360px, (min-width:600px) 45vw, 92vw'),
                 img('muon', st + '_use', use, cls='use', sizes='(min-width:900px) 360px, (min-width:600px) 45vw, 92vw'),
-                name, '<span class="go">SLOW SUPPER →</span>' if href else '', 'a' if href else 'div')
-            for st, name, solo, use, href in items if have(st + '_solo') and have(st + '_use'))
+                name, english, size, price, '<span class="go">SLOW SUPPER →</span>' if href else '', 'a' if href else 'div')
+            for st, name, english, size, price, solo, use, href in items if have(st + '_solo') and have(st + '_use'))
         if cards:
             grps.append('<div class="grp"><p class="lab">%s</p><div class="row">%s</div></div>' % (lab, cards))
     return '<div class="objs">%s</div>' % ''.join(grps) if grps else ''
